@@ -3879,16 +3879,29 @@ body.xh-locked{overflow:hidden}
 #ppage .cloud-drive-source-answer strong{color:#041e42}
 #ppage .cloud-drive-source-h1{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-/* The quote cart is opened from the header beside Search. */
-.cart-fab{display:flex;left:auto;right:22px;bottom:calc(90px + env(safe-area-inset-bottom))}
+/* WOWagent, live chat and the quote cart share the right-hand column. */
+body{
+  --contact-fab-size:58px;
+  --contact-fab-right:22px;
+  --contact-fab-bottom:22px;
+  --contact-fab-gap:12px;
+  --contact-fab-step:calc(var(--contact-fab-size) + var(--contact-fab-gap));
+  --contact-fab-base:calc(var(--contact-fab-bottom) + env(safe-area-inset-bottom));
+}
+body :is(#wow-agent-widget-launcher, #wow-agent-widget-minimized){
+  right:var(--contact-fab-right)!important;
+  bottom:var(--contact-fab-base)!important;
+  width:var(--contact-fab-size)!important;
+  height:var(--contact-fab-size)!important;
+}
+.cart-fab{display:flex;left:auto;right:var(--contact-fab-right);bottom:calc(var(--contact-fab-base) + 2 * var(--contact-fab-step))}
 /* Site-owned launcher opens SalesIQ without depending on its injected styles. */
-body{--contact-fab-size:58px;--contact-fab-right:22px;--contact-fab-bottom:22px}
-.live-chat-launcher{position:fixed;z-index:120;right:var(--contact-fab-right);bottom:calc(var(--contact-fab-bottom) + env(safe-area-inset-bottom));width:var(--contact-fab-size);height:var(--contact-fab-size);padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#006bd6;color:#fff;box-shadow:0 12px 32px rgba(21,101,216,.4);cursor:pointer;transition:transform .2s}
+.live-chat-launcher{position:fixed;z-index:120;right:var(--contact-fab-right);bottom:calc(var(--contact-fab-base) + var(--contact-fab-step));width:var(--contact-fab-size);height:var(--contact-fab-size);padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#006bd6;color:#fff;box-shadow:0 12px 32px rgba(21,101,216,.4);cursor:pointer;transition:transform .2s}
 .live-chat-launcher[hidden]{display:none}
 .live-chat-launcher:hover{transform:scale(1.08)}
 .live-chat-launcher:focus-visible{outline:3px solid #7fb0ff;outline-offset:4px}
 body.mnav-lock .live-chat-launcher{visibility:hidden}
-@media(max-width:700px){body{--contact-fab-size:54px;--contact-fab-right:14px;--contact-fab-bottom:14px}.cart-fab{left:auto;right:14px;bottom:calc(78px + env(safe-area-inset-bottom))}}
+@media(max-width:700px){body{--contact-fab-size:54px;--contact-fab-right:14px;--contact-fab-bottom:14px;--contact-fab-gap:10px}}
 
 @media(max-width:900px){
   #ppage .edr-plan-grid{grid-template-columns:1fr;max-width:560px;margin:0 auto}
@@ -5889,7 +5902,9 @@ html.dark-mode .cs-foot span { background: hsl(240 15% 18%) !important; }
   .contact-actions { flex-direction: row !important; left: 8px !important; bottom: calc(8px + env(safe-area-inset-bottom)) !important; gap: 6px !important; }
   .contact-actions .contact-action, .contact-actions .wa-fab { width: 44px !important; height: 44px !important; }
   body { --contact-fab-size:44px; --contact-fab-right:8px; --contact-fab-bottom:8px; }
-  #cartFab { width:44px; height:44px; right:8px; bottom:calc(62px + env(safe-area-inset-bottom)); }
+  /* Clear the existing Back to top button when it appears on small screens. */
+  body:has(.back-to-top.show) { --contact-fab-bottom:114px; }
+  #cartFab { width:var(--contact-fab-size); height:var(--contact-fab-size); }
   .bot-fab { width: 44px !important; height: 44px !important; left: auto !important; right: 8px !important; bottom: calc(8px + env(safe-area-inset-bottom)) !important; }
   .back-to-top { bottom: calc(64px + env(safe-area-inset-bottom)); left: auto; right: 10px; transform: none; }
   .cb-tab { display: none; }
