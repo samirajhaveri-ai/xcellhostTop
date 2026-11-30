@@ -119,6 +119,11 @@ const suppliedPageRoutes: Routes = [
     data: { suppliedPageSlug: 'azure-certifications', pageTitle: 'Azure Certifications for XcellHost Staff | XcellHost', searchTitle: 'Azure Certifications', searchDescription: 'Microsoft Azure certifications, Applied Skills, exam fees, renewals, role-based learning paths and a staff certification tracker.' },
   },
   {
+    path: 'chatgpt-certifications',
+    title: 'OpenAI Certifications for XcellHost Staff | XcellHost',
+    data: { suppliedPageSlug: 'chatgpt-certifications', pageTitle: 'OpenAI Certifications for XcellHost Staff | XcellHost', searchTitle: 'ChatGPT Certifications', searchDescription: 'OpenAI Academy courses, OpenAI Certified credentials, Partner Network training, role-based learning paths and a staff certification tracker.' },
+  },
+  {
     path: 'cambodia-go-to-market-strategy',
     title: 'Cambodia Go-to-Market Strategy | XcellHost',
     data: { suppliedPageSlug: 'cambodia-go-to-market-strategy', pageTitle: 'Cambodia Go-to-Market Strategy | XcellHost', searchTitle: 'Cambodia Go-to-Market Strategy', searchDescription: 'Explore the Cambodia strategy briefing across cloud, cyber security, data protection, digital trust, AI and training, with sector recommendations and revenue modelling.' },
