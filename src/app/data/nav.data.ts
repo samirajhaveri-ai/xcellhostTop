@@ -6411,6 +6411,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "desc": "Build your future with XcellHost",
                 "href": "/chatgpt-certifications"
               },
+              {
+                "title": "Azure Certifications",
+                "pill": null,
+                "desc": "Build your future with XcellHost",
+                "href": "/azure-certifications"
+              },
             ]
           }
         ]

@@ -114,6 +114,11 @@ const suppliedPageRoutes: Routes = [
     data: { suppliedPageSlug: 'gemini-certifications', pageTitle: 'Gemini and Google Cloud Certifications for XcellHost Staff | XcellHost', searchTitle: 'Gemini Certifications', searchDescription: 'Gemini and Google Cloud AI certifications, skill badges, exam fees, validity, renewal, role-based learning paths and staff tracking.' },
   },
   {
+    path: 'azure-certifications',
+    title: 'Azure Certifications for XcellHost Staff | XcellHost',
+    data: { suppliedPageSlug: 'azure-certifications', pageTitle: 'Azure Certifications for XcellHost Staff | XcellHost', searchTitle: 'Azure Certifications', searchDescription: 'Microsoft Azure certifications, Applied Skills, exam fees, renewals, role-based learning paths and a staff certification tracker.' },
+  },
+  {
     path: 'cambodia-go-to-market-strategy',
     title: 'Cambodia Go-to-Market Strategy | XcellHost',
     data: { suppliedPageSlug: 'cambodia-go-to-market-strategy', pageTitle: 'Cambodia Go-to-Market Strategy | XcellHost', searchTitle: 'Cambodia Go-to-Market Strategy', searchDescription: 'Explore the Cambodia strategy briefing across cloud, cyber security, data protection, digital trust, AI and training, with sector recommendations and revenue modelling.' },
