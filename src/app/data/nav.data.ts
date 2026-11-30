@@ -5849,6 +5849,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "pill": null,
                 "desc": "Cloud, security, AI and training strategy for Cambodia, with sector insights and revenue modelling."
               },
+              {
+                "title": "Qatar Go-to-Market Strategy",
+                "href": "/qatar-go-to-market-strategy",
+                "pill": null,
+                "desc": "Cloud, security, AI and training strategy for Qatar, with sector insights and revenue modelling."
+              },
             ]
           }
         ]
