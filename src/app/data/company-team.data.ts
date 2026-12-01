@@ -73,7 +73,7 @@ export const COMPANY_TEAM: Readonly<Record<'managementTeam' | 'advisoryTeam' | '
 
   accountantTeam: [
     { initials: 'SJ', name: 'Sanjay Jade', role: 'Account Manager', image: '/assets/images/TEAMS PHOTO/Sanjay Jade.png' },
-    { initials: 'RB', name: 'Rutuja Bhoga', role: 'Account Assistance', image: '/assets/images/TEAMS PHOTO/Rutuja Bhoga.png' },
+    { initials: 'RB', name: 'Pranali Desai', role: 'Billing Executive', image: '/assets/images/TEAMS PHOTO/Pranali Desai.png' },
     { initials: 'RB', name: 'AI Cashflow Forecast Agent', role: '', image: '/assets/images/Robot-enhanced.png' },
     { initials: 'RB', name: 'AI Payment Followup Agent', role: '', image: '/assets/images/Robot-enhanced.png' },
   ],
