@@ -134,6 +134,16 @@ const suppliedPageRoutes: Routes = [
     data: { suppliedPageSlug: 'qatar-go-to-market-strategy', pageTitle: 'Qatar Go-to-Market Strategy | XcellHost', searchTitle: 'Qatar Go-to-Market Strategy', searchDescription: 'Explore the Qatar strategy briefing across cloud, cyber security, data protection, digital trust, AI and training, with sector recommendations and revenue modelling.' },
   },
   {
+    path: 'togo-go-to-market-strategy',
+    title: 'Togo Go-to-Market Strategy | XcellHost',
+    data: {
+      suppliedPageSlug: 'togo-go-to-market-strategy',
+      pageTitle: 'Togo Go-to-Market Strategy | XcellHost',
+      searchTitle: 'Togo Go-to-Market Strategy',
+      searchDescription: 'Explore the Togo strategy briefing across cloud, cyber security, data protection, digital trust and AI, with sector insights, a market entry roadmap and revenue modelling.',
+    },
+  },
+  {
     path: 'japan-go-to-market-strategy',
     title: 'Japan Go-to-Market Strategy | XcellHost',
     data: { suppliedPageSlug: 'japan-go-to-market-strategy', pageTitle: 'Japan Go-to-Market Strategy | XcellHost', searchTitle: 'Japan Go-to-Market Strategy', searchDescription: 'Explore the Japan strategy briefing across cloud, cyber security, data protection, digital trust, AI and training, with sector recommendations and revenue modelling.' },

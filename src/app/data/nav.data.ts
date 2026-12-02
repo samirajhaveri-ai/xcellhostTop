@@ -5855,6 +5855,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "pill": null,
                 "desc": "Cloud, security, AI and training strategy for Qatar, with sector insights and revenue modelling."
               },
+              {
+                "title": "Togo Go-to-Market Strategy",
+                "href": "/togo-go-to-market-strategy",
+                "pill": null,
+                "desc": "Cloud, security, AI and training strategy for Togo, with sector insights and revenue modelling."
+              },
             ]
           }
         ]
