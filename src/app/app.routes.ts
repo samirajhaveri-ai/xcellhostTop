@@ -134,6 +134,16 @@ const suppliedPageRoutes: Routes = [
     data: { suppliedPageSlug: 'qatar-go-to-market-strategy', pageTitle: 'Qatar Go-to-Market Strategy | XcellHost', searchTitle: 'Qatar Go-to-Market Strategy', searchDescription: 'Explore the Qatar strategy briefing across cloud, cyber security, data protection, digital trust, AI and training, with sector recommendations and revenue modelling.' },
   },
   {
+    path: 'togo-go-to-market-strategy',
+    title: 'Togo Go-to-Market Strategy | XcellHost',
+    data: {
+      suppliedPageSlug: 'togo-go-to-market-strategy',
+      pageTitle: 'Togo Go-to-Market Strategy | XcellHost',
+      searchTitle: 'Togo Go-to-Market Strategy',
+      searchDescription: 'Explore the Togo strategy briefing across cloud, cyber security, data protection, digital trust and AI, with sector insights, a market entry roadmap and revenue modelling.',
+    },
+  },
+  {
     path: 'japan-go-to-market-strategy',
     title: 'Japan Go-to-Market Strategy | XcellHost',
     data: { suppliedPageSlug: 'japan-go-to-market-strategy', pageTitle: 'Japan Go-to-Market Strategy | XcellHost', searchTitle: 'Japan Go-to-Market Strategy', searchDescription: 'Explore the Japan strategy briefing across cloud, cyber security, data protection, digital trust, AI and training, with sector recommendations and revenue modelling.' },
@@ -1346,7 +1356,7 @@ export const routes: Routes = [
     data: { contentType: 'use-case' },
     loadComponent: () => import('./pages/blog.page').then((m) => m.BlogPage),
   },
-  { path: 'about', loadComponent: () => import('./pages/simple.page').then((m) => m.SimplePage), data: { key: 'about' } },
+  { path: 'about', redirectTo: 'about-us', pathMatch: 'full' },
   { path: 'contact', loadComponent: () => import('./pages/contact.page').then((m) => m.ContactPage) },
   { path: 'faceoff-privacy-in-a-box', loadComponent: () => import('./pages/faceoff.page').then(m => m.FaceOffPage), data: { faceoffSource: 'faceoff-privacy-in-a-box' } },
   { path: 'faceoff-security-in-a-box', loadComponent: () => import('./pages/faceoff.page').then(m => m.FaceOffPage), data: { faceoffSource: 'faceoff-security-in-a-box' } },

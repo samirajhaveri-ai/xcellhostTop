@@ -28,7 +28,7 @@ const CONTENT_LINKS: Record<string, string> = {
   'Insights': '/insights',
   'Case Studies': '/case-studies',
   'Customer Stories': '/case-studies',
-  'About XcellHost': '/about',
+  'About XcellHost': '/about-us',
   'About Us': '/about-us',
   'Our Platform': '/company/our-platform',
   'Watch Tower': '/company/trust-watch',

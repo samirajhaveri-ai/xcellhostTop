@@ -110,7 +110,7 @@ function menuIconPath(title: string, identity: string): string {
 /** Top-level labels that go straight to a page instead of a category listing. */
 const DIRECT_LINKS: Record<string, string> = {
   Insights: '/insights',
-  Company: '/about',
+  Company: '/about-us',
 };
 
 interface NavItemVm {
@@ -373,7 +373,7 @@ const CONTENT_LINKS: Record<string, string> = {
   'Insights': '/insights',
   'Case Studies': '/case-studies',
   'Customer Stories': '/case-studies',
-  'About XcellHost': '/about',
+  'About XcellHost': '/about-us',
   'About Us': '/about-us',
   'Our Platform': '/company/our-platform',
   'Watch Tower': '/company/trust-watch',

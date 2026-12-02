@@ -8,7 +8,7 @@ import { SeoService } from '../core/seo.service';
 import { SIMPLE_PAGES } from '../data/site.data';
 
 /**
- * `/about`, `/contact` and `/pricing` — the original `#spage` shell. The route's
+ * `/contact` and `/pricing` — the original `#spage` shell. The route's
  * `data.key` picks the entry in `SIMPLE_PAGES`; its `h` field is a block of our
  * own pre-built HTML, so it is injected with `bypassSecurityTrustHtml`.
  */
@@ -59,8 +59,7 @@ export class SimplePage {
         void this.router.navigate(['/']);
         return;
       }
-      /* canonical must be the route, not the data file's legacy `u` slug —
-         `u` says "about-us" where the route is "/about" */
+      /* Use the route key for the canonical URL. */
       this.seo.set(`${p.t} — XcellHost`, p.g, `/${this.key()}/`);
     });
   }

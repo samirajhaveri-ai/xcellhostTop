@@ -144,13 +144,6 @@ export const EDR_COMPARE: { cols: string[]; rows: string[][] } = {
 
 /** About / Contact / Pricing / Insights static pages. */
 export const SIMPLE_PAGES: Record<string, { u: string; c: string; t: string; g: string; h: string }> = {
-  "about": {
-    "u": "about-us",
-    "c": "Home › Company",
-    "t": "Twenty-seven years of keeping Indian businesses online",
-    "g": "XcellHost began in 1999, when \"cloud\" was not yet a word anyone used in business. We have spent every year since doing one thing: running the infrastructure other companies depend on — and answering the phone when it matters.",
-    "h": "<p class=\"sp-lead\">Today we serve more than 10,000 customers across six continents from our base in Mumbai — managed cloud, cybersecurity, DPDPA compliance and digital trust, delivered under ISO 27001 and ISO 20000-1 certified processes.<br><br>What has not changed since 1999 is the promise underneath all of it: when something breaks at 2 AM, a real engineer picks up.</p><div class=\"sp-stats\"><div class=\"sp-st\"><b>1999</b><span>Founded</span></div><div class=\"sp-st\"><b>10,000+</b><span>Customers</span></div><div class=\"sp-st\"><b>150+</b><span>Services</span></div><div class=\"sp-st\"><b>24×7</b><span>NOC + SOC</span></div></div><div class=\"pp-sec\">Our journey</div><div class=\"sp-tl\"><div class=\"sp-ev\"><b>1999</b><span>Founded in Mumbai</span><p>Started as a web hosting company when India was still discovering the internet.</p></div><div class=\"sp-ev\"><b>2010s</b><span>Managed cloud &amp; Microsoft partnership</span><p>Became a Microsoft Gold Partner and moved thousands of businesses onto managed cloud infrastructure.</p></div><div class=\"sp-ev\"><b>2020s</b><span>Security operations &amp; ISO certification</span><p>Built a 24×7 SOC, achieved ISO 27001 and ISO 20000-1, and added VAPT, MDR and DFIR capability.</p></div><div class=\"sp-ev\"><b>2025–26</b><span>DPDPA &amp; SecureSetu</span><p>Launched SecureSetu for India’s new data protection law, and Cybird for SMB cybersecurity as national distributor.</p></div></div><div class=\"pp-sec\">What we believe</div><div class=\"sp-grid\"><div class=\"sp-c\"><b>Honest advice beats a bigger invoice</b><p>If a cheaper plan fits you better, we will say so. We have kept customers for two decades that way.</p></div><div class=\"sp-c\"><b>Certifications are a floor, not a trophy</b><p>ISO 27001 and 20000-1 mean we live under the same audits we prepare our clients for.</p></div><div class=\"sp-c\"><b>Support is the product</b><p>Anyone can sell you a server. The difference shows at 2 AM, in Hindi or English.</p></div></div>"
-  },
   "contact": {
     "u": "contact-us",
     "c": "Home › Contact",
