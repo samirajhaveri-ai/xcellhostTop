@@ -37,7 +37,7 @@ for (const fileName of files) {
     .map(match => match[0])
     .join('\n');
 
-  const imported = `${documentOpen}${head}<body><main${mainMatch[1]}>${mainBody}\n</main>${scripts}</body></html>\n`;
+  const imported = `${documentOpen}${head.replace('</head>', '<link rel="stylesheet" href="/assets/styles/country-strategy-single-line-hero.css"></head>')}<body><main${mainMatch[1]}>${mainBody}\n</main>${scripts}</body></html>\n`;
   const destinationPath = path.join(destinationDirectory, fileName);
   fs.writeFileSync(destinationPath, imported, 'utf8');
   console.log(`Imported ${fileName} -> ${path.relative(process.cwd(), destinationPath)}`);
