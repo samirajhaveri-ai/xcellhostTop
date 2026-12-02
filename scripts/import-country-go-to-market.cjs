@@ -86,7 +86,7 @@ const html =
   fonts +
   styles +
   overrides +
-  '<link rel="stylesheet" href="/assets/styles/consulting-faq.css"><link rel="stylesheet" href="/assets/styles/country-why-xcellhost.css"></head><body>' +
+  '<link rel="stylesheet" href="/assets/styles/consulting-faq.css"><link rel="stylesheet" href="/assets/styles/country-why-xcellhost.css"><link rel="stylesheet" href="/assets/styles/country-strategy-single-line-hero.css"></head><body>' +
   main +
   '<script src="/assets/scripts/hosting-tools-viewport.js"></script><script>' +
   core +

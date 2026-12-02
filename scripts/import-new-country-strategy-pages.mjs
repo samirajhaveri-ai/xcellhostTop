@@ -49,6 +49,8 @@ for (const [fileName, country] of countries) {
 
   if (country === 'Egypt' || country === 'Ireland') {
     head = head.replace('</head>', '<link rel="stylesheet" href="/assets/styles/egypt-ireland-hero.css">\n</head>');
+  } else {
+    head = head.replace('</head>', '<link rel="stylesheet" href="/assets/styles/country-strategy-single-line-hero.css">\n</head>');
   }
 
   // Retain the strategy through its complete FAQ. Angular supplies Insights

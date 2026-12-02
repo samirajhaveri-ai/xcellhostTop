@@ -1,0 +1,20 @@
+/* Fit the complete brand and country title within the existing hero column. */
+.vg-hero .vg-copy,
+.ke-hero .ke-copy {
+  container-type: inline-size;
+}
+
+#vgHero .lh-title,
+#keHero .lh-title {
+  white-space: nowrap;
+  font-size: min(30px, 4.2cqi) !important;
+}
+
+#vgHero .lh-title .nm,
+#keHero .lh-title .nm {
+  display: inline;
+}
+
+#vgHero[data-product="Ivory Coast Go-To-Market Strategy" i] .lh-title {
+  font-size: min(30px, 3.1cqi) !important;
+}
