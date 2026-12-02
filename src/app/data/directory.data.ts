@@ -46,6 +46,12 @@ export const DIRECTORY_CATEGORIES: DirectoryCategory[] = [
 
 export const DIRECTORY: DirectoryEntry[] = [
   {
+    name: 'Agriculture Cloud',
+    desc: 'Cloud hosting for farm management software, crop monitoring data and agricultural supply-chain applications.',
+    cat: 'Cloud',
+    group: 'Industry Cloud',
+  },
+  {
     name: 'Mobile App Security',
     desc: 'Android and iOS runtime protection, device and SIM binding, mobile API security and SDK integration.',
     cat: 'Security',
