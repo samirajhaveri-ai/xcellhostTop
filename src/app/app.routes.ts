@@ -1346,7 +1346,7 @@ export const routes: Routes = [
     data: { contentType: 'use-case' },
     loadComponent: () => import('./pages/blog.page').then((m) => m.BlogPage),
   },
-  { path: 'about', loadComponent: () => import('./pages/simple.page').then((m) => m.SimplePage), data: { key: 'about' } },
+  { path: 'about', redirectTo: 'about-us', pathMatch: 'full' },
   { path: 'contact', loadComponent: () => import('./pages/contact.page').then((m) => m.ContactPage) },
   { path: 'faceoff-privacy-in-a-box', loadComponent: () => import('./pages/faceoff.page').then(m => m.FaceOffPage), data: { faceoffSource: 'faceoff-privacy-in-a-box' } },
   { path: 'faceoff-security-in-a-box', loadComponent: () => import('./pages/faceoff.page').then(m => m.FaceOffPage), data: { faceoffSource: 'faceoff-security-in-a-box' } },
