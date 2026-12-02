@@ -86,7 +86,7 @@ export const COMPANY_TEAM: Readonly<Record<'managementTeam' | 'advisoryTeam' | '
   ],
 
   adminTeam: [
-      { initials: 'T', name: 'Tejas Nashiba', role: 'Admin Executive ', image: 'assets/images/TEAMS PHOTO/Tejas Nashiba.png' },
+    { initials: 'GM', name: 'Ganesh Mahadik', role: 'General Manager', image: '/assets/images/TEAMS PHOTO/Ganesh Mahadik.jpg' },
     { initials: 'T', name: 'AI Command Center Orchestrator', role: '', image: '/assets/images/Robot-enhanced.png' },
   ],
 
