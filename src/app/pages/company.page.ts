@@ -153,10 +153,14 @@ export class CompanyPage {
   readonly advisoryTeam = COMPANY_TEAM.advisoryTeam;
 
   readonly salesTeam = COMPANY_TEAM.salesTeam;
-  
-  readonly marketing = COMPANY_TEAM.marketing.filter(member => member.name !== 'Aliza Ghori');
 
-  readonly AITeams = COMPANY_TEAM.AITeams.filter(member => member.name !== 'Advet Tambe');
+  readonly marketing = COMPANY_TEAM.marketing.filter(member =>
+    !['Aliza Ghori', 'Aryan Nair', 'Ravi Sharma'].includes(member.name),
+  );
+  
+  readonly AITeams = COMPANY_TEAM.AITeams.filter(member =>
+    member.name !== 'Advet Tambe' && member.name !== 'Vishal Chaubey',
+  );
 
   readonly developers = COMPANY_TEAM.developers;
 

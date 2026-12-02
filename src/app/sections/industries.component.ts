@@ -38,10 +38,12 @@ const INDUSTRY_CARDS: readonly IndustryCard[] = [
   { icon: 'retail', label: 'Retail Cloud', blurb: 'Explore Retail Cloud services, features and solutions.', service: 'Retail Cloud' },
   { icon: 'business', label: 'GCC Cloud', blurb: 'Managed cloud infrastructure, security and support for GCC teams.', service: 'GCC Cloud' },
   { icon: 'media', label: 'Media & Entertainment', blurb: 'Cloud infrastructure for production, collaboration and digital media.', service: 'Media & Entertainment' },
-  { icon: 'bank', label: 'Urban Cooperative Banks', blurb: 'Explore UCB segments, service priorities and partner strategy.', service: 'Urban Cooperative Banks', href: '/urban-cooperative-banks-go-to-market-strategy' },
+  { icon: 'bank', label: 'Urban Cooperative Bank Cloud', blurb: 'Explore UCB segments, service priorities and partner strategy.', service: 'Urban Cooperative Banks', href: '/urban-cooperative-banks-go-to-market-strategy' },
+  { icon: 'agriculture', label: 'Agriculture Cloud', blurb: 'Cloud hosting for farm operations, crop data and agricultural supply chains.', service: 'Agriculture Cloud' },
 ]; 
 
 const INDUSTRY_ICON_PATHS: Readonly<Record<string, string>> = {
+  agriculture: 'M12 22v-7M12 15a8 8 0 0 1 8-8h2v1a8 8 0 0 1-8 8h-2M12 15a8 8 0 0 0-8-8H2v1a8 8 0 0 0 8 8h2',
   media: 'M3 5h18v14H3V5Zm0 4h18M7 5v4m5-4v4m5-4v4m-7 3 5 3-5 3v-6Z',
   bank: 'M3 10h18M5 10v8m4-8v8m6-8v8m4-8v8M3 21h18M12 3 3 8h18l-9-5Z',
   factory: 'M3 21V9l6 4V9l6 4V6h6v15H3Zm3-3h2m3 0h2m3 0h2M18 6V3h3v3',
