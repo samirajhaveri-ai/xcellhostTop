@@ -5574,6 +5574,90 @@ export const MEGA_MENU: MenuTop[] = [
             "heading": "By Country",
             "items": [
               {
+                "title": "Armenia Go-to-Market Strategy",
+                "href": "/armenia-go-to-market-strategy",
+                "pill": null,
+                "desc": "Cloud, security, AI and training strategy for Armenia, with sector insights and revenue modelling."
+              },
+              {
+                "title": "Azerbaijan Go-to-Market Strategy",
+                "href": "/azerbaijan-go-to-market-strategy",
+                "pill": null,
+                "desc": "Cloud, security, AI and training strategy for Azerbaijan, with sector insights and revenue modelling."
+              },
+              {
+                "title": "Bahrain Go-to-Market Strategy",
+                "href": "/bahrain-go-to-market-strategy",
+                "pill": null,
+                "desc": "Cloud, security, AI and training strategy for Bahrain, with sector insights and revenue modelling."
+              },
+              {
+                "title": "Denmark Go-to-Market Strategy",
+                "href": "/denmark-go-to-market-strategy",
+                "pill": null,
+                "desc": "Cloud, security, AI and training strategy for Denmark, with sector insights and revenue modelling."
+              },
+              {
+                "title": "Israel Go-to-Market Strategy",
+                "href": "/israel-go-to-market-strategy",
+                "pill": null,
+                "desc": "Cloud, security, AI and training strategy for Israel, with sector insights and revenue modelling."
+              },
+              {
+                "title": "Italy Go-to-Market Strategy",
+                "href": "/italy-go-to-market-strategy",
+                "pill": null,
+                "desc": "Cloud, security, AI and training strategy for Italy, with sector insights and revenue modelling."
+              },
+              {
+                "title": "Kazakhstan Go-to-Market Strategy",
+                "href": "/kazakhstan-go-to-market-strategy",
+                "pill": null,
+                "desc": "Cloud, security, AI and training strategy for Kazakhstan, with sector insights and revenue modelling."
+              },
+              {
+                "title": "Kuwait Go-to-Market Strategy",
+                "href": "/kuwait-go-to-market-strategy",
+                "pill": null,
+                "desc": "Cloud, security, AI and training strategy for Kuwait, with sector insights and revenue modelling."
+              },
+              {
+                "title": "Malawi Go-to-Market Strategy",
+                "href": "/malawi-go-to-market-strategy",
+                "pill": null,
+                "desc": "Cloud, security, AI and training strategy for Malawi, with sector insights and revenue modelling."
+              },
+              {
+                "title": "Mongolia Go-to-Market Strategy",
+                "href": "/mongolia-go-to-market-strategy",
+                "pill": null,
+                "desc": "Cloud, security, AI and training strategy for Mongolia, with sector insights and revenue modelling."
+              },
+              {
+                "title": "Netherlands Go-to-Market Strategy",
+                "href": "/netherlands-go-to-market-strategy",
+                "pill": null,
+                "desc": "Cloud, security, AI and training strategy for Netherlands, with sector insights and revenue modelling."
+              },
+              {
+                "title": "Norway Go-to-Market Strategy",
+                "href": "/norway-go-to-market-strategy",
+                "pill": null,
+                "desc": "Cloud, security, AI and training strategy for Norway, with sector insights and revenue modelling."
+              },
+              {
+                "title": "Turkey Go-to-Market Strategy",
+                "href": "/turkey-go-to-market-strategy",
+                "pill": null,
+                "desc": "Cloud, security, AI and training strategy for Turkey, with sector insights and revenue modelling."
+              },
+              {
+                "title": "Uzbekistan Go-to-Market Strategy",
+                "href": "/uzbekistan-go-to-market-strategy",
+                "pill": null,
+                "desc": "Cloud, security, AI and training strategy for Uzbekistan, with sector insights and revenue modelling."
+              },
+              {
                 "title": "Ireland Go-to-Market Strategy",
                 "href": "/ireland-go-to-market-strategy",
                 "pill": null,
