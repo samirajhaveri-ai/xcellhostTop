@@ -18,3 +18,22 @@
 #vgHero[data-product="Ivory Coast Go-To-Market Strategy" i] .lh-title {
   font-size: min(30px, 3.1cqi) !important;
 }
+
+#ctHero > .wrap > div:first-child {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+#ctHero h1 {
+  white-space: nowrap;
+  font-size: min(30px, 3.8cqi);
+}
+
+#ctHero h1 .nm {
+  display: inline;
+  margin-top: 0;
+}
+
+main:has(#ctHero) :is(h2, h3, h4) {
+  text-transform: capitalize;
+}

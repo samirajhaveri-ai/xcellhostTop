@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { applyCountryTrustStrip } from './country-strategy-trust.mjs';
 
 const countries = [
   ['ireland-go-to-market-strategy.html', 'Ireland'],
@@ -12,6 +13,20 @@ const countries = [
   ['ivory-coast-go-to-market-strategy.html', 'Ivory Coast'],
   ['portugal-go-to-market-strategy.html', 'Portugal'],
   ['morocco-go-to-market-strategy.html', 'Morocco'],
+  ['armenia-go-to-market-strategy.html', 'Armenia'],
+  ['azerbaijan-go-to-market-strategy.html', 'Azerbaijan'],
+  ['bahrain-go-to-market-strategy.html', 'Bahrain'],
+  ['denmark-go-to-market-strategy.html', 'Denmark'],
+  ['israel-go-to-market-strategy.html', 'Israel'],
+  ['italy-go-to-market-strategy.html', 'Italy'],
+  ['kazakhstan-go-to-market-strategy.html', 'Kazakhstan'],
+  ['kuwait-go-to-market-strategy.html', 'Kuwait'],
+  ['malawi-go-to-market-strategy.html', 'Malawi'],
+  ['mongolia-go-to-market-strategy.html', 'Mongolia'],
+  ['netherlands-go-to-market-strategy.html', 'Netherlands'],
+  ['norway-go-to-market-strategy.html', 'Norway'],
+  ['turkey-go-to-market-strategy.html', 'Turkey'],
+  ['uzbekistan-go-to-market-strategy.html', 'Uzbekistan'],
 ];
 
 const sourceDirectory = process.argv[2];
@@ -36,7 +51,9 @@ function faqEnd(mainBody, sourcePath) {
   throw new Error(`Could not find the end of the FAQ section in ${sourcePath}.`);
 }
 
+const selectedCountries = new Set(process.argv.slice(3));
 for (const [fileName, country] of countries) {
+  if (selectedCountries.size && !selectedCountries.has(fileName.replace('-go-to-market-strategy.html', ''))) continue;
   const sourcePath = path.resolve(sourceDirectory, fileName);
   const source = fs.readFileSync(sourcePath, 'utf8');
   const documentOpen = source.match(/<!doctype[^>]*>\s*<html[^>]*>/i)?.[0];
@@ -53,16 +70,21 @@ for (const [fileName, country] of countries) {
     head = head.replace('</head>', '<link rel="stylesheet" href="/assets/styles/country-strategy-single-line-hero.css">\n</head>');
   }
 
-  // Retain the strategy through its complete FAQ. Angular supplies Insights
-  // and the default closing content, so source/country/contact blocks go away.
-  const mainBody = mainMatch[2].slice(0, faqEnd(mainMatch[2], sourcePath)).trimEnd();
+  // New strategy documents link to their sources throughout the content.
+  // Keep those references; retain the existing import boundary for older templates.
+  const isCountryDocument = /id=["']ctHero["']/.test(mainMatch[2]);
+  const mainBody = (isCountryDocument ? mainMatch[2] : mainMatch[2].slice(0, faqEnd(mainMatch[2], sourcePath))).trimEnd();
+  const beforeMain = source.slice(source.indexOf('<body'), mainMatch.index);
+  const sprite = [...beforeMain.matchAll(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi)]
+    .filter(match => /<symbol\b/i.test(match[0]))
+    .map(match => match[0]).join('\n');
   const afterMain = source.slice(source.indexOf('</main>', mainMatch.index) + '</main>'.length);
   const scripts = [...afterMain.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/gi)]
     .map(match => match[0])
     .join('\n');
 
-  const imported = `${documentOpen}${head}<body><main${mainMatch[1]}>${mainBody}\n</main>${scripts}</body></html>\n`;
+  const imported = `${documentOpen}${head}<body>${sprite}<main${mainMatch[1]}>${mainBody}\n</main>${scripts}</body></html>\n`;
   const destinationPath = path.join(destinationDirectory, fileName);
-  fs.writeFileSync(destinationPath, imported, 'utf8');
+  fs.writeFileSync(destinationPath, applyCountryTrustStrip(imported), 'utf8');
   console.log(`Imported ${country} strategy -> ${path.relative(process.cwd(), destinationPath)}`);
 }
