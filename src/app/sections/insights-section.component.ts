@@ -14,7 +14,7 @@ import { caseStudiesForPage } from '../core/case-study-matching';
 import { productVideosForPage, youtubeVideoId } from '../core/product-video-matching';
 import { PRODUCT_VIDEOS } from '../data/products.data';
 import { DatasheetRequestService } from '../core/datasheet-request.service';
-import { datasheetForSlug } from '../data/product-datasheets.data';
+import { datasheetForSlug, type ProductDatasheet } from '../data/product-datasheets.data';
 
 export interface InsightVideo {
   title: string;
@@ -123,7 +123,18 @@ export interface InsightArticle {
           <div class="cases-cta"><a class="btn btn-ghost" routerLink="/case-studies">View all Case Studies →</a></div>
         } @else {
           @if (activeView() === 'datasheets') {
-            @if (datasheet(); as sheet) {
+            @if (featuredDatasheets().length) {
+              <div class="case-grid">
+                @for (sheet of featuredDatasheets(); track sheet.slug) {
+                  <xh-datasheet-card [sheet]="sheet" />
+                }
+              </div>
+              <div class="cases-cta">
+                <a class="btn btn-ghost" routerLink="/insights" [queryParams]="{ tab: 'datasheets' }" fragment="insights-library">
+                  View all Datasheets <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            } @else if (datasheet(); as sheet) {
               <xh-datasheet-card class="insights-datasheet" [sheet]="sheet" />
             } @else {
               <div class="insights-empty">
@@ -223,6 +234,7 @@ export class InsightsSectionComponent {
   private readonly datasheetRequests = inject(DatasheetRequestService);
   private readonly allStudies = toSignal(this.caseStudiesApi.studies$, { initialValue: CASE_STUDIES });
   readonly pageSlug = input('');
+  readonly featuredDatasheets = input<readonly ProductDatasheet[]>([]);
   readonly datasheet = computed(() => datasheetForSlug(this.pageSlug()));
   readonly showVideos = input(true);
   readonly videos = input<readonly InsightVideo[] | null>(null);

@@ -1,7 +1,7 @@
 import { getCaseStudyImage } from '../core/case-study-images';
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, ViewChild, computed, inject, linkedSignal, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { BlogApiService, CmsBlogPost, CmsInsightResource, CmsResourceKind, INSIGHT_DOCUMENT_TYPES } from '../core/blog-api.service';
 import { CaseStudiesApiService } from '../core/case-studies-api.service';
@@ -565,6 +565,9 @@ export class InsightsPage implements AfterViewInit, OnDestroy {
 
   constructor() {
     this.seo.set(`${this.page.t} - XcellHost`, this.page.g, `/${this.page.u}/`);
+    inject(ActivatedRoute).queryParamMap.pipe(takeUntilDestroyed()).subscribe(params => {
+      if (params.get('tab') === 'datasheets') this.selectTab('Data Sheets');
+    });
     this.blogApi.posts$.pipe(takeUntilDestroyed()).subscribe({
       next: (posts) => {
         this.posts.set(posts);

@@ -4,6 +4,7 @@ import { ExperienceHubComponent } from '../sections/experience-hub.component';
 import { PlatformStripComponent } from '../sections/platform-strip.component';
 
 import { SeoService } from '../core/seo.service';
+import { PRODUCT_DATASHEETS } from '../data/product-datasheets.data';
 import {
   DirectoryComponent,
   FlagshipComponent,
@@ -70,13 +71,15 @@ const DESCRIPTION =
     <xh-directory />
     <xh-trusted-by />
     <xh-industries />
-    <xh-insights-section [caseStudyLimit]="3" />
+    <xh-insights-section [caseStudyLimit]="3" [featuredDatasheets]="featuredDatasheets" />
     <xh-testimonials />
     <xh-global-locations-map />
     <xh-satisfaction-guarantee />
   `,
 })
 export class HomePage {
+  readonly featuredDatasheets = PRODUCT_DATASHEETS.slice(0, 3);
+
   constructor() {
     inject(SeoService).set(TITLE, DESCRIPTION, '/');
   }
