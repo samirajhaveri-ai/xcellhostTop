@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { applyCountryTrustStrip } from './country-strategy-trust.mjs';
 
 const countries = [
   ['ireland-go-to-market-strategy.html', 'Ireland'],
@@ -84,6 +85,6 @@ for (const [fileName, country] of countries) {
 
   const imported = `${documentOpen}${head}<body>${sprite}<main${mainMatch[1]}>${mainBody}\n</main>${scripts}</body></html>\n`;
   const destinationPath = path.join(destinationDirectory, fileName);
-  fs.writeFileSync(destinationPath, imported, 'utf8');
+  fs.writeFileSync(destinationPath, applyCountryTrustStrip(imported), 'utf8');
   console.log(`Imported ${country} strategy -> ${path.relative(process.cwd(), destinationPath)}`);
 }

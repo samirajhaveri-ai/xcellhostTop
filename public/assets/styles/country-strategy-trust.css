@@ -1,0 +1,49 @@
+.lh-trust.country-strategy-trust {
+  background: #f2f6fc;
+  border-bottom: 1px solid #d8e3f4;
+}
+
+.lh-trust.country-strategy-trust .wrap {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
+  gap: 12px 20px;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 17px 24px;
+  color: #405d83;
+  font-family: Arial, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: center;
+  white-space: normal;
+  overflow: visible;
+}
+
+.lh-trust.country-strategy-trust span {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.lh-trust.country-strategy-trust b {
+  color: #001b3f;
+  font-family: inherit;
+  font-weight: 700;
+}
+
+@media (max-width: 1000px) {
+  .lh-trust.country-strategy-trust .wrap {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .lh-trust.country-strategy-trust .wrap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 8px;
+    padding: 16px 12px;
+    font-size: 11px;
+  }
+}
