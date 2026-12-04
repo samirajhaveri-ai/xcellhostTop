@@ -15,7 +15,7 @@ interface ContactOffice {
   contactPerson?: string;
   phoneDisplay: string;
   phoneHref: string;
-  email: string;
+  email?: string;
   mapUrl: SafeResourceUrl;
   directionsUrl: string;
 }
@@ -47,6 +47,15 @@ export class ContactPage implements AfterViewInit, OnDestroy {
       phoneDisplay: '+91 22 6711 1555',
       phoneHref: '+912267111555',
       email: 'sales@xcellhost.cloud',
+    }),
+    this.createOffice({
+      city: 'Nashik',
+      country: 'India',
+      label: 'India office',
+      company: 'XcellHost Cloud Services Pvt. Ltd.',
+      address: '1st Floor and 2nd Floor, Nutan Sayali Society, College Rd, near Croma Store, Thatte Nagar, Nashik, Maharashtra 422005',
+      phoneDisplay: '093701 04077',
+      phoneHref: '+919370104077',
     }),
     this.createOffice({
       city: 'Bangalore',
