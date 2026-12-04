@@ -3266,7 +3266,6 @@
   .nf-review-card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 10px 20px rgba(14,46,126,.25)}
   .nf-review-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;font-size:18px;font-weight:900;line-height:1;flex:none}
   .nf-review-card.is-google .nf-review-icon{background:#172840;color:#fbbc05}
-  .nf-review-card.is-trustpilot .nf-review-icon{background:#073d34;color:#00b67a}
   .nf-review-card.is-facebook .nf-review-icon{background:#143665;color:#1877f2}
   .nf-review-copy{display:grid;gap:3px;min-width:0}
   .nf-review-copy strong{font-size:12px;line-height:1.15;color:#f7f8fb}

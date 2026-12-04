@@ -315,7 +315,6 @@ footer { background: rgb(59, 99, 232); color: rgb(255, 255, 255); padding: 48px 
 .nf-review-card:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.45); box-shadow: rgba(255, 255, 255, 0.13) 0px 1px 0px inset, rgba(14, 46, 126, 0.25) 0px 10px 20px; }
 .nf-review-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; font-size: 18px; font-weight: 900; line-height: 1; flex: 0 0 auto; }
 .nf-review-card.is-google .nf-review-icon { background: rgb(23, 40, 64); color: rgb(251, 188, 5); }
-.nf-review-card.is-trustpilot .nf-review-icon { background: rgb(7, 61, 52); color: rgb(0, 182, 122); }
 .nf-review-card.is-facebook .nf-review-icon { background: rgb(20, 54, 101); color: rgb(24, 119, 242); }
 .nf-review-copy { display: grid; gap: 3px; min-width: 0px; }
 .nf-review-copy strong { font-size: 12px; line-height: 1.15; color: rgb(247, 248, 251); }

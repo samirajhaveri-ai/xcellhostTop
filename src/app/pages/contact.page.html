@@ -327,10 +327,12 @@
                     <a [href]="'tel:' + selectedOffice().phoneHref">{{ selectedOffice().phoneDisplay }}</a>
                   </div>
                 </div>
-                <div class="office-contact-row">
-                  <span class="material-symbols-outlined" aria-hidden="true">mail</span>
-                  <div><small>Email</small><a [href]="'mailto:' + selectedOffice().email">{{ selectedOffice().email }}</a></div>
-                </div>
+                @if (selectedOffice().email; as email) {
+                  <div class="office-contact-row">
+                    <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+                    <div><small>Email</small><a [href]="'mailto:' + email">{{ email }}</a></div>
+                  </div>
+                }
               </div>
 
               <a class="office-directions" [href]="selectedOffice().directionsUrl" target="_blank" rel="noopener noreferrer">
