@@ -1035,6 +1035,8 @@ export const routes: Routes = [
 
   { path: 'cybersecurity-frameworks/nigeria-data-protection-act-ndpa', loadComponent: () => import('./pages/nigeria-ndpa.page').then(m => m.NigeriaNdpaPage) },
   { path: 'nigeria-data-protection-act-ndpa', redirectTo: 'cybersecurity-frameworks/nigeria-data-protection-act-ndpa', pathMatch: 'full' },
+  { path: 'bdslcci-india-framework', loadComponent: () => import('./pages/bdslcci-framework.page').then(m => m.BdslcciFrameworkPage) },
+  { path: 'bdslcci-international-framework', data: { region: 'international' }, loadComponent: () => import('./pages/bdslcci-framework.page').then(m => m.BdslcciFrameworkPage) },
   ...Object.keys(FRAMEWORK_DETAILS).map(slug => ({ path: 'cybersecurity-frameworks/' + slug, data: { productSlug: slug }, loadComponent: () => import('./pages/product.page').then(m => m.ProductPage) })),
   {
     path: 'microsoft-365-business-standard-no-teams',

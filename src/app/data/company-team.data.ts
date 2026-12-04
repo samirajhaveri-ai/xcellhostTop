@@ -8,7 +8,6 @@ export interface CompanyTeamMember {
 
 export const COMPANY_TEAM: Readonly<Record<'managementTeam' | 'advisoryTeam' | 'salesTeam' | 'marketing' | 'AITeams' | 'developers' | 'accountantTeam' | 'graphicDesignerTeam' | 'adminTeam' | 'technicalSupportTeam', readonly CompanyTeamMember[]>> = {
   managementTeam: [
-    { initials: 'JS', name: 'James Soosai', role: 'Chief Business Strategist', image: '/assets/images/TEAMS PHOTO/James.png' },
     { initials: 'NS', name: 'Neerav Shah', role: 'Chief Technical Officer', image: '/assets/images/TEAMS PHOTO/Neerav Shah.png' },
     { initials: 'RM', name: 'Rafiq Merchant', role: 'Chief Product Officer', image: '/assets/images/TEAMS PHOTO/Rafiq Merchant.png' },
 
@@ -73,7 +72,7 @@ export const COMPANY_TEAM: Readonly<Record<'managementTeam' | 'advisoryTeam' | '
   ],
 
   accountantTeam: [
-    { initials: 'SJ', name: 'Sanjay Jade', role: 'Account Manager', image: '/assets/images/TEAMS PHOTO/Sanjay Jade.png' },
+    { initials: 'SJ', name: 'Sanjay Jade', role: 'Account Payable Manager', image: '/assets/images/TEAMS PHOTO/Sanjay Jade.png' },
     { initials: 'RB', name: 'Pranali Desai', role: 'Billing Executive', image: '/assets/images/TEAMS PHOTO/Pranali Desai.png' },
     { initials: 'RB', name: 'AI Cashflow Forecast Agent', role: '', image: '/assets/images/Robot-enhanced.png' },
     { initials: 'RB', name: 'AI Payment Followup Agent', role: '', image: '/assets/images/Robot-enhanced.png' },
@@ -87,7 +86,6 @@ export const COMPANY_TEAM: Readonly<Record<'managementTeam' | 'advisoryTeam' | '
   ],
 
   adminTeam: [
-    { initials: 'GM', name: 'Ganesh Mahadik', role: 'General Manager', image: '/assets/images/TEAMS PHOTO/Ganesh Mahadik.jpg' },
     { initials: 'T', name: 'AI Command Center Orchestrator', role: '', image: '/assets/images/Robot-enhanced.png' },
   ],
 
