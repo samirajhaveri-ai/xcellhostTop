@@ -110,7 +110,9 @@ export class SuppliedContentPage implements AfterViewInit, OnDestroy {
     const importedHero = frameDocument.querySelector<HTMLElement>('.hero,section[class*="hero"],header[class*="hero"]');
     if (importedHero) {
       importedHero.dataset['product'] = this.pageName;
-      importedHero.querySelectorAll('.lh-ask').forEach(block => block.remove());
+      if (!importedHero.closest('[data-banner-actions="off"]')) {
+        importedHero.querySelectorAll('.lh-ask').forEach(block => block.remove());
+      }
     }
     this.cleanup.push(installBannerActions(frameDocument, (...args) => {
       void this.banners.act(...args);
@@ -153,6 +155,19 @@ export class SuppliedContentPage implements AfterViewInit, OnDestroy {
       () => outerWindow.removeEventListener('resize', relayScroll),
     );
 
+    const scrollToSection = (destination: HTMLElement, behavior: ScrollBehavior): void => {
+      outerWindow.scrollTo({
+        top: outerWindow.scrollY + frame.getBoundingClientRect().top + destination.getBoundingClientRect().top - 110,
+        behavior,
+      });
+    };
+    const fragment = this.route.snapshot.fragment;
+    const initialDestination = fragment && frameDocument.getElementById(fragment);
+    if (initialDestination) {
+      const pendingScroll = outerWindow.requestAnimationFrame(() => scrollToSection(initialDestination, 'auto'));
+      this.cleanup.push(() => outerWindow.cancelAnimationFrame(pendingScroll));
+    }
+
     const click = (event: MouseEvent): void => {
       const target = event.target as Element | null;
       const callback = target?.closest<HTMLElement>('[data-open="xhCallback"]');
@@ -169,10 +184,7 @@ export class SuppliedContentPage implements AfterViewInit, OnDestroy {
       const destination = id ? frameDocument.getElementById(id) : null;
       if (!destination) return;
       event.preventDefault();
-      outerWindow.scrollTo({
-        top: outerWindow.scrollY + frame.getBoundingClientRect().top + destination.getBoundingClientRect().top - 110,
-        behavior: outerWindow.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-      });
+      scrollToSection(destination, outerWindow.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
     };
     frameDocument.addEventListener('click', click, true);
     this.cleanup.push(() => frameDocument.removeEventListener('click', click, true));

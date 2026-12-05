@@ -3832,6 +3832,18 @@ export const MEGA_MENU: MenuTop[] = [
                 "desc": "Automate customer conversations with a voice assistant"
               },
               {
+                "title": "AI Sales Assistant",
+                "pill": null,
+                "desc": "Answer questions, recommend offerings and capture website leads",
+                "href": "/ai-sales-assistant"
+              },
+              {
+                "title": "AI Navigation",
+                "pill": null,
+                "desc": "Guide website visitors to the right page, price or next step",
+                "href": "/ai-navigation"
+              },
+              {
                 "title": "AI Sales Bot",
                 "pill": null,
                 "desc": "Engage prospects and qualify leads with AI"

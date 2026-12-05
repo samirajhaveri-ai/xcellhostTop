@@ -16,6 +16,26 @@ const blockchainInfrastructureRedirect: RedirectFunction = ({ queryParams, fragm
 
 const suppliedPageRoutes: Routes = [
   {
+    path: 'ai-sales-assistant',
+    title: 'XcellAI | AI Sales Assistant for Websites | XcellHost',
+    data: {
+      suppliedPageSlug: 'ai-sales-assistant',
+      pageTitle: 'XcellAI | AI Sales Assistant for Websites | XcellHost',
+      searchTitle: 'AI Sales Assistant',
+      searchDescription: 'An always-on website sales assistant that answers by chat, voice or 3D avatar, recommends the right offering, captures leads and hands over to your team.',
+    },
+  },
+  {
+    path: 'ai-navigation',
+    title: 'XcellAI | AI Navigation for Websites | XcellHost',
+    data: {
+      suppliedPageSlug: 'ai-navigation',
+      pageTitle: 'XcellAI | AI Navigation for Websites | XcellHost',
+      searchTitle: 'AI Navigation',
+      searchDescription: 'Let website visitors say what they need and guide them to the right page, price or next step.',
+    },
+  },
+  {
     path: 'ai-voice-bot',
     title: 'AI Voice Bot | XcellHost',
     data: {
