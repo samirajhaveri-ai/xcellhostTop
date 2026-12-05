@@ -44,8 +44,8 @@ export class ContactPage implements AfterViewInit, OnDestroy {
       label: 'Head office',
       company: 'XcellHost Cloud Services Pvt. Ltd.',
       address: '209, Laxmi Plaza, Building No. 9, Laxmi Industrial Estate, Andheri West, Mumbai 400053, Maharashtra, India',
-      phoneDisplay: '+91 22 6711 1555',
-      phoneHref: '+912267111555',
+      phoneDisplay: '+91 22 4881 1300',
+      phoneHref: '+912248811300',
       email: 'sales@xcellhost.cloud',
     }),
     this.createOffice({
@@ -63,8 +63,8 @@ export class ContactPage implements AfterViewInit, OnDestroy {
       label: 'India office',
       company: 'XcellHost Cloud Services Pvt. Ltd.',
       address: 'Janardhan Towers, First Floor, A Wing, #562/640, Bilekahalli, Bannerghatta Road, Bangalore 560076, Karnataka, India',
-      phoneDisplay: '+91 22 6711 1555',
-      phoneHref: '+912267111555',
+      phoneDisplay: '+91 9845065656',
+      phoneHref: '+919845065656',
       email: 'sales@xcellhost.cloud',
     }),
     this.createOffice({

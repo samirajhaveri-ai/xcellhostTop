@@ -240,15 +240,15 @@
         <div class="xh-contact-dropdown" aria-label="Contact XcellHost">
           <div class="xh-contact-row">
             <span class="material-symbols-outlined xh-contact-sales" aria-hidden="true">monitoring</span>
-            <div><strong>Sales</strong><div class="xh-contact-details"><a href="tel:+912267111555">+91 22 6711 1555</a><a href="mailto:sales@xcellhost.cloud">sales@xcellhost.cloud</a></div></div>
+            <div><strong>Sales</strong><div class="xh-contact-details"><a [href]="site.phoneHref">{{ site.phone }}</a><a href="mailto:sales@xcellhost.cloud">sales@xcellhost.cloud</a></div></div>
           </div>
           <div class="xh-contact-row">
             <span class="material-symbols-outlined xh-contact-support" aria-hidden="true">support_agent</span>
-            <div><strong>Support</strong><div class="xh-contact-details"><a href="tel:+912267111555">+91 22 6711 1555</a><a href="mailto:support@xcellhost.cloud">support@xcellhost.cloud</a></div></div>
+            <div><strong>Support</strong><div class="xh-contact-details"><a [href]="site.phoneHref">{{ site.phone }}</a><a href="mailto:support@xcellhost.cloud">support@xcellhost.cloud</a></div></div>
           </div>
           <div class="xh-contact-row">
             <span class="material-symbols-outlined xh-contact-billing" aria-hidden="true">receipt_long</span>
-            <div><strong>Billing</strong><div class="xh-contact-details"><a href="tel:+912267111555">+91 22 6711 1555</a><a href="mailto:billing@xcellhost.cloud">billing@xcellhost.cloud</a></div></div>
+            <div><strong>Billing</strong><div class="xh-contact-details"><a [href]="site.phoneHref">{{ site.phone }}</a><a href="mailto:billing@xcellhost.cloud">billing@xcellhost.cloud</a></div></div>
           </div>
           <a class="xh-contact-support-link" routerLink="/support-overview" (click)="onNavigate()">Visit Support Overview <span aria-hidden="true">→</span></a>
         </div>
