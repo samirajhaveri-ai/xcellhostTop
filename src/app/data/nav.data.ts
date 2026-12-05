@@ -7,6 +7,7 @@
 
 import { MenuTop } from './models';
 import { VPS_PRODUCT_COPY } from './vps-product-copy.data';
+import { FULL_STACK_CYBER_RESILIENCE_HEADING, FULL_STACK_CYBER_RESILIENCE_SERVICES } from './full-stack-cyber-resilience.data';
 
 export const MEGA_MENU: MenuTop[] = [
   {
@@ -4253,6 +4254,7 @@ export const MEGA_MENU: MenuTop[] = [
           }
         ]
       },
+      
       {
         "g": "1",
         "label": "Microsoft Software",
@@ -5981,12 +5983,12 @@ export const MEGA_MENU: MenuTop[] = [
       },
       {
         "g": "12",
-        "label": "Cyber Insurance",
+        "label": "Cyber Insurance Resiliance",
         "on": false,
         "featureCards": [
           {
             "label": "Solutions",
-            "title": "Cyber Insurance",
+            "title": "Cyber Insurance ",
             "body": "Contact our team to discuss cyber insurance.",
             "image": "/assets/images/menu-solutions-cyber-insurance-v1.png",
             "link": "/cyber-insurance-for-businesses"
@@ -5994,7 +5996,7 @@ export const MEGA_MENU: MenuTop[] = [
         ],
         "groups": [
           {
-            "heading": "Cyber Insurance",
+            "heading": "Cyber Insurance Resiliance",
             "items": [
               {
                 "title": "Cyber Insurance for Businesses",
@@ -6015,6 +6017,26 @@ export const MEGA_MENU: MenuTop[] = [
                 "desc": "Review executive digital exposure, incident playbooks and protection services for leaders and their families."
               }
             ]
+          }
+        ]
+      },
+      {
+        "g": "12",
+        "label": "",
+        "on": false,
+        "featureCards": [
+          {
+            "label": "Solutions",
+            "title": "Cyber Insurance ",
+            "body": "Contact our team to discuss cyber insurance.",
+            "image": "/assets/images/menu-solutions-cyber-insurance-v1.png",
+            "link": "/cyber-insurance-for-businesses"
+          }
+        ],
+        "groups": [
+          {
+            "heading": FULL_STACK_CYBER_RESILIENCE_HEADING,
+            "items": FULL_STACK_CYBER_RESILIENCE_SERVICES
           }
         ]
       },
