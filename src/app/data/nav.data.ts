@@ -3829,7 +3829,7 @@ export const MEGA_MENU: MenuTop[] = [
               },
               {
                 "title": "AI Voice Bot",
-                "pill": "1-yr free ext.",
+                "pill": "",
                 "desc": "Automate customer conversations with a voice assistant"
               },
               {

@@ -36,7 +36,7 @@
           <div class="xh-mega" [class.xh-mega-whatsapp]="activeFeatureCards(top)[0]?.image === '/assets/images/menu-whatsapp-smb.png'" [id]="top.megaId">
             <ng-template #categoryLinks let-tab>
                   @for (group of tab.groups; track $index) {
-                    <div class="xh-link-group">
+                    <div class="xh-link-group" [class.xh-resilience-link-group]="group.heading === fullStackCyberResilienceHeading">
                     @if (group.heading) { <h3>{{ group.heading }}</h3> }
                     <ul class="xh-link-grid" [class.xh-link-grid-two]="tab.label === 'Security Platforms'">
                       @for (item of group.items; track $index) {

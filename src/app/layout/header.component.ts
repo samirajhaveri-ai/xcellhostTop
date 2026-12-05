@@ -15,6 +15,7 @@ import { CatalogService, slugify } from '../core/catalog.service';
 import { OverlayService } from '../core/overlay.service';
 import { SearchLaunchService } from '../core/search-launch.service';
 import { MEGA_MENU } from '../data/nav.data';
+import { FULL_STACK_CYBER_RESILIENCE_HEADING } from '../data/full-stack-cyber-resilience.data';
 import { MenuFeatureCard } from '../data/models';
 
 /** Pills the original rendered in the blue variant (`class="pill b"`). */
@@ -577,6 +578,7 @@ function smbSlaRank(title: string): number {
   styleUrl: './header.component.css',
 })
 export class HeaderComponent {
+  readonly fullStackCyberResilienceHeading = FULL_STACK_CYBER_RESILIENCE_HEADING;
   private readonly doc = inject(DOCUMENT);
   private readonly catalog = inject(CatalogService);
   private readonly destroyRef = inject(DestroyRef);
