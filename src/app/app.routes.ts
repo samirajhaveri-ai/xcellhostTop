@@ -5,6 +5,7 @@ import { INDUSTRY_CLOUD_PAGES } from './data/industry-cloud-pages.data';
 import { AI_TRAINING_PAGES } from './data/ai-training-pages.data';
 import { CLOUD_CONNECTIVITY_PAGES } from './data/cloud-connectivity-pages.data';
 import { GCP_SERVICE_PAGE } from './data/gcp-services.data';
+import { FULL_STACK_CYBER_RESILIENCE_SERVICES } from './data/full-stack-cyber-resilience.data';
 
 const blockchainInfrastructureRedirect: RedirectFunction = ({ queryParams, fragment }) => {
   const query = new URLSearchParams();
@@ -243,6 +244,12 @@ const suppliedPageRoutes: Routes = [
 }));
 
 export const routes: Routes = [
+  ...FULL_STACK_CYBER_RESILIENCE_SERVICES.map(({ href, title, desc }) => ({
+    path: href.slice(1),
+    title: `${title} | XcellHost`,
+    data: { productSlug: href.slice(1), searchTitle: title, searchDescription: desc },
+    loadComponent: () => import('./pages/product.page').then((m) => m.ProductPage),
+  })),
 
   { path: 'tools/dns-lookup', title: 'DNS Lookup | XcellHost Tools', loadComponent: () => import('./pages/dns-lookup.page').then(m => m.DnsLookupPage) },
   { path: 'tools/all-dns-records', title: 'All DNS Records | XcellHost Tools', loadComponent: () => import('./pages/all-dns-records.page').then(m => m.AllDnsRecordsPage) },

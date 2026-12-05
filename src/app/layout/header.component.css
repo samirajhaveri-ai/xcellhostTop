@@ -210,6 +210,7 @@
 .xh-panels { padding: 20px; overflow: auto; max-height: 560px; }
 .xh-panel { display: none; padding: 0; }
 .xh-panel.active { display: block; }
+.xh-link-group.xh-resilience-link-group { margin-block-start: 24px; }
 .xh-panel h3 {
   margin: 0 0 14px;
   color: var(--xh-dark);

@@ -2,6 +2,7 @@ import { Injectable, computed, signal } from '@angular/core';
 import { DIRECTORY, DIRECTORY_CATEGORIES } from '../data/directory.data';
 import { SERVICES_RICH, MENU_CATEGORY_MAP } from '../data/services.data';
 import { MEGA_MENU } from '../data/nav.data';
+import { FULL_STACK_CYBER_RESILIENCE_HEADING, FULL_STACK_CYBER_RESILIENCE_SERVICES } from '../data/full-stack-cyber-resilience.data';
 import { DEEP_CONTENT } from '../data/products.data';
 import { Category, DirectoryEntry, ServiceRich } from '../data/models';
 
@@ -56,6 +57,14 @@ export class CatalogService {
     for (const e of DIRECTORY) {
       const s = slugify(e.name);
       if (!m[s]) m[s] = e;
+    }
+    for (const { href, title, desc } of FULL_STACK_CYBER_RESILIENCE_SERVICES) {
+      m[href.slice(1)] = {
+        name: title,
+        desc,
+        cat: 'Solutions',
+        group: FULL_STACK_CYBER_RESILIENCE_HEADING,
+      };
     }
     for (const top of MEGA_MENU) {
       if (top.label === 'Insights' || top.label === 'Company') continue;

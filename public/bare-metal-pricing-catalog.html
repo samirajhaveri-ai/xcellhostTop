@@ -432,6 +432,10 @@ function money(n){
   var out='\u20B9'+i+(parts[1]?('.'+parts[1]):'');
   return (neg?'-':'')+out;
 }
+
+function catalogueMoney(n){
+  return money(Math.round(n))+'.00';
+}
 function toast(msg){var w=qs('toastWrap');if(!w)return;var t=document.createElement('div');t.className='toast';t.textContent=msg;w.appendChild(t);setTimeout(function(){t.style.opacity='0';setTimeout(function(){t.remove();},320);},2600);}
 function plan(){ return cfg.planCode ? BM_CATALOG.filter(function(c){return c.code===cfg.planCode;})[0] : null; }
 function addonByCode(code){ return BM_ADDONS.filter(function(a){return a.code===code;})[0]; }
@@ -468,12 +472,12 @@ function renderCatTables(){
   };
   function spec(icon,label,value){return '<div class="tile-spec"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 20 20">'+icons[icon]+'</svg></span><span class="tile-label">'+label+'</span><span class="tile-value">'+esc(value)+'</span></div>';}
   var cards=list.map(function(c){
-    var saving=c.list&&c.list>c.price?'<span class="tile-list">'+money(c.list)+'</span><span class="tile-saving">Save '+Math.round((1-c.price/c.list)*100)+'%</span>':'';
+    var saving=c.list&&c.list>c.price?'<span class="tile-list">'+catalogueMoney(c.list)+'</span><span class="tile-saving">Save '+Math.round((1-c.price/c.list)*100)+'%</span>':'';
     var title=c.name.replace('Dual (2x) AMD EPYC','Dual EPYC').replace('Single AMD EPYC','Single EPYC');
     return '<article class="server-tile" aria-label="'+esc(c.name)+'">'
       +'<h3 class="tile-name">'+esc(title)+'</h3><div class="tile-code">'+esc(c.code)+'</div>'
       +'<div class="tile-specs">'+spec('cores','Cores',c.cores)+spec('memory','RAM',c.mem)+spec('storage','Storage',c.storage)+spec('transfer','Transfer',c.bw)+'</div>'
-      +'<div class="tile-price-area">'+saving+'<div class="tile-price">'+money(c.price)+'</div><div class="tile-tax">/mo + GST</div></div>'
+      +'<div class="tile-price-area">'+saving+'<div class="tile-price">'+catalogueMoney(c.price)+'</div><div class="tile-tax">/mo + GST</div></div>'
       +'<div class="tile-actions"><button type="button" class="buy-btn" data-plan="'+esc(c.code)+'" onclick="buyNow(this.dataset.plan)" aria-label="Buy '+esc(c.name)+'"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 2h3l3 11h9l2-8H5M8 17h1m5 0h1"/></svg>Buy now</button><button type="button" class="tile-configure" data-plan="'+esc(c.code)+'" onclick="buyNow(this.dataset.plan)" aria-label="Configure '+esc(c.name)+'">Configure</button></div></article>';
   }).join('');
   qs('catTables').innerHTML='<div class="server-tiles">'+cards+'</div>';
