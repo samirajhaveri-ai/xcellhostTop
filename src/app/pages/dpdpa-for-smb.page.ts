@@ -15,12 +15,13 @@ import { OverlayService } from '../core/overlay.service';
 import { CallbackTopicService } from '../overlays/callback-topic.service';
 import { DocKind, DocRequestService } from '../core/doc-request.service';
 import { SmbSectionNavComponent } from '../sections/smb-section-nav.component';
+import { InsightsSectionComponent } from '../sections/insights-section.component';
 import { PAGE_SEO } from '../data/page-seo.data';
 
 @Component({
   selector: 'xh-dpdpa-for-smb-page',
   standalone: true,
-  imports: [SmbSectionNavComponent],
+  imports: [SmbSectionNavComponent, InsightsSectionComponent],
   templateUrl: './dpdpa-for-smb.page.html',
   styleUrl: './dpdpa-for-smb.page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -43,6 +44,7 @@ export class DpdpaForSmbPage implements AfterViewInit, OnDestroy {
     { label: 'Customer Testimonials', target: 'dpdpaTestimonials' },
     { label: 'FAQs', target: 'dpdpaFaq' },
     { label: 'Contact', target: 'contact' },
+    { label: 'Insights', target: 'insights' },
   ] as const;
 
   constructor() {
