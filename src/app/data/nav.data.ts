@@ -4149,7 +4149,7 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "AI",
             "title": "Anthropic Managed Services",
             "body": "Get help deploying and managing Anthropic Claude solutions",
-            "image": "/assets/images/menu-ai-anthropic-managed-v1.png",
+            "image": "/assets/images/menu-ai-anthropic-managed-v3.png",
             "link": "/anthropic-managed-services"
           },
           {
@@ -4215,14 +4215,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "TSplus Remote Access",
             "body": "Access business desktops and applications remotely.",
-            "image": "/assets/images/menu-marketplace-tsplus-remote-access-v1.png",
+            "image": "/assets/images/menu-marketplace-tsplus-remote-access-v2.png",
             "link": "/tsplus-remote-access"
           },
           {
             "label": "Marketplace",
             "title": "TSplus Advanced Security",
             "body": "Explore protection for remote servers and access.",
-            "image": "/assets/images/menu-marketplace-tsplus-advanced-security-v1.png",
+            "image": "/assets/images/menu-marketplace-tsplus-advanced-security-v2.png",
             "link": "/tsplus-advanced-security"
           }
         ],
@@ -4276,7 +4276,7 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "Microsoft Software",
             "body": "Contact our team to explore Microsoft software options.",
-            "image": "/assets/images/menu-marketplace-microsoft-software-v1.png",
+            "image": "/assets/images/menu-marketplace-microsoft-software-v2.png",
             "link": "/contact"
           }
         ],
@@ -4302,14 +4302,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "Microsoft Identity & Access",
             "body": "Explore identity and access security for your organization.",
-            "image": "/assets/images/menu-marketplace-microsoft-identity-access-v1.png",
+            "image": "/assets/images/menu-marketplace-microsoft-identity-access-v2.png",
             "link": "/microsoft-identity-and-access"
           },
           {
             "label": "Marketplace",
             "title": "Microsoft SIEM & XDR",
             "body": "Explore coordinated threat monitoring and response.",
-            "image": "/assets/images/menu-marketplace-microsoft-siem-xdr-v1.png",
+            "image": "/assets/images/menu-marketplace-microsoft-siem-xdr-v2.png",
             "link": "/microsoft-siem-and-xdr"
           }
         ],
@@ -4372,7 +4372,7 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "All CloudFlare Products",
             "body": "Explore Cloudflare products for application and network security.",
-            "image": "/assets/images/menu-marketplace-cloudflare-security-v1.png",
+            "image": "/assets/images/menu-marketplace-cloudflare-security-v2.png",
             "link": "/all-cloudflare-products"
           }
         ],
@@ -4398,14 +4398,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "All Fortinet Products",
             "body": "Explore Fortinet security products and solutions.",
-            "image": "/assets/images/menu-marketplace-fortinet-products-v1.png",
+            "image": "/assets/images/menu-marketplace-fortinet-products-v2.png",
             "link": "/all-fortinet-products"
           },
           {
             "label": "Marketplace",
             "title": "FortiGate",
             "body": "Protect your network with Fortinet next-generation firewalls",
-            "image": "/assets/images/menu-marketplace-fortigate-v1.png",
+            "image": "/assets/images/menu-marketplace-fortigate-v2.png",
             "link": "/fortinet-fortigate"
           }
         ],
@@ -4437,7 +4437,7 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "All PaloAlto Products",
             "body": "Explore Palo Alto products for enterprise security.",
-            "image": "/assets/images/menu-marketplace-paloalto-security-v1.png",
+            "image": "/assets/images/menu-marketplace-paloalto-security-v2.png",
             "link": "/all-paloalto-products"
           }
         ],
@@ -4464,7 +4464,7 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "Qualys Security",
             "body": "Contact our team to explore Qualys security options.",
-            "image": "/assets/images/menu-marketplace-qualys-security-v1.png",
+            "image": "/assets/images/menu-marketplace-qualys-security-v2.png",
             "link": "/qualys-services"
           }
         ],
@@ -4491,14 +4491,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "Databricks Platform",
             "body": "Explore Databricks for data and analytics workloads.",
-            "image": "/assets/images/menu-marketplace-databricks-platform-v1.png",
+            "image": "/assets/images/menu-marketplace-databricks-platform-v2.png",
             "link": "/databricks-platform"
           },
           {
             "label": "Marketplace",
             "title": "Snowflake Platform",
             "body": "Explore Snowflake for cloud data workloads.",
-            "image": "/assets/images/menu-marketplace-snowflake-platform-v1.png",
+            "image": "/assets/images/menu-marketplace-snowflake-platform-v2.png",
             "link": "/snowflake-platform"
           }
         ],
