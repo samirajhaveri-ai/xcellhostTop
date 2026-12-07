@@ -4994,14 +4994,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Solutions",
             "title": "CA Cloud",
             "body": "Explore cloud services for accounting and audit teams.",
-            "image": "/assets/images/menu-solutions-ca-cloud-v1.png",
+            "image": "/assets/images/menu-solutions-ca-cloud-v2.jpeg",
             "link": "/ca-cloud"
           },
           {
             "label": "Solutions",
             "title": "SMB Cloud",
             "body": "Explore cloud solutions for small and medium businesses.",
-            "image": "/assets/images/menu-solutions-smb-cloud-v1.png",
+            "image": "/assets/images/menu-solutions-smb-cloud-v2.jpeg",
             "link": "/smb-cloud"
           }
         ],
@@ -5125,14 +5125,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Solutions",
             "title": "Compromised Credentials",
             "body": "Explore protection against compromised business credentials.",
-            "image": "/assets/images/menu-solutions-compromised-credentials-v1.png",
+            "image": "/assets/images/menu-solutions-compromised-credentials-v2.jpeg",
             "link": "/compromised-credentials"
           },
           {
             "label": "Solutions",
             "title": "Insider Threat",
             "body": "Explore detection and response for insider threats.",
-            "image": "/assets/images/menu-solutions-insider-threat-v1.png",
+            "image": "/assets/images/menu-solutions-insider-threat-v2.jpeg",
             "link": "/insider-threat"
           }
         ],
@@ -5196,14 +5196,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Solutions",
             "title": "NG-SIEM",
             "body": "Explore next-generation security event monitoring.",
-            "image": "/assets/images/menu-solutions-ng-siem-v1.png",
+            "image": "/assets/images/menu-solutions-ng-siem-v2.jpeg",
             "link": "/ng-siem"
           },
           {
             "label": "Solutions",
             "title": "NDR",
             "body": "Explore network detection and response capabilities.",
-            "image": "/assets/images/menu-solutions-ndr-v1.png",
+            "image": "/assets/images/menu-solutions-ndr-v2.jpeg",
             "link": "/ndr"
           }
         ],
@@ -5254,14 +5254,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Solutions",
             "title": "Acronis",
             "body": "Cyber protection, backup and endpoint management",
-            "image": "/assets/images/menu-solutions-acronis-v1.png",
+            "image": "/assets/images/menu-solutions-acronis-v2.jpeg",
             "link": "/vendor-partners/acronis"
           },
           {
             "label": "Solutions",
             "title": "Microsoft",
             "body": "Productivity, collaboration and business applications",
-            "image": "/assets/images/menu-solutions-microsoft-v1.png",
+            "image": "/assets/images/menu-solutions-microsoft-v2.jpeg",
             "link": "/vendor-partners/microsoft-services"
           }
         ],
@@ -5423,14 +5423,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Solutions",
             "title": "Cloud Infrastructure",
             "body": "High-performance compute, storage and hosting",
-            "image": "/assets/images/menu-solutions-cloud-infrastructure-v1.png",
+            "image": "/assets/images/menu-solutions-cloud-infrastructure-v2.jpeg",
             "link": "/performance-cloud"
           },
           {
             "label": "Solutions",
             "title": "Backup & Disaster Recovery",
             "body": "Protected workloads and rapid service recovery",
-            "image": "/assets/images/menu-solutions-backup-disaster-recovery-v1.png",
+            "image": "/assets/images/menu-solutions-backup-disaster-recovery-v2.jpeg",
             "link": "/cloud-disaster-recovery"
           }
         ],
@@ -5523,14 +5523,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Solutions",
             "title": "CIO",
             "body": "Explore technology solutions for information leaders.",
-            "image": "/assets/images/menu-solutions-cio-v1.png",
+            "image": "/assets/images/menu-solutions-cio-v2.jpeg",
             "link": "/cio"
           },
           {
             "label": "Solutions",
             "title": "CTO",
             "body": "Explore technology solutions for engineering leaders.",
-            "image": "/assets/images/menu-solutions-cto-v1.png",
+            "image": "/assets/images/menu-solutions-cto-v2.jpeg",
             "link": "/cto"
           }
         ],
@@ -5570,17 +5570,17 @@ export const MEGA_MENU: MenuTop[] = [
         "featureCards": [
           {
             "label": "Solutions",
-            "title": "CIO",
-            "body": "Explore technology solutions for information leaders.",
-            "image": "/assets/images/menu-solutions-cio-v1.png",
-            "link": "/cio"
+            "title": "India",
+            "body": "Explore cloud, security, AI and training opportunities in India.",
+            "image": "/assets/images/menu-solutions-india-v2.jpeg",
+            "link": "/india-go-to-market-strategy"
           },
           {
             "label": "Solutions",
-            "title": "CTO",
-            "body": "Explore technology solutions for engineering leaders.",
-            "image": "/assets/images/menu-solutions-cto-v1.png",
-            "link": "/cto"
+            "title": "UAE",
+            "body": "Explore cloud, security, AI and training opportunities in the UAE.",
+            "image": "/assets/images/menu-solutions-uae-v2.jpeg",
+            "link": "/uae-go-to-market-strategy"
           }
         ],
         "groups": [
@@ -5967,6 +5967,22 @@ export const MEGA_MENU: MenuTop[] = [
         "g": "By Indian Govt",
         "label": "By Indian Govt",
         "on": false,
+        "featureCards": [
+          {
+            "label": "Solutions",
+            "title": "Industrial Park Digital Transformation",
+            "body": "Managed connectivity, IoT, OT security and AI for industrial parks and tenants.",
+            "image": "/assets/images/menu-solutions-industrial-park-digital-transformation-v2.jpeg",
+            "link": "/industrial-park-digital-transformation"
+          },
+          {
+            "label": "Solutions",
+            "title": "National Industrial Corridor Development Programme",
+            "body": "Explore industrial corridors, smart cities and factory IT with an interactive map, stack builder and readiness checklist.",
+            "image": "/assets/images/menu-solutions-national-industrial-corridor-development-programme-v2.jpeg",
+            "link": "/national-industrial-corridor-development-programme"
+          }
+        ],
         "groups": [
           {
             "heading": "By Indian GOVT",
@@ -6002,7 +6018,7 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Solutions",
             "title": "Cyber Insurance ",
             "body": "Contact our team to discuss cyber insurance.",
-            "image": "/assets/images/menu-solutions-cyber-insurance-v1.png",
+            "image": "/assets/images/menu-solutions-cyber-insurance-v2.jpeg",
             "link": "/cyber-insurance-for-businesses"
           }
         ],
@@ -6041,7 +6057,7 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Solutions",
             "title": "Cyber Insurance ",
             "body": "Contact our team to discuss cyber insurance.",
-            "image": "/assets/images/menu-solutions-cyber-insurance-v1.png",
+            "image": "/assets/images/menu-solutions-cyber-insurance-v2.jpeg",
             "link": "/cyber-insurance-for-businesses"
           }
         ],
@@ -6061,14 +6077,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Solutions",
             "title": "Acronis AI",
             "body": "AI-native protection, management and automation on one platform",
-            "image": "/assets/images/menu-solutions-acronis-ai-v1.png",
+            "image": "/assets/images/menu-solutions-acronis-v2.jpeg",
             "link": "/acronis-ai"
           },
           {
             "label": "Solutions",
             "title": "Cyberfit Score Tool",
             "body": "AI-native protection, management and automation on one platform",
-            "image": "/assets/images/menu-solutions-cyberfit-score-v1.png",
+            "image": "/assets/images/menu-solutions-cyberfit-score-v2.jpeg",
             "link": "/cyberfit-score-tool"
           }
         ],
@@ -6141,7 +6157,7 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Solutions",
             "title": "Licencing Guide",
             "body": "Compare Acronis and Microsoft licensing, plans and subscription terms.",
-            "image": "/assets/images/menu-solutions-microsoft-v1.png",
+            "image": "/assets/images/menu-solutions-licencing-guide-v2.jpeg",
             "link": "/microsoft-365-licensing-guide"
           }
         ],
@@ -6202,14 +6218,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Company",
             "title": "Contact Us",
             "body": "We'd love to hear from you",
-            "image": "/assets/images/menu-company-contact-us-v1.png",
+            "image": "/assets/images/menu-company-contact-us-v2.jpeg",
             "link": "/contact"
           },
           {
             "label": "Company",
             "title": "Customer Testimonials",
             "body": "Secure, scalable cloud expertise since 1999",
-            "image": "/assets/images/menu-company-customer-testimonials-v1.png",
+            "image": "/assets/images/menu-company-customer-testimonials-v2.jpeg",
             "link": "/customer-testimonials"
           }
         ],
@@ -6310,14 +6326,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Company",
             "title": "Support Overview",
             "body": "Find the right route to technical help",
-            "image": "/assets/images/menu-company-support-overview-v1.png",
+            "image": "/assets/images/menu-company-support-overview-v2.jpeg",
             "link": "/support-overview"
           },
           {
             "label": "Company",
             "title": "Customer Support",
             "body": "Find the right route to technical help",
-            "image": "/assets/images/menu-company-customer-support-v1.png",
+            "image": "/assets/images/menu-company-customer-support-v2.jpeg",
             "link": "/support-overview"
           }
         ],
@@ -6386,14 +6402,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Company",
             "title": "Partner Overview",
             "body": "Start your XcellHost partner journey",
-            "image": "/assets/images/menu-company-partner-overview-v1.png",
+            "image": "/assets/images/menu-company-partner-overview-v2.jpeg",
             "link": "/under-construction/partner-overview"
           },
           {
             "label": "Company",
             "title": "Partner Stories",
             "body": "Start your XcellHost partner journey",
-            "image": "/assets/images/menu-company-partner-stories-v1.png",
+            "image": "/assets/images/menu-company-partner-stories-v2.jpeg",
             "link": "/under-construction/partner-stories"
           }
         ],
@@ -6445,14 +6461,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Company",
             "title": "Careers Overview",
             "body": "Discover our culture and ways of working",
-            "image": "/assets/images/menu-company-careers-overview-v1.png",
+            "image": "/assets/images/menu-company-careers-overview-v2.jpeg",
             "link": "/company/careers-overview"
           },
           {
             "label": "Company",
             "title": "Career Handbook",
             "body": "Discover our culture and ways of working",
-            "image": "/assets/images/menu-company-career-handbook-v1.png",
+            "image": "/assets/images/menu-company-career-handbook-v2.jpeg",
             "link": "/company/career-handbook"
           }
         ],
@@ -6561,14 +6577,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Company",
             "title": "Trust Center",
             "body": "Explore trust and assurance information.",
-            "image": "/assets/images/menu-company-trust-center-v1.png",
+            "image": "/assets/images/menu-company-trust-center-v2.jpeg",
             "link": "/company/trust-center"
           },
           {
             "label": "Company",
             "title": "Trust Watch",
             "body": "One intelligence layer",
-            "image": "/assets/images/menu-company-trust-watch-v1.png",
+            "image": "/assets/images/menu-company-trust-watch-v2.jpeg",
             "link": "/company/trust-watch"
           }
         ],
@@ -6601,14 +6617,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Company",
             "title": "Privacy Policy",
             "body": "How we handle personal information",
-            "image": "/assets/images/menu-company-privacy-policy-v1.png",
+            "image": "/assets/images/menu-company-privacy-policy-v2.jpeg",
             "link": "/company/privacy-policy"
           },
           {
             "label": "Company",
             "title": "Terms of Services",
             "body": "The terms that govern XcellHost services",
-            "image": "/assets/images/menu-company-terms-of-services-v1.png",
+            "image": "/assets/images/menu-company-terms-of-services-v2.jpeg",
             "link": "/company/terms-of-service"
           }
         ],
@@ -6752,14 +6768,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Company",
             "title": "Events Catalog",
             "body": "Event",
-            "image": "/assets/images/menu-company-events-catalog-v1.png",
+            "image": "/assets/images/menu-company-events-catalog-v2.jpeg",
             "link": "/under-construction/events-catalog"
           },
           {
             "label": "Company",
             "title": "Webinars Catalog",
             "body": "Webinars",
-            "image": "/assets/images/menu-company-webinars-catalog-v1.png",
+            "image": "/assets/images/menu-company-webinars-catalog-v2.jpeg",
             "link": "/under-construction/webinars-catalog"
           }
         ],
@@ -6846,14 +6862,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Company",
             "title": "OpenStack API",
             "body": "Explore OpenStack API resources.",
-            "image": "/assets/images/menu-company-openstack-api-v1.png",
+            "image": "/assets/images/menu-company-openstack-api-v2.jpeg",
             "link": "/openstack-api"
           },
           {
             "label": "Company",
             "title": "Terraform Provider",
             "body": "Explore infrastructure automation with Terraform.",
-            "image": "/assets/images/menu-company-terraform-provider-v1.png",
+            "image": "/assets/images/menu-company-terraform-provider-v2.jpeg",
             "link": "/terraform-provider"
           }
         ],
@@ -6910,14 +6926,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Company",
             "title": "Blogs",
             "body": "Read articles, ideas and practical guidance.",
-            "image": "/assets/images/menu-company-blogs-v1.png",
+            "image": "/assets/images/menu-company-blogs-v2.jpeg",
             "link": "/insights"
           },
           {
             "label": "Company",
             "title": "Customer Stories",
             "body": "See how customers transform with our services",
-            "image": "/assets/images/menu-company-customer-stories-v1.png",
+            "image": "/assets/images/menu-company-customer-stories-v2.jpeg",
             "link": "/case-studies"
           }
         ],
@@ -6981,14 +6997,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Company",
             "title": "Acronis Demo Center",
             "body": "Interactive Acronis product tours and video demos",
-            "image": "/assets/images/menu-company-acronis-demo-center-v1.png",
+            "image": "/assets/images/menu-company-acronis-demo-center-v2.jpeg",
             "link": "/acronis-demo-center"
           },
           {
             "label": "Company",
             "title": "TSPlus Demo Center",
             "body": "Watch TSplus Remote Access connection demos",
-            "image": "/assets/images/menu-company-tsplus-demo-center-v1.png",
+            "image": "/assets/images/menu-company-tsplus-demo-center-v2.jpeg",
             "link": "/tsplus-demo-center"
           }
         ],
@@ -7066,14 +7082,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Company",
             "title": "Media Kit",
             "body": "Explore company media resources.",
-            "image": "/assets/images/menu-company-media-kit-v1.png",
+            "image": "/assets/images/menu-company-media-kit-v2.jpeg",
             "link": "/media-kit"
           },
           {
             "label": "Company",
             "title": "Press Release",
             "body": "Explore company announcements and press releases.",
-            "image": "/assets/images/menu-company-press-release-v1.png",
+            "image": "/assets/images/menu-company-press-release-v2.jpeg",
             "link": "/under-construction/press-release"
           }
         ],
