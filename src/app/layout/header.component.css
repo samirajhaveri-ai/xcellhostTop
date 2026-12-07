@@ -523,11 +523,67 @@
   object-fit: contain;
   image-rendering: auto;
 }
+.xh-feature-media:has(> img[src$="menu-solutions-ca-cloud-v2.jpeg"]),
+.xh-feature-media:has(> img[src$="menu-solutions-smb-cloud-v2.jpeg"]),
+.xh-feature-media:has(> img[src$="menu-solutions-compromised-credentials-v2.jpeg"]),
+.xh-feature-media:has(> img[src$="menu-solutions-insider-threat-v2.jpeg"]),
+.xh-feature-media:has(> img[src$="menu-solutions-ng-siem-v2.jpeg"]),
+.xh-feature-media:has(> img[src$="menu-solutions-ndr-v2.jpeg"]),
+.xh-feature-media:has(> img[src$="menu-solutions-acronis-v2.jpeg"]),
+.xh-feature-media:has(> img[src$="menu-solutions-microsoft-v2.jpeg"]),
+.xh-feature-media:has(> img[src$="menu-solutions-cloud-infrastructure-v2.jpeg"]),
+.xh-feature-media:has(> img[src$="menu-solutions-backup-disaster-recovery-v2.jpeg"]),
+.xh-feature-media:has(> img[src$="menu-solutions-cio-v2.jpeg"]),
+.xh-feature-media:has(> img[src$="menu-solutions-cto-v2.jpeg"]),
+.xh-feature-media:has(> img[src$="menu-solutions-industrial-park-digital-transformation-v2.jpeg"]),
+.xh-feature-media:has(> img[src$="menu-solutions-national-industrial-corridor-development-programme-v2.jpeg"]),
+.xh-feature-media:has(> img[src$="menu-solutions-cyber-insurance-v2.jpeg"]),
+.xh-feature-media:has(> img[src$="menu-solutions-cyberfit-score-v2.jpeg"]),
+.xh-feature-media:has(> img[src$="menu-solutions-india-v2.jpeg"]),
+.xh-feature-media:has(> img[src$="menu-solutions-uae-v2.jpeg"]),
+.xh-feature-media:has(> img[src$="menu-solutions-licencing-guide-v2.jpeg"]),
+.xh-feature-media:has(> img[src*="/menu-company-"][src$="-v2.jpeg"]) {
+  aspect-ratio: auto;
+}
 .xh-feature-media.xh-feature-media-vps {
   height: auto;
   padding: 0;
   border: 0;
   background: #edf6ff;
+}
+.xh-feature-card .xh-feature-media:has(> img[src$="acronis-cyber-frame-hrci-banner-v1.png"]),
+.xh-feature-card .xh-feature-media:has(> img[src$="menu-marketplace-data-center-build-v2.png"]),
+.xh-feature-card .xh-feature-media:has(> img[src$="menu-marketplace-cloud-migration-v2.png"]),
+.xh-feature-card .xh-feature-media:has(> img[src$="menu-marketplace-aws-migration-v2.png"]),
+.xh-feature-card .xh-feature-media:has(> img[src$="menu-marketplace-cloud-connectivity-v2.png"]),
+.xh-feature-card .xh-feature-media:has(> img[src$="menu-marketplace-cloud-router-v2.png"]),
+.xh-feature-card .xh-feature-media:has(> img[src$="menu-marketplace-sap-hosting-v2.png"]),
+.xh-feature-card .xh-feature-media:has(> img[src$="menu-marketplace-sap-b1-cloud-v2.png"]),
+.xh-feature-card .xh-feature-media:has(> img[src$="menu-marketplace-sage-300-hosting-v2.png"]),
+.xh-feature-card .xh-feature-media:has(> img[src$="menu-marketplace-sage-x3-hosting-v2.png"]),
+.xh-feature-card .xh-feature-media:has(> img[src$="menu-marketplace-software-marketplace-v2.png"]) {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  background: #fff;
+}
+.xh-feature-media img[src$="acronis-cyber-frame-hrci-banner-v1.png"],
+.xh-feature-media img[src$="menu-marketplace-data-center-build-v2.png"],
+.xh-feature-media img[src$="menu-marketplace-cloud-migration-v2.png"],
+.xh-feature-media img[src$="menu-marketplace-aws-migration-v2.png"],
+.xh-feature-media img[src$="menu-marketplace-cloud-connectivity-v2.png"],
+.xh-feature-media img[src$="menu-marketplace-cloud-router-v2.png"],
+.xh-feature-media img[src$="menu-marketplace-sap-hosting-v2.png"],
+.xh-feature-media img[src$="menu-marketplace-sap-b1-cloud-v2.png"],
+.xh-feature-media img[src$="menu-marketplace-sage-300-hosting-v2.png"],
+.xh-feature-media img[src$="menu-marketplace-sage-x3-hosting-v2.png"],
+.xh-feature-media img[src$="menu-marketplace-software-marketplace-v2.png"] {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
 }
 .xh-feature-media-vps img {
   display: block;
