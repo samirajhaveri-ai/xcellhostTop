@@ -152,7 +152,7 @@ export class CompanyPage {
 
   readonly advisoryTeam = COMPANY_TEAM.advisoryTeam;
 
-  readonly salesTeam = COMPANY_TEAM.salesTeam;
+  readonly salesTeam = COMPANY_TEAM.salesTeam.filter(member => member.name !== 'Rahul Sanghavi');
 
   readonly marketing = COMPANY_TEAM.marketing.filter(member =>
     !['Aliza Ghori', 'Aryan Nair', 'Ravi Sharma'].includes(member.name),
@@ -227,24 +227,9 @@ export class CompanyPage {
     ...this.adminTeam.map(member => ({ ...member, department: 'admin' })),
     
   ];
-  readonly visibleTeamMembers = computed(() => {
-    const members = this.teamMembers.filter(member =>
-      this.activeTeamTab() === 'all' || member.department === this.activeTeamTab() ||
-      (this.activeTeamTab() === 'management' && member.name === 'Rahul Sanghavi'),
-    ).map(member => this.activeTeamTab() === 'management' && member.name === 'Rahul Sanghavi'
-      ? { ...member, department: 'management' }
-      : member,
-    );
-    if (this.activeTeamTab() === 'management') {
-      const rahulIndex = members.findIndex(member => member.name === 'Rahul Sanghavi');
-      const prashantIndex = members.findIndex(member => member.name === 'Prashant N.V');
-      if (rahulIndex !== -1 && prashantIndex !== -1) {
-        const [rahul] = members.splice(rahulIndex, 1);
-        members.splice(prashantIndex + 1, 0, rahul);
-      }
-    }
-    return members;
-  });
+  readonly visibleTeamMembers = computed(() => this.teamMembers.filter(member =>
+    this.activeTeamTab() === 'all' || member.department === this.activeTeamTab(),
+  ));
 
   onTeamTabKeydown(event: KeyboardEvent, index: number): void {
     let next = index;

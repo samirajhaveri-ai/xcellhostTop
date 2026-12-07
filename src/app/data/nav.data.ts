@@ -4149,7 +4149,7 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "AI",
             "title": "Anthropic Managed Services",
             "body": "Get help deploying and managing Anthropic Claude solutions",
-            "image": "/assets/images/menu-ai-anthropic-managed-v1.png",
+            "image": "/assets/images/menu-ai-anthropic-managed-v3.png",
             "link": "/anthropic-managed-services"
           },
           {
@@ -4215,14 +4215,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "TSplus Remote Access",
             "body": "Access business desktops and applications remotely.",
-            "image": "/assets/images/menu-marketplace-tsplus-remote-access-v1.png",
+            "image": "/assets/images/menu-marketplace-tsplus-remote-access-v2.png",
             "link": "/tsplus-remote-access"
           },
           {
             "label": "Marketplace",
             "title": "TSplus Advanced Security",
             "body": "Explore protection for remote servers and access.",
-            "image": "/assets/images/menu-marketplace-tsplus-advanced-security-v1.png",
+            "image": "/assets/images/menu-marketplace-tsplus-advanced-security-v2.png",
             "link": "/tsplus-advanced-security"
           }
         ],
@@ -4276,7 +4276,7 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "Microsoft Software",
             "body": "Contact our team to explore Microsoft software options.",
-            "image": "/assets/images/menu-marketplace-microsoft-software-v1.png",
+            "image": "/assets/images/menu-marketplace-microsoft-software-v2.png",
             "link": "/contact"
           }
         ],
@@ -4302,14 +4302,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "Microsoft Identity & Access",
             "body": "Explore identity and access security for your organization.",
-            "image": "/assets/images/menu-marketplace-microsoft-identity-access-v1.png",
+            "image": "/assets/images/menu-marketplace-microsoft-identity-access-v2.png",
             "link": "/microsoft-identity-and-access"
           },
           {
             "label": "Marketplace",
             "title": "Microsoft SIEM & XDR",
             "body": "Explore coordinated threat monitoring and response.",
-            "image": "/assets/images/menu-marketplace-microsoft-siem-xdr-v1.png",
+            "image": "/assets/images/menu-marketplace-microsoft-siem-xdr-v2.png",
             "link": "/microsoft-siem-and-xdr"
           }
         ],
@@ -4372,7 +4372,7 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "All CloudFlare Products",
             "body": "Explore Cloudflare products for application and network security.",
-            "image": "/assets/images/menu-marketplace-cloudflare-security-v1.png",
+            "image": "/assets/images/menu-marketplace-cloudflare-security-v2.png",
             "link": "/all-cloudflare-products"
           }
         ],
@@ -4398,14 +4398,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "All Fortinet Products",
             "body": "Explore Fortinet security products and solutions.",
-            "image": "/assets/images/menu-marketplace-fortinet-products-v1.png",
+            "image": "/assets/images/menu-marketplace-fortinet-products-v2.png",
             "link": "/all-fortinet-products"
           },
           {
             "label": "Marketplace",
             "title": "FortiGate",
             "body": "Protect your network with Fortinet next-generation firewalls",
-            "image": "/assets/images/menu-marketplace-fortigate-v1.png",
+            "image": "/assets/images/menu-marketplace-fortigate-v2.png",
             "link": "/fortinet-fortigate"
           }
         ],
@@ -4437,7 +4437,7 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "All PaloAlto Products",
             "body": "Explore Palo Alto products for enterprise security.",
-            "image": "/assets/images/menu-marketplace-paloalto-security-v1.png",
+            "image": "/assets/images/menu-marketplace-paloalto-security-v2.png",
             "link": "/all-paloalto-products"
           }
         ],
@@ -4464,7 +4464,7 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "Qualys Security",
             "body": "Contact our team to explore Qualys security options.",
-            "image": "/assets/images/menu-marketplace-qualys-security-v1.png",
+            "image": "/assets/images/menu-marketplace-qualys-security-v2.png",
             "link": "/qualys-services"
           }
         ],
@@ -4491,14 +4491,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "Databricks Platform",
             "body": "Explore Databricks for data and analytics workloads.",
-            "image": "/assets/images/menu-marketplace-databricks-platform-v1.png",
+            "image": "/assets/images/menu-marketplace-databricks-platform-v2.png",
             "link": "/databricks-platform"
           },
           {
             "label": "Marketplace",
             "title": "Snowflake Platform",
             "body": "Explore Snowflake for cloud data workloads.",
-            "image": "/assets/images/menu-marketplace-snowflake-platform-v1.png",
+            "image": "/assets/images/menu-marketplace-snowflake-platform-v2.png",
             "link": "/snowflake-platform"
           }
         ],
@@ -4578,14 +4578,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "Data Center Build Services",
             "body": "Explore infrastructure planning and data center build services.",
-            "image": "/assets/images/menu-marketplace-data-center-build-v1.png",
+            "image": "/assets/images/menu-marketplace-data-center-build-v2.png",
             "link": "/data-center-build-services"
           },
           {
             "label": "Marketplace",
             "title": "Acronis Cyber Frame (HCI)",
             "body": "Explore Acronis Cyber Frame hyperconverged infrastructure.",
-            "image": "/assets/images/menu-marketplace-acronis-cyber-frame-v1.png",
+            "image": "/assets/images/acronis-cyber-frame-hrci-banner-v1.png",
             "link": "/acronis-cyber-frame-hci"
           }
         ],
@@ -4621,14 +4621,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "Cloud Migration",
             "body": "Plan, migrate and validate your cloud workloads",
-            "image": "/assets/images/menu-marketplace-cloud-migration-v1.png",
+            "image": "/assets/images/menu-marketplace-cloud-migration-v2.png",
             "link": "/cloud-migration"
           },
           {
             "label": "Marketplace",
             "title": "AWS Migration",
             "body": "Explore migration services for AWS environments.",
-            "image": "/assets/images/menu-marketplace-aws-migration-v1.png",
+            "image": "/assets/images/menu-marketplace-aws-migration-v2.png",
             "link": "/aws-migration"
           }
         ],
@@ -4723,14 +4723,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "Cloud Connectivity",
             "body": "Connect business environments through cloud networks.",
-            "image": "/assets/images/menu-marketplace-cloud-connectivity-v1.png",
+            "image": "/assets/images/menu-marketplace-cloud-connectivity-v2.png",
             "link": "/cloud-connectivity"
           },
           {
             "label": "Marketplace",
             "title": "Cloud Router",
             "body": "Explore routing for connected cloud environments.",
-            "image": "/assets/images/menu-marketplace-cloud-router-v1.png",
+            "image": "/assets/images/menu-marketplace-cloud-router-v2.png",
             "link": "/cloud-router"
           }
         ],
@@ -4799,14 +4799,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "SAP Hosting",
             "body": "Explore managed hosting for SAP workloads.",
-            "image": "/assets/images/menu-marketplace-sap-hosting-v1.png",
+            "image": "/assets/images/menu-marketplace-sap-hosting-v2.png",
             "link": "/sap-hosting"
           },
           {
             "label": "Marketplace",
             "title": "SAP B1 Cloud",
             "body": "Explore cloud hosting for SAP Business One.",
-            "image": "/assets/images/menu-marketplace-sap-b1-cloud-v1.png",
+            "image": "/assets/images/menu-marketplace-sap-b1-cloud-v2.png",
             "link": "/sap-b1-cloud"
           }
         ],
@@ -4860,14 +4860,14 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "Sage 300 Hosting",
             "body": "Run Sage 300 on managed cloud hosting with remote access, backups and support.",
-            "image": "/assets/images/menu-marketplace-sage-300-hosting-v1.png",
+            "image": "/assets/images/menu-marketplace-sage-300-hosting-v2.png",
             "link": "/sage-300-hosting"
           },
           {
             "label": "Marketplace",
             "title": "Sage X3 Hosting",
             "body": "Host your Sage X3 environment with managed infrastructure, backups and support.",
-            "image": "/assets/images/menu-marketplace-sage-x3-hosting-v1.png",
+            "image": "/assets/images/menu-marketplace-sage-x3-hosting-v2.png",
             "link": "/sage-x3-hosting"
           }
         ],
@@ -4900,7 +4900,7 @@ export const MEGA_MENU: MenuTop[] = [
             "label": "Marketplace",
             "title": "Software Marketplace",
             "body": "Contact our team to explore available software and services.",
-            "image": "/assets/images/menu-marketplace-marketplace-v1.png",
+            "image": "/assets/images/menu-marketplace-software-marketplace-v2.png",
             "link": "/contact"
           }
         ],

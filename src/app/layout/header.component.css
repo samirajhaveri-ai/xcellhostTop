@@ -551,6 +551,40 @@
   border: 0;
   background: #edf6ff;
 }
+.xh-feature-card .xh-feature-media:has(> img[src$="acronis-cyber-frame-hrci-banner-v1.png"]),
+.xh-feature-card .xh-feature-media:has(> img[src$="menu-marketplace-data-center-build-v2.png"]),
+.xh-feature-card .xh-feature-media:has(> img[src$="menu-marketplace-cloud-migration-v2.png"]),
+.xh-feature-card .xh-feature-media:has(> img[src$="menu-marketplace-aws-migration-v2.png"]),
+.xh-feature-card .xh-feature-media:has(> img[src$="menu-marketplace-cloud-connectivity-v2.png"]),
+.xh-feature-card .xh-feature-media:has(> img[src$="menu-marketplace-cloud-router-v2.png"]),
+.xh-feature-card .xh-feature-media:has(> img[src$="menu-marketplace-sap-hosting-v2.png"]),
+.xh-feature-card .xh-feature-media:has(> img[src$="menu-marketplace-sap-b1-cloud-v2.png"]),
+.xh-feature-card .xh-feature-media:has(> img[src$="menu-marketplace-sage-300-hosting-v2.png"]),
+.xh-feature-card .xh-feature-media:has(> img[src$="menu-marketplace-sage-x3-hosting-v2.png"]),
+.xh-feature-card .xh-feature-media:has(> img[src$="menu-marketplace-software-marketplace-v2.png"]) {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  background: #fff;
+}
+.xh-feature-media img[src$="acronis-cyber-frame-hrci-banner-v1.png"],
+.xh-feature-media img[src$="menu-marketplace-data-center-build-v2.png"],
+.xh-feature-media img[src$="menu-marketplace-cloud-migration-v2.png"],
+.xh-feature-media img[src$="menu-marketplace-aws-migration-v2.png"],
+.xh-feature-media img[src$="menu-marketplace-cloud-connectivity-v2.png"],
+.xh-feature-media img[src$="menu-marketplace-cloud-router-v2.png"],
+.xh-feature-media img[src$="menu-marketplace-sap-hosting-v2.png"],
+.xh-feature-media img[src$="menu-marketplace-sap-b1-cloud-v2.png"],
+.xh-feature-media img[src$="menu-marketplace-sage-300-hosting-v2.png"],
+.xh-feature-media img[src$="menu-marketplace-sage-x3-hosting-v2.png"],
+.xh-feature-media img[src$="menu-marketplace-software-marketplace-v2.png"] {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+}
 .xh-feature-media-vps img {
   display: block;
   width: 100%;
