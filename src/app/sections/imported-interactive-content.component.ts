@@ -207,6 +207,8 @@ type InteractiveContentSource =
 
 
   | 'digicert-content-trust-manager' | 'digicert-ai-trust-manager' | 'digicert-dns' | 'digicert-quantum-central'
+  | 'post-quantum-certificates' | 'x9-certificate'
+  | 'brand-monitoring-and-takedown' | 'attack-surface-monitoring' | 'ai-soc'
 
   | 'threat-intelligence'
   | 'cyber-security-audit'
@@ -552,6 +554,11 @@ export class ImportedInteractiveContentComponent implements AfterViewInit, OnCha
     'digicert-ai-trust-manager': '/imported-digicert-ai-trust-manager.html',
     'digicert-dns': '/imported-digicert-dns.html',
     'digicert-quantum-central': '/imported-digicert-quantum-central.html',
+    'post-quantum-certificates': '/imported-post-quantum-certificates.html',
+    'x9-certificate': '/imported-x9-certificate.html',
+    'brand-monitoring-and-takedown': '/imported-brand-monitoring-takedown.html',
+    'attack-surface-monitoring': '/imported-attack-surface.html',
+    'ai-soc': '/imported-ai-soc.html',
     'hybrid-cloud-service': '/imported-hybrid-cloud-service.html',
     'edge-cloud': '/imported-edge-cloud.html',
     'edge-cloud-platform': '/imported-edge-cloud-platform.html',
@@ -916,6 +923,11 @@ export class ImportedInteractiveContentComponent implements AfterViewInit, OnCha
     'digicert-ai-trust-manager': 'DigiCert AI Trust Manager, agent identities, integrity, sizing and FAQs',
     'digicert-dns': 'DigiCert DNS, authoritative DNS, failover, health checks, sizing and FAQs',
     'digicert-quantum-central': 'DigiCert Quantum Central, cryptographic inventory, migration planning, sizing and FAQs',
+    'post-quantum-certificates': 'Post Quantum Certificates, migration planning, certificate size lab and FAQs',
+    'x9-certificate': 'X9 Certificate, mutual TLS, DTCC readiness checker and FAQs',
+    'brand-monitoring-and-takedown': 'Brand Monitoring & Takedown, brand risk checker and FAQs',
+    'attack-surface-monitoring': 'Attack Surface Monitoring, sample asset map, remediation priorities and FAQs',
+    'ai-soc': 'AI SOC, sample alert triage, incident replay, response playbooks and FAQs',
 
     'threat-intelligence': 'Threat Intelligence, five animated intelligence scenes, intelligence levels, methodology, pricing configurator, intel needs quiz, feed sizing and Getting started timeline',
     'cyber-security-audit': 'Cyber Security Audit, animated audit evidence, control mapping, findings and remediation, scope filter, sampling, pricing, quotation form, estimator, readiness checker and seven engagement steps',

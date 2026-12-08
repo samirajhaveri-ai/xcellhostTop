@@ -2836,7 +2836,18 @@ export const MEGA_MENU: MenuTop[] = [
                 "pill": null,
                 "desc": null
               },
-              
+              {
+                "title": "Post Quantum Certificates",
+                "href": "/post-quantum-certificates",
+                "pill": null,
+                "desc": "Explore post-quantum certificates, hybrid TLS and migration planning."
+              },
+              {
+                "title": "X9 Certificate",
+                "href": "/x9-certificate",
+                "pill": null,
+                "desc": "Explore DigiCert X9 certificates for mutual TLS and financial networks."
+              }
             ]
           }
         ]
@@ -6011,7 +6022,7 @@ export const MEGA_MENU: MenuTop[] = [
       },
       {
         "g": "12",
-        "label": "Cyber Insurance Resiliance",
+        "label": "Cyber Resiliance",
         "on": false,
         "featureCards": [
           {
@@ -6024,7 +6035,7 @@ export const MEGA_MENU: MenuTop[] = [
         ],
         "groups": [
           {
-            "heading": "Cyber Insurance Resiliance",
+            "heading": "Cyber Resiliance",
             "items": [
               {
                 "title": "Cyber Insurance for Businesses",

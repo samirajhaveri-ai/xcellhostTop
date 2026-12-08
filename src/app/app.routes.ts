@@ -607,6 +607,18 @@ export const routes: Routes = [
     data: { digicertTrustSource: source, searchTitle: name },
     loadComponent: () => import('./pages/digicert-trust.page').then(m => m.DigicertTrustPage),
   })),
+  {
+    path: 'post-quantum-certificates',
+    title: 'Post Quantum Certificates | XcellHost',
+    data: { searchTitle: 'Post Quantum Certificates' },
+    loadComponent: () => import('./pages/post-quantum-certificates.page').then(m => m.PostQuantumCertificatesPage),
+  },
+  {
+    path: 'x9-certificate',
+    title: 'X9 Certificate | XcellHost',
+    data: { searchTitle: 'X9 Certificate' },
+    loadComponent: () => import('./pages/x9-certificate.page').then(m => m.X9CertificatePage),
+  },
   { path: 'breach-and-attack-simulation', title: 'Breach & Attack Simulation | XcellHost', loadComponent: () => import('./pages/breach-and-attack-simulation.page').then(m => m.BreachAndAttackSimulationPage) },
   { path: 'purple-team-assessment', title: 'Purple Team Assessment | XcellHost', loadComponent: () => import('./pages/purple-team.page').then(m => m.PurpleTeamPage) },
   { path: 'office-365-e1-nonprofit', title: 'Office 365 E1 Nonprofit | XcellHost', data: { microsoft365PlanSource: 'office-365-e1-nonprofit' }, loadComponent: () => import('./pages/microsoft-365-plan.page').then(m => m.Microsoft365PlanPage) },

@@ -247,6 +247,7 @@ import { AGENTIC_AI_SAMPLE_FAQS, AGENTIC_AI_SAMPLE_WHY } from '../data/agentic-a
 import { EnterpriseDmarcContentComponent } from '../sections/enterprise-dmarc-content.component';
 import { BusinessEmailContentComponent } from '../sections/business-email-content.component';
 import { InsightsSectionComponent } from '../sections/insights-section.component';
+import { ServiceDefaultSectionsComponent } from '../sections/service-default-sections.component';
 import { SmbSectionNavComponent } from '../sections/smb-section-nav.component';
 import { IdentityResilienceContentComponent } from '../sections/identity-resilience-content.component';
 import { EdiscoveryComplianceContentComponent } from '../sections/ediscovery-compliance-content.component';
@@ -588,6 +589,7 @@ interface ProductTourSlide {
     EnterpriseDmarcContentComponent,
     BusinessEmailContentComponent,
     InsightsSectionComponent,
+    ServiceDefaultSectionsComponent,
     SmbSectionNavComponent,
     IdentityResilienceContentComponent,
     EdiscoveryComplianceContentComponent,

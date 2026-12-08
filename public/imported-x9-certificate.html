@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>X9 Certificate | XcellHost</title>
+<meta name="description" content="X9 Certificate from XcellHost: DigiCert X9 PKI certificates for mutual TLS, APIs and host-to-host links, independent of browser root programs. DTCC deadlines, Chrome clientAuth changes, readiness checker and deployment.">
+<link rel="canonical" href="https://xcellhost.cloud/x9-certificate">
+<meta property="og:title" content="X9 Certificate | XcellHost">
+<meta name="theme-color" content="#0B132B">
+<link rel="stylesheet" href="/assets/styles/section-navigation-flow.css">
+<link rel="stylesheet" href="/assets/styles/faq-layout.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: urgent but measured — a bank operations briefing with a deadline on it
+   IDEA: two institutions shaking hands over a shared root of trust
+   PICTURE: live mTLS handshake between Bank A and a clearing house, chained to the X9 root
+   COLOUR+TYPE: XcellHost navy #0B132B, blue #0066FF, orange #FF8A00 on white; Sora + IBM Plex
+   LAYOUT: deadline bar, light split hero, checker, what-is, timeline, DTCC checklist, compare, handshake lab, use cases, services, FAQ */
+:root{color-scheme:light;--blue:#0066FF;--navy:#0B132B;--navy2:#131F40;--orange:#FF8A00;--green:#12a150;--red:#c0392b;--bg:#fff;--soft:#F4F6FA;--tint:#EEF3FF;--ink:#0B132B;--mut:#56607a;--line:#E2E7F0;--hd:'Sora',system-ui,sans-serif;--bd:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--r:18px}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 var(--bd);color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--hd);line-height:1.12;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}.sec{padding:84px 0}.alt{background:var(--soft)}.dark{background:var(--navy);color:#fff}
+.ey{font:600 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);display:flex;gap:8px;align-items:center;margin-bottom:12px}.ey::before{content:"";width:22px;height:2px;background:var(--orange)}
+.dark .ey{color:var(--orange)}
+h2{font-size:clamp(27px,3.4vw,40px);font-weight:700}.acc{color:var(--blue)}.dark .acc{color:var(--orange)}
+.lead{color:var(--mut);font-size:16.5px;margin:14px 0 0;max-width:74ch}.dark .lead{color:#C9D2E6}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;border:2px solid transparent;font:600 15px var(--hd);white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}.b-o{background:var(--orange);color:#0B132B}.b-o:hover{box-shadow:0 12px 26px rgba(255,138,0,.35)}.b-b{background:var(--blue);color:#fff}.b-b:hover{box-shadow:0 12px 26px rgba(0,102,255,.3)}.b-l{border-color:var(--line);background:#fff}
+.ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+sup.fn{font:600 10px var(--mono);margin-left:2px}sup.fn a{color:var(--blue)}.dark sup.fn a{color:var(--orange)}
+@keyframes float{50%{transform:translateY(-10px)}}@keyframes pop{from{opacity:0;transform:scale(.7)}}@keyframes pulse{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.2);opacity:0}}@keyframes dash{to{stroke-dashoffset:-24}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-cert" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h10M7 12h6"/><circle cx="17" cy="17" r="3"/><path d="m15.5 19.5-.5 2.5 2-1 2 1-.5-2.5"/></symbol>
+<symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.5M8 16.5h.5"/></symbol>
+<symbol id="i-api" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></symbol>
+<symbol id="i-atm" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M10 16h4"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11A8 8 0 0 0 6 6L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14 5l2-2"/><path d="M20 20v-4h-4"/></symbol>
+<symbol id="i-gov" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
+</defs></svg>
+
+<style>
+.dl{background:var(--navy);color:#fff;font-size:13.5px}
+.dl .wrap{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:44px;padding-top:6px;padding-bottom:6px}
+.dl b.cd{background:var(--orange);color:#0B132B;border-radius:8px;padding:3px 10px;font:700 13px var(--mono)}.dl a{text-decoration:underline;font-weight:600;color:#FFD08A}
+</style>
+<div class="dl"><div class="wrap"><b class="cd" id="cd">—</b><span id="cdT">to the DTCC production deadline for X9 PKI certificates (31 Dec 2026)<sup class="fn"><a href="#s1" style="color:#FFD08A">1</a></sup></span><a href="#dtcc">See the checklist</a></div></div>
+
+
+<style>
+.hero{position:relative;overflow:hidden;padding:60px 0 70px;background:radial-gradient(900px 420px at 80% -20%,#0E3A78 0%,#041E42 60%);color:#fff}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(120,183,255,.22) 1.2px,transparent 1.4px);background-size:26px 26px;mask-image:linear-gradient(90deg,transparent,#000 45%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:44px;align-items:center}
+.tag{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(159,176,208,.35);border-radius:99px;padding:6px 14px 6px 6px;font-size:13px;font-weight:500;margin-bottom:20px}
+.tag b{background:var(--blue);color:#fff;border-radius:99px;padding:3px 10px;font:600 11px var(--mono)}
+.hero h1{font-size:clamp(40px,5.6vw,68px);font-weight:800}.hero h1 span{color:#78B7FF}
+.hero .sub{font-size:18px;color:#C3CDE3;margin:18px 0 26px;max-width:52ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .b-l{color:var(--ink)}
+.mini{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-size:13.5px;color:#C3CDE3}.mini span{display:flex;gap:8px;align-items:center}.mini .ic{color:#4ADE80}
+.stage{background:var(--navy);border:1px solid rgba(159,176,208,.25);border-radius:26px;padding:22px;box-shadow:0 40px 90px rgba(11,19,43,.35);color:#fff;position:relative}
+.stage svg{width:100%;height:auto;display:block}
+.stage .st-f{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font:500 12px var(--mono);color:#9FB0D0}
+.stage .st-f b{color:#4ADE80}
+.node rect{transition:fill .4s,stroke .4s}.flowl{stroke-dasharray:6 6;animation:dash 1.2s linear infinite}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+<div>
+<div class="tag"><b>NEW</b>Independent of browser root programs</div>
+<h1><span>X9</span> Certificate</h1>
+<p class="sub">Certificates for mutual TLS, APIs and host-to-host links between banks, clearing houses and partners. Issued by DigiCert under the ASC X9 Financial PKI, deployed and managed with XcellHost.</p>
+<div class="ctas"><a class="btn b-o" href="#check">Check if you’re affected <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn b-l" data-x9-enquiry href="mailto:sales@xcellhost.cloud?subject=X9%20Certificate%20enquiry">Talk to an expert</a></div>
+<div class="mini"><span><svg class="ic"><use href="#i-check"/></svg>Client authentication supported</span><span><svg class="ic"><use href="#i-check"/></svg>Common financial root</span><span><svg class="ic"><use href="#i-check"/></svg>WebTrust audited yearly</span></div>
+</div>
+<div class="stage rv" aria-label="Animated mutual TLS between two institutions chained to the X9 root">
+<svg viewBox="0 0 520 330" id="hs"></svg>
+<div class="st-f"><span id="hsStep">Client hello</span><b id="hsOk">mTLS · both sides verified</b></div>
+</div>
+</div></section>
+
+<nav class="product-section-nav" aria-label="X9 Certificate sections"><a href="#check">Am I affected?</a><a href="#what">What is X9</a><a href="#timeline">Timeline</a><a href="#dtcc">DTCC</a><a href="#compare">Compare</a><a href="#handshake">mTLS</a><a href="#uses">Use cases</a><a href="#services">Services</a><a href="#faq">FAQ</a></nav>
+
+<style>
+.chk{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:30px;align-items:start}
+.qs{display:grid;gap:12px}
+.q1{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.q1 p{margin:0 0 10px;font-weight:600}
+.yn{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.yn button{border:0;background:#fff;min-height:40px;padding:0 18px;font:600 14px var(--hd);color:var(--ink);border-right:1px solid var(--line)}.yn button:last-child{border-right:0}
+.yn button.on[data-v="y"]{background:var(--blue);color:#fff}.yn button.on[data-v="n"]{background:var(--navy);color:#fff}
+.res{position:sticky;top:84px;background:var(--navy);color:#fff;border-radius:22px;padding:26px;min-height:300px}
+.res small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--orange)}
+.res h3{font-size:24px;margin:8px 0 10px}.res p{color:#C9D2E6;margin:0 0 14px}
+.res ul{margin:0;padding-left:18px;display:grid;gap:6px;color:#E6ECF8;font-size:14.5px}
+.meter{display:flex;gap:6px;margin:16px 0 6px}.meter i{flex:1;height:8px;border-radius:5px;background:#26345C;transition:background .4s}
+.res .btn{margin-top:18px}
+@media(max-width:900px){.chk{grid-template-columns:1fr}.res{position:static}}
+</style>
+<section class="sec alt" id="check"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · am I affected?</div><h2>Five questions to know <span class="acc">if you need X9</span></h2>
+<p class="lead">Answer for your systems. The result is our general guidance, not a compliance ruling; confirm DTCC duties against DTCC’s own notices.</p></div>
+<div class="chk">
+<div class="qs" id="qs"></div>
+<div class="res rv" aria-live="polite"><small>YOUR RESULT</small><h3 id="rT">Answer the questions</h3><div class="meter" id="rM"><i></i><i></i><i></i><i></i><i></i></div><p id="rP">Your recommendation appears here as you answer.</p><ul id="rL"></ul><a class="btn b-o" data-x9-enquiry href="mailto:sales@xcellhost.cloud?subject=X9%20Certificate%20enquiry">Plan it with XcellHost <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+</div>
+</div></section>
+
+<style>
+.what{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;transition:.3s}
+.fc:hover{border-color:var(--blue);transform:translateY(-5px);box-shadow:0 16px 36px rgba(11,19,43,.08)}
+.fc .ib{width:46px;height:46px;border-radius:13px;background:var(--tint);color:var(--blue);display:grid;place-items:center;margin-bottom:12px}
+.fc:nth-child(2n) .ib{background:#FFF0D9;color:#b86200}
+.fc h3{font-size:16px;margin-bottom:4px}.fc p{margin:0;color:var(--mut);font-size:14px}
+.chain{display:grid;gap:10px;margin-top:24px}
+.lnk{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;position:relative}
+.lnk+ .lnk::before{content:"";position:absolute;left:37px;top:-11px;height:10px;border-left:2px dashed var(--blue)}
+.lnk span{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--navy)}.lnk:nth-child(2) span{background:var(--blue)}.lnk:nth-child(3) span{background:var(--orange);color:#0B132B}
+.lnk b{display:block;font-size:15px}.lnk small{color:var(--mut);font-size:13px}.lnk em{font:600 11px var(--mono);font-style:normal;color:var(--mut)}
+@media(max-width:900px){.what{grid-template-columns:1fr}}@media(max-width:520px){.facts{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="what"><div class="wrap what">
+<div class="rv"><div class="ey">What is X9 PKI</div><h2>A root of trust <span class="acc">run for finance, not browsers</span></h2>
+<p class="lead">X9 PKI was built with ASC X9, the financial-industry standards body, for TLS and mTLS between systems rather than browsers, and it runs outside browser root programs<sup class="fn"><a href="#s1">1</a></sup>. DigiCert was selected as its exclusive certificate provider<sup class="fn"><a href="#s4">4</a></sup>, and the production root was launched with a key ceremony on 26 June 2025<sup class="fn"><a href="#s3">3</a></sup>.</p>
+<div class="chain">
+<div class="lnk"><span><svg class="ic"><use href="#i-key"/></svg></span><div><b>X9 Financial PKI root</b><small>Common trust anchor for every participant</small></div><em>ROOT</em></div>
+<div class="lnk"><span><svg class="ic"><use href="#i-layers"/></svg></span><div><b>X9 issuing CA (ICA)</b><small>Operated by DigiCert under X9 policy</small></div><em>ICA</em></div>
+<div class="lnk"><span><svg class="ic"><use href="#i-cert"/></svg></span><div><b>Your X9 certificate</b><small>Server and client authentication for TLS and mTLS</small></div><em>LEAF</em></div>
+</div></div>
+<div class="facts">
+<div class="fc rv"><div class="ib"><svg class="ic"><use href="#i-shield"/></svg></div><h3>Browser-independent</h3><p>Not governed by the CA/Browser Forum or browser root programs, so browser policy changes don’t break your links<sup class="fn"><a href="#s1">1</a></sup>.</p></div>
+<div class="fc rv"><div class="ib"><svg class="ic"><use href="#i-link"/></svg></div><h3>Common trust anchor</h3><p>One root lets institutions, partners and service providers trust each other directly<sup class="fn"><a href="#s2">2</a></sup>.</p></div>
+<div class="fc rv"><div class="ib"><svg class="ic"><use href="#i-gov"/></svg></div><h3>Industry governance</h3><p>Run under an ASC X9 Policy Committee with an independent WebTrust audit every year<sup class="fn"><a href="#s1">1</a></sup>.</p></div>
+<div class="fc rv"><div class="ib"><svg class="ic"><use href="#i-layers"/></svg></div><h3>Cross-certification</h3><p>Organisations with their own PKI can cross-certify with the X9 root<sup class="fn"><a href="#s6">6</a></sup>.</p></div>
+<div class="fc rv"><div class="ib"><svg class="ic"><use href="#i-chip"/></svg></div><h3>Post-quantum ready</h3><p>Supports classical and post-quantum cryptography<sup class="fn"><a href="#s1">1</a></sup>.</p></div>
+<div class="fc rv"><div class="ib"><svg class="ic"><use href="#i-user"/></svg></div><h3>Beyond servers</h3><p>User certificates are listed as a supported use case, alongside TLS<sup class="fn"><a href="#s1">1</a></sup>.</p></div>
+</div>
+</div></section>
+
+<style>
+.tl{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:40px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:27px;height:4px;border-radius:4px;background:#26345C}
+.tl .bar{position:absolute;left:0;top:27px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--orange));width:0;transition:width 1.8s cubic-bezier(.2,.7,.2,1)}
+.tl.in .bar{width:var(--p)}
+.te{position:relative;padding:0 10px;text-align:left}
+.te i{display:block;width:18px;height:18px;border-radius:50%;background:var(--blue);border:4px solid var(--navy);margin:20px 0 16px;position:relative;z-index:1}
+.te.up i{background:var(--orange)}.te.now i{background:#4ADE80;box-shadow:0 0 0 6px rgba(74,222,128,.25)}
+.te b{display:block;font:700 15px var(--mono);color:#fff}.te p{margin:6px 0 0;color:#C9D2E6;font-size:13.5px}
+.te small{font:600 10px var(--mono);letter-spacing:.1em;color:#9FB0D0}
+@media(max-width:980px){.tl{grid-template-columns:1fr 1fr;row-gap:20px}.tl::before,.tl .bar{display:none}}@media(max-width:520px){.tl{grid-template-columns:1fr}}
+</style>
+<section class="sec dark" id="timeline"><div class="wrap">
+<div class="rv"><div class="ey">Why now</div><h2>Public TLS certificates are <span class="acc">leaving client authentication</span></h2>
+<p class="lead">Chrome’s root program is limiting public TLS to server authentication. Systems that used public certificates for mTLS, APIs or host-to-host links need another source, and X9 PKI is the finance industry’s answer<sup class="fn"><a href="#s1">1</a></sup>.</p></div>
+<div class="tl rv" id="tl" style="--p:78%"><div class="bar"></div>
+<div class="te"><i></i><small>DONE</small><b>27 Feb 2025</b><p>ASC X9 selects DigiCert to run the X9 PKI<sup class="fn"><a href="#s5">5</a></sup></p></div>
+<div class="te"><i></i><small>DONE</small><b>26 Jun 2025</b><p>X9 Financial PKI production root launched<sup class="fn"><a href="#s3">3</a></sup></p></div>
+<div class="te"><i></i><small>DONE</small><b>15 Jun 2026</b><p>Chrome: new public sub-CAs must be serverAuth-only<sup class="fn"><a href="#s7">7</a></sup></p></div>
+<div class="te now"><i></i><small>DONE · 30 NOV</small><b>Nov 2026</b><p>DTCC: X9 certificates in UAT<sup class="fn"><a href="#s1">1</a></sup></p></div>
+<div class="te up"><i></i><small>UPCOMING</small><b>31 Dec 2026</b><p>DTCC: X9 certificates in production<sup class="fn"><a href="#s1">1</a></sup></p></div>
+<div class="te up"><i></i><small>UPCOMING</small><b>15 Mar 2027</b><p>Chrome: new public TLS leaf certificates must be serverAuth-only<sup class="fn"><a href="#s7">7</a></sup></p></div>
+</div>
+<p class="lead" style="font-size:13.5px;margin-top:26px">Chrome’s earlier policy (v1.6) set 15 June 2026 for leaf certificates; policy v1.8 moved the leaf date to 15 March 2027<sup class="fn"><a href="#s7">7</a></sup><sup class="fn"><a href="#s8">8</a></sup>. Some CAs stop issuing clientAuth earlier, so check your own CA’s date.</p>
+</div></section>
+
+<style>
+.dt{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;margin-top:30px;align-items:start}
+.dtl{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.dtl h3{font-size:18px;margin-bottom:12px}.sys{display:flex;flex-wrap:wrap;gap:8px}
+.sys span{background:var(--tint);color:var(--blue);border-radius:9px;padding:7px 12px;font:600 13px var(--mono)}
+.dtl .warn{display:flex;gap:10px;margin-top:16px;padding:12px 14px;background:#FFF0D9;border-radius:12px;font-size:14px}.warn .ic{color:#b86200;margin-top:3px}
+.prog{margin-top:18px}.prog div{height:12px;border-radius:7px;background:var(--soft);overflow:hidden}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .6s}
+.prog small{display:flex;justify-content:space-between;font:600 12px var(--mono);color:var(--mut);margin-top:6px}
+.steps{display:grid;gap:10px}
+.sp{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;transition:.25s;color:var(--ink)}
+.sp:hover{border-color:var(--blue)}
+.sp .bx{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);display:grid;place-items:center;font:700 15px var(--mono);color:var(--mut);transition:.3s}
+.sp.done{border-color:var(--green);background:#F3FBF6}.sp.done .bx{background:var(--green);border-color:var(--green);color:#fff}
+.sp b{display:block;font-size:15.5px}.sp small{color:var(--mut);font-size:13.5px}
+@media(max-width:900px){.dt{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="dtcc"><div class="wrap">
+<div class="rv"><div class="ey">DTCC requirement</div><h2>Connecting to DTCC? <span class="acc">Tick off your X9 move</span></h2>
+<p class="lead">After Chrome’s root program changes, DTCC updated its requirements for institutions that use IBM MQ, Connect:Direct (formerly NDM) and FTPS<sup class="fn"><a href="#s2">2</a></sup>. Systems that connect to, or accept connections from, these DTCC services need X9 PKI certificates, and the X9 root and ICA certificates must be installed on the same systems<sup class="fn"><a href="#s2">2</a></sup>.</p></div>
+<div class="dt">
+<div class="dtl rv"><h3>Systems in scope</h3><div class="sys"><span>IBM MQ</span><span>Connect:Direct (NDM)</span><span>FTPS</span><span>mTLS on these links</span></div>
+<div class="warn"><svg class="ic"><use href="#i-alert"/></svg><span>Not every DTCC connection changes. DTCC asks participants not to make X9 changes to other protocols unless instructed<sup class="fn"><a href="#s2">2</a></sup>.</span></div>
+<div class="prog"><div><i id="pBar"></i></div><small><span id="pTxt">0 of 6 done</span><span>Your checklist (saved in this browser)</span></small></div></div>
+<div class="steps" id="steps"></div>
+</div>
+</div></section>
+
+<style>
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff;margin-top:30px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14.5px}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+th{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);background:var(--soft)}
+th.hl{background:var(--blue);color:#fff}td.hl{background:rgba(0,102,255,.05);font-weight:600}
+tbody tr:hover td{background:var(--soft)}
+.y,.n,.p{display:inline-flex;align-items:center;gap:6px;font-weight:600}.y .ic{color:var(--green)}.n .ic{color:var(--red)}.p{color:#b86200}
+</style>
+<section class="sec alt" id="compare"><div class="wrap">
+<div class="rv"><div class="ey">Compare</div><h2>Public TLS, X9 PKI or <span class="acc">your own private CA</span></h2>
+<p class="lead">X9 suits trust between organisations; a private CA suits strictly internal systems<sup class="fn"><a href="#s1">1</a></sup>. Ratings are our judgement from the sources.</p></div>
+<div class="tw rv"><table><thead><tr><th>Question</th><th>Public TLS certificate</th><th class="hl">X9 certificate</th><th>Private CA certificate</th></tr></thead><tbody>
+<tr><td>Client authentication (mTLS)</td><td><span class="n"><svg class="ic"><use href="#i-x"/></svg>Being removed</span></td><td class="hl"><span class="y"><svg class="ic"><use href="#i-check"/></svg>Yes</span></td><td><span class="y"><svg class="ic"><use href="#i-check"/></svg>Yes</span></td></tr>
+<tr><td>Trusted across other organisations</td><td><span class="y"><svg class="ic"><use href="#i-check"/></svg>Yes, by browsers</span></td><td class="hl"><span class="y"><svg class="ic"><use href="#i-check"/></svg>Yes, via X9 root</span></td><td><span class="n"><svg class="ic"><use href="#i-x"/></svg>Only if partners import it</span></td></tr>
+<tr><td>Trusted by web browsers</td><td><span class="y"><svg class="ic"><use href="#i-check"/></svg>Yes</span></td><td class="hl"><span class="n"><svg class="ic"><use href="#i-x"/></svg>No, not designed for it</span></td><td><span class="n"><svg class="ic"><use href="#i-x"/></svg>No</span></td></tr>
+<tr><td>Rules set by</td><td>Browsers and CA/B Forum</td><td class="hl">ASC X9 Policy Committee</td><td>You</td></tr>
+<tr><td>Accepted for DTCC MQ, Connect:Direct, FTPS</td><td><span class="n"><svg class="ic"><use href="#i-x"/></svg>No</span></td><td class="hl"><span class="y"><svg class="ic"><use href="#i-check"/></svg>Required</span></td><td><span class="n"><svg class="ic"><use href="#i-x"/></svg>No</span></td></tr>
+<tr><td>Best for</td><td>Public websites</td><td class="hl">Bank-to-bank, partners, APIs</td><td>Internal apps and devices</td></tr>
+</tbody></table></div>
+</div></section>
+
+<style>
+.hsl{display:grid;grid-template-columns:300px 1fr;gap:24px;margin-top:30px;align-items:start}
+.hsteps{display:grid;gap:8px}
+.hb{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;text-align:left;min-height:52px;border:1px solid #26345C;border-radius:12px;background:var(--navy2);color:#C9D2E6;padding:8px 12px;font:600 14px var(--hd);transition:.25s}
+.hb i{font:700 12px var(--mono);font-style:normal;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#0B132B;border:1px solid #26345C}
+.hb.on{border-color:var(--orange);color:#fff}.hb.on i{background:var(--orange);color:#0B132B;border-color:var(--orange)}
+.hview{background:var(--navy2);border:1px solid #26345C;border-radius:20px;padding:22px}
+.hview svg{width:100%;height:auto;display:block}
+.hview p{color:#C9D2E6;margin:12px 0 0;font-size:14.5px;min-height:3em}.hview p b{color:var(--orange)}
+.hctl{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.hctl button{min-height:42px;padding:0 16px;border-radius:10px;border:1px solid #26345C;background:#0B132B;color:#fff;font:600 13.5px var(--hd)}
+.hctl button.alt{background:var(--red);border-color:var(--red)}
+@media(max-width:900px){.hsl{grid-template-columns:1fr}}
+</style>
+<section class="sec dark" id="handshake"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · mutual TLS</div><h2>How both sides <span class="acc">prove who they are</span></h2>
+<p class="lead">In mTLS, both systems present certificates and check each other against a trusted root. Step through it, then see what happens when the client still uses a public TLS certificate without client authentication.</p></div>
+<div class="hsl">
+<div class="hsteps rv" id="hsteps"></div>
+<div class="hview rv"><svg viewBox="0 0 560 230" id="hv"></svg><p id="hvP"></p>
+<div class="hctl"><button id="hPlay">Play all steps</button><button class="alt" id="hFail">Try with a public serverAuth-only cert</button></div></div>
+</div>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.tab{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:#fff;font:600 14px var(--hd);color:var(--ink);transition:.2s}
+.tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.ucp{margin-top:18px;display:grid;grid-template-columns:1.1fr .9fr;gap:22px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;animation:pop .4s}
+.ucp h3{font-size:22px;margin-bottom:8px}.ucp p{color:var(--mut);margin:0 0 12px}
+.ucp ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14.5px}
+.ucbox{background:var(--navy);color:#fff;border-radius:16px;padding:20px}
+.ucbox small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--orange)}.ucbox b{display:block;font:700 18px var(--hd);margin:8px 0}.ucbox p{color:#C9D2E6;margin:0;font-size:14px}
+@media(max-width:900px){.ucp{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="uses"><div class="wrap">
+<div class="rv"><div class="ey">Use cases</div><h2>Where X9 certificates <span class="acc">fit</span></h2>
+<p class="lead">Interbank use is the first focus, with other industries planned as demand grows<sup class="fn"><a href="#s1">1</a></sup>. XcellHost service picks are our judgement.</p></div>
+<div class="tabs rv" id="tabs"></div>
+<div id="ucp"></div>
+</div></section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.sv{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:.3s;position:relative;overflow:hidden}
+.sv::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,var(--blue),var(--orange));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.sv:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,19,43,.1)}.sv:hover::after{transform:scaleX(1)}
+.sv .n{font:600 12px var(--mono);color:var(--orange)}.sv h3{font-size:17px;margin:8px 0 6px}.sv p{margin:0;color:var(--mut);font-size:14.5px}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.pc{background:var(--navy);color:#fff;border-radius:20px;padding:24px;position:relative}
+.pc.best{background:var(--blue)}.pc .tg{position:absolute;top:-12px;left:22px;background:var(--orange);color:#0B132B;font:600 11px var(--mono);border-radius:7px;padding:4px 10px}
+.pc small{font:600 11px var(--mono);letter-spacing:.1em;color:#FFD08A}.pc h3{font-size:21px;margin:6px 0 10px}
+.pc ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px;color:#E6ECF8}
+@media(max-width:980px){.svc{grid-template-columns:1fr 1fr}.pk{grid-template-columns:1fr}}@media(max-width:520px){.svc{grid-template-columns:1fr}}
+</style>
+<section class="sec alt" id="services"><div class="wrap">
+<div class="rv"><div class="ey">How XcellHost helps</div><h2>From order to <span class="acc">production, end to end</span></h2>
+<p class="lead">You need more than a certificate: you also need the X9 trust chain installed and tested before production<sup class="fn"><a href="#s9">9</a></sup>.</p></div>
+<div class="svc">
+<div class="sv rv"><span class="n">01</span><h3>Discover</h3><p>Find every connection using public TLS for client authentication, including MQ, Connect:Direct and FTPS.</p></div>
+<div class="sv rv"><span class="n">02</span><h3>Procure</h3><p>Order DigiCert X9 certificates with the right names, keys and validation.</p></div>
+<div class="sv rv"><span class="n">03</span><h3>Install &amp; test</h3><p>Install leaf, ICA and X9 root on each system; test mTLS in UAT before go-live.</p></div>
+<div class="sv rv"><span class="n">04</span><h3>Run</h3><p>Track expiry, automate renewal and keep keys in Cloud HSM.</p></div>
+</div>
+<div class="pk">
+<div class="pc rv"><small>FOR 1–5 LINKS</small><h3>Quick switch</h3><ul><li>Connection discovery</li><li>X9 certificates ordered</li><li>Installation and UAT test</li></ul></div>
+<div class="pc best rv"><span class="tg">MOST CHOSEN</span><small>FOR BANKS &amp; NBFCs</small><h3>Managed X9</h3><ul><li>Everything in Quick switch</li><li>Renewal tracking and alerts</li><li>24×7 NOC support from Mumbai</li></ul></div>
+<div class="pc rv"><small>FOR LARGE ESTATES</small><h3>PKI programme</h3><ul><li>Full certificate inventory</li><li>X9 plus private CA design</li><li>Lifecycle automation and HSM</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.faq{margin-top:26px}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#fff}
+.faq-item summary{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:54px;padding:14px 18px;list-style:none;cursor:pointer;font:600 15px/1.4 var(--hd);color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:focus-visible{border-radius:14px;outline-offset:-3px}
+.faq-toggle{display:grid;place-items:center;flex:0 0 24px;height:24px;border-radius:50%;background:var(--tint);color:var(--blue)}
+.faq-toggle .ic{width:12px;height:12px}
+.faq-item[open] .faq-toggle .ic{transform:rotate(45deg)}
+.faq-item p{margin:0;padding:0 18px 16px;color:var(--mut)}
+.src{columns:2;column-gap:34px;padding-left:22px;font-size:13px;color:var(--mut);margin:20px 0 0}.src li{margin-bottom:8px;break-inside:avoid}.src a{text-decoration:underline;text-decoration-color:var(--line);color:var(--ink)}
+.source-note{margin:16px 0 0;font-size:13px;color:var(--mut)}
+@media(max-width:900px){.src{columns:1}}
+</style>
+<section class="sec" id="faq"><div class="wrap">
+<div class="rv"><div class="ey">FAQ</div><h2>X9 certificate <span class="acc">questions</span></h2></div>
+<div class="faq" id="faqL"></div>
+<h3 style="font-size:17px;margin-top:54px">Sources</h3>
+<ol class="src">
+<li id="s1"><a href="https://www.digicert.com/solutions/x9-pki-security-solutions" target="_blank" rel="noopener">DigiCert — X9 PKI: what it is, governance, DTCC dates (UAT 30 Nov, production 31 Dec 2026), use cases, X9 vs private CA</a>, accessed 8 Dec 2026</li>
+<li id="s2"><a href="https://www.digicert.com/blog/what-users-need-to-know-about-x9-pki-certificates" target="_blank" rel="noopener">DigiCert — What users need to know about X9 PKI certificates (DTCC: IBM MQ, Connect:Direct, FTPS)</a>, Aug 2026</li>
+<li id="s3"><a href="https://www.digicert.com/news/asc-x9-and-digicert-perform-key-ceremony" target="_blank" rel="noopener">DigiCert — ASC X9 and DigiCert launch the X9 Financial PKI production environment</a>, 26 Jun 2025</li>
+<li id="s4"><a href="https://itwire.com/business-it-news/security/asc-x9-and-digicert-perform-key-ceremony-creating-a-new-cryptographic-trust-framework-for-modern-enterprises" target="_blank" rel="noopener">iTWire — DigiCert selected as exclusive provider of certificates for X9</a>, 2025</li>
+<li id="s5"><a href="https://digicert.com/news/digicert-selected-by-asc-x9-to-provide-managed-pki-service-infrastructure" target="_blank" rel="noopener">DigiCert — Selected by ASC X9 to provide managed PKI service infrastructure</a>, 27 Feb 2025</li>
+<li id="s6"><a href="https://www.digicert.com/blog/how-the-x9-pki-puts-financial-institutions-in-control" target="_blank" rel="noopener">DigiCert — How the X9 PKI puts financial institutions in control (cross-certification)</a>, Feb 2025</li>
+<li id="s7"><a href="https://www.encryptionconsulting.com/chromes-root-program-policy-v1-8/" target="_blank" rel="noopener">Encryption Consulting — Chrome Root Program Policy v1.8: sub-CAs serverAuth-only from 15 Jun 2026, leaf certificates from 15 Mar 2027</a>, 2026</li>
+<li id="s8"><a href="https://www.sectigo.com/blog/chrome-root-program-clientauth-private-pki" target="_blank" rel="noopener">Sectigo — Chrome Root Program v1.8 ends clientAuth in public TLS from 15 Mar 2027</a>, 2026</li>
+<li id="s9"><a href="https://www.digicert.com/news/growing-asc-x9-financial-pki-adoption" target="_blank" rel="noopener">DigiCert — Growing ASC X9 Financial PKI adoption ahead of DTCC deadlines</a>, 2026</li>
+</ol>
+<p class="source-note">DigiCert and X9 are trademarks of their owners. Information as of 8 December 2026.</p>
+</div></section>
+</main>
+
+<script>
+{
+const $=(s,c)=>(c||document).querySelector(s),$$=(s,c)=>[...(c||document).querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* countdown (India time) */
+{const end=new Date('2026-12-31T23:59:59+05:30');const tick=()=>{const d=Math.ceil((end-new Date())/864e5);$('#cd').textContent=d>0?d+' days':'Deadline passed';if(d<=0)$('#cdT').innerHTML='DTCC production deadline for X9 PKI certificates was 31 Dec 2026'};tick();setInterval(tick,6e4)}
+
+/* hero handshake */
+{const s=$('#hs');
+ s.innerHTML=`<defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#0066FF"/><stop offset="1" stop-color="#FF8A00"/></linearGradient></defs>
+ <g class="node"><rect x="180" y="10" width="160" height="44" rx="12" fill="#131F40" stroke="#FF8A00" stroke-width="2"/><text x="260" y="30" text-anchor="middle" fill="#FFD08A" style="font:600 11px var(--mono)">X9 ROOT</text><text x="260" y="45" text-anchor="middle" fill="#C9D2E6" style="font:500 9.5px var(--mono)">common trust anchor</text></g>
+ <path d="M240 54 L110 120" stroke="#26345C" stroke-width="2" class="flowl" fill="none"/><path d="M280 54 L410 120" stroke="#26345C" stroke-width="2" class="flowl" fill="none"/>
+ <g><rect x="30" y="120" width="160" height="120" rx="16" fill="#131F40" stroke="#0066FF" stroke-width="2" id="nA"/><text x="110" y="148" text-anchor="middle" fill="#fff" style="font:700 14px var(--hd)">Bank A</text><text x="110" y="166" text-anchor="middle" fill="#9FB0D0" style="font:500 10.5px var(--mono)">client · IBM MQ</text>
+ <rect x="52" y="182" width="116" height="40" rx="9" fill="#0B132B" stroke="#26345C"/><text x="110" y="200" text-anchor="middle" fill="#8FB6FF" style="font:600 10px var(--mono)">X9 cert</text><text x="110" y="213" text-anchor="middle" fill="#4ADE80" style="font:600 10px var(--mono)" id="vA">clientAuth ✓</text></g>
+ <g><rect x="330" y="120" width="160" height="120" rx="16" fill="#131F40" stroke="#FF8A00" stroke-width="2" id="nB"/><text x="410" y="148" text-anchor="middle" fill="#fff" style="font:700 14px var(--hd)">Clearing house</text><text x="410" y="166" text-anchor="middle" fill="#9FB0D0" style="font:500 10.5px var(--mono)">server · FTPS</text>
+ <rect x="352" y="182" width="116" height="40" rx="9" fill="#0B132B" stroke="#26345C"/><text x="410" y="200" text-anchor="middle" fill="#8FB6FF" style="font:600 10px var(--mono)">X9 cert</text><text x="410" y="213" text-anchor="middle" fill="#4ADE80" style="font:600 10px var(--mono)">serverAuth ✓</text></g>
+ <line x1="190" y1="180" x2="330" y2="180" stroke="#26345C" stroke-width="2"/>
+ <circle r="9" fill="url(#g1)" id="pk" cx="190" cy="180"/><text id="pkT" x="260" y="268" text-anchor="middle" fill="#C9D2E6" style="font:600 11.5px var(--mono)"></text>
+ <rect x="150" y="285" width="220" height="32" rx="16" fill="#0B132B" stroke="#26345C"/><circle cx="172" cy="301" r="6" fill="#4ADE80" id="lock"/><text x="270" y="306" text-anchor="middle" fill="#fff" style="font:600 12px var(--mono)" id="lockT">encrypted · mutually trusted</text>`;
+ const S=[['ClientHello',190,330],['Server certificate →',330,190],['CertificateRequest',330,190],['Client certificate →',190,330],['Both verified against X9 root',190,330]];let i=0;
+ const step=()=>{const st=S[i];$('#hsStep').textContent=(i+1)+'/5 · '+st[0].replace(' →','');$('#pkT').textContent=st[0];const p=$('#pk');
+  if(RM){p.setAttribute('cx',st[2]);}else{let t0=performance.now();const a=t=>{const k=Math.min(1,(t-t0)/900),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;p.setAttribute('cx',st[1]+(st[2]-st[1])*e);if(k<1)requestAnimationFrame(a)};requestAnimationFrame(a)}
+  $('#lock').setAttribute('fill',i===4?'#4ADE80':'#FF8A00');i=(i+1)%5};step();if(!RM)setInterval(step,1700)}
+
+/* checker */
+{const Q=[['Do any of your systems use a public TLS certificate to authenticate as a client (mTLS, APIs, host-to-host)?',3],['Do you connect to DTCC over IBM MQ, Connect:Direct (NDM) or FTPS?',5],['Do partners, banks or vendors outside your organisation need to trust these certificates?',2],['Are the affected systems used only inside your own organisation?',-2],['Do you lack a full list of where certificates are used?',1]];
+ const A=Q.map(()=>null);
+ $('#qs').innerHTML=Q.map((q,i)=>`<div class="q1 rv"><p>${i+1}. ${q[0]}</p><div class="yn" data-i="${i}"><button data-v="y">Yes</button><button data-v="n">No</button></div></div>`).join('');
+ $('#qs').addEventListener('click',e=>{const b=e.target.closest('.yn button');if(!b)return;const g=b.parentNode,i=+g.dataset.i;A[i]=b.dataset.v;$$('button',g).forEach(o=>o.classList.toggle('on',o===b));res()});
+ function res(){const n=A.filter(a=>a).length;let sc=0;A.forEach((a,i)=>{if(a==='y')sc+=Q[i][1]});
+  let T,P,L,lvl;
+  if(A[1]==='y'){T='X9 certificates required';P='Your DTCC links over MQ, Connect:Direct or FTPS need X9 PKI certificates, with the X9 root and ICA installed on the same systems.';L=['List every DTCC-facing system and endpoint','Order X9 certificates and install the full chain','Test in UAT, then move to production by 31 Dec 2026'];lvl=5}
+  else if(A[0]==='y'&&A[2]==='y'){T='X9 is a strong fit';P='You use public certificates for client authentication across organisations. Chrome is removing that from public TLS, and X9 gives a shared root for partner trust.';L=['Find each mTLS link with external parties','Agree X9 with partners and install the root','Replace public client certificates before 15 Mar 2027'];lvl=4}
+  else if(A[0]==='y'&&A[3]==='y'){T='A private CA may be enough';P='Your client authentication stays inside your organisation, so a private CA can issue the certificates. Use X9 where partners need to trust them.';L=['Stand up or extend a private CA','Move internal mTLS off public certificates','Keep X9 for any partner-facing link'];lvl=3}
+  else if(A[0]==='y'){T='Action needed before March 2027';P='Public TLS certificates will no longer carry client authentication. Choose X9 for cross-organisation trust or a private CA for internal use.';L=['Inventory certificates with the clientAuth EKU','Decide X9 or private CA per link','Plan replacements ahead of your CA’s cut-off'];lvl=3}
+  else if(n>=3){T='Low impact for now';P='You do not appear to rely on public certificates for client authentication. Keep an inventory so nothing is missed.';L=['Confirm no system presents a public certificate as a client','Review certificates at each renewal'];lvl=1}
+  else{T='Answer the questions';P='Your recommendation appears here as you answer.';L=[];lvl=0}
+  if(A[4]==='y'&&lvl>0)L.push('Start with a certificate discovery scan');
+  $('#rT').textContent=T;$('#rP').textContent=P;$('#rL').innerHTML=L.map(l=>`<li>${l}</li>`).join('');
+  $$('#rM i').forEach((x,k)=>x.style.background=k<lvl?(lvl>=4?'#FF8A00':'#0066FF'):'#26345C')}}
+
+/* DTCC checklist */
+{const S=[['Identify affected connections','Every system connecting to or accepting connections from DTCC MQ, Connect:Direct or FTPS'],['Order X9 PKI certificates','Through DigiCert, with the right names and key types'],['Install the X9 trust chain','X9 root and ICA certificates on the same systems'],['Install the X9 leaf certificate','Server and, where mTLS is used, client side'],['Test in UAT','DTCC date: 30 November 2026'],['Go live in production','DTCC date: 31 December 2026']];
+ let D=[];try{D=JSON.parse(localStorage.getItem('x9-steps')||'[]')}catch(e){}
+ const draw=()=>{$('#steps').innerHTML=S.map((s,i)=>`<button class="sp${D.includes(i)?' done':''}" data-i="${i}" aria-pressed="${D.includes(i)}"><span class="bx">${D.includes(i)?'✓':i+1}</span><span><b>${s[0]}</b><small>${s[1]}</small></span></button>`).join('');$('#pBar').style.width=(D.length/S.length*100)+'%';$('#pTxt').textContent=D.length+' of '+S.length+' done'};
+ $('#steps').addEventListener('click',e=>{const b=e.target.closest('.sp');if(!b)return;const i=+b.dataset.i;D=D.includes(i)?D.filter(x=>x!==i):D.concat(i);try{localStorage.setItem('x9-steps',JSON.stringify(D))}catch(e){}draw()});draw()}
+
+/* handshake lab */
+{const H=[['Client hello','Bank A opens a TLS 1.3 connection to the clearing house.'],['Server certificate','The clearing house sends its X9 certificate and chain. Bank A checks it against the X9 root it has installed.'],['Certificate request','The server asks the client to prove who it is: this is what makes the TLS mutual.'],['Client certificate','Bank A sends its own X9 certificate, which carries client authentication.'],['Both verified','Each side has checked the other against the same X9 root. The encrypted session starts.']];
+ let cur=0,fail=false,t;
+ $('#hsteps').innerHTML=H.map((h,i)=>`<button class="hb${i?'':' on'}" data-i="${i}"><i>${i+1}</i>${h[0]}</button>`).join('');
+ const draw=()=>{const h=H[cur],bad=fail&&cur>=3;$$('.hb').forEach((b,k)=>b.classList.toggle('on',k===cur));
+  const ok=c=>`<text x="${c}" y="185" text-anchor="middle" fill="#4ADE80" style="font:600 11px var(--mono)">verified ✓</text>`;
+  const fromL=[0,3].includes(cur),arrow=cur<4?`<line x1="${fromL?170:390}" y1="110" x2="${fromL?390:170}" y2="110" stroke="${bad?'#c0392b':'#FF8A00'}" stroke-width="3" marker-end="url(#ar)"/><text x="280" y="98" text-anchor="middle" fill="#fff" style="font:600 12px var(--mono)">${h[0]}</text>`:`<rect x="170" y="94" width="220" height="32" rx="16" fill="${fail?'#c0392b':'#12a150'}"/><text x="280" y="115" text-anchor="middle" fill="#fff" style="font:700 12px var(--mono)">${fail?'handshake failed':'mTLS established'}</text>`;
+  $('#hv').innerHTML=`<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${bad?'#c0392b':'#FF8A00'}"/></marker></defs>
+  <rect x="20" y="50" width="150" height="120" rx="16" fill="#0B132B" stroke="#0066FF" stroke-width="2"/><text x="95" y="80" text-anchor="middle" fill="#fff" style="font:700 14px var(--hd)">Bank A</text><text x="95" y="100" text-anchor="middle" fill="#9FB0D0" style="font:500 10.5px var(--mono)">client</text>
+  <text x="95" y="135" text-anchor="middle" fill="${fail?'#FFB4A8':'#8FB6FF'}" style="font:600 10.5px var(--mono)">${fail?'public TLS cert':'X9 cert'}</text><text x="95" y="152" text-anchor="middle" fill="${fail?'#FFB4A8':'#8FB6FF'}" style="font:500 10px var(--mono)">${fail?'serverAuth only':'clientAuth'}</text>
+  <rect x="390" y="50" width="150" height="120" rx="16" fill="#0B132B" stroke="#FF8A00" stroke-width="2"/><text x="465" y="80" text-anchor="middle" fill="#fff" style="font:700 14px var(--hd)">Clearing house</text><text x="465" y="100" text-anchor="middle" fill="#9FB0D0" style="font:500 10.5px var(--mono)">server</text><text x="465" y="135" text-anchor="middle" fill="#8FB6FF" style="font:600 10.5px var(--mono)">X9 cert</text><text x="465" y="152" text-anchor="middle" fill="#8FB6FF" style="font:500 10px var(--mono)">trusts X9 root</text>
+  ${arrow}${cur>=1?ok(465):''}${cur>=3?(fail?'<text x="95" y="185" text-anchor="middle" fill="#FF8A80" style="font:600 11px var(--mono)">rejected ✗</text>':ok(95)):''}`;
+  $('#hvP').innerHTML=bad?'<b>Rejected.</b> The client certificate has no client authentication and does not chain to the X9 root, so the clearing house refuses the connection.':`<b>${cur+1}. ${h[0]}.</b> ${h[1]}`};
+ $('#hsteps').addEventListener('click',e=>{const b=e.target.closest('.hb');if(b){clearInterval(t);cur=+b.dataset.i;draw()}});
+ const play=f=>{clearInterval(t);fail=f;cur=0;draw();t=setInterval(()=>{if(cur>=4){clearInterval(t);return}cur++;draw()},RM?10:1300)};
+ $('#hPlay').onclick=()=>play(false);$('#hFail').onclick=()=>play(true);draw()}
+
+/* use cases */
+{const U=[['i-bank','Interbank & clearing','Banks connecting to each other and to clearing houses over MQ, Connect:Direct, FTPS and APIs.',['Mutual TLS among financial institutions','DTCC-facing links','Settlement and payment files'],'First focus','Interbank use is where X9 PKI starts.'],
+ ['i-atm','ATM & card networks','Banks running ATM networks with switches, processors and service partners.',['Host-to-host links with switches','Partner processors','Device and terminal identity'],'Bank trust','Named as a supported use case.'],
+ ['i-api','APIs & fintech partners','Open banking, payment gateways and fintech partners calling bank APIs.',['API gateways open to partners','Client certificates for each partner','Replaces public clientAuth certificates'],'Partner trust','Shared root avoids one-off trust setups.'],
+ ['i-truck','Suppliers & manufacturers','Supply-chain systems exchanging orders and data between companies.',['EDI and file exchange','Supplier portals with mTLS','Cross-company automation'],'Beyond finance','Listed among supported use cases.'],
+ ['i-user','User certificates','People who need strong certificate-based sign-in across organisations.',['Operator and admin access','Signing for staff','Joint teams across institutions'],'Supported','User certificates are listed as supported.']];
+ let cur=0;$('#tabs').innerHTML=U.map((u,i)=>`<button class="tab${i?'':' on'}" data-i="${i}"><svg class="ic"><use href="#${u[0]}"/></svg>${u[1]}</button>`).join('');
+ const draw=()=>{const u=U[cur];$$('.tab').forEach((b,k)=>b.classList.toggle('on',k===cur));$('#ucp').innerHTML=`<div class="ucp"><div><h3>${u[1]}</h3><p>${u[2]}</p><ul>${u[3].map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="ucbox"><small>${u[4].toUpperCase()}</small><b>${u[5]}</b><p>XcellHost scopes, orders, installs and renews X9 certificates for this use, alongside managed SOC and Cloud HSM.</p></div></div>`};
+ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){cur=+b.dataset.i;draw()}});draw()}
+
+/* faq */
+{const Q=[['What is an X9 certificate?','A certificate issued under the ASC X9 Financial PKI, operated by DigiCert. It is meant for TLS and mutual TLS between systems, not for browsers, and chains to a common X9 root that participating organisations trust.'],['Why can’t I keep using public TLS certificates for mTLS?','Chrome’s root program is limiting public TLS certificates to server authentication. New public sub-CAs must be server-only from 15 June 2026, and new public leaf certificates from 15 March 2027, so client authentication needs another source.'],['Will X9 certificates work in web browsers?','No. They are designed for system-to-system links and are not in browser root stores. Keep public TLS certificates for public websites.'],['What does DTCC require?','For IBM MQ, Connect:Direct (NDM) and FTPS, systems connecting to or accepting connections from DTCC need X9 PKI certificates, with the X9 root and ICA installed. DigiCert gives UAT by 30 November 2026 and production by 31 December 2026.'],['Should I use X9 or a private CA?','Use X9 where other organisations must trust your certificates. Use a private CA for systems used only inside your organisation.'],['Can XcellHost supply X9 certificates?','XcellHost helps you order DigiCert X9 certificates and handles discovery, installation, UAT testing and renewal. Contact us for availability and pricing.'],['Does X9 support post-quantum cryptography?','DigiCert lists support for both classical and post-quantum cryptography as a feature of X9 PKI.']];
+ $('#faqL').innerHTML=Q.map(([question,answer])=>`
+  <details class="faq-item">
+   <summary>${question}<span class="faq-toggle" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+   <p>${answer}</p>
+  </details>`).join('');
+ const s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:Q.map(q=>({"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});document.head.appendChild(s)}
+
+/* Reveal content and open the site callback form when embedded. */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)});
+$$('[data-x9-enquiry]').forEach(link => link.addEventListener('click', event => {
+  if (window.parent === window) return;
+  event.preventDefault();
+  document.dispatchEvent(new CustomEvent('import-callback', {
+    detail: 'X9 Certificate enquiry',
+  }));
+}));
+}
+</script>
+</body>
+</html>

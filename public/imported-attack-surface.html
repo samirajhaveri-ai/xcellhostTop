@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Attack Surface Management | XcellHost</title>
+<meta name="description" content="XcellHost Attack Surface Management: find every internet-facing domain, subdomain, IP, open port, cloud bucket and forgotten app the way an attacker would, then fix what matters first.">
+<link rel="canonical" href="https://xcellhost.cloud/attack-surface-monitoring">
+<meta property="og:title" content="Attack Surface Management | XcellHost">
+<meta name="theme-color" content="#0B132B">
+<link rel="stylesheet" href="/assets/styles/section-navigation-flow.css">
+<link rel="stylesheet" href="/assets/styles/faq-layout.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* IDEA: see your company the way an attacker does — from the outside, one exposed door at a time
+   PICTURE: an asset map that grows from your root domain into subdomains, IPs, ports and cloud storage */
+html,:root,html[data-theme="dark"],html[data-theme="light"]{color-scheme:light;--blue:#0066FF;--navy:#0B132B;--navy2:#131F40;--orange:#FF8A00;--green:#12a150;--red:#e5484d;--amber:#f5a524;--bg:#fff;--soft:#F4F6FA;--tint:#EEF3FF;--ink:#0B132B;--mut:#56607a;--line:#E2E7F0;--hd:'Sora',system-ui,sans-serif;--bd:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 var(--bd);color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--hd);line-height:1.12;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}.sec{padding:84px 0}.alt{background:var(--soft)}.dark{background:var(--navy);color:#fff}
+.ey{font:600 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);display:flex;gap:8px;align-items:center;margin-bottom:12px}.ey::before{content:"";width:22px;height:2px;background:var(--orange)}.dark .ey{color:var(--orange)}
+h2{font-size:clamp(27px,3.4vw,40px);font-weight:700}.acc{color:var(--blue)}.dark .acc{color:var(--orange)}
+.lead{color:var(--mut);font-size:16.5px;margin:14px 0 0;max-width:72ch}.dark .lead{color:#C9D2E6}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;border:2px solid transparent;font:600 15px var(--hd);white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}.b-o{background:var(--orange);color:#0B132B}.b-o:hover{box-shadow:0 12px 26px rgba(255,138,0,.35)}.b-g{border-color:rgba(255,255,255,.3);color:#fff}
+.ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+sup.fn{font:600 10px var(--mono);margin-left:2px}sup.fn a{color:var(--blue)}.dark sup.fn a{color:var(--orange)}
+.note{font-size:12.5px;color:var(--mut)}
+.rk{font:600 10px var(--mono);border-radius:6px;padding:3px 7px;white-space:nowrap}.k-c{background:#FDECEC;color:#c4282d}.k-h{background:#FFF0D9;color:#b86200}.k-m{background:#FFF8DB;color:#8a6d00}.k-o{background:#E3F6EA;color:#0c7a3b}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}@keyframes dash{to{stroke-dashoffset:0}}@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:52px 0 70px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 420px at 78% 45%,rgba(0,102,255,.22),transparent 70%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--orange);color:var(--orange);border-radius:99px;padding:5px 14px;font:600 11px var(--mono);letter-spacing:.12em;margin-bottom:18px}
+.hero h1{font-size:clamp(26px,2.65vw,36px);font-weight:800;line-height:1.18}.hero h1 em{font-style:normal;color:var(--orange)}
+.hero .sub{color:#C3CDE3;font-size:17.5px;margin:18px 0 26px;max-width:54ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+#top .xh-banner-actions-line{flex-wrap:wrap!important;gap:8px!important;overflow:visible}
+#top .xh-banner-actions-line :is(.btn,.xh-banner-button){min-height:40px!important;height:auto!important;padding:8px 10px!important;font-size:12px!important}
+#top .xh-banner-ai-nowrap{flex-wrap:wrap!important;white-space:normal!important}
+#top .xh-banner-ai-nowrap .xh-banner-ai-label{white-space:normal!important;overflow-wrap:anywhere}
+#top .xh-banner-ai-nowrap .xh-banner-ai-links{flex-wrap:wrap;max-width:100%}
+.term{margin-top:26px;background:#060C1E;border:1px solid #26345C;border-radius:14px;padding:14px 16px;font:500 13px/1.7 var(--mono);color:#9FB0D0;min-height:118px}
+.term b{color:#7FB0FF;font-weight:500}.term .c{color:#ff8a80}.term .g{color:#5fd38d}
+.term .cur{display:inline-block;width:8px;height:14px;background:#7FB0FF;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.mapbox{background:#0E1834;border:1px solid #26345C;border-radius:22px;padding:14px;position:relative}
+.maphead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:600 11px var(--mono);letter-spacing:.08em;color:#9FB0D0;padding:2px 4px 10px}
+.maphead b{color:#fff;font-size:13px}
+.legend{display:flex;gap:10px;flex-wrap:wrap}.legend span{display:flex;gap:5px;align-items:center}.legend i{width:9px;height:9px;border-radius:50%}
+#map{width:100%;height:auto;display:block;aspect-ratio:560/430}
+#map .nd{cursor:pointer}#map .nd circle.b{transition:r .2s}#map .nd:hover circle.b,#map .nd.sel circle.b{stroke:#fff;stroke-width:3}
+#map .pg{animation:ping 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+#map line{stroke:#2b3c6b;stroke-width:1.4}
+.detail{background:#fff;color:var(--ink);border-radius:14px;padding:14px 16px;margin-top:12px;min-height:118px;animation:pop .3s both}
+.detail h4{font:600 14px var(--mono);display:flex;justify-content:space-between;gap:8px;align-items:center;overflow-wrap:anywhere}
+.detail p{margin:6px 0 0;font-size:13.5px;color:var(--mut)}.detail p b{color:var(--ink)}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:560px){.hero{padding:38px 0 54px}.hero .sub{font-size:16px}.ctas .btn{flex:1;justify-content:center}.term{font-size:12px}}
+
+/* stats */
+.strip{background:var(--orange);color:#0B132B}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.sbox{padding:26px 20px;border-right:1px solid rgba(11,19,43,.15)}.sbox:last-child{border-right:0}
+.sbox b{display:block;font:800 clamp(28px,3.6vw,42px) var(--hd);letter-spacing:-.03em;line-height:1}
+.sbox span{display:block;margin-top:8px;font-size:14px;font-weight:500}
+@media(max-width:900px){.strip .wrap{grid-template-columns:1fr 1fr}.sbox{border-bottom:1px solid rgba(11,19,43,.15)}}
+
+/* inside vs outside */
+.io{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;margin-top:30px;align-items:center}
+.tog{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;gap:4px}
+.tog button{min-height:42px;padding:0 18px;border-radius:10px;border:0;background:none;font:600 14px var(--hd);color:var(--mut)}
+.tog button.on{background:var(--navy);color:#fff}
+.iobig{font:800 clamp(54px,7vw,84px) var(--hd);letter-spacing:-.04em;line-height:1;margin-top:20px}
+.iobig small{font:600 14px var(--mono);letter-spacing:.06em;color:var(--mut);display:block;margin-top:6px}
+.iop{color:var(--mut);margin:16px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.tile{aspect-ratio:1;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--mut);transition:.45s cubic-bezier(.2,.7,.2,1)}
+.tile .ic{width:20px;height:20px}
+.tile.hid{opacity:.08;transform:scale(.7)}
+.tile.new{background:#FFF0D9;border-color:#ffc47a;color:#b86200}.tile.bad{background:#FDECEC;border-color:#f5a3a5;color:#c4282d}
+.tkey{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mut)}.tkey span{display:flex;gap:6px;align-items:center}.tkey i{width:12px;height:12px;border-radius:4px;border:1px solid var(--line)}
+@media(max-width:860px){.io{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(6,1fr)}}
+
+/* layers */
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px;align-items:start}
+.stack{display:grid;gap:8px}
+.ly{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;background:var(--navy2);border:1px solid #26345C;border-radius:16px;padding:14px 16px;text-align:left;color:#fff;transition:.3s;width:100%}
+.ly:hover{border-color:#4d6aa8}.ly.on{border-color:var(--orange);background:#1a2a54;transform:translateX(8px)}
+.ly .ib{width:48px;height:48px;border-radius:13px;background:var(--blue);display:grid;place-items:center}.ly:nth-child(even) .ib{background:var(--orange);color:#0B132B}
+.ly h3{font-size:16.5px}.ly small{color:#9FB0D0;font-size:13px}
+.ly .n{font:600 12px var(--mono);color:#9FB0D0}
+.lyd{background:#fff;color:var(--ink);border-radius:22px;padding:26px;position:sticky;top:86px;animation:pop .35s both}
+.lyd .k{font:600 11px var(--mono);letter-spacing:.12em;color:var(--blue)}
+.lyd h3{font-size:24px;margin:8px 0 10px}.lyd p{color:var(--mut);margin:0 0 14px}
+.lyd h4{font:600 11px var(--mono);letter-spacing:.1em;color:var(--mut);margin:16px 0 8px}
+.lyd ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.lyd li{display:flex;gap:10px;font-size:14.5px}.lyd li .ic{margin-top:3px;color:var(--red)}
+.lyd .ex{background:#060C1E;color:#C9D2E6;border-radius:12px;padding:12px 14px;font:500 12.5px/1.7 var(--mono);margin-top:16px;overflow-wrap:anywhere}
+@media(max-width:900px){.layers{grid-template-columns:1fr}.lyd{position:static}.ly.on{transform:none}}
+
+/* ports */
+.ports{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.pt{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;color:var(--ink);transition:.3s;position:relative;overflow:hidden;width:100%}
+.pt:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(11,19,43,.08)}
+.pt .no{font:800 28px var(--hd);letter-spacing:-.02em}.pt .sv{font:600 12px var(--mono);color:var(--mut)}
+.pt .rk{position:absolute;top:14px;right:14px}
+.pt.on{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,102,255,.15)}
+.ptd{margin-top:16px;background:var(--navy);color:#fff;border-radius:20px;padding:22px 24px;display:grid;grid-template-columns:auto 1fr 1fr;gap:24px;align-items:start;animation:pop .3s both}
+.ptd .big{font:800 48px var(--hd);color:var(--orange);line-height:1}
+.ptd h4{font:600 11px var(--mono);letter-spacing:.12em;color:var(--orange);margin-bottom:6px}.ptd p{margin:0;color:#C9D2E6;font-size:14.5px}
+@media(max-width:900px){.ports{grid-template-columns:1fr 1fr}.ptd{grid-template-columns:1fr}}
+
+/* prioritiser */
+.pri{display:grid;grid-template-columns:.75fr 1.25fr;gap:26px;margin-top:30px;align-items:start}
+.ctrl{background:var(--navy);color:#fff;border-radius:22px;padding:22px;position:sticky;top:86px}
+.ctrl h3{font-size:18px;margin-bottom:6px}.ctrl p{color:#C9D2E6;font-size:14px;margin:0 0 14px}
+.sw{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;background:#131F40;border:1px solid #26345C;border-radius:12px;padding:12px 14px;margin-bottom:8px;color:#fff;text-align:left;font:500 14px var(--bd)}
+.sw .t{flex:none;width:46px;height:26px;border-radius:99px;background:#3a4a75;position:relative;transition:.25s}.sw .t::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.25s}
+.sw[aria-pressed="true"]{border-color:var(--orange)}.sw[aria-pressed="true"] .t{background:var(--orange)}.sw[aria-pressed="true"] .t::after{left:23px}
+.flist{position:relative}
+.fr{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;position:absolute;left:0;right:0;transition:top .6s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.fr .pos{font:800 18px var(--hd);color:var(--mut);text-align:center}.fr:nth-child(1) .pos{color:var(--red)}
+.fr b{font:600 14px var(--hd);display:block}.fr small{color:var(--mut);font-size:12.5px;display:block}
+.fr .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.fr .tags span{font:600 10px var(--mono);border-radius:5px;padding:2px 6px;background:var(--soft);color:var(--mut)}
+.fr .tags span.y{background:#FDECEC;color:#c4282d}
+.fr .sc{text-align:right}.fr .sc strong{font:800 20px var(--hd);display:block}.fr .sc em{font:600 10px var(--mono);font-style:normal;color:var(--mut)}
+.fr.top3{border-color:#f5a3a5;box-shadow:0 10px 26px rgba(229,72,77,.1)}
+@media(max-width:900px){.pri{grid-template-columns:1fr}.ctrl{position:static}}
+
+/* loop */
+.loopw{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-top:30px}
+#loop{width:100%;max-width:460px;justify-self:center;display:block}
+#loop .seg{cursor:pointer}#loop .seg path{transition:fill .3s}
+#loop .rot{transform-origin:230px 230px;animation:spin 30s linear infinite}
+.lpd h3{font-size:24px;margin:6px 0 8px}.lpd p{color:#C9D2E6;margin:0 0 12px}
+.lpd .k{font:600 12px var(--mono);letter-spacing:.12em;color:var(--orange)}
+.lpd ul{margin:0;padding-left:18px;color:#C9D2E6;font-size:14.5px}.lpd li{margin-bottom:6px}
+.dots{display:flex;gap:8px;margin-top:18px}.dots button{width:34px;height:34px;border-radius:50%;border:1px solid #26345C;background:none;color:#C9D2E6;font:600 13px var(--mono)}.dots button.on{background:var(--orange);color:#0B132B;border-color:var(--orange)}
+@media(max-width:900px){.loopw{grid-template-columns:1fr}}
+
+/* trend */
+.tr{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;margin-top:30px;align-items:center}
+.chart{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px}
+.chart .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 12px var(--mono);color:var(--mut);margin-bottom:8px}
+#trend{width:100%;height:auto;display:block}
+#trend .ln{stroke-dasharray:1200;stroke-dashoffset:1200}.chart.in #trend .ln{animation:dash 2.2s ease-out forwards}
+#trend .pt2{opacity:0;transition:opacity .4s}.chart.in #trend .pt2{opacity:1}
+.kpis{display:grid;gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.kpi small{font:600 11px var(--mono);letter-spacing:.08em;color:var(--mut)}.kpi b{font:800 30px var(--hd)}
+.kpi .d{font:600 12px var(--mono);color:var(--green)}
+@media(max-width:900px){.tr{grid-template-columns:1fr}}
+
+/* compare */
+.cmp{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.cr{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;border-bottom:1px solid var(--line)}.cr:last-child{border-bottom:0}
+.cr>div{padding:14px 16px;font-size:14px}.cr.h>div{font:600 12px var(--mono);letter-spacing:.06em;background:var(--navy);color:#fff}.cr.h>div:last-child{background:var(--blue)}
+.cr>div:first-child{font-weight:600}.cr>div:last-child{background:#F5F9FF;font-weight:600}
+@media(max-width:760px){.cr{grid-template-columns:1fr 1fr 1fr}.cr>div:first-child{grid-column:1/-1;background:var(--soft);padding:10px 14px}.cr.h>div:first-child{display:none}.cr>div{padding:10px 12px;font-size:13px}}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.pl{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;position:relative;transition:.3s}
+.pl:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(11,19,43,.1)}
+.pl.best{border:2px solid var(--blue)}.pl .tg{position:absolute;top:-12px;left:24px;background:var(--orange);color:#0B132B;font:600 11px var(--mono);border-radius:7px;padding:4px 10px}
+.pl small{font:600 11px var(--mono);letter-spacing:.1em;color:var(--mut)}.pl h3{font-size:22px;margin:6px 0 4px}.pl .pr{font:700 15px var(--hd);color:var(--blue);margin-bottom:14px}
+.pl ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:9px;font-size:14.5px}.pl li{display:flex;gap:10px}.pl li .ic{color:var(--green);margin-top:4px}
+.pl .btn{margin-top:auto;justify-content:center;background:var(--navy);color:#fff}.pl.best .btn{background:var(--orange);color:#0B132B}
+.india{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--tint);border:1px solid #CFE0FF;border-radius:18px;padding:18px 22px}
+.india b.big{font:800 34px var(--hd);color:var(--blue)}.india p{margin:0;font-size:14.5px}
+@media(max-width:900px){.plans{grid-template-columns:1fr}.india{grid-template-columns:1fr}}
+
+/* FAQ and related services */
+.faq{margin-top:26px}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#fff}
+.faq-item summary{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:54px;padding:14px 18px;list-style:none;cursor:pointer;font:600 15px/1.4 var(--hd);color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:focus-visible{border-radius:14px;outline-offset:-3px}
+.faq-toggle{display:grid;place-items:center;flex:0 0 24px;height:24px;border-radius:50%;background:var(--tint);color:var(--blue)}
+.faq-toggle .ic{width:12px;height:12px}
+.faq-item[open] .faq-toggle .ic{transform:rotate(45deg)}
+.faq-item p{margin:0;padding:0 18px 16px;color:var(--mut)}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.rel a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center;font:600 14.5px var(--hd);transition:.2s}.rel a:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:760px){.rel{grid-template-columns:1fr}}
+.src{padding-left:22px;font-size:13px;color:var(--mut);margin:16px 0 0}.src li{margin-bottom:8px}.src a{text-decoration:underline;text-decoration-color:var(--line);color:var(--ink)}
+.source-note{margin:16px 0 0;font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M6 12h10"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8a4 4 0 0 1-1 10z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-app" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
+<symbol id="i-ghost" viewBox="0 0 24 24"><path d="M5 21V10a7 7 0 0 1 14 0v11l-2.5-2-2.3 2-2.2-2-2.2 2-2.3-2z"/><path d="M9.5 10h.01M14.5 10h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+</defs></svg>
+
+
+
+<section class="hero" id="top" data-product="Attack Surface Monitoring"><div class="wrap">
+<div>
+<div class="badge">ATTACK SURFACE MANAGEMENT · XCELLHOST</div>
+<h1>Attackers see your company from the outside. <em>Now you can too.</em></h1>
+<p class="sub">We find every domain, subdomain, server, open port, cloud bucket and forgotten app you have on the internet, show you which ones are risky, and help you close them in the right order. No agents, no internal access.</p>
+<div class="ctas"><a class="btn b-o" data-asm-enquiry href="mailto:sales@xcellhost.cloud?subject=Attack%20Surface%20Monitoring%20enquiry">Map my attack surface <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn b-g" href="#ports">Check risky ports</a></div>
+<div class="term" id="term" aria-live="off"></div>
+</div>
+<div class="mapbox">
+<div class="maphead"><span><b id="mC">0</b> ASSETS FOUND · company.example · SAMPLE</span><span class="legend"><span><i style="background:#e5484d"></i>Critical</span><span><i style="background:#FF8A00"></i>High</span><span><i style="background:#f5a524"></i>Medium</span><span><i style="background:#12a150"></i>OK</span></span></div>
+<svg id="map" viewBox="0 0 560 430" role="img" aria-label="Sample attack surface map: tap a node for details"></svg>
+<div class="detail" id="det"><h4>Tap any dot on the map</h4><p>Each dot is something on the internet that belongs to the sample company. Red ones are what an attacker would try first.</p></div>
+</div>
+</div></section>
+
+<nav class="product-section-nav" aria-label="Attack Surface Monitoring sections"><a href="#gap">The gap</a><a href="#layers">What we find</a><a href="#ports">Open doors</a><a href="#prioritise">Fix first</a><a href="#loop-s">How it works</a><a href="#compare">ASM vs VAPT</a><a href="#plans">Plans</a><a href="#faq">FAQ</a></nav>
+
+<section class="strip"><div class="wrap">
+<div class="sbox rv"><b data-n="31" data-s="%">0</b><span>of breaches began with an exploited vulnerability, now the top way in (Verizon DBIR 2026)<sup class="fn"><a href="#s1">1</a></sup></span></div>
+<div class="sbox rv"><b data-n="1810">0</b><span>flaws in CISA’s Known Exploited Vulnerabilities list by 30 Nov 2026<sup class="fn"><a href="#s2">2</a></sup></span></div>
+<div class="sbox rv"><b data-n="6" data-s=" hrs">0</b><span>to report a cyber incident to CERT-In in India<sup class="fn"><a href="#s3">3</a></sup></span></div>
+<div class="sbox rv"><b data-n="0">0</b><span>agents to install. We look from the outside, like an attacker</span></div>
+</div></section>
+
+<section class="sec alt" id="gap"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · the visibility gap</div><h2>Your asset list vs. <span class="acc">what the internet sees</span></h2>
+<p class="lead">Most IT teams keep a list of their servers and domains. Old test sites, a vendor’s demo server and a cloud bucket someone made last year are rarely on it. Switch views to see the difference for our sample company.</p></div>
+<div class="io">
+<div class="rv">
+<div class="tog" role="group" aria-label="View"><button class="on" data-v="in" aria-pressed="true">Our asset list</button><button data-v="out" aria-pressed="false">Attacker’s view</button></div>
+<div class="iobig"><span id="ioN">18</span><small id="ioL">ASSETS THE IT TEAM KNOWS ABOUT</small></div>
+<p class="iop" id="ioP">Main website, mail, VPN, ERP, a few servers. Everything looks under control.</p>
+</div>
+<div class="rv"><div class="tiles" id="tiles"></div>
+<div class="tkey"><span><i style="background:#fff"></i>Known</span><span><i style="background:#FFF0D9;border-color:#ffc47a"></i>Unknown to IT</span><span><i style="background:#FDECEC;border-color:#f5a3a5"></i>Unknown and risky</span></div>
+<p class="note" style="margin-top:8px">Sample numbers for illustration. Your first scan shows your real gap.</p></div>
+</div>
+</div></section>
+
+<section class="sec dark" id="layers"><div class="wrap">
+<div class="rv"><div class="ey">What we find</div><h2>Six layers, <span class="acc">peeled one at a time</span></h2>
+<p class="lead">Discovery starts with your company name and main domain and works outward, the same way an attacker does reconnaissance. Pick a layer.</p></div>
+<div class="layers">
+<div class="stack rv" id="stack"></div>
+<div id="lyd"></div>
+</div>
+</div></section>
+
+<section class="sec" id="ports"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · open doors</div><h2>Eight ports that <span class="acc">should not face the internet</span></h2>
+<p class="lead">A port is a door into a server. These are the ones we most often find open by mistake. Tap one to see why it matters and how to close it.</p></div>
+<div class="ports rv" id="portG"></div>
+<div id="ptd"></div>
+</div></section>
+
+<section class="sec alt" id="prioritise"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · fix first</div><h2>The scariest score is <span class="acc">not always the first fix</span></h2>
+<p class="lead">Ranking only by CVSS severity sends teams after the wrong problems. Switch on the real-world factors we use and watch the list re-order.</p></div>
+<div class="pri">
+<div class="ctrl rv"><h3>Ranking factors</h3><p>Start with CVSS only, then add context.</p>
+<button class="sw" data-k="kev" aria-pressed="false"><span>Known to be exploited (CISA KEV)</span><span class="t"></span></button>
+<button class="sw" data-k="net" aria-pressed="false"><span>Reachable from the internet</span><span class="t"></span></button>
+<button class="sw" data-k="biz" aria-pressed="false"><span>Business-critical system</span><span class="t"></span></button>
+<button class="sw" data-k="data" aria-pressed="false"><span>Holds customer data</span><span class="t"></span></button>
+<p class="note" style="color:#9FB0D0;margin:12px 0 0">Sample findings. The weighting shown is a simple illustration of our approach, not a fixed formula.</p></div>
+<div class="flist rv" id="flist"></div>
+</div>
+</div></section>
+
+<section class="sec dark" id="loop-s"><div class="wrap">
+<div class="rv"><div class="ey">How it works</div><h2>A loop, <span class="acc">not a one-time scan</span></h2>
+<p class="lead">Your attack surface changes every time someone launches a site, opens a port or creates a bucket. So the work runs in a cycle.</p></div>
+<div class="loopw">
+<svg id="loop" viewBox="0 0 460 460" class="rv" aria-label="Six-step cycle"></svg>
+<div class="lpd rv" id="lpd"></div>
+</div>
+</div></section>
+
+<section class="sec" id="progress"><div class="wrap">
+<div class="rv"><div class="ey">What progress looks like</div><h2>Exposure going <span class="acc">down, month by month</span></h2>
+<p class="lead">Every month you see the posture score, what was fixed and what is still open, with proof that each fix was verified.</p></div>
+<div class="tr">
+<div class="chart rv"><div class="hd"><span>EXTERNAL POSTURE SCORE · SAMPLE</span><span>HIGHER IS BETTER</span></div><svg id="trend" viewBox="0 0 600 260"></svg></div>
+<div class="kpis">
+<div class="kpi rv"><div><small>CRITICAL FINDINGS OPEN</small><b data-n="2">0</b></div><span class="d">▼ from 11</span></div>
+<div class="kpi rv"><div><small>ASSETS UNDER WATCH</small><b data-n="47">0</b></div><span class="d">▲ from 18 known</span></div>
+<div class="kpi rv"><div><small>FIXES VERIFIED</small><b data-n="38">0</b></div><span class="d">re-tested after each fix</span></div>
+<p class="note">Sample figures to show the report layout, not a real client.</p>
+</div>
+</div>
+</div></section>
+
+<section class="sec alt" id="compare"><div class="wrap">
+<div class="rv"><div class="ey">ASM, scanning or VAPT?</div><h2>Three tools, <span class="acc">three different jobs</span></h2>
+<p class="lead">They work best together. ASM tells you what to scan and test; VAPT goes deep on what matters.</p></div>
+<div class="cmp rv" id="cmp"></div>
+</div></section>
+
+<section class="sec" id="plans"><div class="wrap">
+<div class="rv"><div class="ey">Plans</div><h2>Start with a snapshot, <span class="acc">stay covered</span></h2>
+<p class="lead">Pricing depends on the number of root domains, IP ranges and cloud accounts. Ask for a quote.</p></div>
+<div class="plans">
+<div class="pl rv"><small>ONE-TIME</small><h3>Snapshot</h3><div class="pr">Price on request</div><ul><li><svg class="ic"><use href="#i-check"/></svg>Full external discovery</li><li><svg class="ic"><use href="#i-check"/></svg>Exposed services and CVE check</li><li><svg class="ic"><use href="#i-check"/></svg>Ranked fix-first report</li><li><svg class="ic"><use href="#i-check"/></svg>Walk-through call</li></ul><a class="btn" data-asm-enquiry href="mailto:sales@xcellhost.cloud?subject=Attack%20Surface%20Monitoring%20enquiry">Get a snapshot</a></div>
+<div class="pl best rv"><span class="tg">MOST CHOSEN</span><small>CONTINUOUS</small><h3>Monitor</h3><div class="pr">Price on request</div><ul><li><svg class="ic"><use href="#i-check"/></svg>Everything in Snapshot</li><li><svg class="ic"><use href="#i-check"/></svg>Continuous discovery and alerts</li><li><svg class="ic"><use href="#i-check"/></svg>Fix tracking with owners</li><li><svg class="ic"><use href="#i-check"/></svg>Re-test to verify each fix</li><li><svg class="ic"><use href="#i-check"/></svg>Monthly posture report</li></ul><a class="btn" data-asm-enquiry href="mailto:sales@xcellhost.cloud?subject=Attack%20Surface%20Monitoring%20enquiry">Start monitoring</a></div>
+<div class="pl rv"><small>CONTINUOUS + TESTING</small><h3>Assure</h3><div class="pr">Price on request</div><ul><li><svg class="ic"><use href="#i-check"/></svg>Everything in Monitor</li><li><svg class="ic"><use href="#i-check"/></svg>Scheduled VAPT on top-risk assets</li><li><svg class="ic"><use href="#i-check"/></svg>Audit-ready evidence pack</li><li><svg class="ic"><use href="#i-check"/></svg>Named security analyst</li></ul><a class="btn" data-asm-enquiry href="mailto:sales@xcellhost.cloud?subject=Attack%20Surface%20Monitoring%20enquiry">Talk to us</a></div>
+</div>
+<div class="india rv"><b class="big">6 hrs</b><p><b>In India,</b> CERT-In directions require organisations to report specified cyber incidents within 6 hours of noticing them. Knowing your assets in advance makes that report faster and more accurate.<sup class="fn"><a href="#s3">3</a></sup></p></div>
+</div></section>
+
+<section class="sec alt" id="faq"><div class="wrap">
+<div class="rv"><div class="ey">FAQ</div><h2>Attack surface <span class="acc">questions</span></h2></div>
+<div class="faq" id="faqL"></div>
+<h3 style="font-size:17px;margin-top:54px">Related XcellHost services</h3>
+<div class="rel"><a href="/brand-monitoring-and-takedown" target="_top">Brand Monitoring &amp; Takedown <svg class="ic"><use href="#i-arrow"/></svg></a><a href="/vapt" target="_top">VAPT <svg class="ic"><use href="#i-arrow"/></svg></a><a href="/soc-as-a-services" target="_top">Managed SOC <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+<h3 style="font-size:17px;margin-top:44px">Sources</h3>
+<ol class="src">
+<li id="s1"><a href="https://www.scworld.com/news/verizon-dbir-2026-vulnerability-exploits-top-initial-access-as-patching-coverage-falls" target="_blank" rel="noopener">SC Media — Verizon DBIR 2026: vulnerability exploits top initial access (31%)</a>, May 2026</li>
+<li id="s2"><a href="https://www.stingrai.io/blog/cisa-kev-catalog-statistics-2026" target="_blank" rel="noopener">Stingrai — CISA KEV catalog statistics 2026: 1,810 entries on 30 Nov 2026</a>, 3 Dec 2026</li>
+<li id="s3"><a href="https://www.cert-in.org.in/" target="_blank" rel="noopener">CERT-In — Directions under Section 70B(6) of the IT Act, 28 April 2022 (6-hour incident reporting)</a></li>
+</ol>
+<p class="source-note">Scans cover assets you own or are authorised to test.</p>
+</div></section>
+</main>
+
+<script>
+{
+const $=(s,c)=>(c||document).querySelector(s),$$=(s,c)=>[...(c||document).querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const RC={c:'#e5484d',h:'#FF8A00',m:'#f5a524',o:'#12a150'},RL={c:['CRITICAL','k-c'],h:['HIGH','k-h'],m:['MEDIUM','k-m'],o:['OK','k-o']};
+const count=el=>{const to=+el.dataset.n,s=el.dataset.s||'',t0=performance.now();const f=t=>{const k=RM?1:Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('en-IN')+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+
+/* ---------- hero asset map ---------- */
+{const N=[
+ ['root','company.example','Root domain',280,215,'o','The starting point. Everything else is found from here.','Keep registrar lock and DNSSEC on.'],
+ ['www','www.company.example','Website',150,110,'o','Main site. TLS and headers are fine.','No action.'],
+ ['mail','mail.company.example','Mail server',410,105,'m','SPF is set but DMARC is only in monitor mode, so spoofed mail is not blocked.','Move DMARC to quarantine, then reject.'],
+ ['vpn','vpn.company.example','VPN gateway',470,230,'c','Firmware version has a flaw listed as known exploited. Edge devices like this are a favourite way in.','Patch the firmware today and check logs for past access.'],
+ ['dev','dev.company.example','Test site',380,330,'h','Old test copy of the website with directory listing on and an admin login page.','Take it offline or put it behind the VPN.'],
+ ['api','api.company.example','API',260,360,'m','TLS certificate expires in 9 days.','Renew and set up auto-renewal.'],
+ ['crm','old-crm.company.example','Forgotten app',130,330,'c','A CRM nobody uses any more, still online with an unpatched login page and customer records.','Export what you need, then shut it down.'],
+ ['rdp','192.0.2.21:3389','Server · RDP',60,220,'c','Remote Desktop open to the whole internet. Password-guessing attacks hit this all day.','Close port 3389; allow access only through the VPN.'],
+ ['s3','yourcompany-backups','Cloud bucket',100,40,'h','Storage bucket allows public listing. File names show database backups.','Block public access and rotate any keys inside.'],
+ ['jen','ci.company.example','Jenkins',280,70,'h','Build server login page exposed, running an outdated version.','Restrict to office IPs and update.'],
+ ['chat','chat widget','Third-party script',500,360,'o','Vendor chat script loaded on every page. Current version, no known issues.','Keep on the vendor review list.'],
+ ['shop','shop.company.example','Store',420,25,'m','Missing security headers; outdated JavaScript library.','Update the library and add headers.']];
+ const E=[['root','www'],['root','mail'],['root','vpn'],['root','dev'],['root','api'],['root','crm'],['crm','rdp'],['www','s3'],['root','jen'],['api','chat'],['mail','shop'],['dev','chat']];
+ const svg=$('#map'),P={};N.forEach(n=>P[n[0]]=n);
+ let h='<g id="edges">'+E.map(([a,b],i)=>`<line data-i="${i}" x1="${P[a][3]}" y1="${P[a][4]}" x2="${P[b][3]}" y2="${P[b][4]}" style="opacity:0"/>`).join('')+'</g>';
+ h+=N.map((n,i)=>{const r=n[0]==='root'?26:14;return `<g class="nd" data-i="${i}" tabindex="0" role="button" aria-label="${n[1]}" style="opacity:0;transition:opacity .4s">${n[5]==='c'?`<circle class="pg" cx="${n[3]}" cy="${n[4]}" r="${r}" fill="none" stroke="${RC.c}" stroke-width="2"/>`:''}<circle class="b" cx="${n[3]}" cy="${n[4]}" r="${r}" fill="${n[0]==='root'?'#0066FF':RC[n[5]]}"/><text x="${n[3]}" y="${n[4]+r+14}" text-anchor="middle" fill="#C9D2E6" style="font:500 10.5px var(--mono)">${n[1].length>22?n[1].slice(0,20)+'…':n[1]}</text></g>`}).join('');
+ svg.innerHTML=h;
+ const show=i=>{const n=N[i];$$('#map .nd').forEach(g=>g.classList.toggle('sel',+g.dataset.i===i));
+  $('#det').outerHTML=`<div class="detail" id="det"><h4><span>${n[1]}</span><span class="rk ${RL[n[5]][1]}">${RL[n[5]][0]}</span></h4><p><b>${n[2]}.</b> ${n[6]}</p><p><b>Fix:</b> ${n[7]}</p></div>`};
+ svg.addEventListener('click',e=>{const g=e.target.closest('.nd');if(g)show(+g.dataset.i)});
+ svg.addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(+g.dataset.i)}});
+ const order=[0,1,2,9,3,4,5,6,8,7,11,10];let k=0;
+ const step=()=>{if(k>=order.length){$('#mC').textContent=47;return}const i=order[k++];const g=$(`#map .nd[data-i="${i}"]`);g.style.opacity=1;
+  $$('#edges line').forEach(l=>{const [a,b]=E[+l.dataset.i];const ia=N.findIndex(n=>n[0]===a),ib=N.findIndex(n=>n[0]===b);if(order.slice(0,k).includes(ia)&&order.slice(0,k).includes(ib))l.style.opacity=1});
+  $('#mC').textContent=Math.round(47*k/order.length);setTimeout(step,RM?0:420)};
+ setTimeout(step,300);setTimeout(()=>show(3),RM?0:5600);
+
+ /* terminal */
+ const L=['<b>Sample inventory</b> for company.example','  dns + certificate logs ........ <span class="g">31 subdomains</span>','  ip ranges + cloud .............. <span class="g">12 hosts, 3 buckets</span>','  open services .................. <span class="c">4 critical, 6 high</span>','  ranked fix-first list .......... <span class="g">ready</span>'];
+ let li=0;const tw=()=>{$('#term').innerHTML=L.slice(0,li).join('<br>')+(li<L.length?'<br>':'')+'<span class="cur"></span>';if(li<L.length){li++;setTimeout(tw,RM?0:900)}};tw()}
+
+/* ---------- inside vs outside ---------- */
+{const T=['i-globe','i-server','i-server','i-app','i-lock','i-globe','i-server','i-app','i-cloud','i-branch','i-server','i-app','i-globe','i-server','i-lock','i-app','i-server','i-globe'];
+ const extra=[];for(let i=0;i<29;i++)extra.push([['i-branch','i-cloud','i-ghost','i-server','i-app','i-globe'][i%6],i%3===0?'bad':'new']);
+ $('#tiles').innerHTML=T.map(t=>`<div class="tile"><svg class="ic"><use href="#${t}"/></svg></div>`).join('')+extra.map((e,i)=>`<div class="tile hid x" data-c="${e[1]}" style="transition-delay:${i*30}ms"><svg class="ic"><use href="#${e[0]}"/></svg></div>`).join('');
+ const set=v=>{$$('.tog button').forEach(b=>{b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v)});
+  $$('.tile.x').forEach(t=>{t.classList.toggle('hid',v==='in');t.classList.toggle(t.dataset.c,v==='out');if(v==='in')t.classList.remove('new','bad')});
+  const el=$('#ioN');el.dataset.n=v==='in'?18:47;count(el);
+  $('#ioL').textContent=v==='in'?'ASSETS THE IT TEAM KNOWS ABOUT':'ASSETS AN ATTACKER CAN FIND';
+  $('#ioP').innerHTML=v==='in'?'Main website, mail, VPN, ERP, a few servers. Everything looks under control.':'<b>29 more</b>: old subdomains, test servers, a vendor’s demo site, two public cloud buckets and a forgotten CRM. <b style="color:#c4282d">10</b> of them have a serious problem.'};
+ $$('.tog button').forEach(b=>b.onclick=()=>set(b.dataset.v));
+ let auto=true;$$('.tog button').forEach(b=>b.addEventListener('click',()=>auto=false));
+ const o=new IntersectionObserver(e=>{if(e[0].isIntersecting&&auto){setTimeout(()=>auto&&set('out'),1800);o.disconnect()}},{threshold:.4});o.observe($('#tiles'))}
+
+/* ---------- layers ---------- */
+{const Y=[['i-globe','Domains & DNS','Registered domains and DNS records','We start from your company name and main domain, then find related domains through registration data and DNS.',['Domains registered by staff on personal accounts','Dangling DNS records that someone else could take over','Missing SPF, DKIM or DMARC on mail domains'],'company.example: primary domain\ncompany-old.example: related domain'],
+ ['i-branch','Subdomains','Every name under your domains','Certificate logs, DNS records and search engines show subdomains your team may have forgotten.',['Test, staging and demo sites left online','Subdomains pointing to deleted cloud services (takeover risk)','Old apps with login pages'],'crt.sh → dev., staging., old-crm., ci.\n31 subdomains, 9 not in your asset list'],
+ ['i-server','IPs & open ports','Servers and the services they expose','We map the IP ranges that belong to you and check which ports and services answer from the internet.',['Remote Desktop, SSH or databases open to everyone','Admin panels for routers, firewalls and VPNs','Old software versions with known flaws'],'192.0.2.21  3389/tcp  open  ms-wbt-server\n192.0.2.40  9200/tcp  open  elasticsearch (no auth)'],
+ ['i-cloud','Cloud exposure','Buckets, blobs and cloud services','Public storage buckets and misconfigured cloud services are a common source of data leaks.',['Storage buckets that allow public listing or reading','Exposed cloud consoles and dashboards','Keys and secrets left in public files'],'yourcompany-backups  → public list: ON\n  db_2026-11-30.sql.gz  (2.1 GB)'],
+ ['i-lock','Web apps & certificates','What every site and certificate reveals','We check each website for expired or weak certificates, missing security headers and outdated libraries.',['Certificates about to expire or using weak settings','Outdated JavaScript libraries and CMS plugins','Exposed .git folders, backups and config files'],'api.company.example  cert expires in 9 days\nshop.company.example  jquery 1.12 (outdated)'],
+ ['i-ghost','Shadow IT & third parties','What others run in your name','Teams sign up for tools and vendors launch sites without telling IT. We find them before an attacker does.',['Marketing or campaign sites built by agencies','SaaS tools with your domain and open sign-up','Vendor-hosted portals using your brand'],'campaign2025.company.example → agency host, WordPress 5.x\nforms.company.example → third-party SaaS']];
+ let cur=0;const draw=()=>{$('#stack').innerHTML=Y.map((y,i)=>`<button class="ly${i===cur?' on':''}" data-i="${i}" aria-pressed="${i===cur}"><span class="ib"><svg class="ic"><use href="#${y[0]}"/></svg></span><span><h3>${y[1]}</h3><small>${y[2]}</small></span><span class="n">0${i+1}</span></button>`).join('');
+  const y=Y[cur];$('#lyd').innerHTML=`<div class="lyd"><div class="k">LAYER 0${cur+1}</div><h3>${y[1]}</h3><p>${y[3]}</p><h4>WHAT WE OFTEN FIND</h4><ul>${y[4].map(x=>`<li><svg class="ic"><use href="#i-warn"/></svg>${x}</li>`).join('')}</ul><div class="ex">${y[5].replace(/\n/g,'<br>')}</div><p class="note" style="margin-top:8px">Sample output for illustration.</p></div>`};
+ $('#stack').addEventListener('click',e=>{const b=e.target.closest('.ly');if(!b)return;cur=+b.dataset.i;draw();auto=false});
+ let auto=true;draw();if(!RM)setInterval(()=>{if(auto){cur=(cur+1)%Y.length;draw()}},4500);
+ $('#stack').addEventListener('mouseenter',()=>auto=false)}
+
+/* ---------- ports ---------- */
+{const P=[['3389','RDP','c','Remote Desktop is one of the most attacked services on the internet. Password guessing and known flaws lead straight to ransomware.','Close it to the internet. Use a VPN or a gateway with MFA.'],
+ ['445','SMB','c','Windows file sharing. Famous worms spread through it. It should never be reachable from outside.','Block at the firewall; it has no reason to be public.'],
+ ['9200','Elasticsearch','c','Search databases often run with no password, so anyone can read or delete the data.','Turn on authentication and bind to private addresses only.'],
+ ['27017','MongoDB','c','Same story as Elasticsearch. Exposed instances are found and wiped, then held for ransom.','Enable auth and restrict by IP.'],
+ ['22','SSH','h','Needed for admins, but open to all it attracts constant password attacks.','Allow keys only, no passwords, and limit source IPs.'],
+ ['3306','MySQL','h','Databases should talk to your apps, not to the internet.','Restrict to app servers; never expose directly.'],
+ ['6379','Redis','h','Often runs with no password and can be abused to take over the server.','Set a password, enable protected mode, keep it private.'],
+ ['8080','Admin panels','m','Admin and management pages for apps, routers and build servers often sit on ports like 8080 and 8443.','Put admin panels behind the VPN and keep them patched.']];
+ $('#portG').innerHTML=P.map((p,i)=>`<button class="pt" data-i="${i}"><span class="rk ${RL[p[2]][1]}">${RL[p[2]][0]}</span><div class="no">${p[0]}</div><div class="sv">${p[1]}</div></button>`).join('');
+ const show=i=>{const p=P[i];$$('.pt').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));$('#ptd').innerHTML=`<div class="ptd"><div class="big">${p[0]}</div><div><h4>WHY IT IS RISKY</h4><p>${p[3]}</p></div><div><h4>HOW TO CLOSE IT</h4><p>${p[4]}</p></div></div>`};
+ $('#portG').addEventListener('click',e=>{const b=e.target.closest('.pt');if(b)show(+b.dataset.i)});show(0)}
+
+/* ---------- prioritiser ---------- */
+{const F=[['Old CMS plugin with code-execution flaw','shop.company.example',9.8,{kev:0,net:1,biz:0,data:0}],
+ ['VPN firmware flaw','vpn.company.example',8.6,{kev:1,net:1,biz:1,data:0}],
+ ['Unpatched login on forgotten CRM','old-crm.company.example',7.5,{kev:1,net:1,biz:0,data:1}],
+ ['Kernel flaw on internal build server','build-02 (internal)',9.1,{kev:0,net:0,biz:0,data:0}],
+ ['Public cloud bucket listing','yourcompany-backups',7.0,{kev:0,net:1,biz:0,data:1}],
+ ['RDP open to internet','192.0.2.21',8.1,{kev:1,net:1,biz:1,data:0}],
+ ['Expiring TLS certificate','api.company.example',5.3,{kev:0,net:1,biz:1,data:0}]];
+ const W={kev:4,net:3,biz:1.5,data:2},on=new Set(),TAG={kev:'EXPLOITED',net:'INTERNET',biz:'CRITICAL SYSTEM',data:'CUSTOMER DATA'};
+ const box=$('#flist');box.innerHTML=F.map((f,i)=>`<div class="fr" data-i="${i}"><span class="pos"></span><div><b>${f[0]}</b><small>${f[1]}</small><div class="tags">${Object.keys(TAG).filter(k=>f[3][k]).map(k=>`<span data-k="${k}">${TAG[k]}</span>`).join('')}</div></div><div class="sc"><strong></strong><em>CVSS ${f[2].toFixed(1)}</em></div></div>`).join('');
+ const rows=$$('.fr',box);
+ const lay=()=>{const sc=F.map(f=>f[2]+[...on].reduce((a,k)=>a+(f[3][k]?W[k]:0),0));const ord=F.map((_,i)=>i).sort((a,b)=>sc[b]-sc[a]);
+  let y=0;const H=[];rows.forEach(r=>H[+r.dataset.i]=r.offsetHeight);
+  ord.forEach((i,p)=>{const r=rows[i];r.style.top=y+'px';y+=H[i]+10;$('.pos',r).textContent=p+1;$('strong',r).textContent=sc[i].toFixed(1);r.classList.toggle('top3',p<3);$$('.tags span',r).forEach(s=>s.classList.toggle('y',on.has(s.dataset.k)))});box.style.height=y+'px'};
+ $$('.sw').forEach(b=>b.onclick=()=>{const k=b.dataset.k;on.has(k)?on.delete(k):on.add(k);b.setAttribute('aria-pressed',on.has(k));lay()});
+ lay();addEventListener('resize',lay);document.fonts&&document.fonts.ready.then(lay)}
+
+/* ---------- loop ---------- */
+{const S=[['Discover','Find every asset from your name and domains.',['DNS, certificate logs, IP ranges, cloud accounts','Runs continuously, not once a year']],
+ ['Classify','Tag each asset: owner, purpose, how important it is.',['Confirm with your team what is really yours','Flag anything nobody owns']],
+ ['Test','Check every asset for exposed services and known flaws.',['Safe, non-intrusive checks from outside','No agents or internal access']],
+ ['Prioritise','Rank by real risk, not only by severity score.',['Known exploitation, reachability, business impact','A short fix-first list, not 3,000 alerts']],
+ ['Fix','Hand each issue to an owner with clear steps.',['Tickets to your team or our NOC','Guidance written for the person doing the fix']],
+ ['Verify','Re-test to prove each fix worked.',['Closed only after a clean re-test','Evidence kept for audits']]];
+ const cx=230,cy=230,R=200,r=120,n=S.length;let h='<g class="rot"><circle cx="230" cy="230" r="214" fill="none" stroke="#26345C" stroke-dasharray="4 8"/></g>';
+ const pt=(rad,a)=>[cx+rad*Math.cos(a),cy+rad*Math.sin(a)];
+ S.forEach((s,i)=>{const a0=-Math.PI/2+i*2*Math.PI/n+.03,a1=a0+2*Math.PI/n-.06,[x0,y0]=pt(R,a0),[x1,y1]=pt(R,a1),[x2,y2]=pt(r,a1),[x3,y3]=pt(r,a0),am=(a0+a1)/2,[tx,ty]=pt((R+r)/2,am);
+  h+=`<g class="seg" data-i="${i}" tabindex="0" role="button" aria-label="${s[0]}"><path d="M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 0 0 ${x3} ${y3}Z" fill="#131F40" stroke="#0B132B" stroke-width="3"/><text x="${tx}" y="${ty-4}" text-anchor="middle" fill="#9FB0D0" style="font:600 11px var(--mono)">0${i+1}</text><text x="${tx}" y="${ty+13}" text-anchor="middle" fill="#fff" style="font:700 13.5px var(--hd)">${s[0]}</text></g>`});
+ h+='<circle cx="230" cy="230" r="104" fill="#0066FF"/><text x="230" y="224" text-anchor="middle" fill="#fff" style="font:800 22px var(--hd)">24×7</text><text x="230" y="248" text-anchor="middle" fill="#E6EEFF" style="font:600 11px var(--mono)">XCELLHOST NOC + SOC</text>';
+ $('#loop').innerHTML=h;let cur=0,auto=true;
+ const draw=()=>{$$('#loop .seg').forEach((g,i)=>$('path',g).setAttribute('fill',i===cur?'#FF8A00':i<cur?'#1d3266':'#131F40'));$$('#loop .seg text:last-child').forEach((t,i)=>t.setAttribute('fill',i===cur?'#0B132B':'#fff'));
+  const s=S[cur];$('#lpd').innerHTML=`<div class="k">STEP 0${cur+1} OF 06</div><h3>${s[0]}</h3><p>${s[1]}</p><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul><div class="dots">${S.map((_,i)=>`<button class="${i===cur?'on':''}" data-i="${i}" aria-label="Step ${i+1}">${i+1}</button>`).join('')}</div>`};
+ const go=i=>{cur=i;auto=false;draw()};
+ $('#loop').addEventListener('click',e=>{const g=e.target.closest('.seg');if(g)go(+g.dataset.i)});
+ $('#loop').addEventListener('keydown',e=>{const g=e.target.closest('.seg');if(g&&e.key==='Enter')go(+g.dataset.i)});
+ $('#lpd').addEventListener('click',e=>{const b=e.target.closest('.dots button');if(b)go(+b.dataset.i)});
+ draw();if(!RM)setInterval(()=>{if(auto){cur=(cur+1)%n;draw()}},3200)}
+
+/* ---------- trend ---------- */
+{const M=['Jun','Jul','Aug','Sep','Oct','Nov'],V=[48,55,61,70,77,84],x=i=>60+i*100,y=v=>220-(v-30)*3;
+ let h='';[40,60,80,100].forEach(v=>h+=`<line x1="40" x2="580" y1="${y(v)}" y2="${y(v)}" stroke="#E2E7F0"/><text x="30" y="${y(v)+4}" text-anchor="end" fill="#56607a" style="font:500 11px var(--mono)">${v}</text>`);
+ h+=`<path d="M${x(0)} ${y(V[0])}${V.map((v,i)=>`L${x(i)} ${y(v)}`).join('')}L${x(5)} 220L${x(0)} 220Z" fill="rgba(0,102,255,.08)"/>`;
+ h+=`<path class="ln" d="M${x(0)} ${y(V[0])}${V.map((v,i)=>`L${x(i)} ${y(v)}`).join('')}" fill="none" stroke="#0066FF" stroke-width="3.5" stroke-linejoin="round"/>`;
+ h+=V.map((v,i)=>`<g class="pt2" style="transition-delay:${.3+i*.3}s"><circle cx="${x(i)}" cy="${y(v)}" r="6" fill="#fff" stroke="#0066FF" stroke-width="3"/><text x="${x(i)}" y="${y(v)-14}" text-anchor="middle" fill="#0B132B" style="font:700 13px var(--hd)">${v}</text></g><text x="${x(i)}" y="246" text-anchor="middle" fill="#56607a" style="font:500 12px var(--mono)">${M[i]}</text>`).join('');
+ $('#trend').innerHTML=h}
+
+/* ---------- compare ---------- */
+{const R=[['Main question','What do we have on the internet?','Which known flaws are on these systems?','Can someone actually break in?'],['What it covers','All external assets, including unknown ones','The list of systems you give it','A defined scope, tested in depth'],['How often','Continuous','Weekly or monthly','Once or twice a year'],['Finds forgotten assets','Yes','No','Only if in scope'],['Depth','Broad, from outside','Broad, version checks','Deep, manual testing'],['Best for','Knowing your exposure at all times','Patch hygiene on known systems','Proving real-world risk, audits']];
+ $('#cmp').innerHTML=`<div class="cr h"><div></div><div>VULNERABILITY SCAN</div><div>VAPT</div><div>ATTACK SURFACE MGMT</div></div>`+R.map(r=>`<div class="cr"><div>${r[0]}</div><div>${r[2]}</div><div>${r[3]}</div><div>${r[1]}</div></div>`).join('')}
+
+/* ---------- faq ---------- */
+{const Q=[['What is attack surface management?','It is the ongoing work of finding everything your organisation exposes to the internet, such as domains, servers, open ports, cloud storage and apps, checking it for weaknesses, and getting the risky parts fixed.'],
+ ['How is it different from a vulnerability scan?','A vulnerability scan checks the systems you already know about. Attack surface management first finds what you do not know about, such as forgotten subdomains or a vendor’s server, and then checks those too.'],
+ ['Do you need agents or access to our network?','No. Discovery and checks run from the outside, using public sources and safe, non-intrusive tests, the same view an attacker has. We only test assets you confirm you own or are authorised to test.'],
+ ['What kind of hidden assets do you usually find?','Old test and staging sites, subdomains pointing to deleted cloud services, public storage buckets, exposed admin panels, and sites built by agencies or vendors in your name.'],
+ ['How do you decide what to fix first?','We combine the severity score with whether the flaw is known to be exploited, whether the asset is reachable from the internet, how important it is to the business and whether it holds customer data.'],
+ ['Does this help with CERT-In, ISO 27001 or RBI audits?','Yes. An up-to-date asset inventory and proof of verified fixes support asset management and vulnerability management controls in these frameworks. We provide the evidence; the audit itself is done by your auditor.']];
+ $('#faqL').innerHTML=Q.map(([question,answer])=>`
+  <details class="faq-item">
+   <summary>${question}<span class="faq-toggle" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+   <p>${answer}</p>
+  </details>`).join('');
+ const s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:Q.map(q=>({"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});document.head.appendChild(s)}
+
+/* Reveal content and open the shared callback form. */
+const rev=el=>{el.classList.add('in');$$('[data-n]',el).forEach(count);if(el.matches('[data-n]'))count(el)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rev(e.target);io.unobserve(e.target)}}),{threshold:.05,rootMargin:'0px 0px -5% 0px'});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)});
+const vis=()=>$$('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){rev(el);io.unobserve(el)}});
+setTimeout(vis,1200);
+$$('[data-asm-enquiry]').forEach(link => link.addEventListener('click', event => {
+ if (window.parent === window) return;
+ event.preventDefault();
+ document.dispatchEvent(new CustomEvent('import-callback', {
+  detail: 'Attack Surface Monitoring enquiry',
+ }));
+}));
+}
+</script>
+</body>
+</html>

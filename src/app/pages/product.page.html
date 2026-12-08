@@ -1,9 +1,14 @@
 @if (view(); as v) {
+  @let serviceSlug = slug();
   @if (slug() === 'microsoft-defender') {
     <div class="ppage as-page" id="ppage">
       <xh-imported-interactive-content source="microsoft-defender" />
       <xh-insights-section [pageSlug]="slug()" />
     </div>
+  } @else if (serviceSlug === 'brand-monitoring-and-takedown' || serviceSlug === 'attack-surface-monitoring' || serviceSlug === 'ai-soc') {
+    <xh-imported-interactive-content [source]="serviceSlug" />
+    <xh-insights-section [pageSlug]="serviceSlug" />
+    <xh-service-default-sections [name]="v.name" [pageSlug]="serviceSlug" [closingOnly]="true" />
   } @else if (slug() === 'cloud-object-storage') {
     <div class="ppage as-page" id="ppage">
       <xh-imported-interactive-content source="cloud-object-storage" />

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Post Quantum Certificates | XcellHost</title>
+<meta name="description" content="XcellHost Post Quantum Certificates: ML-DSA private PKI certificates today, hybrid ML-KEM TLS, crypto inventory and a migration path to public post-quantum trust ahead of NIST's 2030 deprecation of RSA and ECC.">
+<link rel="canonical" href="https://xcellhost.cloud/post-quantum-certificates">
+<meta property="og:title" content="Post Quantum Certificates | XcellHost">
+<meta name="theme-color" content="#0B132B">
+<link rel="stylesheet" href="/assets/styles/section-navigation-flow.css">
+<link rel="stylesheet" href="/assets/styles/faq-layout.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: precise, calm, trustworthy — a security engineering briefing that also sells
+   IDEA: the lattice: a glowing grid that holds when the old curves break
+   PICTURE: animated lattice hero with a certificate card morphing RSA → ML-DSA
+   COLOUR+TYPE: XcellHost navy #0B132B, blue #0066FF, orange #FF8A00, white; Sora + IBM Plex
+   LAYOUT: announcement, hero+tiles, problem, definition, differentiators, comparison, how it works, setup, sizes lab, risk calc, timeline, use cases, FAQ, CTA */
+:root{color-scheme:light;--blue:#0066FF;--navy:#0B132B;--navy2:#131F40;--orange:#FF8A00;--green:#12a150;--red:#c0392b;--bg:#fff;--soft:#F4F6FA;--tint:#EEF3FF;--ink:#0B132B;--mut:#56607a;--line:#E2E7F0;--hd:'Sora',system-ui,sans-serif;--bd:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--r:18px}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 var(--bd);color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--hd);line-height:1.12;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}.sec{padding:84px 0}.alt{background:var(--soft)}
+.ey{font:600 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);display:flex;gap:8px;align-items:center;margin-bottom:12px}.ey::before{content:"";width:22px;height:2px;background:var(--orange)}
+h2{font-size:clamp(27px,3.4vw,40px);font-weight:700}.acc{color:var(--blue)}
+.lead{color:var(--mut);font-size:16.5px;margin:14px 0 0;max-width:72ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;border:2px solid transparent;font:600 15px var(--hd);white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}.b-o{background:var(--orange);color:#0B132B}.b-o:hover{box-shadow:0 12px 26px rgba(255,138,0,.35)}.b-g{border-color:rgba(255,255,255,.3);color:#fff}.b-b{background:var(--blue);color:#fff}.b-l{border-color:var(--line);background:#fff}
+.ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+sup.fn{font:600 10px var(--mono);margin-left:2px}sup.fn a{color:var(--blue)}
+@keyframes float{50%{transform:translateY(-10px)}}@keyframes pop{from{opacity:0;transform:scale(.7)}}@keyframes pulse{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-cert" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h10M7 12h6"/><circle cx="17" cy="17" r="3"/><path d="m15.5 19.5-.5 2.5 2-1 2 1-.5-2.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11A8 8 0 0 0 6 6L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14 5l2-2"/><path d="M20 20v-4h-4"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.5M8 16.5h.5"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></symbol>
+<symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
+<symbol id="i-bld" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 8h1M14 8h1M9 12h1M14 12h1M10 21v-4h4v4"/></symbol>
+<symbol id="i-signal" viewBox="0 0 24 24"><path d="M2 20h2M7 20v-4M12 20v-8M17 20V8M22 20V4"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></symbol>
+<symbol id="i-iot" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5"/></symbol>
+</defs></svg>
+
+<style>
+.ann{background:var(--blue);color:#fff;font-size:13.5px;text-align:center;padding:9px 16px}
+.ann b{background:var(--orange);color:#0B132B;border-radius:6px;padding:2px 8px;font:600 11px var(--mono);margin-right:8px}.ann a{text-decoration:underline;font-weight:600;margin-left:6px}
+</style>
+<div class="ann"><b>NEW</b>NIST finalised IR 8547 on 27 Oct 2026: RSA and ECC are deprecated after 2030.<a href="#timeline">See the timeline</a></div>
+
+
+<style>
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:64px 0 0}
+#lat{position:absolute;inset:0;width:100%;height:100%;opacity:.6}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--orange);color:var(--orange);border-radius:99px;padding:5px 14px;font:600 11px var(--mono);letter-spacing:.12em;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,4.6vw,56px);font-weight:800}.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p.sub{color:#C3CDE3;font-size:17.5px;margin:18px 0 26px;max-width:56ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.certw{position:relative;max-width:440px;justify-self:center;width:100%;animation:float 7s ease-in-out infinite}
+.cert{background:#fff;color:#0B132B;border-radius:20px;box-shadow:0 40px 90px rgba(0,0,0,.45);overflow:hidden}
+.cert-h{background:#EEF1F7;padding:11px 16px;display:flex;gap:7px;align-items:center;font:500 12px var(--mono);color:#56607a}
+.cert-h i{width:10px;height:10px;border-radius:50%;background:#c0392b}.cert-h i+i{background:#FF8A00}.cert-h i+i+i{background:#12a150}.cert-h span{margin-left:8px}
+.cert-b{padding:18px}
+.crow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #E2E7F0;font-size:13.5px}
+.crow b{font:500 11px var(--mono);color:#56607a;text-transform:uppercase;letter-spacing:.06em}
+.crow span{font:600 13px var(--mono);text-align:right;transition:color .4s}
+.alg{display:inline-flex;align-items:center;gap:6px;border-radius:8px;padding:3px 9px;font:600 12px var(--mono);transition:background .5s,color .5s}
+.alg.old{background:#FBE6E3;color:var(--red)}.alg.new{background:#E3F6EA;color:#0c7a3b}
+.sigbar{margin-top:14px;height:10px;border-radius:6px;background:#EEF1F7;overflow:hidden}.sigbar i{display:block;height:100%;background:var(--blue);width:6%;transition:width 1s cubic-bezier(.2,.7,.2,1),background .6s}
+.cert-f{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font:500 11.5px var(--mono);color:#56607a}
+.qchip{position:absolute;background:#fff;color:#0B132B;border-radius:12px;padding:9px 13px;font:600 12.5px var(--hd);display:flex;gap:8px;align-items:center;box-shadow:0 14px 34px rgba(0,0,0,.35);animation:float 5s ease-in-out infinite}
+.qchip.c1{top:-18px;left:-22px}.qchip.c1 .ic{color:var(--red)}.qchip.c2{bottom:-16px;right:-18px;animation-delay:-2.5s}.qchip.c2 .ic{color:var(--green)}
+.tiles{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:60px;border-top:1px solid #26345C}
+.tile{padding:22px 18px;border-right:1px solid #26345C}.tile:last-child{border-right:0}
+.tile b{display:block;font:800 26px var(--hd);color:var(--orange);letter-spacing:-.02em}.tile span{font-size:13px;color:#C3CDE3}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}.tile{border-bottom:1px solid #26345C}.qchip.c1{left:0}.qchip.c2{right:0}}
+@media(max-width:520px){.tiles{grid-template-columns:1fr}}
+</style>
+<section class="hero" id="top">
+<canvas id="lat" aria-hidden="true"></canvas>
+<div class="wrap">
+<div>
+<div class="badge"><svg class="ic"><use href="#i-cert"/></svg> XCELLHOST · DIGITAL TRUST · POST-QUANTUM</div>
+<h1>Post Quantum Certificates, <em>before</em> RSA runs out of time</h1>
+<p class="sub">Issue ML-DSA certificates on private PKI today, switch TLS to hybrid post-quantum key exchange, and inventory every RSA and ECC key you own. When public trust stores accept post-quantum roots, you are ready to switch.</p>
+<div class="ctas"><a class="btn b-o" id="bookAssessment" href="mailto:sales@xcellhost.cloud?subject=Post%20Quantum%20Certificates%20assessment">Book a PQC assessment <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn b-g" href="#lab">Try the size lab</a></div>
+</div>
+<div class="certw rv" aria-label="Certificate switching from RSA to ML-DSA">
+<div class="qchip c1"><svg class="ic"><use href="#i-alert"/></svg>RSA · deprecated after 2030</div>
+<div class="cert"><div class="cert-h"><i></i><i></i><i></i><span>certificate · api.example.in</span></div>
+<div class="cert-b">
+<div class="crow"><b>Subject</b><span>CN=api.example.in</span></div>
+<div class="crow"><b>Issuer</b><span id="cIss">XcellHost Lab Private CA</span></div>
+<div class="crow"><b>Signature</b><span><i class="alg old" id="cAlg">RSA-2048</i></span></div>
+<div class="crow"><b>Key exchange</b><span id="cKex">ECDHE P-256</span></div>
+<div class="crow"><b>Valid to 2035?</b><span id="cOk" style="color:var(--red)">No · disallowed</span></div>
+<div class="sigbar"><i id="cBar"></i></div>
+<div class="cert-f"><span>signature size</span><span id="cSz">256 bytes</span></div>
+</div></div>
+<div class="qchip c2"><svg class="ic"><use href="#i-shield"/></svg>ML-DSA · FIPS 204</div>
+</div>
+</div>
+<div class="wrap"><div class="tiles">
+<div class="tile rv"><b>FIPS 204</b><span>ML-DSA signatures, final Aug 2024</span></div>
+<div class="tile rv"><b>RFC 9881</b><span>ML-DSA in X.509, Oct 2025</span></div>
+<div class="tile rv"><b>2030</b><span>RSA &amp; ECC deprecated by NIST</span></div>
+<div class="tile rv"><b>2035</b><span>RSA &amp; ECC disallowed</span></div>
+<div class="tile rv"><b>Hybrid</b><span>X25519MLKEM768 key exchange</span></div>
+</div></div>
+</section>
+
+<nav class="product-section-nav" aria-label="Post Quantum Certificates sections"><a href="#why">Why now</a><a href="#what">What it is</a><a href="#offer">Services</a><a href="#compare">Compare</a><a href="#how">How it works</a><a href="#setup">Setup</a><a href="#lab">Size lab</a><a href="#risk">Risk check</a><a href="#timeline">Timeline</a><a href="#uses">Use cases</a><a href="#faq">FAQ</a></nav>
+
+<style>
+.pains{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.pain{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;overflow:hidden;transition:.3s}
+.pain::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--red),var(--orange));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.pain:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(11,19,43,.1)}.pain:hover::before{transform:scaleX(1)}
+.pain .n{font:600 12px var(--mono);color:var(--orange)}.pain h3{font-size:17.5px;margin:8px 0 8px}.pain p{margin:0;color:var(--mut);font-size:14.5px}
+@media(max-width:980px){.pains{grid-template-columns:1fr 1fr}}@media(max-width:560px){.pains{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="why"><div class="wrap">
+<div class="rv"><div class="ey">Why now</div><h2>The problem is not tomorrow’s quantum computer. <span class="acc">It is today’s certificates.</span></h2>
+<p class="lead">Every certificate, signing key and TLS endpoint built on RSA or elliptic curves has an end date. Four facts make 2026 the year to start.</p></div>
+<div class="pains">
+<div class="pain rv"><span class="n">01 · HARVEST NOW</span><h3>Data is stolen now, read later</h3><p>Encrypted traffic recorded today can be decrypted once a quantum computer exists. Long-lived data is already exposed.</p></div>
+<div class="pain rv"><span class="n">02 · DEADLINES</span><h3>NIST has set the dates</h3><p>Final NIST IR 8547 deprecates every quantum-vulnerable public-key algorithm after 2030 and disallows it after 2035<sup class="fn"><a href="#s3">3</a></sup>.</p></div>
+<div class="pain rv"><span class="n">03 · SCALE</span><h3>You can’t replace what you can’t find</h3><p>Keys sit in load balancers, VPNs, code signing, IoT and old apps. Our judgement: most firms have no full inventory.</p></div>
+<div class="pain rv"><span class="n">04 · TIME</span><h3>Migrations take years</h3><p>Earlier cryptographic transitions took 10 to 20 years, so 2030 is the realistic planning date<sup class="fn"><a href="#s6">6</a></sup>.</p></div>
+</div>
+</div></section>
+
+<style>
+.def{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.defbox{background:var(--navy);color:#fff;border-radius:22px;padding:30px;position:relative;overflow:hidden}
+.defbox::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border:26px solid rgba(255,138,0,.12);border-radius:50%}
+.defbox h3{font-size:22px;margin-bottom:12px}.defbox p{color:#C9D2E6;margin:0 0 12px}
+.algs{display:grid;gap:12px}
+.algc{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;transition:.3s}
+.algc:hover{border-color:var(--blue);transform:translateX(6px)}
+.algc b{font:700 15px var(--mono);color:var(--blue);background:var(--tint);border-radius:10px;padding:10px 0;text-align:center}
+.algc h4{font-size:16px}.algc p{margin:2px 0 0;color:var(--mut);font-size:14px}
+@media(max-width:900px){.def{grid-template-columns:1fr}}
+</style>
+<section class="sec alt" id="what"><div class="wrap def">
+<div class="defbox rv"><div class="ey" style="color:var(--orange)">Definition</div><h3>What is a post-quantum certificate?</h3>
+<p>An X.509 certificate whose public key and signature use a quantum-resistant algorithm, such as ML-DSA, instead of RSA or ECDSA. The IETF set how ML-DSA fits into X.509 in RFC 9881 in October 2025<sup class="fn"><a href="#s4">4</a></sup>.</p>
+<p>A <b style="color:#fff">hybrid</b> or composite certificate pairs a classical and a post-quantum signature so old and new clients both work.</p>
+<p style="margin:0"><b style="color:var(--orange)">Today:</b> post-quantum certificates work on private PKI. Publicly trusted ones for websites are not yet approved by the CA/Browser Forum<sup class="fn"><a href="#s4">4</a></sup>.</p></div>
+<div class="algs">
+<div class="algc rv"><b>ML-DSA</b><div><h4>FIPS 204 · lattice signatures</h4><p>The main replacement for RSA and ECDSA in certificates; ML-DSA-65 suits server and intermediate certificates<sup class="fn"><a href="#s5">5</a></sup>.</p></div></div>
+<div class="algc rv"><b>SLH-DSA</b><div><h4>FIPS 205 · hash-based signatures</h4><p>A conservative option with large signatures, suited to roots and firmware signing.</p></div></div>
+<div class="algc rv"><b>ML-KEM</b><div><h4>FIPS 203 · key encapsulation</h4><p>Protects session keys; used in hybrid TLS as X25519MLKEM768<sup class="fn"><a href="#s7">7</a></sup>.</p></div></div>
+<div class="algc rv"><b>CLM</b><div><h4>Certificate lifecycle automation</h4><p>Finds, renews and swaps every certificate, the step that makes a migration possible.</p></div></div>
+</div>
+</div></section>
+
+<style>
+.diffs{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:34px}
+.dif{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 18px;transition:.3s;text-align:left}
+.dif:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:0 18px 40px rgba(11,19,43,.1)}
+.dib{width:52px;height:52px;border-radius:15px;background:var(--blue);color:#fff;display:grid;place-items:center;margin-bottom:14px;position:relative}
+.dib .ic{width:24px;height:24px}.dib::after{content:"";position:absolute;inset:-5px;border:2px solid var(--blue);border-radius:19px;animation:pulse 2.6s ease-out infinite}
+.dif:nth-child(even) .dib{background:var(--orange);color:#0B132B}.dif:nth-child(even) .dib::after{border-color:var(--orange)}
+.dif h3{font-size:16px;margin-bottom:6px}.dif p{margin:0;color:var(--mut);font-size:14px}
+@media(max-width:1060px){.diffs{grid-template-columns:repeat(3,1fr)}}@media(max-width:640px){.diffs{grid-template-columns:1fr 1fr}}@media(max-width:420px){.diffs{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="offer"><div class="wrap">
+<div class="rv"><div class="ey">What XcellHost delivers</div><h2>Five parts of a <span class="acc">quantum-safe certificate estate</span></h2></div>
+<div class="diffs">
+<div class="dif rv"><div class="dib"><svg class="ic"><use href="#i-search"/></svg></div><h3>Crypto inventory</h3><p>Discover every certificate, key and algorithm across servers, cloud and devices.</p></div>
+<div class="dif rv"><div class="dib"><svg class="ic"><use href="#i-cert"/></svg></div><h3>ML-DSA private PKI</h3><p>Post-quantum certificates for internal apps, mTLS and devices through a partner private CA.</p></div>
+<div class="dif rv"><div class="dib"><svg class="ic"><use href="#i-lock"/></svg></div><h3>Hybrid TLS</h3><p>Enable X25519MLKEM768 on load balancers and web servers to stop harvest-now attacks.</p></div>
+<div class="dif rv"><div class="dib"><svg class="ic"><use href="#i-key"/></svg></div><h3>Keys in HSM</h3><p>Generate and store PQC keys in Cloud HSM with access control and audit.</p></div>
+<div class="dif rv"><div class="dib"><svg class="ic"><use href="#i-refresh"/></svg></div><h3>Lifecycle automation</h3><p>Automated renewal and swap, ready for shorter TLS lifetimes and public PQC roots.</p></div>
+</div>
+</div></section>
+
+<style>
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff;margin-top:30px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14.5px}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+th{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);background:var(--soft)}
+th.hl{background:var(--blue);color:#fff}td.hl{background:rgba(0,102,255,.05);font-weight:600}
+tbody tr{transition:background .2s}tbody tr:hover td{background:var(--soft)}
+.pill{display:inline-flex;gap:6px;align-items:center;border-radius:99px;padding:4px 10px;font:600 11.5px var(--mono)}
+.p-y{background:#E3F6EA;color:#0c7a3b}.p-p{background:#FFF0D9;color:#b86200}.p-n{background:#FBE6E3;color:var(--red)}
+.tw.in tbody tr{animation:pop .5s both}.tw.in tbody tr:nth-child(2){animation-delay:.08s}.tw.in tbody tr:nth-child(3){animation-delay:.16s}.tw.in tbody tr:nth-child(4){animation-delay:.24s}.tw.in tbody tr:nth-child(5){animation-delay:.32s}.tw.in tbody tr:nth-child(6){animation-delay:.4s}.tw.in tbody tr:nth-child(7){animation-delay:.48s}
+</style>
+<section class="sec alt" id="compare"><div class="wrap">
+<div class="rv"><div class="ey">Compare</div><h2>Classical, hybrid or <span class="acc">pure post-quantum</span></h2>
+<p class="lead">How the three certificate approaches compare today. Ratings are our judgement from the sources below.</p></div>
+<div class="tw rv"><table><thead><tr><th>Capability</th><th>RSA / ECDSA certificate</th><th class="hl">Hybrid (classical + ML-DSA)</th><th>Pure ML-DSA certificate</th></tr></thead><tbody>
+<tr><td>Safe against a future quantum computer</td><td><span class="pill p-n">No</span></td><td class="hl"><span class="pill p-y">Yes</span></td><td><span class="pill p-y">Yes</span></td></tr>
+<tr><td>Works with old clients and devices</td><td><span class="pill p-y">Yes</span></td><td class="hl"><span class="pill p-p">Partial</span></td><td><span class="pill p-n">Limited</span></td></tr>
+<tr><td>Available for public websites today</td><td><span class="pill p-y">Yes</span></td><td class="hl"><span class="pill p-n">Not yet</span></td><td><span class="pill p-n">Not yet</span><sup class="fn"><a href="#s8">8</a></sup></td></tr>
+<tr><td>Available for private PKI today</td><td><span class="pill p-y">Yes</span></td><td class="hl"><span class="pill p-p">Partial</span></td><td><span class="pill p-y">Yes</span><sup class="fn"><a href="#s9">9</a></sup></td></tr>
+<tr><td>Certificate and handshake size</td><td><span class="pill p-y">Small</span></td><td class="hl"><span class="pill p-n">Largest</span></td><td><span class="pill p-p">Large</span></td></tr>
+<tr><td>Allowed by NIST after 2035</td><td><span class="pill p-n">No</span><sup class="fn"><a href="#s3">3</a></sup></td><td class="hl"><span class="pill p-p">PQ part only</span></td><td><span class="pill p-y">Yes</span></td></tr>
+<tr><td>Our recommendation</td><td>Keep, but inventory and plan</td><td class="hl">Bridge for mixed estates</td><td>Use now on private PKI</td></tr>
+</tbody></table></div>
+</div></section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px;position:relative}
+.flow::before{content:"";position:absolute;top:26px;left:6%;right:6%;border-top:2px dashed var(--line)}
+.flow::after{content:"";position:absolute;top:20px;left:6%;width:14px;height:14px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px rgba(0,102,255,.2);animation:run 7s linear infinite}
+@keyframes run{to{left:94%}}
+.fs{position:relative;text-align:left;background:none;border:0;padding:0;color:var(--ink)}
+.fs .no{width:52px;height:52px;border-radius:15px;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font:700 16px var(--mono);margin-bottom:16px;position:relative;z-index:1;transition:.3s}
+.fs.on .no{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.1) rotate(-6deg)}
+.fs h3{font-size:17px;margin-bottom:6px}.fs p{margin:0;color:var(--mut);font-size:14.5px}
+.fdet{margin-top:26px;background:var(--navy);color:#fff;border-radius:20px;padding:24px;display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:center;min-height:180px}
+.fdet h3{font-size:20px}.fdet p{color:#C9D2E6;margin:8px 0 0}
+.term{background:#060B1A;border:1px solid #26345C;border-radius:12px;padding:14px 16px;font:500 12.5px/1.7 var(--mono);color:#8FB6FF;white-space:pre;overflow-x:auto;min-height:130px}
+.term .o{color:var(--orange)}.term .g{color:#4ADE80}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}.flow::before,.flow::after{display:none}.fdet{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="how"><div class="wrap">
+<div class="rv"><div class="ey">How it works</div><h2>Four steps from RSA <span class="acc">to ML-DSA</span></h2>
+<p class="lead">Select a step to see what happens and what it looks like in practice.</p></div>
+<div class="flow" id="flow"></div>
+<div class="fdet rv"><div><h3 id="fT"></h3><p id="fP"></p></div><div class="term" id="fC"></div></div>
+</div></section>
+
+<style>
+.setup{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:30px;counter-reset:s}
+.st{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px;position:relative;transition:.3s}
+.st::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:600 12px var(--mono);color:var(--orange);display:block;margin-bottom:8px}
+.st:hover{border-color:var(--blue);transform:translateY(-5px)}
+.st h4{font-size:15px;margin-bottom:4px}.st p{margin:0;font-size:13px;color:var(--mut)}
+.st .dur{display:inline-block;margin-top:10px;font:600 11px var(--mono);background:var(--tint);color:var(--blue);border-radius:6px;padding:3px 8px}
+@media(max-width:1060px){.setup{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.setup{grid-template-columns:1fr 1fr}}
+</style>
+<section class="sec alt" id="setup"><div class="wrap">
+<div class="rv"><div class="ey">Setup with XcellHost</div><h2>Six steps, <span class="acc">about 12 weeks</span> for a pilot</h2>
+<p class="lead">A typical pilot for one business unit. Durations are our estimate and depend on estate size.</p></div>
+<div class="setup">
+<div class="st rv"><h4>Discover</h4><p>Scan endpoints, cloud and code for certificates and keys.</p><span class="dur">Weeks 1–2</span></div>
+<div class="st rv"><h4>Rank</h4><p>Score systems by data shelf life and exposure.</p><span class="dur">Week 3</span></div>
+<div class="st rv"><h4>Hybrid TLS</h4><p>Turn on X25519MLKEM768 where stacks support it.</p><span class="dur">Weeks 3–5</span></div>
+<div class="st rv"><h4>Private CA</h4><p>Stand up an ML-DSA issuing CA with keys in HSM.</p><span class="dur">Weeks 4–7</span></div>
+<div class="st rv"><h4>Pilot certs</h4><p>Issue ML-DSA certificates to internal apps and mTLS.</p><span class="dur">Weeks 7–10</span></div>
+<div class="st rv"><h4>Automate</h4><p>Connect lifecycle automation and a roadmap to 2030.</p><span class="dur">Weeks 10–12</span></div>
+</div>
+</div></section>
+
+<style>
+.lab{display:grid;grid-template-columns:320px 1fr;gap:24px;margin-top:30px;align-items:start}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:8px}
+.ctl small{font:600 11px var(--mono);letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.ab{display:flex;justify-content:space-between;align-items:center;min-height:46px;border:2px solid var(--line);border-radius:12px;background:#fff;padding:0 14px;font:600 14.5px var(--hd);color:var(--ink);transition:.2s}
+.ab i{font:500 11.5px var(--mono);font-style:normal;color:var(--mut)}.ab.on{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,102,255,.15)}
+.ab.pq i{color:#0c7a3b}
+.out{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.bars{display:grid;gap:12px;margin-top:8px}
+.bar{display:grid;grid-template-columns:150px 1fr 90px;gap:12px;align-items:center;font-size:13.5px}
+.bar label{font-weight:600}.bar b{font:600 13px var(--mono);text-align:right}
+.bar div{height:20px;background:var(--soft);border-radius:6px;overflow:hidden}.bar div i{display:block;height:100%;width:0;border-radius:6px;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.big{display:flex;gap:28px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
+.big div small{display:block;font:600 11px var(--mono);letter-spacing:.08em;color:var(--mut)}.big div b{font:800 30px var(--hd);letter-spacing:-.02em}
+.note{font-size:12.5px;color:var(--mut);margin:14px 0 0}
+@media(max-width:900px){.lab{grid-template-columns:1fr}.bar{grid-template-columns:100px 1fr 76px}}
+</style>
+<section class="sec" id="lab"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · certificate size lab</div><h2>Why post-quantum certificates <span class="acc">are bigger</span></h2>
+<p class="lead">Pick an algorithm to compare its public key and signature with today’s RSA and ECDSA, and see an estimate of the certificate bytes a TLS handshake carries. Post-quantum signatures are much larger than elliptic-curve ones, which is why size drives the design choices<sup class="fn"><a href="#s10">10</a></sup>.</p></div>
+<div class="lab rv">
+<div class="ctl" id="algs"><small>Signature algorithm</small></div>
+<div class="out"><h3 id="lT" style="font-size:19px"></h3><p id="lD" style="color:var(--mut);margin:4px 0 0;font-size:14.5px"></p>
+<div class="bars" id="lB"></div>
+<div class="big"><div><small>HANDSHAKE CERT BYTES (EST.)</small><b id="lH"></b></div><div><small>VS ECDSA P-256</small><b id="lX"></b></div><div><small>QUANTUM-SAFE</small><b id="lQ"></b></div></div>
+<p class="note">Key and signature sizes are the published parameter sizes for each algorithm. The handshake estimate assumes a leaf and one intermediate certificate (key plus signature plus about 300 bytes of other fields each) and one CertificateVerify signature; real chains vary.</p></div>
+</div>
+</div></section>
+
+<style>
+.risk{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px;align-items:center}
+.sl{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:18px}
+.sl label{display:grid;gap:6px;font-weight:600;font-size:14.5px}.sl label span{display:flex;justify-content:space-between}.sl label b{font:600 14px var(--mono);color:var(--blue)}
+.sl input[type=range]{width:100%;accent-color:var(--blue);height:28px}
+.rres{background:var(--navy);color:#fff;border-radius:22px;padding:26px}
+.rres svg{width:100%;height:auto;display:block}
+.verdict{margin-top:14px;display:flex;gap:12px;align-items:center;font:700 19px var(--hd)}
+.verdict i{width:14px;height:14px;border-radius:50%;flex:none}
+.rres p{color:#C9D2E6;margin:8px 0 0;font-size:14.5px}
+@media(max-width:900px){.risk{grid-template-columns:1fr}}
+</style>
+<section class="sec alt" id="risk"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · harvest-now risk check</div><h2>Is your data <span class="acc">already at risk?</span></h2>
+<p class="lead">A common rule of thumb: if the years your data must stay secret plus the years your migration takes are more than the years until a quantum computer can break RSA, you are already late. Move the sliders. The quantum-arrival figure is an assumption nobody can know precisely.</p></div>
+<div class="risk rv">
+<div class="sl">
+<label><span>How long must the data stay secret? <b id="vX">10 yrs</b></span><input type="range" id="rX" min="1" max="30" value="10"></label>
+<label><span>How long will your migration take? <b id="vY">5 yrs</b></span><input type="range" id="rY" min="1" max="15" value="5"></label>
+<label><span>Years until a quantum computer can break RSA (assumption) <b id="vZ">10 yrs</b></span><input type="range" id="rZ" min="3" max="25" value="10"></label>
+</div>
+<div class="rres"><svg viewBox="0 0 420 150" id="rSvg" aria-hidden="true"></svg>
+<div class="verdict"><i id="rDot"></i><span id="rV"></span></div><p id="rP"></p></div>
+</div>
+</div></section>
+
+<style>
+.tl{position:relative;margin-top:34px;display:grid;gap:12px}
+.tl::before{content:"";position:absolute;left:110px;top:6px;bottom:6px;border-left:2px dashed var(--line)}
+.ti{display:grid;grid-template-columns:96px 28px 1fr;gap:0;align-items:start}
+.ti b{font:600 13px var(--mono);text-align:right;padding-right:14px;padding-top:3px}
+.ti i{width:14px;height:14px;border-radius:50%;background:var(--blue);margin-top:6px;margin-left:4px;box-shadow:0 0 0 5px rgba(0,102,255,.15);z-index:1}
+.ti.up i{background:var(--orange);box-shadow:0 0 0 5px rgba(255,138,0,.18)}
+.ti div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14.5px;transition:.25s}.ti div:hover{border-color:var(--blue);transform:translateX(5px)}
+.ti small{display:block;font:600 10.5px var(--mono);letter-spacing:.1em;color:var(--mut)}
+.now{display:grid;grid-template-columns:96px 28px 1fr;align-items:center}.now span{grid-column:3;font:600 11px var(--mono);letter-spacing:.14em;color:var(--orange);display:flex;gap:10px;align-items:center}.now span::after{content:"";flex:1;border-top:2px dashed var(--orange)}
+</style>
+<section class="sec" id="timeline"><div class="wrap">
+<div class="rv"><div class="ey">Timeline</div><h2>The dates that <span class="acc">set your plan</span></h2></div>
+<div class="tl" id="tl"></div>
+</div></section>
+
+<style>
+.uses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.use{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px;transition:.3s}
+.use:hover{transform:translateY(-5px);border-color:var(--blue);box-shadow:0 18px 40px rgba(11,19,43,.1)}
+.use .h{display:flex;gap:12px;align-items:center}.use .h span{width:44px;height:44px;border-radius:12px;background:var(--tint);color:var(--blue);display:grid;place-items:center}
+.use h3{font-size:17px}.use p{margin:0;color:var(--mut);font-size:14.5px}
+.use em{font:600 11px var(--mono);font-style:normal;color:#b86200;background:#FFF0D9;border-radius:6px;padding:4px 8px;align-self:flex-start}
+@media(max-width:900px){.uses{grid-template-columns:1fr 1fr}}@media(max-width:560px){.uses{grid-template-columns:1fr}}
+</style>
+<section class="sec alt" id="uses"><div class="wrap">
+<div class="rv"><div class="ey">Use cases</div><h2>Where post-quantum certificates <span class="acc">pay off first</span></h2>
+<p class="lead">Start where data lives longest or keys are hardest to change. Priorities are our judgement.</p></div>
+<div class="uses" id="usesG"></div>
+</div></section>
+
+<style>
+.faq{margin-top:26px}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#fff}
+.faq-item summary{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:54px;padding:14px 18px;list-style:none;cursor:pointer;font:600 15px/1.4 var(--hd);color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:focus-visible{border-radius:14px;outline-offset:-3px}
+.faq-toggle{display:grid;place-items:center;flex:0 0 24px;height:24px;border-radius:50%;background:var(--tint);color:var(--blue)}
+.faq-toggle .ic{width:12px;height:12px}
+.faq-item[open] .faq-toggle .ic{transform:rotate(45deg)}
+.faq-item p{margin:0;padding:0 18px 16px;color:var(--mut)}
+.src{columns:2;column-gap:34px;padding-left:22px;font-size:13px;color:var(--mut);margin:20px 0 0}.src li{margin-bottom:8px;break-inside:avoid}.src a{text-decoration:underline;text-decoration-color:var(--line);color:var(--ink)}
+@media(max-width:900px){.src{columns:1}}
+</style>
+<section class="sec" id="faq"><div class="wrap">
+<div class="rv"><div class="ey">FAQ</div><h2>Questions we <span class="acc">hear most</span></h2></div>
+<div class="faq" id="faqL"></div>
+<h3 style="font-size:17px;margin-top:54px" id="sources">Sources</h3>
+<ol class="src">
+<li id="s1"><a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener">NIST — FIPS 204, Module-Lattice-Based Digital Signature Standard (ML-DSA)</a>, Aug 2024</li>
+<li id="s2"><a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">NIST — FIPS 203 (ML-KEM) and FIPS 205 (SLH-DSA)</a>, Aug 2024</li>
+<li id="s3"><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-ir8547-pqc-transition-20261030-csa-st/" target="_blank" rel="noopener">Cloud Security Alliance — NIST IR 8547 final: deprecated after 2030, disallowed after 2035</a>, Oct 2026</li>
+<li id="s4"><a href="https://quantumzeitgeist.com/?p=359470" target="_blank" rel="noopener">Quantum Zeitgeist — RFC 9881 (ML-DSA in X.509, Oct 2025); CA/B Forum yet to approve public use; Chrome 150 private PKI support</a>, 2026</li>
+<li id="s5"><a href="https://quantumzeitgeist.com/ca-browser-ml-dsa-certificates-use/" target="_blank" rel="noopener">Quantum Zeitgeist — ML-DSA-65 for intermediates and servers, ML-DSA-87 for roots, ML-DSA-44 where size matters</a>, 2026</li>
+<li id="s6"><a href="https://sslinsights.com/nist-ir-8547/" target="_blank" rel="noopener">SSL Insights — NIST IR 8547: earlier transitions took 10 to 20 years; plan for 2030</a>, 2026</li>
+<li id="s7"><a href="https://www.digicert.com/articles/pqc/recommendations-for-post-quantum-tls-migration" target="_blank" rel="noopener">DigiCert — Recommendations for post-quantum TLS migration (X25519MLKEM768)</a>, Aug 2026</li>
+<li id="s8"><a href="https://sslinsights.com/post-quantum-ssl-certificate/" target="_blank" rel="noopener">SSL Insights — Post-quantum SSL certificates: not yet available for public websites in 2026</a>, 2026</li>
+<li id="s9"><a href="https://www.digicert.com/blog/digicert-post-quantum-infrastructure-migration-plan" target="_blank" rel="noopener">DigiCert — 2029 post-quantum migration plan; Private CA issues ML-DSA certificates today</a>, May 2026</li>
+<li id="s10"><a href="https://www.digicert.com/blog/google-merkle-tree-certificates" target="_blank" rel="noopener">DigiCert — Google’s Merkle Tree Certificates: PQC signature size is the core issue</a>, Mar 2026</li>
+<li id="s11"><a href="https://www.digicert.com/blog/cabrowser-forums-warsaw-discussions" target="_blank" rel="noopener">DigiCert — CA/Browser Forum Warsaw: draft ballot to allow ML-DSA in TLS Baseline Requirements</a>, Nov 2025</li>
+<li id="s12"><a href="https://cabforum.org/" target="_blank" rel="noopener">CA/Browser Forum — Ballot SC-081: TLS certificate validity reductions</a>, 2025</li>
+</ol>
+</div></section>
+</main>
+
+<script>
+{
+const $=(s,c)=>(c||document).querySelector(s),$$=(s,c)=>[...(c||document).querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fn=n=>n?`<sup class="fn"><a href="#s${n}">${n}</a></sup>`:'';
+
+/* lattice hero */
+{const c=$('#lat'),x=c.getContext('2d');let W,H,t=0,run=true;
+ const size=()=>{W=c.width=c.offsetWidth;H=c.height=c.offsetHeight};
+ const draw=()=>{x.clearRect(0,0,W,H);const g=46,cols=Math.ceil(W/g)+2,rows=Math.ceil(H/g)+2;
+  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const px=i*g+(j%2)*g/2-g,py=j*g*.86-g,w=Math.sin(t/40+i*.5+j*.7);
+   x.fillStyle=`rgba(0,102,255,${.25+.35*Math.max(0,w)})`;x.beginPath();x.arc(px,py,1.6+1.4*Math.max(0,w),0,6.3);x.fill();
+   if(i<cols-1){x.strokeStyle=`rgba(0,102,255,${.07+.12*Math.max(0,w)})`;x.beginPath();x.moveTo(px,py);x.lineTo(px+g,py);x.stroke()}
+   if(j<rows-1){x.beginPath();x.moveTo(px,py);x.lineTo(px+g/2*((j%2)?1:-1)+(j%2?0:g),py+g*.86);x.stroke()}}
+  t++;if(run&&!RM)requestAnimationFrame(draw)};
+ size();draw();addEventListener('resize',size);
+ const vo=new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!run){run=true;draw()}else run=v});vo.observe(c)}
+
+/* hero certificate morph */
+{const S=[['RSA-2048','old','ECDHE P-256','No · disallowed','var(--red)',6,'256 bytes','XcellHost Lab Private CA'],['ML-DSA-65','new','X25519MLKEM768','Yes · post-quantum','var(--green)',100,'3,309 bytes','XcellHost Lab Private CA · ML-DSA']];let k=0;
+ const go=()=>{const s=S[k];const a=$('#cAlg');a.textContent=s[0];a.className='alg '+s[1];$('#cKex').textContent=s[2];const o=$('#cOk');o.textContent=s[3];o.style.color=s[4];$('#cBar').style.width=s[5]+'%';$('#cBar').style.background=s[1]==='new'?'#12a150':'#c0392b';$('#cSz').textContent=s[6];$('#cIss').textContent=s[7];k=1-k};
+ go();if(!RM)setInterval(go,3200)}
+
+/* how it works */
+{const F=[['Discover','Find every certificate and key','We scan servers, load balancers, cloud accounts and code repositories, and record each algorithm, key size, owner and expiry.','<span class="o">$ xcell-pqc scan --estate prod</span>\nfound   1,284 certificates\nRSA     71%   ECDSA  27%   other 2%\nexpiring in 90 days:  146\n<span class="g">report  inventory.csv written</span>'],['Prioritise','Rank by shelf life and exposure','Systems holding data that must stay secret longest, and keys that are hardest to change, move first.','<span class="o">rank by</span> data-shelf-life × exposure\n1  vpn-gateway       RSA-2048   critical\n2  payments-api      P-256      high\n3  device-fleet-ca   RSA-4096   high\n<span class="g">47 systems in wave 1</span>'],['Protect','Hybrid key exchange now','Enable hybrid post-quantum key exchange in TLS 1.3 so recorded traffic stays safe, while certificates stay classical for compatibility.','<span class="o"># nginx (OpenSSL 3.5+)</span>\nssl_protocols TLSv1.3;\nssl_ecdh_curve X25519MLKEM768:X25519;\n<span class="g">handshake  X25519MLKEM768  ✓</span>'],['Migrate','Issue ML-DSA certificates','Stand up an ML-DSA private CA with keys in HSM, issue post-quantum certificates to internal services, and automate renewal.','<span class="o">$ openssl req -new -newkey mldsa65 \\</span>\n<span class="o">    -keyout svc.key -out svc.csr</span>\nissuer   XcellHost Private CA (ML-DSA-87)\nsig alg  ML-DSA-65\n<span class="g">certificate issued · auto-renew on</span>']];
+ $('#flow').innerHTML=F.map((f,i)=>`<button class="fs${i?'':' on'}" data-i="${i}"><div class="no">0${i+1}</div><h3>${f[0]}</h3><p>${f[1]}</p></button>`).join('');
+ let cur=0,t,typ;const show=i=>{cur=i;$$('.fs').forEach((b,k)=>b.classList.toggle('on',k===i));$('#fT').textContent=F[i][0]+' · '+F[i][1];$('#fP').textContent=F[i][2];
+  const el=$('#fC'),html=F[i][3];clearTimeout(typ);if(RM){el.innerHTML=html;return}const plain=html.replace(/<[^>]+>/g,'');let n=0;(function tick(){n+=3;if(n>=plain.length){el.innerHTML=html;return}el.textContent=plain.slice(0,n);typ=setTimeout(tick,18)})()};
+ $('#flow').addEventListener('click',e=>{const b=e.target.closest('.fs');if(b){clearInterval(t);show(+b.dataset.i)}});show(0);if(!RM)t=setInterval(()=>show((cur+1)%4),6000)}
+
+/* size lab: [name, pk, sig, pq, note] sizes in bytes */
+{const A=[['RSA-2048',256,256,0,'Today’s common default. Small, fast, and broken by a large quantum computer.'],['ECDSA P-256',64,64,0,'The smallest classical option, and equally quantum-vulnerable.'],['ML-DSA-44',1312,2420,1,'Smallest ML-DSA set, for when size matters most.'],['ML-DSA-65',1952,3309,1,'A reasonable default for server and intermediate certificates.'],['ML-DSA-87',2592,4627,1,'Highest ML-DSA strength, suited to root certificates.'],['SLH-DSA-128s',32,7856,1,'Hash-based and conservative: tiny keys, very large signatures.']];
+ const hs=a=>2*(a[1]+a[2]+300)+a[2],base=hs(A[1]),mx=Math.max(...A.map(a=>Math.max(a[1],a[2])));
+ $('#algs').innerHTML+=A.map((a,i)=>`<button class="ab${a[3]?' pq':''}${i===3?' on':''}" data-i="${i}">${a[0]}<i>${a[3]?'post-quantum':'classical'}</i></button>`).join('');
+ const show=i=>{const a=A[i];$$('.ab').forEach((b,k)=>b.classList.toggle('on',k===i));$('#lT').textContent=a[0];$('#lD').textContent=a[4];
+  const rows=[['Public key',a[1],'#0066FF'],['Signature',a[2],'#FF8A00'],['ECDSA P-256 sig',64,'#56607a'],['RSA-2048 sig',256,'#0B132B']];
+  $('#lB').innerHTML=rows.map(r=>`<div class="bar"><label>${r[0]}</label><div><i style="background:${r[2]}" data-w="${Math.max(1,r[1]/mx*100)}"></i></div><b>${r[1].toLocaleString('en-IN')} B</b></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#lB i').forEach(x=>x.style.width=x.dataset.w+'%')));
+  const h=hs(a);$('#lH').textContent=h.toLocaleString('en-IN')+' B';$('#lX').textContent='×'+(h/base).toFixed(1);const q=$('#lQ');q.textContent=a[3]?'Yes':'No';q.style.color=a[3]?'var(--green)':'var(--red)'};
+ $('#algs').addEventListener('click',e=>{const b=e.target.closest('.ab');if(b)show(+b.dataset.i)});show(3)}
+
+/* risk check */
+{const draw=()=>{const X=+$('#rX').value,Y=+$('#rY').value,Z=+$('#rZ').value,tot=X+Y,mx=Math.max(tot,Z)+2,sc=380/mx;
+ $('#vX').textContent=X+' yrs';$('#vY').textContent=Y+' yrs';$('#vZ').textContent=Z+' yrs';
+ const late=tot>Z,gap=Math.abs(tot-Z);
+ $('#rSvg').innerHTML=`<text x="20" y="20" fill="#9FB0D0" style="font:600 11px IBM Plex Mono">DATA SECRET + MIGRATION</text>
+ <rect x="20" y="30" width="${Y*sc}" height="28" rx="6" fill="#0066FF" style="transition:width .5s"/><rect x="${20+Y*sc}" y="30" width="${X*sc}" height="28" rx="6" fill="#FF8A00" style="transition:all .5s"/>
+ <text x="26" y="49" fill="#fff" style="font:600 11px IBM Plex Mono">${Y>2?'migrate '+Y:''}</text><text x="${26+Y*sc}" y="49" fill="#0B132B" style="font:600 11px IBM Plex Mono">${X>2?'secret '+X:''}</text>
+ <text x="20" y="92" fill="#9FB0D0" style="font:600 11px IBM Plex Mono">QUANTUM ARRIVAL (ASSUMED)</text>
+ <rect x="20" y="102" width="${Z*sc}" height="28" rx="6" fill="#26345C"/><line x1="${20+Z*sc}" y1="24" x2="${20+Z*sc}" y2="138" stroke="${late?'#c0392b':'#4ADE80'}" stroke-width="2" stroke-dasharray="4 4"/>
+ <text x="26" y="121" fill="#C9D2E6" style="font:600 11px IBM Plex Mono">${Z} yrs</text>`;
+ $('#rDot').style.background=late?'#c0392b':'#4ADE80';$('#rV').textContent=late?`At risk: ${gap} year${gap===1?'':'s'} late`:`On track: ${gap} year${gap===1?'':'s'} of margin`;
+ $('#rP').textContent=late?'Data recorded today could still be secret when it becomes breakable. Start with hybrid TLS and an inventory now.':'Your timeline holds on these assumptions. Keep the inventory current and plan certificates for 2030.'};
+ ['#rX','#rY','#rZ'].forEach(s=>$(s).addEventListener('input',draw));draw()}
+
+/* timeline */
+{const T=[['Aug 2024','NIST publishes FIPS 203 (ML-KEM), 204 (ML-DSA) and 205 (SLH-DSA)',3,0],['Oct 2025','RFC 9881 sets how ML-DSA fits into X.509 certificates',4,0],['Nov 2025','DigiCert drafts a CA/B Forum ballot to allow ML-DSA in public TLS',11,0],['Mar 2026','Public TLS certificate validity cut to 200 days',12,0],['2026','DigiCert Private CA issues ML-DSA certificates',9,0],['27 Oct 2026','NIST IR 8547 final: RSA and ECC deprecated after 2030',3,0],['Chrome 150','ML-DSA trust anchors for private PKI in TLS 1.3',4,1],['Mar 2027','Public TLS certificate validity cut to 100 days',12,1],['2029','DigiCert target to finish its own PQC migration',9,1],['After 2030','RSA and ECC deprecated under NIST standards',3,1],['After 2035','RSA and ECC disallowed under NIST standards',3,1]];
+ let h='',p=true;T.forEach(t=>{if(t[3]&&p){h+='<div class="now"><span>TODAY · 8 DEC 2026</span></div>';p=false}h+=`<div class="ti rv${t[3]?' up':''}"><b>${t[0]}</b><i></i><div><small>${t[3]?'UPCOMING':'DONE'}</small>${t[1]}${fn(t[2])}</div></div>`});$('#tl').innerHTML=h}
+
+/* use cases */
+{const U=[['i-bank','Banks & fintech','Payment and account data must stay secret for years, and HSM-held keys take long to rotate.','Start: hybrid TLS + HSM'],['i-bld','Government & defence','Federal plans already follow NIST’s 2030 and 2035 dates.','Start: inventory + ML-DSA PKI'],['i-heart','Healthcare','Patient records stay sensitive for a lifetime, the classic harvest-now target.','Start: hybrid TLS on portals'],['i-signal','Telecom & ISPs','Long-lived network gear and signalling need certificates that last.','Start: device CA plan'],['i-iot','IoT & devices','Devices shipped today may still run after 2035; their root keys can’t easily change.','Start: SLH-DSA or ML-DSA roots'],['i-code','Software & code signing','Signed firmware and updates must stay verifiable for the product’s life.','Start: PQC code-signing keys']];
+ $('#usesG').innerHTML=U.map(u=>`<div class="use rv"><div class="h"><span><svg class="ic"><use href="#${u[0]}"/></svg></span><h3>${u[1]}</h3></div><p>${u[2]}</p><em>${u[3]}</em></div>`).join('')}
+
+/* faq */
+{const Q=[['Can I buy a post-quantum certificate for my public website today?','Not yet. The CA/Browser Forum has not approved ML-DSA in publicly trusted TLS certificates, and major browsers don’t accept ML-DSA server certificates by default. You can protect website traffic today with hybrid post-quantum key exchange, and use ML-DSA certificates on private PKI.'],['What does XcellHost actually provide?','A readiness assessment and certificate inventory, hybrid TLS configuration, ML-DSA private PKI certificates through a partner private CA, PQC keys in Cloud HSM, and lifecycle automation. We also continue to supply DigiCert, Sectigo and GeoTrust SSL/TLS certificates.'],['What is the difference between ML-DSA and ML-KEM?','ML-DSA (FIPS 204) signs things, so it goes inside certificates. ML-KEM (FIPS 203) agrees session keys, so it protects the traffic. You need both for a full migration.'],['What are hybrid certificates?','Certificates that carry both a classical and a post-quantum signature, so older clients can still validate them. They are larger, and support is still settling.'],['When must RSA and ECC be replaced?','NIST’s final IR 8547 deprecates them after 2030 and disallows them under NIST standards after 2035. It applies directly to US federal systems, but most of the industry is following the same dates.'],['Will post-quantum certificates slow my site?','Signatures and keys are much larger, so handshakes carry more bytes. Try the size lab above; for most internal services the cost is small, and new designs such as Merkle Tree Certificates aim to reduce it on the web.'],['Where should we start?','With an inventory. You can’t migrate keys you can’t find. Then enable hybrid TLS on the systems with the longest-lived data.']];
+ $('#faqL').innerHTML=Q.map(([question,answer])=>`
+  <details class="faq-item">
+   <summary>${question}<span class="faq-toggle" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+   <p>${answer}</p>
+  </details>`).join('');
+ const s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:Q.map(q=>({"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});document.head.appendChild(s)}
+
+/* Reveal content and open the site callback form when embedded. */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)});
+$('#bookAssessment').addEventListener('click', event => {
+  if (window.parent === window) return;
+  event.preventDefault();
+  document.dispatchEvent(new CustomEvent('import-callback', {
+    detail: 'Post Quantum Certificates assessment',
+  }));
+});
+}
+</script>
+</body>
+</html>
