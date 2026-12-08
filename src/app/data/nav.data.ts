@@ -3560,6 +3560,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "desc": null,
                 "href": "/soc-as-a-services"
               },
+              {
+                "title": "XcellSecure Social Investigator",
+                "pill": null,
+                "desc": "On-premises OSINT, social-media investigation, deepfake analysis and evidence workflows.",
+                "href": "/xcellsecure-social-investigator"
+              },
               
               
             ]

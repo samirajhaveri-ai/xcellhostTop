@@ -51,12 +51,14 @@ interface ImportedPageWindow extends Window {
       scrolling="no"
       (load)="onLoad()"
     ></iframe>
-    <xh-insights-section [pageSlug]="slug" />
-    <xh-service-default-sections
-      [name]="pageName"
-      [pageSlug]="slug"
-      [closingOnly]="true"
-    />
+    @if (!completeSuppliedContent) {
+      <xh-insights-section [pageSlug]="slug" />
+      <xh-service-default-sections
+        [name]="pageName"
+        [pageSlug]="slug"
+        [closingOnly]="true"
+      />
+    }
   `,
   styles: [`
     :host { display: block; width: 100%; min-width: 0; overflow: hidden; }
@@ -77,6 +79,7 @@ export class SuppliedContentPage implements AfterViewInit, OnDestroy {
   private readonly cleanup: Array<() => void> = [];
 
   readonly slug = String(this.route.snapshot.data['suppliedPageSlug'] || '');
+  readonly completeSuppliedContent = this.route.snapshot.data['completeSuppliedContent'] === true;
   readonly pageName = String(this.route.snapshot.data['searchTitle'] || this.route.snapshot.data['pageTitle'] || 'XcellHost');
   readonly contentTitle = String(this.route.snapshot.data['pageTitle'] || 'XcellHost');
   readonly contentUrl: SafeResourceUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
@@ -117,8 +120,10 @@ export class SuppliedContentPage implements AfterViewInit, OnDestroy {
     this.cleanup.push(installBannerActions(frameDocument, (...args) => {
       void this.banners.act(...args);
     }));
-    this.cleanup.push(installFaqLayout(frameDocument));
-    this.cleanup.push(installImportedJourneyLayout(frame));
+    if (!this.completeSuppliedContent) {
+      this.cleanup.push(installFaqLayout(frameDocument));
+      this.cleanup.push(installImportedJourneyLayout(frame));
+    }
 
     const resize = (): void => {
       const height = `${Math.ceil(main.getBoundingClientRect().height) + 8}px`;

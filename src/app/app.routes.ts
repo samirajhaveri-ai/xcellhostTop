@@ -17,6 +17,17 @@ const blockchainInfrastructureRedirect: RedirectFunction = ({ queryParams, fragm
 
 const suppliedPageRoutes: Routes = [
   {
+    path: 'xcellsecure-social-investigator',
+    title: 'XcellSecure Social Investigator | XcellHost',
+    data: {
+      suppliedPageSlug: 'xcellsecure-social-investigator',
+      pageTitle: 'XcellSecure Social Investigator | XcellHost',
+      searchTitle: 'XcellSecure Social Investigator',
+      searchDescription: 'On-premises social-media and OSINT investigation, deepfake analysis, case management and evidence workflows from XcellHost.',
+      completeSuppliedContent: true,
+    },
+  },
+  {
     path: 'ai-sales-assistant',
     title: 'XcellAI | AI Sales Assistant for Websites | XcellHost',
     data: {
@@ -294,6 +305,8 @@ export const routes: Routes = [
   { path: 'tools/dkim-lookup', title: 'DKIM Lookup | XcellHost Tools', loadComponent: () => import('./pages/dkim-lookup.page').then(m => m.DkimLookupPage) },
 
   { path: 'dhruva-certifications', redirectTo: 'druva-certifications', pathMatch: 'full' },
+  { path: 'xcellshield-social-investigator', redirectTo: 'xcellsecure-social-investigator', pathMatch: 'full' },
+  { path: 'xcellsquare-social-investigator', redirectTo: 'xcellsecure-social-investigator', pathMatch: 'full' },
   ...suppliedPageRoutes,
 
   ...[

@@ -1,0 +1,1062 @@
+<!doctype html><html lang="en-IN" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XcellSecure Social Investigator | XcellHost</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet"><style>
+:root{--navy:#041E42;--navy-2:#0A2A57;--blue:#1565D8;--blue-soft:#E8F0FD;--orange:#FF8C1A;--ice:#F2F6FC;--ink:#1C2A3A;--slate:#51607A;--line:#DCE5F2;--ok:#2ECC71;--green:#16a34a;--red:#e0483e;--indigo:#5b4ff0;
+--page:#fff;--surface:#fff;--raised:#f5f8fd;
+--disp:"Sora",sans-serif;--body:"IBM Plex Sans",sans-serif;--mono:"IBM Plex Mono",monospace;--r:18px;--shadow:0 8px 24px rgba(16,43,79,.06);--shadow-h:0 18px 40px rgba(21,101,216,.14);--pad:28px}
+html[data-theme="dark"]{--page:#06142c;--surface:#0b1d3d;--raised:#0e2347;--ink:#e6edf8;--slate:#9fb0cc;--line:#1c3360;--ice:#0b1d3d;--blue-soft:#0f2a55}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--page);color:var(--ink);line-height:1.6;overflow-x:hidden;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img,svg,canvas{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+@media(max-width:820px){:root{--pad:16px}}
+h1,h2,h3,h4{font-family:var(--disp);line-height:1.15;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.ic{display:inline-grid;place-items:center;flex:none}
+.ic svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ===== top chrome ===== */
+.util{background:#03162f;color:#c2ccdb;font-size:12.5px}
+.util .wrap{display:flex;gap:18px;align-items:center;height:34px}
+.util a:hover{color:#fff}
+.util .tools{margin-left:auto;border:1px solid #23406e;border-radius:8px;padding:3px 10px;display:inline-flex;gap:6px;align-items:center}
+@media(max-width:820px){.util a:nth-child(n+3):not(.tools){display:none}}
+.promo{background:var(--blue);color:#fff;font-size:13px;text-align:center;padding:7px var(--pad);display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.promo .ok{width:16px;height:16px;border-radius:4px;background:var(--ok);display:inline-grid;place-items:center;font-size:11px}
+.promo .chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;border:1px solid rgba(255,255,255,.55);border-radius:5px;padding:1px 7px}
+.promo a{text-decoration:underline;font-weight:600}
+header{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--line);transition:box-shadow .2s}
+header.sh2{box-shadow:0 6px 24px rgba(4,30,66,.08)}
+header .wrap{display:flex;align-items:center;gap:22px;height:72px}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo b{font-family:var(--disp);font-weight:800;font-size:24px;font-style:italic;color:var(--navy)}
+html[data-theme="dark"] .logo b{color:#fff}
+.logo b span{color:var(--blue)}
+.logo small{font-size:10px;font-weight:600;margin-top:3px;color:var(--slate)}
+.logo small i{font-style:normal;color:var(--blue)}.logo small em{font-style:normal;color:var(--red)}
+nav.mm{display:flex;gap:2px;margin-left:10px}
+.mmi{position:relative}
+.mmi>button{padding:10px 12px;font-weight:500;font-size:14.5px;color:var(--slate);border-radius:10px;display:inline-flex;gap:4px;align-items:center}
+.mmi>button:hover,.mmi.open>button{color:var(--ink);background:var(--raised)}
+.mega{position:absolute;top:100%;left:0;min-width:520px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(4,30,66,.15);padding:16px;display:none;grid-template-columns:1fr 1fr;gap:4px}
+.mmi.open .mega{display:grid}
+.mega a{display:flex;gap:10px;padding:10px;border-radius:10px;font-size:13.5px}
+.mega a:hover{background:var(--raised)}
+.mega a .ic{width:34px;height:34px;border-radius:9px;background:var(--blue-soft);color:var(--blue);font-size:16px}
+.mega a b{display:block;font-weight:600}.mega a small{color:var(--slate)}
+.hr{margin-left:auto;display:flex;gap:8px;align-items:center}
+.rb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:17px;color:var(--ink);position:relative;transition:border-color .2s,color .2s}
+.rb:hover{border-color:var(--blue);color:var(--blue)}
+.cartn{position:absolute;top:-5px;right:-5px;background:var(--orange);color:#fff;font-size:10.5px;font-weight:700;border-radius:99px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--orange);z-index:60;width:0}
+@media(max-width:1020px){nav.mm{display:none}}
+#mobNav{position:fixed;inset:0;background:var(--page);z-index:80;padding:80px 24px;display:none;flex-direction:column;gap:4px;overflow:auto}
+#mobNav.open{display:flex}
+#mobNav a{padding:14px;border-bottom:1px solid var(--line);font-family:var(--disp);font-weight:600}
+#mobNav .x{position:absolute;top:18px;right:18px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;padding:11px 18px;border-radius:12px;min-height:44px;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:var(--orange);color:#fff;box-shadow:0 8px 20px rgba(255,140,26,.28)}
+.btn.b{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(21,101,216,.25)}
+.btn.w{background:#fff;color:var(--navy)}
+.btn.gh{background:rgba(255,255,255,.04);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.btn.gh:hover{background:rgba(255,255,255,.1)}
+.btn.ol{border:1.5px solid var(--line);color:var(--ink);background:var(--surface)}
+.btn.ol:hover{border-color:var(--blue);color:var(--blue)}
+.btn.wa{background:#1fa855;color:#fff}
+.btn.li{background:#0a66c2;color:#fff}
+
+/* ===== page ===== */
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.sec{padding:88px 0;position:relative}
+.sec.ice{background:var(--ice)}
+.sh{max-width:780px;margin:0 auto 44px;text-align:center}
+.sh h2{font-size:clamp(26px,3.3vw,40px);margin:10px 0 12px;font-weight:700;color:var(--ink)}
+.sh .acc{color:var(--blue)}
+.sh p{color:var(--slate);font-size:16px}
+.sh.l{text-align:left;margin-left:0}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+/* HERO */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:46px 0 0}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;left:50%;top:-30%;width:120%;height:90%;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(21,101,216,.28),transparent 60%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;text-align:center}
+.crumb{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:#8ea4c8;margin-bottom:18px}
+.crumb a:hover{color:#fff}
+.newpill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:5px 16px 5px 5px;font-size:13.5px;font-weight:500;margin-bottom:22px}
+.newpill b{background:var(--orange);color:#fff;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;border-radius:99px;padding:3px 9px}
+.newpill .ic{color:#ffb35c}
+.hero h1{font-size:clamp(38px,6.2vw,76px);font-weight:800;line-height:1.04;letter-spacing:-.02em}
+.hero h1 .gr{background:linear-gradient(90deg,#b8b5ff 0%,#e6c6ff 45%,#ffc9a3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.h-sub{color:#b8c6de;font-size:17px;max-width:720px;margin:22px auto 26px}
+.h-type{font-family:var(--mono);font-size:13.5px;color:#8fd0ff;margin:-10px auto 22px;min-height:22px}
+.h-type b{color:#ffb35c;font-weight:600}
+.h-type .cur{display:inline-block;width:8px;height:15px;background:var(--orange);vertical-align:-3px;margin-left:2px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.h-ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.askai{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:#8ea4c8;margin-bottom:34px}
+.askai button{width:30px;height:30px;border-radius:8px;border:1px solid #23406e;background:rgba(255,255,255,.04);display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:11px;color:#dce6f7;transition:border-color .2s,transform .2s}
+.askai button:hover{border-color:var(--orange);transform:translateY(-2px)}
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:820px;margin:0 auto 34px}
+.hstat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px;text-align:center}
+.hstat b{font-family:var(--disp);font-size:28px;font-weight:700;display:block;line-height:1.1}
+.hstat span{font-size:12px;color:#9fb0cc}
+@media(max-width:700px){.hstats{grid-template-columns:1fr 1fr}}
+/* console mock */
+.stage{perspective:1400px;max-width:1080px;margin:0 auto}
+.console{transform-style:preserve-3d;transition:transform .15s ease-out;will-change:transform;background:#071a3a;border:1px solid #1d3a6b;border-radius:18px 18px 0 0;overflow:hidden;text-align:left;box-shadow:0 -10px 80px rgba(21,101,216,.25)}
+.cbar{display:flex;align-items:center;gap:7px;padding:11px 16px;border-bottom:1px solid #16305a;font-family:var(--mono);font-size:11.5px;color:#7f94b8}
+.cbar i{width:10px;height:10px;border-radius:50%;background:#e0483e}.cbar i:nth-child(2){background:#f5a524}.cbar i:nth-child(3){background:#2ecc71}
+.cbar span{margin-left:10px}
+.cbar .st{margin-left:auto;color:#2ecc71;display:flex;gap:6px;align-items:center}
+.cbar .st::before{content:"";width:7px;height:7px;border-radius:50%;background:#2ecc71;animation:bl 1.6s infinite}
+.cgrid{display:grid;grid-template-columns:170px 1fr;min-height:400px}
+.cside{border-right:1px solid #16305a;padding:12px 8px;display:flex;flex-direction:column;gap:2px}
+.cside div{display:flex;gap:9px;align-items:center;padding:8px 10px;border-radius:8px;font-size:12.5px;color:#9fb0cc}
+.cside div.on{background:rgba(21,101,216,.22);color:#fff}
+.cside .ic{font-size:14px}
+.cmain{padding:14px;display:flex;flex-direction:column;gap:12px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:#0b244d;border:1px solid #16305a;border-radius:10px;padding:10px 12px}
+.kpi small{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#7f94b8;display:block}
+.kpi b{font-family:var(--disp);font-size:22px;font-weight:700}
+.kpi b.r{color:#ff7a70}.kpi b.g{color:#5fe39a}
+.crow{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+.panel{background:#0b244d;border:1px solid #16305a;border-radius:10px;padding:10px 12px;position:relative}
+.panel h5{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#7f94b8;font-weight:600;margin-bottom:6px}
+#chart{width:100%;height:120px;display:block}
+.frame{position:relative;background:#04122c;border-radius:8px;aspect-ratio:4/3;overflow:hidden}
+.frame svg{position:absolute;inset:0;width:100%;height:100%}
+.scanline{position:absolute;left:0;right:0;height:2px;background:var(--orange);box-shadow:0 0 14px var(--orange);top:0;animation:scan 2.6s linear infinite}
+@keyframes scan{0%{top:4%}100%{top:94%}}
+.heat{position:absolute;left:30%;top:44%;width:40%;height:32%;border-radius:50%;background:rgba(224,72,62,.45);filter:blur(14px);animation:pul 2.4s ease-in-out infinite}
+@keyframes pul{50%{opacity:.4;transform:scale(.9)}}
+.flabel{position:absolute;left:6px;bottom:6px;font-family:var(--mono);font-size:9.5px;background:rgba(224,72,62,.92);color:#fff;padding:2px 6px;border-radius:4px}
+.dets{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.det .r{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:#9fb0cc}
+.det .bar2{height:5px;border-radius:3px;background:#16305a;margin-top:3px;overflow:hidden}
+.det .bar2 i{display:block;height:100%;background:#ff7a70;width:0;transition:width 1.2s}
+.det .bar2 i.ok{background:#5fe39a}
+.feed{display:flex;flex-direction:column;gap:6px}
+.frow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:11.5px;color:#c8d5ea;background:#0e2a57;border-radius:7px;padding:6px 8px;animation:fin .5s}
+@keyframes fin{from{opacity:0;transform:translateY(-6px)}}
+.frow i{font-style:normal;font-family:var(--mono);font-size:9.5px;border-radius:4px;padding:2px 6px;color:#fff}
+.frow em{font-style:normal;font-family:var(--mono);font-size:10px;color:#7f94b8}
+.floatchip{position:absolute;background:#fff;color:var(--navy);border-radius:12px;padding:9px 13px;font-size:12px;font-weight:600;display:flex;gap:9px;align-items:center;box-shadow:0 14px 36px rgba(0,0,0,.35);transform:translateZ(70px);animation:fl 5s ease-in-out infinite;z-index:3}
+.floatchip .ic{width:28px;height:28px;border-radius:8px;font-size:14px}
+.floatchip small{display:block;font-family:var(--mono);font-weight:500;color:var(--slate);font-size:10px}
+.fc1{top:60px;right:-24px}.fc1 .ic{background:#ffe3e0;color:var(--red)}
+.fc2{top:210px;left:-30px;animation-delay:-2.5s}.fc2 .ic{background:#dff5e7;color:var(--green)}
+.fc3{top:330px;right:-18px;animation-delay:-1.2s;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em}
+.fc3 .fo{font-family:var(--disp);font-weight:800;font-size:15px;letter-spacing:0}.fc3 .fo span{color:var(--red)}
+@keyframes fl{50%{transform:translateZ(70px) translateY(-10px)}}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}.cside{display:none}.crow{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.floatchip{display:none}}
+
+/* overview */
+.ov{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.ov p{color:var(--slate);margin-bottom:14px}
+.ov p b{color:var(--ink)}
+.checks{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.checks li{list-style:none;display:flex;gap:10px;font-size:14.5px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.checks li:last-of-type{border:0}
+.checks li .ic{color:var(--ok);font-size:17px;margin-top:3px}
+.bestfor{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:12.5px;color:var(--slate)}
+.bestfor b{color:var(--ink)}
+.bestfor span{background:var(--blue-soft);color:var(--blue);border-radius:8px;padding:4px 10px;font-weight:600;font-size:12px}
+.works{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.pf{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 14px 6px 6px;font-size:13px;font-weight:500;transition:transform .2s,border-color .2s}
+.pf:hover{transform:translateY(-3px);border-color:var(--blue)}
+.pf i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:600}
+@media(max-width:860px){.ov{grid-template-columns:1fr}}
+
+/* flow */
+.steps4{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.s4{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.s4:hover{transform:translateY(-4px);box-shadow:var(--shadow-h)}
+.s4 .n{font-family:var(--disp);font-size:34px;font-weight:800;color:var(--blue-soft);-webkit-text-stroke:1.5px var(--blue);line-height:1}
+.s4 h3{font-size:16px;margin:10px 0 4px}
+.s4 p{font-size:13px;color:var(--slate)}
+@media(max-width:1000px){.steps4{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps4{grid-template-columns:1fr}}
+
+/* demo */
+.demo{display:grid;grid-template-columns:320px 1fr;gap:22px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.dpick{display:flex;flex-direction:column;gap:10px}
+.dpick small{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--slate)}
+.dopt{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px;text-align:left;transition:border-color .2s,background .2s}
+.dopt .ic{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#7c6cff,#4f46e5);color:#fff;font-size:18px}
+.dopt b{display:block;font-size:14px}.dopt span{font-size:12px;color:var(--slate)}
+.dopt.on{border-color:var(--blue);background:var(--blue-soft)}
+.dscreen{background:var(--navy);border-radius:16px;color:#c8d3ee;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px;min-height:360px}
+.dviz{background:#04122c;border-radius:10px;position:relative;overflow:hidden;min-height:240px}
+.dviz canvas{width:100%;height:100%;display:block;position:absolute;inset:0}
+.dres h4{color:#fff;font-size:15px;margin-bottom:10px}
+.drow{margin-bottom:10px;font-size:12.5px}
+.drow .r{display:flex;justify-content:space-between;font-family:var(--mono)}
+.drow .bar2{height:7px;border-radius:4px;background:#16305a;margin-top:4px;overflow:hidden}
+.drow .bar2 i{display:block;height:100%;width:0;background:var(--red);transition:width 1s}
+.dver{margin-top:12px;border-radius:10px;padding:12px;font-family:var(--disp);font-weight:700;background:#16305a;color:#8ea4c8}
+.dver.bad{background:var(--red);color:#fff}.dver.good{background:var(--green);color:#fff}
+.dhash{font-family:var(--mono);font-size:10.5px;color:#7f94b8;word-break:break-all;margin-top:8px}
+.dlog{grid-column:1/-1;font-family:var(--mono);font-size:11.5px;color:#8ea4c8;background:#04122c;border-radius:8px;padding:10px;height:84px;overflow:hidden}
+.dlog div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlog .ok{color:#5fe39a}.dlog .bad{color:#ff8f84}
+@media(max-width:900px){.demo{grid-template-columns:1fr}.dscreen{grid-template-columns:1fr}}
+
+/* segmented tabs */
+.segtabs{display:flex;gap:4px;justify-content:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px;width:max-content;max-width:100%;margin:0 auto 26px;overflow-x:auto;box-shadow:var(--shadow)}
+.segtabs button{padding:9px 15px;border-radius:10px;font-weight:600;font-size:13.5px;color:var(--slate);display:inline-flex;gap:7px;align-items:center;white-space:nowrap}
+.segtabs button.on{background:var(--blue-soft);color:var(--blue)}
+.segtabs button small{font-family:var(--mono);font-size:10.5px;opacity:.7}
+.tp{display:none}.tp.on{display:block;animation:fi .4s}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+
+/* platform cards */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);transition:transform .25s,border-color .25s,box-shadow .25s}
+.pc:hover{transform:translateY(-5px);border-color:var(--blue);box-shadow:var(--shadow-h)}
+.pc .t{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.pc .t i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font-style:normal;font-family:var(--mono);font-weight:600;font-size:14px}
+.pc h3{font-size:17px}
+.pc .tag{display:inline-block;background:var(--blue-soft);color:var(--blue);border-radius:6px;padding:2px 8px;font-size:11.5px;font-weight:600}
+.pc .lk{font-size:13px;color:var(--slate);margin-top:10px}
+.pc ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.pc li{display:flex;gap:9px;font-size:13px}
+.pc li .ic{color:var(--blue);font-size:14px;margin-top:3px}
+.pc .case{margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--red);background:rgba(224,72,62,.08);border-radius:6px;padding:5px 9px;display:inline-block}
+@media(max-width:1000px){.pgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.pgrid{grid-template-columns:1fr}}
+
+/* crime chooser */
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:22px}
+.chips button{border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:9px 16px;font-weight:600;font-size:13.5px;transition:all .2s}
+.chips button:hover{border-color:var(--blue)}
+.chips button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.reco{background:var(--navy);color:#fff;border-radius:22px;padding:26px;display:grid;grid-template-columns:1fr 1.4fr;gap:24px;align-items:center}
+.reco .eb{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:#8fd0ff}
+.reco h3{font-size:24px;margin:6px 0 8px}
+.reco p{color:#b8c6de;font-size:14px}
+.rmods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rmod{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:flex-start;animation:fin .4s both}
+.rmod .ic{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#7c6cff,#4f46e5);font-size:15px}
+.rmod b{display:block;font-size:13.5px}.rmod span{font-size:12px;color:#9fb0cc}
+@media(max-width:860px){.reco{grid-template-columns:1fr}.rmods{grid-template-columns:1fr}}
+
+/* module views */
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.mc .hd{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.mc .hd .ic{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#7c6cff,#4f46e5);color:#fff;font-size:17px}
+.mc .hd b{font-family:var(--disp);font-size:15px}
+.mc .no{font-family:var(--mono);font-size:10.5px;color:var(--orange);display:block}
+.mc p{font-size:13px;color:var(--slate)}
+.mc .out{margin-top:10px;font-size:12.5px;border-top:1px dashed var(--line);padding-top:8px}
+.mc .out b{font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:.1em;margin-right:6px}
+@media(max-width:1000px){.mgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.mgrid{grid-template-columns:1fr}}
+
+/* osint orbit */
+.orbit{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+#orbitSvg{width:100%;max-width:500px;margin:auto;display:block}
+.olist{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.oi{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px;font-size:13px;transition:border-color .2s,background .2s}
+.oi .ic{width:32px;height:32px;border-radius:9px;background:var(--blue-soft);color:var(--blue);font-size:16px}
+.oi b{display:block;font-size:13.5px}.oi span{color:var(--slate);font-size:12px}
+.oi.hl{border-color:var(--orange);background:rgba(255,140,26,.08)}
+@media(max-width:900px){.orbit{grid-template-columns:1fr}}
+@media(max-width:480px){.olist{grid-template-columns:1fr}}
+
+/* feature cards (deepfake) */
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fcard{background:#eef3fb;border:1px solid #e1e9f6;border-radius:var(--r);padding:22px;transition:transform .25s,box-shadow .25s}
+html[data-theme="dark"] .fcard{background:var(--surface);border-color:var(--line)}
+.fcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-h)}
+.fcard .ic{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#7c6cff,#4f46e5);color:#fff;font-size:19px;margin-bottom:14px;box-shadow:0 8px 18px rgba(91,79,240,.3)}
+.fcard h3{font-size:16.5px;margin-bottom:6px}
+.fcard p{font-size:13.5px;color:var(--slate)}
+.fcard .by{margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--blue)}
+.pipe{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.pipe div{flex:1;min-width:140px;background:var(--navy);color:#c8d3ee;border-radius:14px;padding:14px;font-size:12.5px}
+.pipe b{display:block;color:#fff;font-family:var(--disp);font-size:14px}
+.pipe i{font-style:normal;font-family:var(--mono);color:var(--orange);font-size:11px}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+
+/* compare */
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow)}
+table.cmp{width:100%;border-collapse:collapse;min-width:720px;font-size:13.5px}
+.cmp th,.cmp td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--slate);font-weight:600}
+.cmp th.x{color:var(--blue)}
+.cmp td:first-child{font-weight:600;font-family:var(--disp)}
+.cmp td.x{background:rgba(21,101,216,.04)}
+.cmp .y,.cmp .n,.cmp .p{display:inline-flex;gap:8px}
+.cmp .y::before{content:"\2713";color:var(--blue);font-weight:700}
+.cmp .n::before,.cmp .p::before{content:"\26A0";color:var(--orange)}
+.cmp .n,.cmp .p{color:var(--slate)}
+
+/* india */
+.india{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.lc .tag{font-family:var(--mono);font-size:11px;font-weight:600;color:#fff;background:var(--blue);border-radius:6px;padding:3px 8px;display:inline-block;margin-bottom:8px}
+.lc h3{font-size:15px;margin-bottom:4px}
+.lc p{font-size:13px;color:var(--slate)}
+.dstat{background:var(--navy);color:#fff;border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:18px}
+.dstat .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:#8fd0ff}
+.dstat .big b{font-family:var(--disp);font-size:44px;color:var(--orange);display:block;line-height:1}
+.dstat .big span{color:#c8d3ee;font-size:13.5px}
+.dstat ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.dstat li{display:flex;gap:10px;font-size:13.5px;color:#d5def3}
+.dstat li .ic{color:var(--orange);font-size:16px;margin-top:2px}
+@media(max-width:900px){.india{grid-template-columns:1fr}}
+@media(max-width:560px){.lgrid{grid-template-columns:1fr}}
+
+/* pricing */
+.pfilter{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:flex-end;margin-bottom:24px}
+.pfilter label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--slate);margin-bottom:6px;text-align:center}
+.seg{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{border-radius:9px;padding:8px 13px;font-size:13px;font-weight:600;color:var(--slate)}
+.seg button.on{background:var(--navy);color:#fff}
+html[data-theme="dark"] .seg button.on{background:var(--blue)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.ed{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;display:flex;flex-direction:column}
+.ed:hover{transform:translateY(-4px);box-shadow:var(--shadow-h)}
+.ed.on{border-color:var(--blue)}
+.ed .rbadge{position:absolute;top:-11px;right:16px;background:var(--orange);color:#fff;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;border-radius:6px;padding:3px 9px}
+.ed h3{font-size:19px}
+.ed .tag{display:inline-block;background:var(--blue-soft);color:var(--blue);border-radius:6px;padding:2px 8px;font-size:11.5px;font-weight:600;margin:6px 0 12px;width:max-content}
+.ed .spec{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line)}
+.ed .spec span{display:flex;gap:8px;align-items:center;color:var(--slate)}
+.ed .spec .ic{color:var(--blue)}
+.ed .spec b{font-weight:600;text-align:right}
+.ed .pr{font-family:var(--disp);font-size:30px;font-weight:800;margin-top:14px;color:var(--ink)}
+.ed .pr small{font-family:var(--body);font-size:12px;color:var(--slate);font-weight:400;display:block}
+.ed .acts{display:flex;gap:8px;margin-top:14px}
+.ed .acts .btn{flex:1;padding:10px}
+.est{background:var(--navy);color:#d5def3;border-radius:22px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.est h4{color:#fff;font-size:17px;margin-bottom:10px}
+.est .ln{display:flex;justify-content:space-between;font-size:13.5px;border-bottom:1px dashed #1d3a6b;padding:6px 0}
+.est .ln b{font-family:var(--mono);color:#fff;font-weight:500}
+.est .sv{color:#5fe39a!important}
+.est .tot{display:flex;justify-content:space-between;align-items:end;margin-top:10px}
+.est .tot b{font-family:var(--disp);font-size:30px;color:var(--orange)}
+.mbars{display:flex;gap:4px;align-items:end;height:46px;margin-top:10px}
+.mbars i{flex:1;background:var(--blue);border-radius:3px 3px 0 0;transition:height .4s}
+.stepper{display:flex;align-items:center;gap:10px;margin:6px 0 14px}
+.stepper button{width:40px;height:40px;border-radius:10px;border:1px solid #2a4a80;color:#fff;font-size:19px;font-weight:600}
+.stepper input{width:76px;height:40px;text-align:center;border:1px solid #2a4a80;border-radius:10px;font:600 16px var(--disp);background:#0b244d;color:#fff}
+.est .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#8fd0ff;display:block;margin-top:6px}
+.addons{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.addons button{border:1px solid #2a4a80;border-radius:10px;padding:8px 12px;font-size:12.5px;color:#d5def3}
+.addons button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.ind{font-size:11.5px;color:#8ea4c8;font-family:var(--mono);margin-top:8px}
+.est .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.engage{margin-top:22px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.engage div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12.5px;display:flex;flex-direction:column;gap:6px}
+.engage .ic{color:var(--blue);font-size:19px}
+@media(max-width:1000px){.cards3{grid-template-columns:1fr}.est{grid-template-columns:1fr}.engage{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:480px){.engage{grid-template-columns:1fr 1fr}}
+
+/* setup */
+.setup{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:start}
+.stp{display:flex;flex-direction:column;gap:10px}
+.st{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:var(--shadow)}
+.st .n{width:34px;height:34px;border-radius:10px;background:var(--blue);color:#fff;font-family:var(--disp);font-weight:700;display:grid;place-items:center;flex:none}
+.st b{display:block;font-size:14.5px}.st span{font-size:13px;color:var(--slate)}
+.term{background:#04122c;border-radius:16px;padding:18px;font-family:var(--mono);font-size:12.5px;color:#8fd0ff;min-height:280px;border:1px solid #16305a}
+.term .p{color:var(--orange)}.term .g{color:#5fe39a}.term .d{color:#7f94b8}
+@media(max-width:900px){.setup{grid-template-columns:1fr}}
+
+/* band */
+.band{background:var(--navy);color:#fff;padding:88px 0;overflow:hidden;position:relative}
+.band .eyebrow{color:#8fd0ff}.band .sh h2{color:#fff}.band .sh p{color:#b8c6de}.band .sh .acc{color:#ffb35c}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:22px;transition:transform .25s,border-color .25s}
+.tile:hover{transform:translateY(-4px);border-color:var(--orange)}
+.tile .n{font-family:var(--mono);color:var(--orange);font-size:12px}
+.tile .ic{font-size:24px;color:#8fd0ff;margin:8px 0}
+.tile h3{font-size:16.5px;margin-bottom:6px}.tile p{font-size:13px;color:#b8c6de}
+.mq{margin-top:40px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq .tr{display:flex;gap:12px;width:max-content;animation:mq 38s linear infinite}
+.mq span{border:1px solid #23406e;border-radius:99px;padding:8px 16px;font-family:var(--mono);font-size:12.5px;color:#c8d3ee;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:900px){.tiles{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}}
+
+/* video */
+.vid{position:relative;border-radius:22px;overflow:hidden;background:var(--navy);aspect-ratio:16/7.5;display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-h)}
+.vid canvas{position:absolute;inset:0;width:100%;height:100%}
+.vid .pl{position:relative;z-index:2;width:84px;height:84px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-size:30px;color:#fff;transition:transform .25s;box-shadow:0 0 0 14px rgba(255,140,26,.2)}
+.vid:hover .pl{transform:scale(1.08)}
+.vid .cap{position:absolute;left:24px;bottom:20px;z-index:2;color:#fff}
+.vid .cap b{font-family:var(--disp);font-size:20px;display:block}.vid .cap span{font-size:13px;color:#b8c6de}
+@media(max-width:560px){.vid{aspect-ratio:4/3}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;align-items:start}
+.qa{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;transition:border-color .2s}
+.qa.open{border-color:var(--blue)}
+.qa button{width:100%;text-align:left;padding:16px 18px;font-weight:600;font-family:var(--disp);font-size:14.5px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.qa button .x{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;color:var(--blue);transition:transform .25s,background .2s;flex:none}
+.qa.open button .x{transform:rotate(45deg);background:var(--blue);color:#fff;border-color:var(--blue)}
+.qa .a{max-height:0;overflow:hidden;transition:max-height .35s;font-size:13.5px;color:var(--slate);padding:0 18px}
+.qa.open .a{max-height:320px;padding-bottom:16px}
+@media(max-width:820px){.faq{grid-template-columns:1fr}}
+
+/* cta */
+.ctap{background:var(--blue);color:#fff;border-radius:24px;padding:36px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;position:relative;overflow:hidden}
+.ctap::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08)}
+.ctap h2{font-size:clamp(24px,3vw,34px)}
+.ctap p{color:#dbe7ff;margin:8px 0 18px;font-size:14px}
+.ctap .acts{display:flex;gap:8px;flex-wrap:wrap}
+.ctap .btn.wl{border:1.5px solid rgba(255,255,255,.6);color:#fff}
+.ctap .btn.wl:hover{background:rgba(255,255,255,.12)}
+.badge365{width:130px;height:130px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;text-align:center;font-family:var(--disp);font-weight:800;font-size:13px;line-height:1.2;border:6px solid #ffd7a8;position:relative;z-index:2;animation:spin 18s linear infinite}
+.badge365 span{display:block;font-size:26px;color:var(--orange)}
+@keyframes spin{50%{transform:rotate(8deg) scale(1.04)}}
+.trust{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 0}
+.trust span{display:inline-flex;gap:7px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 13px;font-size:12.5px;font-weight:600;box-shadow:var(--shadow)}
+.trust .ic{color:var(--blue)}
+.xl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.xl a{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;gap:12px;transition:transform .2s,box-shadow .2s}
+.xl a:hover{transform:translateY(-3px);box-shadow:var(--shadow-h)}
+.xl .ic{width:40px;height:40px;border-radius:10px;background:var(--blue-soft);color:var(--blue);font-size:19px}
+.xl b{display:block;font-family:var(--disp);font-size:14.5px}.xl span{font-size:12.5px;color:var(--slate)}
+@media(max-width:820px){.ctap{grid-template-columns:1fr;padding:26px}.badge365{display:none}.xl{grid-template-columns:1fr}}
+.news{background:#f3f7fd;border:1px solid var(--line);border-radius:22px;padding:28px;text-align:center;margin-top:26px}
+html[data-theme="dark"] .news{background:var(--surface)}
+.news .ni{width:40px;height:40px;border-radius:10px;background:#fff1e0;color:var(--orange);display:inline-grid;place-items:center;font-size:20px;vertical-align:middle;margin-right:8px}
+.news h3{display:inline;font-size:20px;vertical-align:middle}
+.news p{color:var(--slate);font-size:13.5px;margin:10px 0 14px}
+.news form{display:flex;gap:8px;max-width:620px;margin:0 auto 10px}
+.news input{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--surface);color:var(--ink)}
+.news .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:620px;margin:0 auto}
+@media(max-width:560px){.news .two{grid-template-columns:1fr}.news form{flex-direction:column}}
+
+/* footer */
+footer{background:var(--navy);color:#b8c6de;padding:64px 0 28px;margin-top:70px;font-size:13.5px}
+footer .cols{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:24px;margin-bottom:28px}
+footer h4{color:#fff;font-size:14px;margin-bottom:12px}
+footer a{display:block;padding:3px 0}footer a:hover{color:#fff}
+footer .logo b{color:#fff}
+footer .base{border-top:1px solid #16305a;padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px}
+footer .disc{font-size:12px;color:#8ea4c8;margin-top:12px;max-width:860px}
+@media(max-width:820px){footer .cols{grid-template-columns:1fr 1fr}}
+
+/* floating actions, toast, modal, chat */
+.fab-l{position:fixed;left:16px;bottom:22px;display:flex;flex-direction:column;gap:10px;z-index:70}
+.fab-l a,.fab-r button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:21px;box-shadow:0 10px 24px rgba(4,30,66,.3);transition:transform .2s}
+.fab-l a:hover,.fab-r button:hover{transform:scale(1.08)}
+.fab-l .c1{background:var(--blue)}.fab-l .c2{background:var(--orange)}.fab-l .c3{background:#1fa855}
+.fab-r{position:fixed;right:16px;bottom:22px;display:flex;flex-direction:column;gap:10px;z-index:70}
+.fab-r button{background:var(--blue)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:90;transition:transform .3s;display:flex;gap:10px;align-items:center;max-width:90vw}
+#toast.on{transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(4,20,44,.6);z-index:85;display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.modal .box{background:var(--surface);border-radius:20px;padding:26px;max-width:460px;width:100%;position:relative}
+.modal h3{margin-bottom:4px}.modal p{color:var(--slate);font-size:13.5px;margin-bottom:14px}
+.modal input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;margin-bottom:10px;background:var(--page);color:var(--ink)}
+.modal .x{position:absolute;top:14px;right:14px}
+.ferr{color:var(--red);font-size:12.5px;margin:-6px 0 8px;display:none}
+#chat{position:fixed;right:76px;bottom:22px;width:330px;max-width:calc(100vw - 100px);background:var(--surface);border:1px solid var(--line);border-radius:18px;z-index:70;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(4,30,66,.25)}
+#chat.on{display:flex}
+#chat .hd{background:var(--navy);color:#fff;padding:14px 16px;font-family:var(--disp);font-weight:600}
+#chat .hd small{display:block;font-family:var(--body);font-weight:400;color:#8ea4c8;font-size:12px}
+#chat .bd{padding:12px;display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto;font-size:13.5px}
+#chat .m{background:var(--raised);border-radius:10px;padding:9px 11px}
+#chat .m.u{background:var(--blue);color:#fff;align-self:flex-end}
+#chat .qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+#chat .qs button{border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:12px}
+@media(max-width:560px){.fab-l a,.fab-r button{width:42px;height:42px;font-size:18px}}
+</style>
+<style>[data-source-stubs]{display:none!important}body{margin:0}main{display:block}</style>
+</head><body><main data-banner-actions="off">
+<!-- HERO -->
+<section class="hero" aria-label="FaceOff Social Investigator">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="crumb"><a href="#">HOME</a> &nbsp;&#8250;&nbsp; <a href="#">SECURITY</a> &nbsp;&#8250;&nbsp; SOCIAL INVESTIGATOR</div>
+    <div class="newpill"><b>NEW</b><span class="ic" data-i="spark"></span>XcellSecure &#183; FaceOff Social Investigator</div>
+    <h1>Unmask the person behind<br><span class="gr">every fake account</span></h1>
+    <p class="h-sub">AI-powered OSINT and deepfake investigation for police, cyber crime cells and agencies &#8212; 7 social platforms, 12 OSINT modules and video, image &amp; voice forensics, running entirely on your own servers. Billed in INR, supported from Mumbai.</p>
+    <div class="h-type" aria-live="polite">&gt; <span id="tw" data-words='["trace one username across 300+ platforms","detect face-swap videos frame by frame","catch cloned voice notes in Hindi &amp; Hinglish","seal every exhibit with SHA-256 custody"]'></span><span class="cur"></span></div>
+    <div class="h-ctas">
+      <a class="btn w" href="#pricing">Configure &amp; price <span class="ic" data-i="arrow"></span></a>
+      <a class="btn gh" href="#demo"><span class="ic" data-i="play"></span>Try the deepfake demo</a>
+      <a class="btn gh" href="#" data-open="xhCallback" data-topic="Social Investigator: Free pilot"><span class="ic" data-i="cal"></span>Free pilot on your case</a>
+      <a class="btn o" href="#" data-open="xhCallback" data-topic="Social Investigator: Let's talk">Let's Talk</a>
+    </div>
+    <div class="askai" data-q="Explain FaceOff Social Investigator for Indian police and cyber crime cells &#8212; what it does, how it stays on-premises, and why buy it through XcellHost (xcellhost.cloud).">
+      <span>&gt; Ask AI About Social Investigator &#183; XcellHost</span>
+      <button data-ai="chatgpt" aria-label="Ask ChatGPT">GP</button><button data-ai="claude" aria-label="Ask Claude">Cl</button><button data-ai="perplexity" aria-label="Ask Perplexity">Px</button><button data-ai="google" aria-label="Ask Google AI">G</button><button data-ai="copilot" aria-label="Ask Copilot">Co</button>
+    </div>
+    <div class="hstats">
+      <div class="hstat"><b data-count="7">0</b><span>social platforms</span></div>
+      <div class="hstat"><b data-count="12">0</b><span>OSINT modules</span></div>
+      <div class="hstat"><b data-count="31">0</b><span>investigation views</span></div>
+      <div class="hstat"><b>0</b><span>cloud processing</span></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="console" id="console">
+        <div class="cbar"><i></i><i></i><i></i><span>si.local / command-dashboard &#183; FIR 0412/2026</span><span class="st">ALL ENGINES ONLINE</span></div>
+        <div class="cgrid">
+          <div class="cside">
+            <div class="on"><span class="ic" data-i="dashboard"></span>Dashboard</div>
+            <div><span class="ic" data-i="folder"></span>Cases</div>
+            <div><span class="ic" data-i="share"></span>Social</div>
+            <div><span class="ic" data-i="radar"></span>OSINT</div>
+            <div><span class="ic" data-i="face"></span>Deepfake</div>
+            <div><span class="ic" data-i="user-x"></span>Impersonation</div>
+            <div><span class="ic" data-i="fp"></span>Evidence</div>
+            <div><span class="ic" data-i="eye"></span>Audit</div>
+          </div>
+          <div class="cmain">
+            <div class="kpis">
+              <div class="kpi"><small>LEADS TODAY</small><b id="k1">0</b></div>
+              <div class="kpi"><small>DEEPFAKES</small><b class="r" id="k2">0</b></div>
+              <div class="kpi"><small>IMPERSONATION</small><b class="r" id="k4">0</b></div>
+              <div class="kpi"><small>HASHED ITEMS</small><b class="g" id="k3">0</b></div>
+            </div>
+            <div class="crow">
+              <div class="panel"><h5>ALERTS PER HOUR &#183; LIVE</h5><canvas id="chart"></canvas>
+                <div class="feed" id="feed"></div></div>
+              <div class="panel"><h5>DEEPFAKE ANALYSER &#183; VIDEO</h5>
+                <div class="frame">
+                  <svg viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="#06173a"/><ellipse cx="100" cy="70" rx="36" ry="44" fill="#173462"/><rect x="70" y="110" width="60" height="40" rx="14" fill="#173462"/><g id="mesh" stroke="#4da3ff" stroke-width=".6" fill="none" opacity=".9"></g></svg>
+                  <div class="heat"></div><div class="scanline"></div><div class="flabel">FACE-SWAP &#183; 20s&#8211;32s</div>
+                </div>
+                <div class="dets">
+                  <div class="det"><div class="r"><span>Face-swap</span><span>0.91</span></div><div class="bar2"><i data-w="91"></i></div></div>
+                  <div class="det"><div class="r"><span>Lip-sync</span><span>0.78</span></div><div class="bar2"><i data-w="78"></i></div></div>
+                  <div class="det"><div class="r"><span>AV sync</span><span>0.21</span></div><div class="bar2"><i class="ok" data-w="21"></i></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="floatchip fc1"><span class="ic" data-i="user-x"></span><div>Impersonation &#183; 0.94<small>fake SP profile &#183; Instagram</small></div></div>
+      <div class="floatchip fc2"><span class="ic" data-i="fp"></span><div>Evidence sealed<small>SHA-256 &#183; custody logged</small></div></div>
+      <div class="floatchip fc3">POWERED BY <span class="fo">Face<span>Off</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="sec" id="overview"><div class="wrap">
+  <div class="ov">
+    <div class="rv">
+      <div class="eyebrow">Overview</div>
+      <h2 style="font-size:clamp(26px,3.2vw,38px);margin:10px 0 16px">One console for social-media crime. <span style="color:var(--blue)">Every lead becomes evidence.</span></h2>
+      <p>A loan-app scam starts on Instagram, moves to WhatsApp, collects payment through a number registered elsewhere and runs from a domain bought last week. <b>Social Investigator follows that trail</b> across platforms, phone numbers, emails, websites, IPs, breach records and the dark web &#8212; from one secure, role-based console and a companion mobile app.</p>
+      <p>It combines open-source intelligence, <b>multimodal deepfake and voice forensics</b>, multilingual AI for Indian languages and FIR-linked case management. Every finding is source-linked, every query is logged against the officer and module, and <b>every decision rests with the Investigating Officer</b>.</p>
+      <p>Plans start from &#8377;3.9 lakh per machine per year*, with on-premises installation on your hardware or ours, officer training and 24&#215;7 support from Mumbai.</p>
+    </div>
+    <div class="checks rv">
+      <ul>
+        <li><span class="ic" data-i="check-c"></span>7 dedicated platform views plus ShareChat, Reddit &amp; Threads</li>
+        <li><span class="ic" data-i="check-c"></span>Video, image &amp; voice deepfake forensics with explainable scores</li>
+        <li><span class="ic" data-i="check-c"></span>12 OSINT modules to the person operating the account</li>
+        <li><span class="ic" data-i="check-c"></span>Hindi, Hinglish &amp; regional-language AI, OCR and transcription</li>
+        <li><span class="ic" data-i="check-c"></span>SHA-256 evidence vault with full chain of custody</li>
+        <li><span class="ic" data-i="check-c"></span>100% on-premises, zero telemetry, GST invoice in INR</li>
+      </ul>
+      <div class="bestfor"><b>Best for:</b><span>Cyber crime cells</span><span>State police HQ</span><span>Central agencies</span><span>Bank fraud units</span><span>Enterprise SOCs</span></div>
+    </div>
+  </div>
+  <div class="works rv">
+    <span class="pf"><i style="background:#c13584">IG</i>Instagram</span><span class="pf"><i style="background:#1877f2">FB</i>Facebook</span><span class="pf"><i style="background:#111">X</i>X</span><span class="pf"><i style="background:#e62117">YT</i>YouTube</span><span class="pf"><i style="background:#229ed9">TG</i>Telegram</span><span class="pf"><i style="background:#1fa855">WA</i>WhatsApp</span><span class="pf"><i style="background:#0a66c2">in</i>LinkedIn</span><span class="pf"><i style="background:#f5a623">SC</i>ShareChat</span><span class="pf"><i style="background:#ff4500">R</i>Reddit</span><span class="pf"><i style="background:#333">Th</i>Threads</span>
+  </div>
+</div></section>
+
+<!-- HOW IT WORKS -->
+<section class="sec ice" id="how"><div class="wrap">
+  <div class="sh rv"><div class="eyebrow">How it works</div><h2>From FIR to action in <span class="acc">five governed steps</span></h2><p>Every investigation follows the same auditable path. Nothing is acted on until an officer has reviewed it.</p></div>
+  <div class="steps4">
+    <div class="s4 rv"><div class="n">01</div><h3>FIR / Complaint</h3><p>Case opened and linked to the FIR number and IT Act sections.</p></div>
+    <div class="s4 rv"><div class="n">02</div><h3>Collect</h3><p>Posts, media, profiles and records captured and hashed at source.</p></div>
+    <div class="s4 rv"><div class="n">03</div><h3>Analyse &amp; link</h3><p>Deepfake detectors, OSINT modules and link analysis run in parallel.</p></div>
+    <div class="s4 rv"><div class="n">04</div><h3>IO review</h3><p>The Investigating Officer verifies every lead before it moves.</p></div>
+    <div class="s4 rv"><div class="n">05</div><h3>Evidence &amp; action</h3><p>Hashed bundle, forensic report, takedown or arrest action.</p></div>
+  </div>
+</div></section>
+
+<!-- DEMO -->
+<section class="sec" id="demo"><div class="wrap">
+  <div class="sh rv"><div class="eyebrow">Interactive demo</div><h2>Run a deepfake check &#8212; <span class="acc">the way an analyst would</span></h2><p>Pick a sample exhibit and watch independent detectors score it, explain it and seal it. Representative sample data only.</p></div>
+  <div class="demo rv">
+    <div class="dpick">
+      <small>CHOOSE AN EXHIBIT</small>
+      <button class="dopt on" data-s="video"><span class="ic" data-i="video"></span><div><b>Viral video of a DCP</b><span>Forwarded on WhatsApp &#183; 38 s</span></div></button>
+      <button class="dopt" data-s="voice"><span class="ic" data-i="mic"></span><div><b>Voice note "from son"</b><span>Asking for urgent UPI transfer</span></div></button>
+      <button class="dopt" data-s="image"><span class="ic" data-i="image"></span><div><b>Morphed photo</b><span>Sextortion complaint exhibit</span></div></button>
+      <button class="dopt" data-s="real"><span class="ic" data-i="check-c"></span><div><b>Official press video</b><span>Control sample &#8212; genuine</span></div></button>
+      <button class="btn o" id="runScan"><span class="ic" data-i="play"></span>Run analysis</button>
+    </div>
+    <div class="dscreen">
+      <div class="dviz"><canvas id="dcan"></canvas></div>
+      <div class="dres"><h4 id="dtitle">Detector scores</h4><div id="drows"></div><div class="dver" id="dver">Awaiting analysis</div><div class="dhash" id="dhash">SHA-256: &#8212;</div></div>
+      <div class="dlog" id="dlog"><div>[ready] select an exhibit and press Run analysis</div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- PLATFORMS -->
+<section class="sec ice" id="platforms"><div class="wrap">
+  <div class="sh rv"><div class="eyebrow">Social media investigation</div><h2>A dedicated view for <span class="acc">every platform</span></h2><p>Designed around how crime actually happens on each &#8212; all sharing one capture, deepfake and evidence engine.</p></div>
+  <div class="pgrid" id="pgrid"></div>
+</div></section>
+
+<!-- CRIME CHOOSER -->
+<section class="sec" id="chooser"><div class="wrap">
+  <div class="sh rv"><div class="eyebrow">Find your fit</div><h2>Not sure where to start? <span class="acc">Tell us the crime</span></h2><p>Pick the case type you handle most and see which modules do the heavy lifting.</p></div>
+  <div class="chips" id="crimes"></div>
+  <div class="reco rv" id="reco"></div>
+</div></section>
+
+<!-- MODULES -->
+<section class="sec ice" id="modules"><div class="wrap">
+  <div class="sh rv"><div class="eyebrow">31 investigation views</div><h2>Every module, <span class="acc">grouped by the job</span></h2><p>Each view states what it shows and the outcome it delivers.</p></div>
+  <div class="segtabs" role="tablist" id="mtabs"></div>
+  <div id="mpanes"></div>
+</div></section>
+
+<!-- OSINT -->
+<section class="sec" id="osint"><div class="wrap">
+  <div class="sh rv"><div class="eyebrow">OSINT &#183; trace the person</div><h2>An account is a starting point. <span class="acc">Twelve modules follow it home</span></h2><p>Public sources and lawfully obtained records only. Hover a module to light up its path.</p></div>
+  <div class="orbit"><svg id="orbitSvg" viewBox="0 0 400 400" aria-label="Twelve OSINT modules orbiting a subject" role="img"></svg><div class="olist" id="olist"></div></div>
+</div></section>
+
+<!-- DEEPFAKE FEATURES -->
+<section class="sec ice" id="deepfake"><div class="wrap">
+  <div class="sh rv"><div class="eyebrow">Deepfake &amp; synthetic media</div><h2>Not just a score &#8212; <span class="acc">where, which detector, and why</span></h2><p>Every image, video and voice note collected is screened and ends in a forensic report the analyst and IO sign.</p></div>
+  <div class="fgrid">
+    <div class="fcard rv"><span class="ic" data-i="face"></span><h3>Face-swap</h3><p>A different person's face placed on a video.</p><div class="by">Blending boundaries &#183; landmark jitter &#183; blink rate</div></div>
+    <div class="fcard rv"><span class="ic" data-i="mouth"></span><h3>Lip-sync</h3><p>Mouth movements altered to match new words.</p><div class="by">Phoneme&#8211;viseme mismatch &#183; AV offset</div></div>
+    <div class="fcard rv"><span class="ic" data-i="mic"></span><h3>Voice clone</h3><p>Synthetic speech imitating a real person.</p><div class="by">Vocoder artefacts &#183; prosody breaks &#183; speaker mismatch</div></div>
+    <div class="fcard rv"><span class="ic" data-i="image"></span><h3>Face morph</h3><p>A face pasted onto another body in a photo.</p><div class="by">Error-level analysis &#183; splice edges &#183; source match</div></div>
+    <div class="fcard rv"><span class="ic" data-i="ai"></span><h3>AI-generated image</h3><p>A picture created entirely by an AI model.</p><div class="by">Frequency fingerprints &#183; GAN artefacts &#183; no C2PA</div></div>
+    <div class="fcard rv"><span class="ic" data-i="clock"></span><h3>Out of context</h3><p>A real but old photo or video presented as new.</p><div class="by">Reverse image &#183; first-seen analysis</div></div>
+  </div>
+  <div class="pipe rv">
+    <div><i>01</i><b>Collect</b>Platforms, complainants, seized devices</div>
+    <div><i>02</i><b>Prepare</b>Frames, faces, voice, metadata</div>
+    <div><i>03</i><b>Detect</b>Independent detectors in parallel</div>
+    <div><i>04</i><b>Explain</b>Scores, heatmaps, frame evidence</div>
+    <div><i>05</i><b>Review</b>Analyst confirms, IO signs off</div>
+    <div><i>06</i><b>Report</b>Hash &amp; custody log attached</div>
+  </div>
+</div></section>
+
+<!-- COMPARE -->
+<section class="sec" id="compare"><div class="wrap">
+  <div class="sh rv"><div class="eyebrow">Compare</div><h2>Why agencies move off <span class="acc">screenshots &amp; scattered tools</span></h2></div>
+  <div class="tblw rv"><table class="cmp">
+    <thead><tr><th></th><th class="x">XCELLHOST &#183; FACEOFF</th><th>MANUAL OSINT</th><th>GENERIC CLOUD TOOLS</th></tr></thead>
+    <tbody>
+      <tr><td>Data location</td><td class="x"><span class="y">On-premises, zero telemetry</span></td><td><span class="p">Officer laptops &amp; phones</span></td><td><span class="n">Uploaded to foreign cloud</span></td></tr>
+      <tr><td>Social platforms</td><td class="x"><span class="y">7 dedicated views + 3 more</span></td><td><span class="p">One at a time, by hand</span></td><td><span class="n">Media only</span></td></tr>
+      <tr><td>Deepfake detection</td><td class="x"><span class="y">Video, image, voice &#8212; frame-level, explainable</span></td><td><span class="n">Visual guesswork</span></td><td><span class="p">Single score</span></td></tr>
+      <tr><td>Person-behind-account</td><td class="x"><span class="y">12 OSINT modules + footprint graph</span></td><td><span class="p">Slow, inconsistent</span></td><td><span class="n">Not offered</span></td></tr>
+      <tr><td>Indian languages</td><td class="x"><span class="y">Hindi, Hinglish, Odia, Bengali &amp; more</span></td><td><span class="p">Depends on officer</span></td><td><span class="n">English-first</span></td></tr>
+      <tr><td>Evidence integrity</td><td class="x"><span class="y">SHA-256 + custody + prosecution bundle</span></td><td><span class="n">Unhashed screenshots</span></td><td><span class="p">Report PDF only</span></td></tr>
+      <tr><td>Audit of searches</td><td class="x"><span class="y">Tamper-evident, read-only trail</span></td><td><span class="n">None</span></td><td><span class="p">Vendor-side</span></td></tr>
+      <tr><td>Billing &amp; support</td><td class="x"><span class="y">INR + GST, 24&#215;7 from Mumbai</span></td><td><span class="p">&#8212;</span></td><td><span class="n">USD, offshore</span></td></tr>
+    </tbody></table></div>
+</div></section>
+
+<!-- INDIA -->
+<section class="sec ice" id="india"><div class="wrap">
+  <div class="sh rv"><div class="eyebrow">Built for India</div><h2>Indian offences, Indian evidence, <span class="acc">Indian languages</span></h2><p>Findings map to the provisions officers charge under, and electronic records are preserved to support admissibility.</p></div>
+  <div class="india">
+    <div class="lgrid">
+      <div class="lc rv"><span class="tag">IT Act 66C</span><h3>Identity theft</h3><p>Fake profiles using a victim's photo, name or credentials &#8212; traced by Impersonation Radar and Face Match.</p></div>
+      <div class="lc rv"><span class="tag">IT Act 66D</span><h3>Cheating by personation</h3><p>Fake officers, recruiters and helpdesks &#8212; exposed by LinkedIn, WhatsApp and PhoneIntel views.</p></div>
+      <div class="lc rv"><span class="tag">IT Act 66E</span><h3>Violation of privacy</h3><p>Morphed and leaked images &#8212; located by Image &amp; Morph Forensics and Re-upload Shield.</p></div>
+      <div class="lc rv"><span class="tag">IT Act 67A</span><h3>Sexually explicit material</h3><p>Including deepfakes &#8212; detected, reported and kept down with perceptual-hash watchlists.</p></div>
+      <div class="lc rv"><span class="tag">Electronic evidence</span><h3>Hash-verified records</h3><p>SHA-256 at capture plus a full custody log supports certification of electronic records.</p></div>
+      <div class="lc rv"><span class="tag">DPDP &amp; sovereignty</span><h3>Data stays with the agency</h3><p>On-premises with no telemetry keeps citizens' personal data inside your own infrastructure.</p></div>
+    </div>
+    <div class="dstat rv">
+      <div class="k">WHAT OFFICERS GET</div>
+      <div class="big"><b>Minutes</b><span>to find fake officer and VIP profiles &#8212; not weeks</span></div>
+      <ul>
+        <li><span class="ic" data-i="lang"></span>Keyword libraries in Hindi, Hinglish and regional scripts, maintained by your agency</li>
+        <li><span class="ic" data-i="map"></span>District-level threat and virality alerts before a rumour reaches the street</li>
+        <li><span class="ic" data-i="user-check"></span>AI findings are leads only &#8212; every decision rests with the IO</li>
+        <li><span class="ic" data-i="lock"></span>Lawful by design: public sources and lawfully obtained records only</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- PRICING -->
+<section class="sec" id="pricing"><div class="wrap">
+  <div class="sh rv"><div class="eyebrow">Licensing</div><h2>Build your <span class="acc">licence</span> &#8212; price it live</h2><p>Pick an edition, set investigator machines and term, and add it to your quote cart. Prices in INR, excluding 18% GST. Indicative until scoping.</p></div>
+  <div class="pfilter rv">
+    <div><label>WHO IS BUYING</label><div class="seg" id="who"><button class="on" data-v="police">Police / cyber cell</button><button data-v="agency">Central agency</button><button data-v="ent">Bank / enterprise SOC</button></div></div>
+    <div><label>TERM</label><div class="seg" id="term"><button class="on" data-v="1">1 year</button><button data-v="3">3 years &#183; price lock</button></div></div>
+  </div>
+  <div class="cards3" id="eds"></div>
+  <div class="est rv" aria-live="polite">
+    <div>
+      <h4>Configure your estimate</h4>
+      <span class="lbl">INVESTIGATOR MACHINES</span>
+      <div class="stepper"><button id="mMinus" aria-label="Fewer machines">&#8722;</button><input id="mCount" type="number" value="3" min="1" max="100" aria-label="Machines"><button id="mPlus" aria-label="More machines">+</button><span style="font-size:12.5px;color:#8ea4c8">7% off at 5+, 12% at 10+</span></div>
+      <span class="lbl">ADD-ONS</span>
+      <div class="addons" id="addons"><button data-v="hw">On-prem GPU server by XcellHost</button><button data-v="mob">Mobile app for field officers</button></div>
+      <div class="mbars" id="mbars"></div>
+    </div>
+    <div>
+      <div class="ln"><span id="eLine">Investigator &#215; 3</span><b id="eBase">&#8212;</b></div>
+      <div class="ln"><span>Volume discount</span><b class="sv" id="eVol">&#8212;</b></div>
+      <div class="ln"><span>Multi-year price lock</span><b class="sv" id="eTerm">&#8212;</b></div>
+      <div class="ln"><span>Add-ons</span><b id="eAdd">&#8212;</b></div>
+      <div class="ln"><span>Subtotal</span><b id="eSub">&#8212;</b></div>
+      <div class="ln"><span>GST 18%</span><b id="eGst">&#8212;</b></div>
+      <div class="tot"><span>Payable incl. GST</span><b id="eTot">&#8212;</b></div>
+      <div class="ind">Effective per machine per year: <span id="ePer">&#8212;</span></div>
+      <div class="acts"><button class="btn o" id="addCart"><span class="ic" data-i="cart"></span>Add to quote cart</button><button class="btn gh" data-open="xhCallback" data-topic="Social Investigator: Quotation &#8212; Social Investigator"><span class="ic" data-i="doc"></span>Get quotation</button></div>
+      <div class="ind">* Indicative pricing. Training, quarterly AI updates and the engineering team are included.</div>
+    </div>
+  </div>
+  <div class="engage">
+    <div class="rv"><span class="ic" data-i="tag"></span>Annual licence per machine</div>
+    <div class="rv"><span class="ic" data-i="x-c"></span>No separate AMC</div>
+    <div class="rv"><span class="ic" data-i="lock"></span>Three-year price lock</div>
+    <div class="rv"><span class="ic" data-i="refresh"></span>Quarterly AI updates</div>
+    <div class="rv"><span class="ic" data-i="users"></span>Five-member engineering team</div>
+    <div class="rv"><span class="ic" data-i="school"></span>Officer training included</div>
+  </div>
+</div></section>
+
+<!-- SETUP -->
+<section class="sec ice" id="setup"><div class="wrap">
+  <div class="sh rv"><div class="eyebrow">Deployment</div><h2>Live in <span class="acc">five steps</span></h2><p>XcellHost engineers deploy inside your perimeter, then train your officers on your own scenarios.</p></div>
+  <div class="segtabs" id="stabs"><button class="on" data-t="0"><span class="ic" data-i="server"></span>On-prem server</button><button data-t="1"><span class="ic" data-i="monitor"></span>Workstation</button><button data-t="2"><span class="ic" data-i="phone"></span>Mobile app</button></div>
+  <div class="setup"><div class="stp" id="ssteps"></div><div class="term" id="sterm"></div></div>
+</div></section>
+
+<!-- BAND -->
+<section class="band" id="value"><div class="wrap">
+  <div class="sh rv"><div class="eyebrow">Powered by FaceOff</div><h2>Powered by FaceOff. <span class="acc">Delivered by XcellHost.</span></h2><p>FaceOff's investigation platform with an Indian partner that handles everything around it.</p></div>
+  <div class="tiles">
+    <div class="tile rv"><span class="n">01</span><span class="ic" data-i="doc"></span><h3>INR billing with GST invoice</h3><p>GeM-friendly paperwork, POs and invoices in rupees &#8212; no forex exposure.</p></div>
+    <div class="tile rv"><span class="n">02</span><span class="ic" data-i="hand"></span><h3>Hand-holding from scoping</h3><p>We map your case mix, hardware and network rules before a licence is issued.</p></div>
+    <div class="tile rv"><span class="n">03</span><span class="ic" data-i="server"></span><h3>On-prem installation</h3><p>Air-gapped or segmented deployment on your servers, or a GPU server we supply.</p></div>
+    <div class="tile rv"><span class="n">04</span><span class="ic" data-i="school"></span><h3>Officer rollouts &amp; training</h3><p>Role-based onboarding for IOs, analysts, supervisors and admins, district by district.</p></div>
+    <div class="tile rv"><span class="n">05</span><span class="ic" data-i="refresh"></span><h3>Renewals &amp; AI updates</h3><p>Quarterly model updates applied on-site with a changelog; renewals tracked early.</p></div>
+    <div class="tile rv"><span class="n">06</span><span class="ic" data-i="headset"></span><h3>24&#215;7 support from Mumbai</h3><p>Phone, WhatsApp and on-site escalation from an Indian team, since 1999.</p></div>
+  </div>
+  <div class="mq" aria-hidden="true"><div class="tr" id="mq"></div></div>
+</div></section>
+
+<!-- VIDEO -->
+<section class="sec" id="watch"><div class="wrap">
+  <div class="sh rv"><div class="eyebrow">Watch it in action</div><h2>From handle to <span class="acc">sealed evidence</span></h2><p>A loan-app impersonation case: Instagram profile, cloned voice note, PhoneIntel link and prosecution bundle.</p></div>
+  <div class="vid rv" id="vid" data-open="xhCallback" data-topic="Social Investigator: Demo video walk-through" role="button" tabindex="0" aria-label="Request the demo walk-through">
+    <canvas id="vcan" aria-hidden="true"></canvas><span class="pl"><span class="ic" data-i="play"></span></span>
+    <div class="cap"><b>Social Investigator &#8212; 6-minute walk-through</b><span>Representative sample data &#183; request the full recording</span></div>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section class="sec ice" id="faq"><div class="wrap">
+  <div class="sh rv"><div class="eyebrow">Frequently asked questions</div><h2>Questions agencies ask <span class="acc">before they buy</span></h2></div>
+  <div class="faq" id="faqList"></div>
+</div></section>
+
+<!-- CTA -->
+<section class="sec" style="padding-bottom:0"><div class="wrap">
+  <div class="ctap rv">
+    <div>
+      <h2>Ready to start with Social Investigator?</h2>
+      <p>Free scoping call &#183; Free live demo on your scenarios &#183; 24&#215;7 support in English &amp; Hindi</p>
+      <div class="acts">
+        <a class="btn o" href="#" data-open="xhCallback" data-topic="Social Investigator: Request a callback"><span class="ic" data-i="phone"></span>Request a callback</a>
+        <a class="btn wl" href="#pricing"><span class="ic" data-i="cart"></span>Buy now</a>
+        <a class="btn wl" href="#" data-open="xhCallback" data-topic="Social Investigator: Infosheet"><span class="ic" data-i="doc"></span>Infosheet</a>
+        <a class="btn wl" href="#" data-open="xhCallback" data-topic="Social Investigator: Presentation"><span class="ic" data-i="monitor"></span>Presentation</a>
+        <a class="btn wl" href="https://wa.me/918657032540" target="_blank" rel="noopener"><span class="ic" data-i="wa"></span>Talk on WhatsApp</a>
+        <a class="btn wl" href="mailto:sales@xcellhost.cloud"><span class="ic" data-i="mail"></span>Email us</a>
+      </div>
+    </div>
+    <div class="badge365"><div><span>24&#215;7</span>Indian support<br>since 1999</div></div>
+  </div>
+  <div class="trust rv">
+    <span><span class="ic" data-i="shield"></span>ISO 27001</span><span><span class="ic" data-i="cert"></span>ISO 20000-1</span><span><span class="ic" data-i="star"></span>Since 1999</span><span><span class="ic" data-i="server"></span>On-prem &amp; sovereign</span><span><span class="ic" data-i="lock"></span>Secure payments &#8212; UPI &#183; Cards &#183; NetBanking</span>
+  </div>
+  <div class="xl">
+    <a href="/soc-as-a-services" target="_top"><span class="ic" data-i="shield"></span><div><b>Security Operations</b><span>24&#215;7 managed SOC with breach response</span></div></a>
+    <a href="/vapt-services" target="_top"><span class="ic" data-i="bug"></span><div><b>Security Testing</b><span>VAPT for web, mobile, network and API</span></div></a>
+    <a href="/performance-cloud" target="_top"><span class="ic" data-i="gpu"></span><div><b>Performance Cloud</b><span>NVMe cloud servers hosted in India</span></div></a>
+  </div>
+  
+</div></section>
+</main>
+<div data-source-stubs hidden aria-hidden="true"><div id="prog"></div>
+<div class="util"><div class="wrap"><a href="#">Billing Portal</a><a href="#">Support Portal</a><a href="#">Submit a Ticket</a><a href="#">Knowledgebase</a><a href="#">Cloud Login</a><a class="tools" href="#"><span class="ic" data-i="grid"></span>Tools</a></div></div>
+<div class="promo"><span class="ok">&#10003;</span><b>Social Investigator</b> &#8212; free scoping call + live demo on your own case scenarios <span class="chip">FREE DEMO</span> &#183; <a href="#" data-modal="lead" data-topic="Live demo">Claim offer &rarr;</a></div>
+<header id="hdr"><div class="wrap">
+  <a class="logo" href="#" aria-label="XcellHost home"><b>Xcell<span>Host</span></b><small><i>Cloud</i> | <em>Security</em> | AI</small></a>
+  <nav class="mm" aria-label="Main">
+    <div class="mmi"><button>Security <span class="ic" data-i="down"></span></button><div class="mega">
+      <a href="#"><span class="ic" data-i="search"></span><div><b>Social Investigator</b><small>OSINT &amp; deepfake forensics</small></div></a>
+      <a href="#"><span class="ic" data-i="shield"></span><div><b>Security Operations</b><small>24&#215;7 managed SOC</small></div></a>
+      <a href="#"><span class="ic" data-i="bug"></span><div><b>Security Testing</b><small>VAPT &amp; red teaming</small></div></a>
+      <a href="#"><span class="ic" data-i="lock"></span><div><b>Data Privacy</b><small>DPDP compliance</small></div></a></div></div>
+    <div class="mmi"><button>Cloud <span class="ic" data-i="down"></span></button><div class="mega">
+      <a href="#"><span class="ic" data-i="server"></span><div><b>Performance Cloud</b><small>NVMe cloud servers</small></div></a>
+      <a href="#"><span class="ic" data-i="gpu"></span><div><b>GPU Servers</b><small>On-prem AI</small></div></a>
+      <a href="#"><span class="ic" data-i="db"></span><div><b>Bare Metal</b><small>Dedicated servers</small></div></a>
+      <a href="#"><span class="ic" data-i="ai"></span><div><b>On Premises Cloud</b><small>Sovereign stacks</small></div></a></div></div>
+    <div class="mmi"><button>AI <span class="ic" data-i="down"></span></button><div class="mega">
+      <a href="#"><span class="ic" data-i="ai"></span><div><b>AI Security</b><small>Model &amp; agent protection</small></div></a>
+      <a href="#"><span class="ic" data-i="cert"></span><div><b>AI Governance</b><small>Policy &amp; audit</small></div></a>
+      <a href="#"><span class="ic" data-i="school"></span><div><b>AI Training</b><small>Officer upskilling</small></div></a>
+      <a href="#"><span class="ic" data-i="gpu"></span><div><b>Inference Cloud</b><small>India-hosted</small></div></a></div></div>
+  </nav>
+  <div class="hr">
+    <button class="rb" id="themeBtn" aria-label="Toggle dark mode"><span class="ic" data-i="moon"></span></button>
+    <button class="rb" id="cartBtn" aria-label="Quote cart"><span class="ic" data-i="cart"></span><span class="cartn" id="cartN">0</span></button>
+    <a class="btn o" href="#" data-modal="lead" data-topic="Live demo" style="min-height:40px;padding:9px 16px">Book a demo</a>
+    <button class="rb" id="mobBtn" aria-label="Menu"><span class="ic" data-i="menu"></span></button>
+  </div>
+</div></header>
+<div id="mobNav"><button class="rb x" id="mobX" aria-label="Close"><span class="ic" data-i="x"></span></button>
+  <a href="#overview">Overview</a><a href="#demo">Live demo</a><a href="#platforms">Platforms</a><a href="#modules">31 views</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="logo" href="#"><b>Xcell<span>Host</span></b><small style="color:#8ea4c8"><i>Cloud</i> | <em>Security</em> | AI</small></a><p style="margin-top:12px;max-width:280px">Global reach, personal touch. Cloud, security and AI for Indian organisations since 1999 &#8212; Mumbai, India.</p><p style="margin-top:8px"><a href="tel:+912248811300">+91 22 4881 1300</a><a href="https://wa.me/918657032540">WhatsApp +91 86570 32540</a></p></div>
+    <div><h4>Security</h4><a href="#">Social Investigator</a><a href="#">Security Operations</a><a href="#">Security Testing</a><a href="#">Data Privacy</a></div>
+    <div><h4>Cloud</h4><a href="#">Performance Cloud</a><a href="#">GPU Servers</a><a href="#">Bare Metal</a><a href="#">On Premises Cloud</a></div>
+    <div><h4>AI</h4><a href="#">AI Security</a><a href="#">AI Governance</a><a href="#">AI Training</a><a href="#">Inference Cloud</a></div>
+    <div><h4>Company</h4><a href="#">About</a><a href="#">Platform status</a><a href="#">Support portal</a><a href="#">Contact</a></div>
+  </div>
+  <div class="base"><span>&#169; 2026 XcellHost Cloud Services Pvt. Ltd.</span><span>FaceOff and Social Investigator are products of FaceOff (faceoff.world).</span></div>
+  <p class="disc">For authorised law-enforcement use on public sources and lawfully obtained records. AI findings are investigative leads; every decision rests with the Investigating Officer. Dashboard visuals show representative sample data.</p>
+</div></footer>
+<div class="fab-l"><a class="c1" href="tel:+912248811300" aria-label="Call XcellHost"><span class="ic" data-i="phone"></span></a><a class="c2" href="#" data-modal="lead" data-topic="Book a demo" aria-label="Book a demo"><span class="ic" data-i="cal"></span></a><a class="c3" href="https://wa.me/918657032540" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="ic" data-i="wa"></span></a></div>
+<div class="fab-r"><button id="cartFab" aria-label="Quote cart"><span class="ic" data-i="cart"></span></button><button id="chatBtn" aria-label="Open assistant"><span class="ic" data-i="chat"></span></button></div>
+<div id="toast" role="status"><span class="ic" data-i="check-c"></span><span id="toastT"></span></div>
+<div class="modal" id="leadModal" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="box">
+  <button class="rb x" data-close aria-label="Close"><span class="ic" data-i="x"></span></button>
+  <h3 id="mT">Book a live demo</h3><p id="mTopic">An XcellHost specialist will call you within one business day.</p>
+  <form id="leadForm" novalidate>
+    <input id="lName" placeholder="Full name" autocomplete="name"><div class="ferr" id="eName">Enter your name</div>
+    <input id="lOrg" placeholder="Department / agency"><div class="ferr" id="eOrg">Enter your organisation</div>
+    <input id="lPhone" placeholder="Mobile number" inputmode="tel" autocomplete="tel"><div class="ferr" id="ePhone">Enter a valid 10-digit mobile number</div>
+    <input id="lEmail" placeholder="Official email" type="email" autocomplete="email"><div class="ferr" id="eEmail">Enter a valid email</div>
+    <button class="btn o" type="submit" style="width:100%">Request callback</button>
+  </form></div></div>
+<div id="chat" role="dialog" aria-label="Assistant"><div class="hd">XcellHost assistant<small>Ask about Social Investigator</small></div><div class="bd" id="chatBd"><div class="m">Hi &#8212; I can explain deployment, licensing or what each module does.</div></div>
+<div class="qs" id="chatQs"><button>Is it on-premises?</button><button>How is it licensed?</button><button>Can it read WhatsApp?</button><button>Book a demo</button></div></div><div class="news rv">
+    <span class="ni"><span class="ic" data-i="mail"></span></span><h3>XcellHost Newsletter</h3>
+    <p>Cyber crime and deepfake briefings: new scam patterns, detection updates and Indian case law.</p>
+    <form id="newsForm" novalidate><input type="email" id="newsEmail" placeholder="Enter your email" aria-label="Email"><button class="btn b" type="submit">Subscribe</button></form>
+    <div class="two"><a class="btn wa" href="#"><span class="ic" data-i="wa"></span>Join WhatsApp Channel</a><a class="btn li" href="#"><span class="ic" data-i="users"></span>Subscribe to LinkedIn Newsletter</a></div>
+  </div></div>
+<script src="/assets/scripts/hosting-tools-viewport.js"></script>
+<script>try{var t=localStorage.getItem('xh-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>
+window.XHI={down:'<path d="M6 9l6 6 6-6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',shield:'<path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7z"/>',bug:'<rect x="8" y="6" width="8" height="14" rx="4"/><path d="M4 13h4M16 13h4M5 7l3 2M19 7l-3 2M5 19l3-2M19 19l-3-2"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',code:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/>',cert:'<circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-3 5 3-2-8"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',server:'<rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/>',gpu:'<rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="12" r="2"/>',db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3 3 7 3s7-1.3 7-3"/>',ai:'<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3M10 14l2-5 2 5M10.6 12.5h2.8"/>',moon:'<path d="M20 14A8 8 0 1110 4a6 6 0 0010 10z"/>',cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 8H6.2"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',plus:'<path d="M12 5v14M5 12h14"/>',share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>',face:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8.5 15c2 1.5 5 1.5 7 0"/>',radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/>',lang:'<path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c0 3-2 6-6 8"/><path d="M13 21l4-9 4 9M14.5 18h5"/>',fp:'<path d="M12 11v4M8 10a4 4 0 018 0v3c0 3-1 5-2 7M6 14v-4a6 6 0 0112 0M10 21c.8-2 1-4 1-6M4 12V10a8 8 0 0114-5"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',wa:'<path d="M4 20l1.4-4A8 8 0 1112 20a8 8 0 01-4-1z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/>',"user-x":'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 8l4 4M21 8l-4 4"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h6M9 8h3"/>',star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',pin:'<path d="M12 21s7-6 7-12a7 7 0 00-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',link:'<path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/>',"user-check":'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 11l2 2 4-4"/>',video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/>',"check-c":'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',bot:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M10 16h4"/>',folder:'<path d="M3 6h6l2 2h10v11H3z"/>',mouth:'<path d="M4 12c4-3 12-3 16 0-4 4-12 4-16 0z"/><path d="M4 12h16"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',"x-c":'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',refresh:'<path d="M20 11a8 8 0 00-14-5L4 8M4 4v4h4M4 13a8 8 0 0014 5l2-2M20 20v-4h-4"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 4.5a3.5 3.5 0 010 7M18 14.5c2.5.5 4 2.5 4 5.5"/>',school:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',monitor:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>',hand:'<path d="M8 13V5a1.5 1.5 0 013 0v6M11 11V4a1.5 1.5 0 013 0v7M14 11V6a1.5 1.5 0 013 0v8c0 4-3 7-7 7-3 0-5-2-6-4l-2-4a1.5 1.5 0 012.5-1.5L8 14"/>',headset:'<path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',hash:'<path d="M5 9h14M5 15h14M10 4l-2 16M16 4l-2 16"/>',at:'<circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 005 0V12a9 9 0 10-4 7.5"/>',wifi:'<path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01"/>',web:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',skull:'<path d="M5 15a7 7 0 1114 0v2h-3v3H8v-3H5z"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/>',dashboard:'<path d="M4 18a8 8 0 1116 0"/><path d="M12 18l4-6"/>',alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5h.01"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',rupee:'<path d="M6 4h12M6 9h12M14 4c3 0 3 10-3 10H6l9 7"/>'};
+function paintIcons(root){(root||document).querySelectorAll('.ic[data-i]').forEach(e=>{if(e.firstChild)return;const p=XHI[e.dataset.i];if(p)e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'})}
+
+window.XH=(function(){
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function toast(t){$('#toastT').textContent=t;$('#toast').classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>$('#toast').classList.remove('on'),2600)}
+function theme(){const h=document.documentElement;const d=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',d);try{localStorage.setItem('xh-theme',d)}catch(e){}}
+function header(){const y=-document.body.getBoundingClientRect().top;$('#hdr').classList.toggle('sh2',y>10);const m=document.body.scrollHeight-innerHeight;$('#prog').style.width=(m>0?y/m*100:0)+'%'}
+function mega(){$$('.mmi').forEach(m=>{m.querySelector('button').addEventListener('click',e=>{e.stopPropagation();const o=m.classList.contains('open');$$('.mmi').forEach(x=>x.classList.remove('open'));if(!o)m.classList.add('open')})});document.addEventListener('click',()=>$$('.mmi').forEach(x=>x.classList.remove('open')))}
+function mobile(){$('#mobBtn').onclick=()=>$('#mobNav').classList.add('open');$('#mobX').onclick=()=>$('#mobNav').classList.remove('open');$('#mobNav').addEventListener('click',e=>{if(e.target.tagName==='A')$('#mobNav').classList.remove('open')})}
+function openLead(topic){$('#mT').textContent=topic||'Book a live demo';$('#mTopic').textContent='Topic: '+(topic||'Live demo')+'. An XcellHost specialist will call within one business day.';$('#leadModal').classList.add('on');setTimeout(()=>$('#lName').focus(),50)}
+function modals(){document.addEventListener('click',e=>{const t=e.target.closest('[data-modal]');if(t){e.preventDefault();openLead(t.dataset.topic)}if(e.target.closest('[data-close]')||e.target.classList.contains('modal'))$('#leadModal').classList.remove('on')});$('#vid').addEventListener('keydown',e=>{if(e.key==='Enter')openLead('Demo video walk-through')});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#leadModal').classList.remove('on')})}
+function leadForm(){const f=$('#leadForm');const chk=[['lName','eName',v=>v.trim().length>1],['lOrg','eOrg',v=>v.trim().length>1],['lPhone','ePhone',v=>/^[6-9]\d{9}$/.test(v.replace(/\D/g,'').slice(-10))],['lEmail','eEmail',v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)]];chk.forEach(([i,e])=>$('#'+i).addEventListener('input',()=>$('#'+e).style.display='none'));f.addEventListener('submit',e=>{e.preventDefault();let ok=true;chk.forEach(([i,er,fn])=>{const bad=!fn($('#'+i).value);$('#'+er).style.display=bad?'block':'none';if(bad)ok=false});if(!ok)return;f.reset();$('#leadModal').classList.remove('on');toast('Thanks \u2014 we will call you within one business day.')});$('#newsForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#newsEmail').value;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){toast('Enter a valid email to subscribe');return}e.target.reset();toast('Subscribed to the newsletter')})}
+let cart=0;function addCart(label){cart++;$('#cartN').textContent=cart;toast(label+' added to quote cart')}
+function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(el=>io.observe(el));const co=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(e.target);co.unobserve(e.target)}}),{threshold:.5});$$('[data-count]').forEach(el=>co.observe(el))}
+function count(el,to){to=to!=null?to:+el.dataset.count;const t0=performance.now(),d=R?1:1300;(function s(n){const p=Math.min((n-t0)/d,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('en-IN');if(p<1)requestAnimationFrame(s)})(t0)}
+function faq(){document.addEventListener('click',e=>{const b=e.target.closest('.qa button');if(b){const q=b.parentElement;q.classList.toggle('open');b.setAttribute('aria-expanded',q.classList.contains('open'))}})}
+function askAI(){$$('.askai').forEach(w=>{const q=encodeURIComponent(w.dataset.q);const u={chatgpt:'https://chatgpt.com/?q=',claude:'https://claude.ai/new?q=',perplexity:'https://www.perplexity.ai/search?q=',google:'https://www.google.com/search?udm=50&q=',copilot:'https://copilot.microsoft.com/?q='};w.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>window.open(u[b.dataset.ai]+q,'_blank','noopener')))})}
+function typer(){const el=$('#tw');if(!el)return;const W=JSON.parse(el.dataset.words);let i=0,j=0,del=false;(function t(){const w=W[i];el.innerHTML='<b>'+w.slice(0,j)+'</b>';if(!del&&j<w.length)j++;else if(!del){del=true;return setTimeout(t,1500)}else if(j>0)j--;else{del=false;i=(i+1)%W.length}setTimeout(t,del?28:55)})()}
+function tilt(){if(R)return;const st=$('#stage'),c=$('#console');let tx=0,ty=0,cx=0,cy=0;const hero=st.closest('.hero');hero.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2});hero.addEventListener('pointerleave',()=>{tx=0;ty=0});(function l(){requestAnimationFrame(l);const r=st.getBoundingClientRect();const sc=Math.max(0,Math.min(1,1-r.top/innerHeight));cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;c.style.transform=`rotateX(${(18-sc*18-cy*4).toFixed(2)}deg) rotateY(${(cx*5).toFixed(2)}deg) scale(${(.94+sc*.06).toFixed(3)})`})()}
+function stars(){const c=$('#stars');const x=c.getContext&&c.getContext('2d');if(!x)return;let W,H,S=[],N=[],mx=-999,my=-999;function rs(){const r=c.parentElement.getBoundingClientRect();W=c.width=r.width;H=c.height=r.height;S=Array.from({length:160},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,t:Math.random()*6}));N=Array.from({length:Math.min(46,Math.floor(W/28))},()=>({x:Math.random()*W,y:Math.random()*H*.7,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}))}rs();addEventListener('resize',rs);c.parentElement.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});(function l(t){requestAnimationFrame(l);if(document.hidden)return;x.clearRect(0,0,W,H);const s=(t||0)/1000;S.forEach(p=>{x.fillStyle=`rgba(255,255,255,${(.25+.6*Math.abs(Math.sin(s*.8+p.t))).toFixed(2)})`;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});N.forEach(p=>{if(!R){p.x+=p.vx;p.y+=p.vy}if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H*.7)p.vy*=-1;const d=Math.hypot(p.x-mx,p.y-my);if(d<150&&d>0){p.x+=(p.x-mx)/d*.7;p.y+=(p.y-my)/d*.7}});for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const d=Math.hypot(N[i].x-N[j].x,N[i].y-N[j].y);if(d<130){x.strokeStyle=`rgba(77,163,255,${((1-d/130)*.28).toFixed(3)})`;x.beginPath();x.moveTo(N[i].x,N[i].y);x.lineTo(N[j].x,N[j].y);x.stroke()}}})()}
+function chat(){const A={'Is it on-premises?':'Yes. It runs entirely on your servers with zero external telemetry \u2014 no cloud processing.','How is it licensed?':'Annual licence per machine, no separate AMC, three-year price lock, quarterly AI updates and officer training included. XcellHost bills in INR with GST.','Can it read WhatsApp?':'No \u2014 WhatsApp is end-to-end encrypted. It works with complainant forwards, tiplines, business profiles, public invite links and the media itself.'};$('#chatBtn').onclick=()=>$('#chat').classList.toggle('on');$('#chatQs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.textContent;const bd=$('#chatBd');bd.insertAdjacentHTML('beforeend','<div class="m u"></div>');bd.lastChild.textContent=q;if(q==='Book a demo'){openLead('Live demo');return}setTimeout(()=>{bd.insertAdjacentHTML('beforeend','<div class="m"></div>');bd.lastChild.textContent=A[q];bd.scrollTop=bd.scrollHeight},350)})}
+function init(){paintIcons();$('#themeBtn').onclick=theme;addEventListener('scroll',header,{passive:true});document.addEventListener('scroll',header,{passive:true,capture:true});header();mega();mobile();modals();leadForm();reveal();faq();askAI();typer();tilt();stars();chat()}
+return {init,toast,addCart,count,openLead,R}
+})();
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const inr=n=>'\u20b9'+Math.round(n).toLocaleString('en-IN');
+
+/* hero console */
+let mesh='';const pts=[];for(let i=0;i<22;i++){const a=i/22*Math.PI*2;pts.push([100+32*Math.cos(a)*(.75+.25*Math.abs(Math.sin(a*2))),70+40*Math.sin(a)])}
+pts.push([87,63],[113,63],[100,76],[90,88],[110,88],[100,90]);
+pts.forEach((p,i)=>{mesh+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.2" fill="#4da3ff"/>`;const q=pts[(i+3)%pts.length];mesh+=`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}"/>`});
+$('#mesh').innerHTML=mesh;
+setTimeout(()=>$$('.det .bar2 i').forEach(i=>i.style.width=i.dataset.w+'%'),500);
+[['#k1',148],['#k2',23],['#k3',612],['#k4',9]].forEach(([s,n])=>XH.count($(s),n));
+const FE=[['IG','#c13584','Fake SP profile \u00b7 match 0.94'],['X','#111','Hashtag velocity spike \u00b7 Patna'],['WA','#1fa855','Voice clone forward \u00b7 0.88'],['TG','#229ed9','Exam-leak keyword hit'],['YT','#e62117','Face-swap upload \u00b7 0.91'],['in','#0a66c2','Recruiter cluster \u00b7 6 profiles'],['FB','#1877f2','Marketplace advance-fee scam']];
+let fi=0;function feed(){const f=$('#feed');const e=FE[fi++%FE.length];const d=document.createElement('div');d.className='frow';d.innerHTML=`<i style="background:${e[1]}">${e[0]}</i><span></span><em>now</em>`;d.querySelector('span').textContent=e[2];f.prepend(d);while(f.children.length>3)f.lastChild.remove();const k=$('#k1');k.textContent=(+k.textContent.replace(/,/g,'')+1).toLocaleString('en-IN');if(Math.random()>.5){const h=$('#k3');h.textContent=(+h.textContent.replace(/,/g,'')+2).toLocaleString('en-IN')}}
+feed();feed();setInterval(feed,2400);
+const ch=$('#chart'),cx=ch.getContext&&ch.getContext('2d');const series=Array.from({length:48},(_,i)=>30+20*Math.sin(i/4)+Math.random()*14);
+if(cx)(function cl(t){requestAnimationFrame(cl);if(document.hidden)return;const r=ch.getBoundingClientRect();if(ch.width!==Math.round(r.width)){ch.width=r.width;ch.height=r.height}const W=ch.width,H=ch.height;if(!W)return;if(Math.floor(t/600)!==cl.k){cl.k=Math.floor(t/600);series.shift();series.push(Math.max(8,Math.min(90,series[series.length-1]+(Math.random()-.45)*16)))}cx.clearRect(0,0,W,H);cx.strokeStyle='rgba(127,148,184,.15)';for(let y=0;y<4;y++){cx.beginPath();cx.moveTo(0,H*y/4);cx.lineTo(W,H*y/4);cx.stroke()}const sx=W/(series.length-1);cx.beginPath();series.forEach((v,i)=>{const y=H-v/100*H;i?cx.lineTo(i*sx,y):cx.moveTo(0,y)});cx.lineTo(W,H);cx.lineTo(0,H);cx.closePath();const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(21,101,216,.55)');g.addColorStop(1,'rgba(21,101,216,0)');cx.fillStyle=g;cx.fill();cx.beginPath();series.forEach((v,i)=>{const y=H-v/100*H;i?cx.lineTo(i*sx,y):cx.moveTo(0,y)});cx.strokeStyle='#4da3ff';cx.lineWidth=2;cx.stroke();cx.lineWidth=1})(0);
+
+/* platforms */
+const PF=[['IG','Instagram','#c13584','Profiles, posts, reels, stories, followers, comments',['Story capture before 24-hour expiry','Reels scanned for deepfakes, forged letters, QR codes','Follower authenticity & linked accounts'],'Loan-app fraud \u00b7 impersonation \u00b7 morphed images'],
+['FB','Facebook','#1877f2','Pages, public groups, Marketplace, share spread',['Page transparency & name-change history','Public group monitoring','Marketplace fraud scan'],'Job & investment scams \u00b7 rumours'],
+['X','X (Twitter)','#111','Hashtags, timelines, amplifiers, bots, deleted posts',['Hashtag velocity & amplifier graph','Bot scoring linked to known clusters','Deleted posts preserved with hashes'],'Misinformation & hate campaigns'],
+['YT','YouTube','#e62117','Channels, videos, Shorts, transcripts, comments',['Frame-level video deepfake scan','Transcript keyword search with timestamps','Re-upload detection by perceptual hash'],'Video deepfakes \u00b7 fake audio \u00b7 crypto scams'],
+['TG','Telegram','#229ed9','Public channels & groups, forwards, media',['Channel watchlist with growth analytics','218-keyword Hindi/Hinglish/English feed','Forward-chain tracing to origin'],'Exam leaks \u00b7 data sales \u00b7 mobilisation'],
+['WA','WhatsApp','#1fa855','Complainant forwards, business profiles, invite links',['Tipline intake de-duplicated by hash','Voice-clone & fabricated-notice verdicts','Public invite-link discovery'],'Cloned voices \u00b7 viral rumours \u00b7 fake helpdesks'],
+['in','LinkedIn','#0a66c2','Recruiter profiles, job posts, company pages',['Profile authenticity score','AI-generated (GAN) photo check','Job-post fraud red flags & recruiter clusters'],'Fake recruiters & job fraud'],
+['SC','ShareChat','#f5a623','Profiles & posts via UserIntel and WebIntel',['Regional-language OCR & translation','Narrative tagging with confidence','Cross-links to other platforms'],'Regional-language rumours'],
+['R','Reddit','#ff4500','Communities & posts via UserIntel and WebIntel',['Username reuse across platforms','Thread capture & hashing','Coordination signals'],'Doxxing \u00b7 leaks \u00b7 coordination']];
+const PI={IG:'image',FB:'users',X:'hash',YT:'video',TG:'share',WA:'chat',in:'school',SC:'lang',R:'at'};
+$('#pgrid').innerHTML=PF.map(p=>`<div class="pc rv"><div class="t"><i style="background:${p[2]}">${p[0]}</i><div><h3>${p[1]}</h3><span class="tag">${p[0]==='SC'||p[0]==='R'?'Via OSINT':'Dedicated view'}</span></div></div><div class="lk">${p[3]}</div><ul>${p[4].map(l=>`<li><span class="ic" data-i="${PI[p[0]]}"></span>${l}</li>`).join('')}</ul><span class="case">${p[5]}</span></div>`).join('');
+
+/* crime chooser */
+const CR=[['Loan-app fraud','Instagram, WhatsApp and a payment number \u2014 traced to one operator.',[['image','Instagram view','Story capture, QR-code & forged-letter scan'],['phone','PhoneIntel','Linked WhatsApp, Telegram & FB profiles'],['link','FootprintIntel','One graph of accounts, numbers, domains'],['fp','Evidence Vault','Hashed bundle for the FIR']]],
+['Fake officer profile','Profiles using an officer\'s photo to demand "fines" or "verification fees".',[['user-x','Impersonation Radar','Protected identities watched across platforms'],['user-check','Face Match','Case-bound comparison with official portrait'],['refresh','Re-upload Shield','Catches the clone when it returns'],['doc','Takedown notices','Auto-filled with FIR, IT Act, URLs & hash']]],
+['Morphed photo / sextortion','A victim\'s face pasted onto explicit material and circulated.',[['image','Morph Forensics','Heatmap, ELA and source-photo match'],['eye','Deepfake Monitor','Screens every collected image'],['refresh','Re-upload Shield','Perceptual-hash watch across platforms'],['doc','Forensic Report','Signed by analyst and IO']]],
+['Cloned voice scam','A "son" or "officer" voice note demanding urgent UPI transfer.',[['mic','Voice Forensics','Synthetic-voice probability & splice points'],['chat','WhatsApp view','Tipline intake and viral-forward tracking'],['phone','PhoneIntel','Number to linked profiles'],['lang','Multilingual AI','Hindi & Hinglish transcription']]],
+['Job & recruiter fraud','Fake recruiters collecting "registration fees" from job seekers.',[['school','LinkedIn view','Authenticity score & GAN-photo check'],['web','DomainIntel','Look-alike domains and WHOIS'],['bot','Identity Link','Recruiter clusters behind one fake company'],['at','EmailIntel','Batch-check recruiter emails']]],
+['Viral rumour','A fake notice or clip spreading before an event.',[['alert','Virality Tracker','Spread velocity & district early warning'],['hash','X view','Hashtag velocity and amplifier graph'],['check-c','Rapid Verification','One combined verdict for clarification'],['map','GeoIntel','Verified vs estimated locations']]],
+['Exam-paper leak','Papers sold on Telegram channels days before an exam.',[['share','Telegram view','Keyword feed & forward-chain tracing'],['skull','Dark Web Search','Marketplace and forum mentions'],['at','UserIntel','Channel admin across 300+ platforms'],['fp','Evidence Vault','Media hashed at capture']]],
+['Crypto / investment scam','Celebrity deepfake videos pushing fake trading apps.',[['video','YouTube view','Video deepfake scan & transcript search'],['face','Video Analyser','Frame-level face-swap verdict'],['web','WebIntel','Scam sites, forums & paste entries'],['db','Breach Hunter','Leaked data tied to the operators']]]];
+$('#crimes').innerHTML=CR.map((c,i)=>`<button class="${i?'':'on'}" data-c="${i}">${c[0]}</button>`).join('');
+function reco(i){const c=CR[i];$('#reco').innerHTML=`<div><div class="eb">RECOMMENDED MODULES</div><h3>${c[0]}</h3><p>${c[1]}</p><a class="btn o" href="#pricing" style="margin-top:14px">Price these modules <span class="ic" data-i="arrow"></span></a></div><div class="rmods">${c[2].map((m,j)=>`<div class="rmod" style="animation-delay:${j*.07}s"><span class="ic" data-i="${m[0]}"></span><div><b>${m[1]}</b><span>${m[2]}</span></div></div>`).join('')}</div>`;paintIcons($('#reco'))}
+$('#crimes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#crimes button').forEach(x=>x.classList.toggle('on',x===b));reco(+b.dataset.c)});reco(0);
+
+/* module views */
+const MG=[['Command centre','dashboard',[[1,'Command Dashboard','dashboard','Live KPI tiles, alert feed, threat-level distribution and one-click situation reports.','Every shift starts with one prioritised view.'],[2,'Case Management','folder','FIR-linked register with IT Act sections, assigned IO, smart filters and activity timeline.','Every lead tied to its FIR, source and officer.'],[3,'Investigator Assistant','ai','Ask in English or Hindi; get a cited cross-module summary and a draft note for IO approval.','Hours of cross-checking become a cited draft.']]],
+['Social','share',[[4,'SocialIntel','users','One profiling view across Instagram, Facebook, X and LinkedIn with risk score and posting heatmap.','A consistent profile, whatever the platform.'],[5,'Instagram','image','Stories before expiry, reels scan, follower authenticity, victim-comment keywords.','One handle to a scored, linked footprint.'],[6,'Facebook','users','Page transparency, name changes, public groups, share spread, Marketplace scan.','Page history and fraud in one view.'],[7,'X','hash','Hashtag KPIs and velocity, amplifier network, bot scoring, deleted-post timeline.','Campaigns mapped as they happen.'],[8,'YouTube','video','Video deepfake scan, transcript search, scam links, re-upload detection.','Scam speech found inside videos.'],[9,'Telegram','share','Channel watchlist, keyword feed, forward-chain tracing, media hashing.','Public channels traced and preserved.'],[10,'WhatsApp','chat','Tipline intake, forwarded-media verdicts, viral tracking, business-profile checks.','Rumours verified without breaking encryption.'],[11,'LinkedIn','school','Authenticity score, GAN photo check, job-post fraud scan, recruiter clusters.','Fake recruiters exposed early.']]],
+['OSINT','radar',[[12,'UserIntel','at','One username across 300+ platforms with variants, match scores and identity summary.','Every account a suspect runs, verified.'],[13,'PhoneIntel & EmailIntel','phone','Telecom circle, linked profiles, breach counts \u2014 single or batch from CDRs.','Numbers and emails become linked leads.'],[14,'FootprintIntel','link','Interactive graph of accounts, phones, domains, IPs and breaches with exposure score.','The whole footprint on one page.'],[15,'WebIntel & DomainIntel','web','Forum, news and paste-site crawl; WHOIS, hosting, ASN, TLS and look-alike domains.','Websites behind fraud found and attributed.'],[16,'NetworkIntel & GeoIntel','map','IP history and type, exposed assets, map with verified versus estimated locations.','Where a suspect operates, honestly scored.'],[17,'Breach, Code & Dark Web','skull','Breach timeline, public repos with exposed keys, read-only Tor crawler, identifier watch.','Leaks and dark-web activity tied to the case.']]],
+['Deepfake','face',[[18,'Deepfake Monitor','eye','Screens every collected image, video and audio; items over threshold queue for analysts.','Nothing synthetic slips through.'],[19,'Video Analyser','video','68-point landmark mesh, detector scores, frame timeline against a 0.60 threshold.','A face-swap becomes a frame-level finding.'],[20,'Image & Morph Forensics','image','Manipulation heatmap, ELA, frequency fingerprint, source match, C2PA provenance.','Visual proof of where a photo was morphed.'],[21,'Voice Forensics','mic','Spectrogram, synthetic-voice probability, speaker verification, Indian-language diarization.','Cloned voice notes identified and explained.'],[22,'Face Match & Reverse Image','user-check','Case-bound face comparison and full provenance chain of an image.','Proof an official photo was misused.'],[23,'Forensic Reports','doc','Findings, method notes with model versions, analyst and IO sign-off, hash verification.','Explainable reports for prosecution review.']]],
+['Influence','user-x',[[24,'Impersonation Radar','user-x','Protected officer and VIP identities watched across platforms with bulk takedowns.','Fake profiles found in minutes, not weeks.'],[25,'Identity Link & Bot Analytics','bot','Account clusters, posting synchronisation, bot likelihood, linked aliases.','Networks exposed, not just accounts.'],[26,'Virality Tracker','alert','Reach, velocity, platform cascade, district early warning, top amplifiers.','Act before a rumour reaches the street.'],[27,'Account History & Multilingual AI','lang','Rename and deletion history; OCR, translation and tagging in Indian scripts.','Nothing lost to a rename or a language.'],[28,'Threat Monitoring & Rapid Verification','alert','Agency keyword library, district threat feed and one combined verification verdict.','A viral claim verified in minutes.']]],
+['Evidence','fp',[[29,'Evidence Vault','fp','Every item with SHA-256, capturing officer, full chain of custody and prosecution bundle.','Evidence that stands up to scrutiny.'],[30,'Watchlists & Re-upload Shield','refresh','Risk-ranked entities, perceptual-hash re-upload catch, auto-filled takedown notices.','Removed content stays removed.'],[31,'Engine Stats, Access & Audit','server','Engine health, role-based access and a read-only audit of every query \u2014 no telemetry.','Full oversight of who searched what.']]]];
+$('#mtabs').innerHTML=MG.map((g,i)=>`<button role="tab" class="${i?'':'on'}" data-t="${i}"><span class="ic" data-i="${g[1]}"></span>${g[0]} <small>${g[2].length}</small></button>`).join('');
+$('#mpanes').innerHTML=MG.map((g,i)=>`<div class="tp ${i?'':'on'}" role="tabpanel"><div class="mgrid">${g[2].map(m=>`<div class="mc"><span class="no">VIEW ${String(m[0]).padStart(2,'0')}</span><div class="hd"><span class="ic" data-i="${m[2]}"></span><b>${m[1]}</b></div><p>${m[3]}</p><div class="out"><b>OUTCOME</b>${m[4]}</div></div>`).join('')}</div></div>`).join('');
+$('#mtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#mtabs button').forEach(x=>x.classList.toggle('on',x===b));$$('#mpanes .tp').forEach((p,i)=>p.classList.toggle('on',i==b.dataset.t))});
+
+/* osint orbit */
+const OS=[['UserIntel','Accounts from one username','at'],['PhoneIntel','Phone-linked profiles','phone'],['EmailIntel','Email-linked accounts','mail'],['FootprintIntel','Footprint graph','link'],['WebIntel','Forums, news, markets','web'],['DomainIntel','Domain, WHOIS, hosting','globe'],['NetworkIntel','IPs & exposed assets','wifi'],['GeoIntel','Geolocation & maps','map'],['CodeIntel','Public code repos','code'],['Breach Hunter','Data-breach exposure','db'],['Dark Web Search','Tor-based crawler','skull'],['SocialIntel','Cross-platform profiling','users']];
+$('#olist').innerHTML=OS.map((o,i)=>`<div class="oi" data-o="${i}"><span class="ic" data-i="${o[2]}"></span><div><b>${o[0]}</b><span>${o[1]}</span></div></div>`).join('');
+let svg='<circle cx="200" cy="200" r="150" fill="none" stroke="var(--line)" stroke-dasharray="3 6"/><circle cx="200" cy="200" r="95" fill="none" stroke="var(--line)"/>';
+OS.forEach((o,i)=>{const a=i/OS.length*Math.PI*2-Math.PI/2,x=200+150*Math.cos(a),y=200+150*Math.sin(a);svg+=`<line class="ol" data-o="${i}" x1="200" y1="200" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-width="1.5"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="var(--surface)" stroke="#1565D8" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" font-weight="600" fill="#1565D8">${o[0].slice(0,2).toUpperCase()}</text>`});
+svg+='<circle cx="200" cy="200" r="42" fill="#041E42"/><text x="200" y="196" text-anchor="middle" fill="#fff" font-family="Sora" font-weight="700" font-size="13">SUBJECT</text><text x="200" y="212" text-anchor="middle" fill="#FF8C1A" font-family="IBM Plex Mono" font-size="10">@handle</text><circle id="opulse" r="5" fill="#FF8C1A"/>';
+$('#orbitSvg').innerHTML=svg;
+let hl=-1;function setHL(i){hl=i;$$('.oi').forEach(e=>e.classList.toggle('hl',+e.dataset.o===i));$$('#orbitSvg .ol').forEach(e=>{const on=+e.dataset.o===i;e.setAttribute('stroke',on?'#FF8C1A':'var(--line)');e.setAttribute('stroke-width',on?'3':'1.5')})}
+$('#olist').addEventListener('pointerover',e=>{const o=e.target.closest('.oi');if(o)setHL(+o.dataset.o)});
+let oi=0;setInterval(()=>{if(!$('#olist').matches(':hover')){setHL(oi);oi=(oi+1)%OS.length}},1400);
+(function pl(){requestAnimationFrame(pl);if(hl<0)return;const t=(performance.now()%1400)/1400,a=hl/OS.length*Math.PI*2-Math.PI/2;const c=$('#opulse');c.setAttribute('cx',200+150*t*Math.cos(a));c.setAttribute('cy',200+150*t*Math.sin(a))})();
+
+/* demo */
+const DS={video:{t:'Video \u2014 frame analysis',rows:[['Face-swap',.91],['Lip-sync',.78],['GAN artefacts',.66],['AV sync offset',.58],['Compression',.34]],v:'DEEPFAKE \u2014 face-swap, 20 s\u201332 s',bad:true,log:['extract 950 frames @25fps','68-pt landmarks tracked','blend boundary at jawline','blink rate 3/min (abnormal)']},
+voice:{t:'Voice \u2014 spectral analysis',rows:[['Synthetic voice',.88],['Vocoder artefacts',.81],['Prosody breaks',.69],['Speaker match vs reference',.23],['Splice points',.62]],v:'VOICE CLONE \u2014 splice at 0:07',bad:true,log:['resample 16kHz mono','diarization: 1 speaker','language: Hindi/Hinglish','vocoder harmonics detected']},
+image:{t:'Image \u2014 morph forensics',rows:[['Morph / splice',.86],['Error-level anomaly',.79],['Copy-move regions',.41],['AI-generated',.18],['Re-compression count',.55]],v:'MORPHED \u2014 face pasted, source found',bad:true,log:['EXIF stripped, editor tag found','ELA hotspot: face region','source match 0.93 (public profile)','C2PA: none']},
+real:{t:'Video \u2014 control sample',rows:[['Face-swap',.07],['Lip-sync',.11],['GAN artefacts',.05],['AV sync offset',.09],['Compression',.22]],v:'AUTHENTIC \u2014 no manipulation found',bad:false,log:['extract 1200 frames','landmarks stable','blink rate normal','C2PA credentials verified']}};
+let cur='video',scanning=0;
+$$('.dopt').forEach(b=>b.addEventListener('click',()=>{$$('.dopt').forEach(x=>x.classList.toggle('on',x===b));cur=b.dataset.s;reset()}));
+function reset(){const d=DS[cur];$('#dtitle').textContent=d.t;$('#drows').innerHTML=d.rows.map(r=>`<div class="drow"><div class="r"><span>${r[0]}</span><span>\u2014</span></div><div class="bar2"><i></i></div></div>`).join('');$('#dver').className='dver';$('#dver').textContent='Awaiting analysis';$('#dhash').textContent='SHA-256: \u2014';scanning=0}
+function hex(n){let s='';const h='0123456789abcdef';for(let i=0;i<n;i++)s+=h[Math.floor(Math.random()*16)];return s}
+function log(t,c){const l=$('#dlog');l.insertAdjacentHTML('beforeend',`<div class="${c||''}"></div>`);l.lastChild.textContent=t;while(l.children.length>4)l.firstChild.remove()}
+$('#runScan').addEventListener('click',()=>{reset();const d=DS[cur];scanning=1;log('[case FIR 0412/2026] exhibit queued');const h=hex(64);log('sha256 '+h.slice(0,32)+'\u2026','ok');$('#dhash').textContent='SHA-256: '+h;
+ d.log.forEach((t,i)=>setTimeout(()=>log('\u00b7 '+t),500+i*450));
+ d.rows.forEach((r,i)=>setTimeout(()=>{const row=$$('#drows .drow')[i];row.querySelector('.r span:last-child').textContent=r[1].toFixed(2);const bi=row.querySelector('i');bi.style.background=r[1]>=.6?'var(--red)':r[1]>=.4?'var(--orange)':'var(--green)';bi.style.width=r[1]*100+'%'},700+i*380));
+ setTimeout(()=>{scanning=2;$('#dver').className='dver '+(d.bad?'bad':'good');$('#dver').textContent=d.v;log(d.bad?'verdict: manipulation \u2014 queued for analyst review':'verdict: authentic \u2014 logged',d.bad?'bad':'ok');log('custody: captured \u203a hashed \u203a queued for IO sign-off','ok')},700+d.rows.length*380+300)});
+reset();
+const dc=$('#dcan'),dx=dc.getContext&&dc.getContext('2d');
+if(dx)(function dl(t){requestAnimationFrame(dl);if(document.hidden)return;const r=dc.getBoundingClientRect();if(dc.width!==Math.round(r.width)){dc.width=r.width;dc.height=r.height}const W=dc.width,H=dc.height;if(!W)return;dx.fillStyle='#04122c';dx.fillRect(0,0,W,H);const s=t/1000;
+ if(cur==='voice'){dx.strokeStyle='#4da3ff';dx.beginPath();for(let x=0;x<W;x+=2){const a=Math.sin(x*.05+s*3)*Math.sin(x*.013)*(H*.28)*(.5+.5*Math.sin(x*.3+s));dx.lineTo(x,H/2+a)}dx.stroke();for(let x=0;x<W;x+=6)for(let y=0;y<H*.3;y+=6){const v=Math.abs(Math.sin(x*.07+y*.11+s));dx.fillStyle=`rgba(77,163,255,${v*.25})`;dx.fillRect(x,H*.7+y,5,5)}if(scanning){dx.strokeStyle='#e0483e';dx.lineWidth=2;dx.strokeRect(W*.42,H*.15,W*.18,H*.7);dx.lineWidth=1}}
+ else{const cx=W/2,cy=H*.46,rx=W*.2,ry=H*.3;dx.fillStyle='#173462';dx.beginPath();dx.ellipse(cx,cy,rx,ry,0,0,7);dx.fill();dx.fillRect(cx-rx*.8,cy+ry*.8,rx*1.6,H);dx.strokeStyle='rgba(77,163,255,.8)';dx.fillStyle='#4da3ff';const N=30,P=[];for(let i=0;i<N;i++){const a=i/N*7;const j=cur!=='real'&&scanning?Math.sin(s*9+i)*2.4:0;P.push([cx+rx*.85*Math.cos(a)+j,cy+ry*.85*Math.sin(a)])}P.forEach((p,i)=>{dx.beginPath();dx.arc(p[0],p[1],1.6,0,7);dx.fill();const q=P[(i+7)%N];dx.beginPath();dx.moveTo(p[0],p[1]);dx.lineTo(q[0],q[1]);dx.stroke()});if(scanning&&cur!=='real'){dx.fillStyle='rgba(224,72,62,.35)';dx.beginPath();dx.ellipse(cx,cy+ry*.3,rx*.6,ry*.35,0,0,7);dx.fill()}}
+ if(scanning===1){dx.fillStyle='#FF8C1A';dx.fillRect(0,(s*120)%H,W,2)}
+ dx.fillStyle='#7f94b8';dx.font='10px IBM Plex Mono';dx.fillText(scanning===1?'ANALYSING\u2026':scanning?'ANALYSIS COMPLETE':'READY',10,16)})(0);
+
+/* pricing */
+const ED=[['OSINT Edition','Cyber cells starting with tracing',390000,[['radar','OSINT modules','12'],['folder','Case management','FIR-linked'],['fp','Evidence vault','SHA-256'],['share','Platform views','\u2014']]],
+['Investigator Edition','District cyber crime police stations',650000,[['radar','OSINT modules','12'],['share','Platform views','7 + 3'],['face','Deepfake forensics','Video \u00b7 image \u00b7 voice'],['user-x','Impersonation Radar','Included']]],
+['Command Edition','State cyber HQ, agencies, SOCs',990000,[['grid','Investigation views','All 31'],['ai','Investigator Assistant','With citations'],['alert','Threat monitoring','District alerts'],['eye','Audit & engine stats','Included']]]];
+const st={ed:1,n:3,term:1,hw:false,mob:false};
+function renderEds(){$('#eds').innerHTML=ED.map((e,i)=>{const per=e[2]*(st.term===3?.92:1);return `<div class="ed rv in ${i===st.ed?'on':''}" data-ed="${i}">${i===1?'<span class="rbadge">RECOMMENDED</span>':''}<h3>${e[0]}</h3><span class="tag">${e[1]}</span>${e[3].map(s=>`<div class="spec"><span><span class="ic" data-i="${s[0]}"></span>${s[1]}</span><b>${s[2]}</b></div>`).join('')}<div class="pr">${inr(per)}<small>/ machine / year + GST \u00b7 ${st.term===3?'3-year price lock':'1-year term'}*</small></div><div class="acts"><button class="btn o" data-buy="${i}">Buy now <span class="ic" data-i="arrow"></span></button><button class="btn ol" data-cfg="${i}">Configure</button></div></div>`}).join('');paintIcons($('#eds'))}
+$('#eds').addEventListener('click',e=>{const b=e.target.closest('[data-buy],[data-cfg]');const card=e.target.closest('.ed');if(!card)return;st.ed=+card.dataset.ed;if(b&&b.dataset.buy!==undefined){XH.addCart(ED[st.ed][0]+' \u00d7 '+st.n)}renderEds();calc();if(b&&b.dataset.cfg!==undefined)document.querySelector('.est').scrollIntoView({behavior:'smooth',block:'center'})});
+function seg(id,fn){$('#'+id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b);renderEds();calc()})}
+seg('who',()=>{});seg('term',b=>st.term=+b.dataset.v);
+$('#addons').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.classList.toggle('on');st[b.dataset.v]=b.classList.contains('on');calc()});
+const mc=$('#mCount');function setN(n){st.n=Math.max(1,Math.min(100,n||1));mc.value=st.n;calc()}
+$('#mMinus').onclick=()=>setN(st.n-1);$('#mPlus').onclick=()=>setN(st.n+1);mc.addEventListener('input',()=>setN(parseInt(mc.value,10)));
+function calc(){const p=ED[st.ed][2],base=p*st.n*st.term;const vol=st.n>=10?.12:st.n>=5?.07:0;const vd=base*vol;const td=st.term===3?(base-vd)*.08:0;const add=(st.hw?1450000:0)+(st.mob?45000*st.n*st.term:0);const sub=base-vd-td+add,g=sub*.18;
+ $('#eLine').textContent=`${ED[st.ed][0]} \u00d7 ${st.n} machine${st.n>1?'s':''} \u00d7 ${st.term} yr`;$('#eBase').textContent=inr(base);$('#eVol').textContent=vd?'\u2212 '+inr(vd)+` (${Math.round(vol*100)}%)`:'\u2014';$('#eTerm').textContent=td?'\u2212 '+inr(td)+' (8%)':'\u2014';$('#eAdd').textContent=add?inr(add):'\u2014';$('#eSub').textContent=inr(sub);$('#eGst').textContent=inr(g);$('#eTot').textContent=inr(sub+g);$('#ePer').textContent=inr((base-vd-td)/st.n/st.term);
+ $('#mbars').innerHTML=Array.from({length:Math.min(st.n,24)},(_,i)=>`<i style="height:${30+((i*37)%70)}%"></i>`).join('')}
+renderEds();calc();
+$('#addCart').onclick=()=>XH.addCart(`${ED[st.ed][0]} \u00d7 ${st.n}`);
+const showCart=()=>XH.toast('Quote cart: '+$('#cartN').textContent+' item(s) \u2014 request a quotation to check out');
+$('#cartBtn').onclick=showCart;$('#cartFab').onclick=showCart;
+
+/* setup */
+const SU=[[[['Scoping call','Case mix, officer count, network rules, air-gap needs'],['Hardware sizing','Your servers or an XcellHost GPU server, sized per machine'],['On-site install','Containers, models and vault deployed inside your perimeter'],['Access & audit','Roles for IO, analyst, supervisor, administrator'],['Training & go-live','Officers trained on your own scenarios']],
+['$ xh-si install --mode on-prem --airgap','<span class="d">\u00bb verifying licence bundle \u2026 ok</span>','<span class="d">\u00bb loading OSINT engines (12) \u2026 ok</span>','<span class="d">\u00bb loading deepfake models v2026.4 \u2026 ok</span>','<span class="d">\u00bb evidence vault: sha256 + WORM \u2026 ok</span>','<span class="g">\u2714 telemetry: disabled (sovereign mode)</span>','<span class="g">\u2714 engines online 31/31 \u00b7 0 external calls</span>']],
+[[['Enrol workstation','Machine-bound licence with hardware fingerprint'],['Officer sign-in','Role-based access with audited sessions'],['Open a case','Register from FIR in seconds'],['Investigate','Platform views, OSINT and deepfake checks'],['Export bundle','Hashed manifest for prosecution review']],
+['$ xh-si enrol --station PS-CYBER-03','<span class="d">\u00bb fingerprint bound \u2026 ok</span>','<span class="d">\u00bb officer: IO R. Sharma (role: IO)</span>','<span class="d">\u00bb case FIR 0412/2026 opened</span>','<span class="g">\u2714 3 leads \u00b7 1 deepfake \u00b7 7 items hashed</span>','<span class="g">\u2714 audit trail: 42 queries logged</span>']],
+[[['Install app','Distributed via your MDM, no public store needed'],['Face-verified sign-in','Same role-based security as the web console'],['Priority alerts','Deepfake and impersonation alerts in hand'],['Quick lookups','UserIntel and PhoneIntel on the move'],['Capture to case','Evidence captured, hashed and added to the FIR']],
+['$ mdm push si-mobile.apk --group field-officers','<span class="d">\u00bb 48 devices targeted</span>','<span class="d">\u00bb face verification: enabled</span>','<span class="d">\u00bb alerts: critical + high only</span>','<span class="g">\u2714 46/48 enrolled \u00b7 2 pending</span>']]];
+function setS(i){$$('#stabs button').forEach((b,j)=>b.classList.toggle('on',j===i));const s=SU[i];$('#ssteps').innerHTML=s[0].map((x,j)=>`<div class="st"><span class="n">${j+1}</span><div><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join('');const t=$('#sterm');t.innerHTML='';s[1].forEach((l,j)=>setTimeout(()=>{t.insertAdjacentHTML('beforeend','<div>'+(j===0?'<span class="p">'+l+'</span>':l)+'</div>')},XH.R?0:j*260))}
+$('#stabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setS(+b.dataset.t)});setS(0);
+
+/* marquee */
+const MQ=['UserIntel','PhoneIntel','EmailIntel','FootprintIntel','WebIntel','DomainIntel','NetworkIntel','GeoIntel','CodeIntel','Breach Hunter','Dark Web Search','Deepfake Monitor','Voice Forensics','Impersonation Radar','Virality Tracker','Evidence Vault','Re-upload Shield','Investigator Assistant'];
+$('#mq').innerHTML=[...MQ,...MQ].map(m=>`<span>${m}</span>`).join('');
+
+/* video poster */
+const vc=$('#vcan'),vx=vc.getContext&&vc.getContext('2d');
+if(vx)(function vl(t){requestAnimationFrame(vl);if(document.hidden)return;const r=vc.getBoundingClientRect();if(vc.width!==Math.round(r.width)){vc.width=r.width;vc.height=r.height}const W=vc.width,H=vc.height;if(!W)return;vx.fillStyle='#041E42';vx.fillRect(0,0,W,H);const s=t/1000;for(let i=0;i<9;i++){const x=(i/9)*W+((s*20)%(W/9));vx.strokeStyle='rgba(21,101,216,.2)';vx.beginPath();vx.moveTo(x,0);vx.lineTo(x-80,H);vx.stroke()}for(let k=0;k<3;k++){vx.strokeStyle=['rgba(255,140,26,.55)','rgba(77,163,255,.55)','rgba(184,181,255,.45)'][k];vx.lineWidth=2;vx.beginPath();for(let x=0;x<=W;x+=8)vx.lineTo(x,H*(.55+k*.08)+Math.sin(x*.012+s*(1+k*.3)+k)*26);vx.stroke()}vx.lineWidth=1})(0);
+
+/* faq */
+const FQ=[['What is FaceOff Social Investigator?','An AI-powered OSINT and deepfake investigation platform for police, cyber crime cells and agencies. It traces a suspect across social media, phones, emails, domains, networks, breaches and the dark web, detects deepfakes and impersonation, and turns findings into hashed, chain-of-custody evidence.'],
+['Does any data leave our premises?','No. It is deployed on your own servers with zero external telemetry. AI models, processing and the evidence vault stay inside your perimeter, and air-gapped installs are supported.'],
+['Can it read private WhatsApp or Telegram chats?','No. It works only with lawfully available material \u2014 public channels and groups, complainant and tipline forwards, business profiles, public invite links and the media itself. It does not break encryption.'],
+['Which offences is it built for?','IT Act 2000 sections 66C (identity theft), 66D (cheating by personation), 66E (violation of privacy) and 67A (sexually explicit material, including deepfakes), with case filters for each.'],
+['How reliable are the deepfake verdicts?','Each verdict combines independent detectors and shows where and why manipulation was found, with heatmaps and frame evidence. Results are investigative leads an analyst confirms and the IO signs \u2014 never automatic conclusions.'],
+['Which Indian languages are supported?','Hindi, Hinglish, English, Odia, Bengali and other regional languages for keyword alerts, OCR, translation, transcription and speaker diarization.'],
+['How is evidence protected for court?','Every item is SHA-256 hashed at capture, logged through captured \u203a hashed \u203a reviewed \u203a bundled \u203a exported, and exported with a hashed manifest. Hashes can be re-verified at any time.'],
+['How is it licensed and billed?','Annual licence per machine, no separate AMC, three-year price lock, quarterly AI updates and officer training included. XcellHost invoices in INR with GST. Prices on this page are indicative.'],
+['What hardware do we need?','XcellHost sizes it during scoping. Use your existing servers or take a hardened on-prem GPU server supplied and installed by XcellHost.'],
+['Is there a mobile app?','Yes. Field officers get priority alerts, quick OSINT lookups, deepfake verdicts and evidence capture, with face-verified sign-in and the same role-based security.'],
+['Who can see what each officer searched?','Administrators get a read-only, tamper-evident audit trail of every query \u2014 time, officer, role, module, action and case \u2014 plus role-based access control.'],
+['How fast can we go live?','Typically a few weeks from scoping: hardware sizing, on-site install, role setup and officer training on your own scenarios.']];
+$('#faqList').innerHTML=FQ.map(q=>`<div class="qa"><button aria-expanded="false">${q[0]}<span class="x"><span class="ic" data-i="plus"></span></span></button><div class="a">${q[1]}</div></div>`).join('');
+
+XH.init();
+})();
+</script>
+<script>
+(function () {
+  // SuppliedContentPage connects this cart adapter to the shared quote cart.
+  window.XH = XH;
+  XH.cart = { add: function (item) { XH.toast(item.name + ' added to quote cart'); } };
+  XH.addCart = function (label) {
+    const total = Number((document.getElementById('eSub')?.textContent || '').replace(/[^0-9.]/g, ''));
+    XH.cart.add({ name: 'XcellSecure Social Investigator', sub: label, price: total, qty: 1 });
+  };
+  // Preserve keyboard access while using the host's callback form.
+  document.addEventListener('keydown', function (event) {
+    const control = event.target.closest?.('[role="button"][data-open="xhCallback"]');
+    if (control && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault(); event.stopImmediatePropagation(); control.click();
+    }
+  }, true);
+})();</script>
+</body></html>
