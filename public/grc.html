@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>GRC Automation — Governance, Risk & Compliance | XcellHost</title>
+<meta name="description" content="XcellHost GRC automation: one set of controls mapped across ISO 27001, SOC 2, PCI DSS, DPDP and SEBI CSCRF, with policies drafted, evidence collected automatically and gaps tracked to closure.">
+<link rel="canonical" href="https://xcellhost.cloud/grc">
+<meta property="og:title" content="GRC Automation — Governance, Risk & Compliance | XcellHost">
+<meta name="theme-color" content="#041E42">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+html,:root,html[data-theme="dark"],html[data-theme="light"]{color-scheme:light;--blue:#1565D8;--navy:#041E42;--navy2:#0C3E8F;--sky:#8AB4FF;--green:#2ECC71;--red:#E60012;--blue-mid:#3B82F6;--bg:#fff;--soft:#F2F6FC;--tint:#E8F0FD;--ink:#041E42;--mut:#51607A;--line:#DCE5F2;--hd:'Sora',system-ui,sans-serif;--bd:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 var(--bd);color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--hd);line-height:1.12;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}.sec{padding:84px 0}.alt{background:var(--soft)}.dark{background:var(--navy);color:#fff}
+.ey{font:600 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);display:flex;gap:8px;align-items:center;margin-bottom:12px}.ey::before{content:"";width:22px;height:2px;background:var(--sky)}.dark .ey{color:var(--sky)}
+h2{font-size:clamp(27px,3.4vw,40px);font-weight:700}.acc{color:var(--blue)}.dark .acc{color:var(--sky)}
+.lead{color:var(--mut);font-size:16.5px;margin:14px 0 0;max-width:72ch}.dark .lead{color:#C7D5EC}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;border:2px solid transparent;font:600 15px var(--hd);white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}.b-o{background:var(--blue);color:#fff}.b-o:hover{box-shadow:0 12px 26px rgba(21,101,216,.18)}.b-g{border-color:rgba(255,255,255,.3);color:#fff}
+.ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+sup.fn{font:600 10px var(--mono);margin-left:2px}sup.fn a{color:var(--blue)}.dark sup.fn a{color:var(--sky)}
+.note{font-size:12.5px;color:var(--mut)}
+.rk{font:600 10px var(--mono);border-radius:6px;padding:3px 7px;white-space:nowrap}.k-c{background:#FEE2E2;color:#B91C1C}.k-h{background:#E8F0FD;color:#0C3E8F}.k-m{background:#FFF7ED;color:#8a6d00}.k-o{background:#DCFCE7;color:#0c7a3b}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}@keyframes dash{to{stroke-dashoffset:0}}@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* top */
+.top{position:sticky;top:0;z-index:50;background:rgba(4,30,66,.92);backdrop-filter:blur(10px);border-bottom:1px solid #173A68;color:#fff}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{font:800 22px var(--hd);letter-spacing:-.03em}.logo .h{color:#E60012}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;padding:10px 11px;border-radius:9px;font-size:14px;font-weight:500;color:#C7D5EC}.nav a:hover,.nav a.on{color:#fff;background:rgba(255,255,255,.08)}
+.top .btn{min-height:40px;padding:0 16px;font-size:14px}
+#prog{position:absolute;left:0;bottom:-1px;height:3px;background:var(--sky);width:0}
+@media(max-width:1000px){.nav{display:none}.top .btn{margin-left:auto}}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.pl{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;position:relative;transition:.3s}
+.pl:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(4,30,66,.1)}
+.pl.best{border:2px solid var(--blue)}.pl .tg{position:absolute;top:-12px;left:24px;background:var(--sky);color:#041E42;font:600 11px var(--mono);border-radius:7px;padding:4px 10px}
+.pl small{font:600 11px var(--mono);letter-spacing:.1em;color:var(--mut)}.pl h3{font-size:22px;margin:6px 0 4px}.pl .pr{font:700 15px var(--hd);color:var(--blue);margin-bottom:14px}
+.pl ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:9px;font-size:14.5px}.pl li{display:flex;gap:10px}.pl li .ic{color:var(--green);margin-top:4px}
+.pl .btn{margin-top:auto;justify-content:center;background:var(--navy);color:#fff}.pl.best .btn{background:var(--blue);color:#fff}
+.india{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--tint);border:1px solid #BFD3F5;border-radius:18px;padding:18px 22px}
+.india b.big{font:800 34px var(--hd);color:var(--blue)}.india p{margin:0;font-size:14.5px}
+@media(max-width:900px){.plans{grid-template-columns:1fr}.india{grid-template-columns:1fr}}
+
+/* faq + cta */
+.faq{max-width:900px;margin-top:26px}
+.q{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px;overflow:hidden}
+.q button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;background:none;border:0;padding:18px 20px;min-height:44px;text-align:left;font:600 16px var(--hd);color:var(--ink)}
+.q button .ic{color:var(--blue);transition:.25s}.q.open button .ic{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .35s}.q .a p{margin:0;padding:0 20px 18px;color:var(--mut)}
+.cta{background:var(--navy);color:#fff;border-radius:26px;padding:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;margin-top:60px;position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;border:2px solid rgba(21,101,216,.5);animation:ping 3s ease-out infinite}
+.cta h2{font-size:clamp(24px,3vw,34px)}.cta p{color:#C7D5EC;margin:12px 0 0}
+.cl{display:grid;gap:10px;position:relative;z-index:1}.cl a,.cl span{display:flex;gap:10px;align-items:center;background:#fff;color:#041E42;border-radius:12px;padding:13px 16px;font-weight:600;transition:.2s;overflow-wrap:anywhere}
+.cl a:first-child{background:var(--blue);color:#fff}.cl a:hover{transform:translateX(6px)}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.rel a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center;font:600 14.5px var(--hd);transition:.2s}.rel a:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:760px){.rel{grid-template-columns:1fr}}
+.src{padding-left:22px;font-size:13px;color:var(--mut);margin:16px 0 0}.src li{margin-bottom:8px}.src a{text-decoration:underline;text-decoration-color:var(--line);color:var(--ink)}
+footer{background:var(--navy);color:#C7D5EC;padding:28px 0;font-size:13px;margin-top:70px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.cta{grid-template-columns:1fr;padding:30px 22px}}
+.mcta{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;transform:translateY(130%);transition:transform .35s}.mcta.on{transform:none}.mcta .btn{width:100%;justify-content:center;box-shadow:0 14px 30px rgba(4,30,66,.35)}@media(max-width:700px){.mcta{display:block}}
+
+
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:52px 0 70px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 420px at 78% 45%,rgba(21,101,216,.22),transparent 70%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--sky);color:var(--sky);border-radius:99px;padding:5px 14px;font:600 11px var(--mono);letter-spacing:.12em;margin-bottom:18px}
+.hero h1{font-size:clamp(32px,4.3vw,54px);font-weight:800;line-height:1.08}.hero h1 em{font-style:normal;color:var(--sky)}
+.hero .sub{color:#C7D5EC;font-size:17.5px;margin:18px 0 26px;max-width:54ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.hchips span{font:500 12.5px var(--mono);color:#C7D5EC;border:1px solid #173A68;border-radius:99px;padding:6px 12px;display:inline-flex;gap:6px;align-items:center}.hchips .ic{color:var(--sky)}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:560px){.hero{padding:38px 0 54px}.hero .sub{font-size:16px}.ctas .btn{flex:1;justify-content:center}}
+.strip{background:var(--tint);color:var(--navy)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.sbox{padding:26px 20px;border-right:1px solid rgba(4,30,66,.15)}.sbox:last-child{border-right:0}
+.sbox b{display:block;font:800 clamp(26px,3.4vw,40px) var(--hd);letter-spacing:-.03em;line-height:1}
+.sbox span{display:block;margin-top:8px;font-size:14px;font-weight:500}
+@media(max-width:900px){.strip .wrap{grid-template-columns:1fr 1fr}.sbox{border-bottom:1px solid rgba(4,30,66,.15)}}
+
+
+.rd2{background:#062A5C;border:1px solid #173A68;border-radius:22px;padding:20px;display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:center;color:#fff}
+.ring{position:relative;width:170px;height:170px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.ring b{font:800 44px var(--hd);line-height:1;display:block}.ring small{font:600 10px var(--mono);color:#AFC2DF;letter-spacing:.08em}
+.fws{display:grid;gap:9px}.fwr{font:600 12.5px var(--mono);color:#C7D5EC}.fwr div{display:flex;justify-content:space-between}.fwr .tr{height:7px;background:#0C3E8F;border-radius:4px;overflow:hidden;margin-top:4px}.fwr .tr i{display:block;height:100%;border-radius:4px;transition:width 1.2s}
+.evc{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.evc div{background:#0C3E8F;border-radius:12px;padding:10px 12px;font:500 12px var(--mono);color:#C7D5EC}.evc b{display:block;font:800 22px var(--hd);color:#fff}
+.alert2{grid-column:1/-1;display:flex;gap:10px;align-items:center;background:rgba(230,0,18,.12);border:1px solid rgba(230,0,18,.4);border-radius:12px;padding:10px 12px;font:500 12.5px var(--mono);color:#ffb3b5;animation:pop .4s both}
+@media(max-width:560px){.rd2{grid-template-columns:1fr;justify-items:center}.fws,.evc{width:100%}}
+
+.cw{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;margin-top:30px;align-items:start}
+.cwl{display:grid;gap:6px}
+.cwb{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;font:600 14.5px var(--hd);color:var(--ink);width:100%}
+.cwb small{font:600 11px var(--mono);color:var(--mut)}.cwb.on{border-color:var(--blue);background:#F5F9FF;box-shadow:inset 4px 0 0 var(--blue)}
+.cwt{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;animation:pop .3s both}
+.cwh{background:var(--navy);color:#fff;padding:16px 20px}.cwh h3{font-size:19px}.cwh p{margin:4px 0 0;color:#C7D5EC;font-size:14px}
+.cwr{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:13px 20px;border-bottom:1px solid var(--line);align-items:center;animation:slide2 .4s both}.cwr:last-child{border-bottom:0}
+@keyframes slide2{from{opacity:0;transform:translateX(12px)}}
+.cwr b{font:600 13.5px var(--hd)}.cwr span{font:500 13.5px var(--mono);color:var(--blue)}
+.cwf{padding:12px 20px;background:var(--soft);font-size:13px;color:var(--mut)}
+@media(max-width:900px){.cw{grid-template-columns:1fr}.cwr{grid-template-columns:1fr}}
+
+.rc{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-top:30px;align-items:start}
+.rq{display:grid;gap:8px}
+.rqi{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:#0C3E8F;border:1px solid #173A68;border-radius:14px;padding:13px 15px;color:#fff}
+.rqi span{font-size:14.5px}.yn{display:flex;gap:4px}.yn button{min-height:36px;padding:0 13px;border-radius:9px;border:1px solid #173A68;background:none;color:#C7D5EC;font:600 13px var(--hd)}
+.yn button.y.on{background:#2ECC71;border-color:#2ECC71;color:#fff}.yn button.n.on{background:#E60012;border-color:#E60012;color:#fff}
+.rres{background:#fff;color:var(--ink);border-radius:22px;padding:22px;position:sticky;top:86px}
+.rres h4{font:600 11px var(--mono);letter-spacing:.1em;color:var(--mut);margin:0 0 10px}
+.rb{margin-bottom:12px}.rb div{display:flex;justify-content:space-between;font:600 14px var(--hd)}.rb .tr{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;margin-top:5px}.rb .tr i{display:block;height:100%;border-radius:6px;transition:width .6s,background .6s}
+.gaps{margin:14px 0 0;padding-left:18px;color:#8f1d22;font-size:14px}.gaps li{margin-bottom:4px}
+@media(max-width:900px){.rc{grid-template-columns:1fr}.rres{position:static}}
+
+.ev{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;margin-top:30px;align-items:start}
+.evl{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.evr{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}.evr:last-child{border-bottom:0}
+.evr .ib{width:40px;height:40px;border-radius:11px;background:var(--tint);color:var(--blue);display:grid;place-items:center}
+.evr b{font:600 14.5px var(--hd);display:block}.evr small{color:var(--mut);font:500 11.5px var(--mono)}
+.evs{font:700 10.5px var(--mono);border-radius:6px;padding:4px 8px;white-space:nowrap}.evs.p{background:var(--soft);color:var(--mut)}.evs.r{background:#E8F0FD;color:#0C3E8F}.evs.d{background:#DCFCE7;color:#0c7a3b}
+.evx{background:var(--navy);color:#fff;border-radius:22px;padding:24px;position:sticky;top:86px}
+.evx .big{font:800 56px var(--hd);line-height:1}.evx p{color:#C7D5EC;font-size:14.5px}
+.evx button{min-height:46px;padding:0 20px;border-radius:12px;border:0;background:var(--sky);font:600 15px var(--hd);display:inline-flex;gap:8px;align-items:center;margin-top:8px}
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.cmp2 div{background:#0C3E8F;border-radius:12px;padding:12px}.cmp2 small{display:block;font:600 10px var(--mono);color:#AFC2DF}.cmp2 b{font:800 22px var(--hd)}
+@media(max-width:900px){.ev{grid-template-columns:1fr}.evx{position:static}}
+
+.dp{margin-top:30px;display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:center}
+.cd{background:#0C3E8F;border:1px solid #173A68;border-radius:22px;padding:26px;text-align:center}
+.cd .n{font:800 84px var(--hd);line-height:1;color:var(--sky)}.cd small{font:600 12px var(--mono);color:#AFC2DF;letter-spacing:.1em}
+.cd .sub3{display:flex;justify-content:center;gap:18px;margin-top:14px;font:600 13px var(--mono);color:#C7D5EC}.cd .sub3 b{display:block;font:800 24px var(--hd);color:#fff}
+.tln{position:relative;padding-left:28px}.tln::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:#173A68}
+.tp{position:relative;margin-bottom:16px;background:#0C3E8F;border:1px solid #173A68;border-radius:14px;padding:14px 16px}
+.tp::before{content:"";position:absolute;left:-25px;top:18px;width:14px;height:14px;border-radius:50%;background:#173A68;border:3px solid var(--navy)}
+.tp.done::before{background:#2ECC71}.tp.next::before{background:var(--sky);box-shadow:0 0 0 6px rgba(21,101,216,.25)}
+.tp .d{font:700 12px var(--mono);color:var(--sky)}.tp h4{font-size:16px;margin:4px 0}.tp p{margin:0;color:#C7D5EC;font-size:14px}
+.tp .st2{float:right;font:700 10.5px var(--mono);border-radius:6px;padding:3px 8px}
+@media(max-width:860px){.dp{grid-template-columns:1fr}}
+
+.pg{display:grid;grid-template-columns:.7fr 1.3fr;gap:24px;margin-top:30px;align-items:start}
+.pol{display:grid;gap:6px}
+.pob{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;font:600 14.5px var(--hd);color:var(--ink);width:100%}
+.pob .ic{color:var(--blue)}.pob.on{border-color:var(--blue);background:#F5F9FF}
+.doc{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px rgba(4,30,66,.08);overflow:hidden}
+.doch{display:flex;justify-content:space-between;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line);font:600 12px var(--mono);color:var(--mut)}
+.docb{padding:22px 26px;min-height:320px}
+.docb h3{font-size:21px;margin-bottom:4px}.docb .meta2{font:500 12px var(--mono);color:var(--mut);margin-bottom:14px}
+.docb ol{margin:0;padding-left:22px}.docb li{margin-bottom:8px;animation:pop .3s both}.docb li b{font-family:var(--hd)}.docb li span{display:block;color:var(--mut);font-size:14px}
+@media(max-width:860px){.pg{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M6 12h10"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8a4 4 0 0 1-1 10z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-app" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
+<symbol id="i-ghost" viewBox="0 0 24 24"><path d="M5 21V10a7 7 0 0 1 14 0v11l-2.5-2-2.3 2-2.2-2-2.2 2-2.3-2z"/><path d="M9.5 10h.01M14.5 10h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="14" r="4"/><path d="m11 11 9-9M16 6l3 3M14 8l2 2"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 7V4M9 4l1.5 3M15 4l-1.5 3M3 12h4M17 12h4M4 18l3-2M20 18l-3-2M4 7l3 2M20 7l-3 2"/></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-dev" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+</defs></svg>
+
+
+<section class="hero" id="top"><div class="wrap">
+<div>
+<div class="badge">GRC AUTOMATION · GOVERNANCE, RISK &amp; COMPLIANCE</div>
+<h1>Stop chasing screenshots before every audit. <em>Stay audit-ready all year.</em></h1>
+<p class="sub">One set of controls mapped across ISO 27001, SOC 2, PCI DSS, DPDP and SEBI CSCRF. Policies drafted for you, evidence pulled from your systems automatically, and every gap tracked to closure.</p>
+<div class="ctas"><a class="btn b-o" href="#ready">Check my readiness <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn b-g" href="#crosswalk">See the control map</a></div>
+<div class="hchips"><span><svg class="ic"><use href="#i-branch"/></svg>Control mapping</span><span><svg class="ic"><use href="#i-file"/></svg>Policy drafts</span><span><svg class="ic"><use href="#i-check"/></svg>Auto evidence</span><span><svg class="ic"><use href="#i-chart"/></svg>Gap tracking</span></div>
+</div>
+<div class="rd2" aria-label="Sample audit readiness dashboard">
+<div class="ring"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="none" stroke="#173A68" stroke-width="4"/><circle id="rg" cx="21" cy="21" r="17" fill="none" stroke="#2ECC71" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" style="transition:stroke-dasharray 1.4s"/></svg><div class="c"><div><b id="rgN">0</b><small>READINESS · SAMPLE</small></div></div></div>
+<div class="fws" id="fws"></div>
+<div class="evc"><div><b id="evN">0</b>evidence items collected</div><div><b id="gpN">0</b>open gaps, all with owners</div></div>
+<div class="alert2" id="al2"><svg class="ic"><use href="#i-warn"/></svg><span></span></div>
+</div>
+</div></section>
+
+<section class="strip"><div class="wrap">
+<div class="sbox rv"><b data-n="250" data-p="₹" data-s=" Cr">0</b><span>maximum DPDP penalty for failing to keep reasonable security safeguards<sup class="fn"><a href="#s1">1</a></sup></span></div>
+<div class="sbox rv"><b id="dLeft">–</b><span>days until DPDP’s main obligations take full effect on 13 May 2027<sup class="fn"><a href="#s2">2</a></sup></span></div>
+<div class="sbox rv"><b data-n="200" data-p="₹" data-s=" Cr">0</b><span>maximum penalty for failing to notify a personal data breach<sup class="fn"><a href="#s3">3</a></sup></span></div>
+<div class="sbox rv"><b data-n="48" data-s="%">0</b><span>of breaches involve a third party, so vendor controls matter in every audit<sup class="fn"><a href="#s4">4</a></sup></span></div>
+</div></section>
+
+<section class="sec alt" id="crosswalk"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · control map</div><h2>Do it once, <span class="acc">count it everywhere</span></h2>
+<p class="lead">Each control you run satisfies requirements in several frameworks. Pick a control to see where it maps. Evidence collected for it is reused across all of them.</p></div>
+<div class="cw"><div class="cwl rv" id="cwl"></div><div id="cwt"></div></div>
+</div></section>
+
+<section class="sec dark" id="ready"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · readiness check</div><h2>How close are you <span class="acc">to audit-ready?</span></h2>
+<p class="lead">Answer eight quick questions. You get a rough readiness score for each framework and the first gaps to close. A guide only, not an audit.</p></div>
+<div class="rc"><div class="rq rv" id="rq"></div><div class="rres rv" id="rres"></div></div>
+</div></section>
+
+<section class="sec" id="evidence"><div class="wrap">
+<div class="rv"><div class="ey">Automatic evidence</div><h2>Evidence that <span class="acc">collects itself</span></h2>
+<p class="lead">Instead of screenshots the week before the audit, evidence is pulled from your systems on a schedule, dated and filed against each control. Press collect to see it run. Sample sources.</p></div>
+<div class="ev"><div class="evl rv" id="evl"></div>
+<div class="evx rv"><div class="note" style="color:#AFC2DF;font-family:var(--mono);letter-spacing:.1em">THIS AUDIT CYCLE · SAMPLE</div><div class="big"><span id="evC">0</span>/<span id="evT">0</span></div><p>evidence items collected and mapped to controls.</p><button id="evGo"><svg class="ic"><use href="#i-play"/></svg>Collect now</button>
+<div class="cmp2"><div><small>MANUAL, PER AUDIT</small><b>~3 weeks</b></div><div><small>AUTOMATED</small><b>Continuous</b></div></div><p class="note" style="color:#AFC2DF;margin-top:12px">Manual figure is our illustrative estimate for a mid-size company.</p></div></div>
+</div></section>
+
+<section class="sec dark" id="dpdp"><div class="wrap">
+<div class="rv"><div class="ey">DPDP timeline</div><h2>India’s data protection law <span class="acc">has a deadline</span></h2>
+<p class="lead">The DPDP Rules were notified in November 2025 with an 18-month runway. This countdown runs live.</p></div>
+<div class="dp">
+<div class="cd rv"><small>UNTIL 13 MAY 2027</small><div class="n" id="cdD">–</div><small>DAYS</small><div class="sub3"><div><b id="cdW">–</b>weeks</div><div><b id="cdM">–</b>months</div></div></div>
+<div class="tln rv" id="tln"></div>
+</div>
+</div></section>
+
+<section class="sec alt" id="policy"><div class="wrap">
+<div class="rv"><div class="ey">Policy drafts</div><h2>Policies written for you, <span class="acc">approved by you</span></h2>
+<p class="lead">Pick a policy to see the outline we draft, tailored to your size and frameworks. Your team edits and signs off.</p></div>
+<div class="pg"><div class="pol rv" id="pol"></div><div class="doc rv"><div class="doch"><span id="pdN">POLICY DRAFT</span><span>v0.1 · SAMPLE</span></div><div class="docb" id="docb"></div></div></div>
+</div></section>
+
+<section class="sec" id="plans"><div class="wrap">
+<div class="rv"><div class="ey">Plans</div><h2>One framework or <span class="acc">many</span></h2>
+<p class="lead">Pricing depends on frameworks, company size and connected systems. Ask for a quote.</p></div>
+<div class="plans">
+<div class="pl rv"><small>ONE FRAMEWORK</small><h3>Ready</h3><div class="pr">Price on request</div><ul><li><svg class="ic"><use href="#i-check"/></svg>Gap assessment</li><li><svg class="ic"><use href="#i-check"/></svg>Policy pack</li><li><svg class="ic"><use href="#i-check"/></svg>Evidence tracker</li><li><svg class="ic"><use href="#i-check"/></svg>Audit support</li></ul><a class="btn" href="#cta">Get a quote</a></div>
+<div class="pl best rv"><span class="tg">MOST CHOSEN</span><small>MULTI-FRAMEWORK</small><h3>Comply</h3><div class="pr">Price on request</div><ul><li><svg class="ic"><use href="#i-check"/></svg>Up to 3 frameworks mapped</li><li><svg class="ic"><use href="#i-check"/></svg>Automatic evidence collection</li><li><svg class="ic"><use href="#i-check"/></svg>Risk register and gap tracking</li><li><svg class="ic"><use href="#i-check"/></svg>DPDP readiness programme</li><li><svg class="ic"><use href="#i-check"/></svg>Quarterly compliance review</li></ul><a class="btn" href="#cta">Get a quote</a></div>
+<div class="pl rv"><small>WITH vCISO</small><h3>Govern</h3><div class="pr">Price on request</div><ul><li><svg class="ic"><use href="#i-check"/></svg>Everything in Comply</li><li><svg class="ic"><use href="#i-check"/></svg>Virtual CISO advisory</li><li><svg class="ic"><use href="#i-check"/></svg>Board and regulator reporting</li><li><svg class="ic"><use href="#i-check"/></svg>Internal audit support</li></ul><a class="btn" href="#cta">Talk to us</a></div>
+</div>
+</div></section>
+
+<section class="sec alt" id="faq"><div class="wrap">
+<div class="rv"><div class="ey">FAQ</div><h2>GRC <span class="acc">questions</span></h2></div>
+<div class="faq" id="faqL"></div>
+<div class="cta rv" id="cta"><div><h2>Get audit-ready once, stay ready all year</h2><p>Tell us which frameworks you need and your audit dates. We will run a readiness check and send a gap list with a plan to close it.</p></div>
+<div class="cl"><a href="https://xcellhost.cloud/"><svg class="ic"><use href="#i-arrow"/></svg>Book a readiness check</a><span><svg class="ic"><use href="#i-mail"/></svg>support@xcellhost.cloud</span><span><svg class="ic"><use href="#i-phone"/></svg>+91-22-67111555</span></div></div>
+<h3 style="font-size:17px;margin-top:54px">Related XcellHost services</h3>
+<div class="rel"><a href="third-party-risk.html">Third-Party Risk <svg class="ic"><use href="#i-arrow"/></svg></a><a href="cyber-risk-quantification.html">Cyber Risk Quantification <svg class="ic"><use href="#i-arrow"/></svg></a><a href="vapt.html">VAPT <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+<h3 style="font-size:17px;margin-top:44px">Sources</h3>
+<ol class="src"><li id="s1"><a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2190655" target="_blank" rel="noopener">PIB — DPDP Rules 2025 notified 14 Nov 2025; highest penalty up to ₹250 crore for failing to keep reasonable security safeguards</a>, 17 Nov 2025</li><li id="s2"><a href="https://www.barandbench.com/law-firms/view-point/the-1-trillion-digital-ambition-hits-its-regulatory-clock-managing-enterprise-risk-under-indias-dpdp-regime" target="_blank" rel="noopener">Bar & Bench — DPDP phases: Consent Manager framework 13 Nov 2026; full effect 13 May 2027</a>, 2026</li><li id="s3"><a href="https://taxguru.in/corporate-law/dpdp-act-2023-simple-guide-businesses-india.html" target="_blank" rel="noopener">Taxguru — DPDP penalties up to ₹200 crore for breach notification and children’s data failures</a>, 2026</li><li id="s4"><a href="https://www.verizon.com/about/news/breach%2Dindustry%2Dwide%2Ddbir%2Dfinds" target="_blank" rel="noopener">Verizon — 2026 DBIR: third-party involvement in 48% of breaches</a>, 19 May 2026</li></ol>
+</div></section>
+<div class="mcta" id="mcta"><a class="btn b-o" href="#cta">Check my audit readiness</a></div>
+<footer><div class="wrap"><span>© 2026 XcellHost Cloud Services Pvt. Ltd. · Mumbai · ISO 27001 · ISO 20000-1</span><span>Mappings are indicative. Your auditor decides what evidence satisfies each requirement.</span></div></footer>
+<script>
+{
+
+const $=(s,c)=>(c||document).querySelector(s),$$=(s,c)=>[...(c||document).querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const count=el=>{const to=+el.dataset.n,s=el.dataset.s||'',p=el.dataset.p||'',d=+(el.dataset.d||0),t0=performance.now();const f=t=>{const k=RM?1:Math.min(1,(t-t0)/1200);const v=to*(1-Math.pow(1-k,3));el.textContent=p+(d?v.toFixed(d):Math.round(v).toLocaleString('en-IN'))+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+
+window.__FAQ=[["What does GRC automation do?", "It keeps one set of security controls, maps them to every framework you need, drafts and tracks policies, collects evidence from your systems automatically and shows the gaps left before an audit."], ["Which frameworks are covered?", "ISO 27001:2022, SOC 2, PCI DSS v4.0.1, DPDP Act and Rules, SEBI CSCRF, RBI and IRDAI cyber security directions, NIST CSF 2.0 and more on request."], ["Can it write our policies?", "It drafts policies from tested templates, tailored to your size, systems and frameworks. Your team reviews and approves them; nothing is published without sign-off."], ["How does it save effort?", "One control is mapped to many frameworks, so evidence collected once counts everywhere. Evidence is pulled from systems such as Microsoft 365, cloud consoles and ticketing tools on a schedule instead of by screenshot before each audit."], ["Do you replace our auditor?", "No. We get you ready and keep you ready. The certification or attestation is done by an independent auditor, and we support you through it."], ["Is it suitable for smaller companies?", "Yes. Start with one framework, such as ISO 27001 or DPDP readiness, and add more as customers and regulators ask."]];
+
+/* hero */
+{const F=[['ISO 27001:2022',91,'#2ECC71'],['SOC 2 Type 2',84,'#2ECC71'],['DPDP readiness',72,'#1565D8'],['SEBI CSCRF',66,'#1565D8']];
+ $('#fws').innerHTML=F.map(f=>`<div class="fwr"><div><span>${f[0]}</span><b>${f[1]}%</b></div><div class="tr"><i style="width:0;background:${f[2]}" data-w="${f[1]}"></i></div></div>`).join('');
+ setTimeout(()=>{$$('#fws i').forEach(i=>i.style.width=i.dataset.w+'%');$('#rg').setAttribute('stroke-dasharray','86 100');[['rgN',86],['evN',142],['gpN',17]].forEach(([id,v])=>{const e=$('#'+id);e.dataset.n=v;count(e)})},300);
+ const A=['Drift: storage bucket made public, control 8.12 affected','Access review overdue for Finance app (due 3 days ago)','New policy approved: Acceptable Use v2.1','Evidence refreshed: MFA report from identity system'];let k=0;const al=()=>{$('#al2 span').textContent=A[k++%A.length]+' · sample'};al();if(!RM)setInterval(al,3200)}
+
+/* countdown */
+{const end=new Date('2027-05-13T00:00:00+05:30');const up=()=>{const d=Math.max(0,Math.ceil((end-Date.now())/864e5));$('#dLeft').textContent=d;$('#cdD').textContent=d;$('#cdW').textContent=Math.floor(d/7);$('#cdM').textContent=(d/30.44).toFixed(1)};up();setInterval(up,6e4);
+ const T=[['13 Nov 2025','Rules notified','Data Protection Board of India set up; the clock starts.'],['13 Nov 2026','Consent Manager framework','Registered Consent Managers can operate.'],['13 May 2027','Full obligations apply','Notices, consent, security safeguards, breach reporting, retention and data principal rights. Penalties apply.']];
+ const now=Date.now(),dt=s=>new Date(s.replace(/(\d+) (\w+) (\d+)/,'$2 $1, $3')).getTime();let nx=false;
+ $('#tln').innerHTML=T.map(t=>{const done=dt(t[0])<=now,isN=!done&&!nx;if(isN)nx=true;return `<div class="tp ${done?'done':isN?'next':''}"><span class="st2" style="background:${done?'#183a2a':isN?'#4a3a14':'#173A68'};color:${done?'#5fd38d':isN?'#8AB4FF':'#AFC2DF'}">${done?'DONE':isN?'NEXT':'LATER'}</span><div class="d">${t[0]}</div><h4>${t[1]}</h4><p>${t[2]}</p></div>`}).join('')}
+
+/* crosswalk */
+{const C=[['Multi-factor authentication','Strong sign-in for staff and admins',{'ISO 27001:2022':'A.8.5 Secure authentication','SOC 2':'CC6.1','PCI DSS v4.0.1':'Req. 8.4','DPDP Rules':'Rule 6: security safeguards','SEBI CSCRF':'Protect function'}],
+ ['Access reviews','Regular checks of who can access what',{'ISO 27001:2022':'A.5.18 Access rights','SOC 2':'CC6.2, CC6.3','PCI DSS v4.0.1':'Req. 7.2.4','DPDP Rules':'Rule 6: access control','SEBI CSCRF':'Protect function'}],
+ ['Backups and restore tests','Copies kept safe and tested',{'ISO 27001:2022':'A.8.13 Information backup','SOC 2':'A1.2','PCI DSS v4.0.1':'—','DPDP Rules':'Rule 6: continuity measures','SEBI CSCRF':'Recover function'}],
+ ['Incident response','Plan, roles and reporting',{'ISO 27001:2022':'A.5.24–A.5.26','SOC 2':'CC7.3–CC7.5','PCI DSS v4.0.1':'Req. 12.10','DPDP Rules':'Rule 7: breach intimation','SEBI CSCRF':'Respond function'}],
+ ['Logging and monitoring','Logs kept and reviewed',{'ISO 27001:2022':'A.8.15 Logging, A.8.16 Monitoring','SOC 2':'CC7.2','PCI DSS v4.0.1':'Req. 10.2','DPDP Rules':'Rule 6: logs and monitoring','SEBI CSCRF':'Detect function'}],
+ ['Vendor management','Security checks on suppliers',{'ISO 27001:2022':'A.5.19–A.5.22','SOC 2':'CC9.2','PCI DSS v4.0.1':'Req. 12.8','DPDP Rules':'Sec. 8(2): processors under contract','SEBI CSCRF':'Govern function (supply chain)'}],
+ ['Encryption','Data protected at rest and in transit',{'ISO 27001:2022':'A.8.24 Use of cryptography','SOC 2':'CC6.1, CC6.7','PCI DSS v4.0.1':'Req. 3.5, 4.2','DPDP Rules':'Rule 6: encryption, masking','SEBI CSCRF':'Protect function'}],
+ ['Security awareness training','Staff know the risks',{'ISO 27001:2022':'A.6.3 Awareness and training','SOC 2':'CC1.4, CC2.2','PCI DSS v4.0.1':'Req. 12.6','DPDP Rules':'Rule 6: organisational measures','SEBI CSCRF':'Protect function'}]];
+ let cur=0;const draw=()=>{$('#cwl').innerHTML=C.map((c,i)=>`<button class="cwb${i===cur?' on':''}" data-i="${i}">${c[0]}<small>${Object.values(c[2]).filter(v=>v!=='—').length} MAPS</small></button>`).join('');
+  const c=C[cur];$('#cwt').innerHTML=`<div class="cwt"><div class="cwh"><h3>${c[0]}</h3><p>${c[1]}</p></div>${Object.entries(c[2]).map(([k,v],i)=>`<div class="cwr" style="animation-delay:${i*70}ms"><b>${k}</b><span>${v}</span></div>`).join('')}<div class="cwf">Indicative mapping for illustration. Confirm exact clauses with your auditor.</div></div>`};
+ $('#cwl').addEventListener('click',e=>{const b=e.target.closest('.cwb');if(b){cur=+b.dataset.i;draw()}});draw()}
+
+/* readiness */
+{const Q=[['Do you have a written, approved information security policy?',{iso:3,soc:3,dpdp:2,sebi:2},'Write and approve a security policy'],['Is MFA on for all staff email and admin accounts?',{iso:2,soc:3,dpdp:2,sebi:3},'Turn on MFA everywhere'],['Do you know where customer personal data is stored?',{iso:2,soc:1,dpdp:4,sebi:2},'Map personal data (data inventory)'],['Do you review user access at least every quarter?',{iso:2,soc:3,dpdp:1,sebi:2},'Start quarterly access reviews'],['Do you have a tested incident response plan?',{iso:2,soc:2,dpdp:3,sebi:3},'Write and test an incident plan'],['Are backups tested by restoring them?',{iso:2,soc:2,dpdp:1,sebi:3},'Test restores every quarter'],['Do key vendors sign security and data protection terms?',{iso:2,soc:2,dpdp:3,sebi:2},'Add security clauses and DPAs to vendor contracts'],['Has a VAPT been done in the last 12 months?',{iso:1,soc:1,dpdp:1,sebi:3},'Schedule a VAPT']];
+ const FW=[['iso','ISO 27001'],['soc','SOC 2'],['dpdp','DPDP'],['sebi','SEBI CSCRF']];const a=[1,1,0,0,0,1,0,1];
+ const draw=()=>{$('#rq').innerHTML=Q.map((q,i)=>`<div class="rqi"><span>${q[0]}</span><div class="yn"><button class="y${a[i]===1?' on':''}" data-i="${i}" data-v="1">Yes</button><button class="n${a[i]===0?' on':''}" data-i="${i}" data-v="0">No</button></div></div>`).join('');
+  const sc=FW.map(([k,n])=>{const tot=Q.reduce((s,q)=>s+q[1][k],0),got=Q.reduce((s,q,i)=>s+(a[i]?q[1][k]:0),0);return [n,Math.round(got/tot*100)]});
+  const gaps=Q.map((q,i)=>[q,i]).filter(x=>!a[x[1]]).sort((x,y)=>Object.values(y[0][1]).reduce((s,v)=>s+v,0)-Object.values(x[0][1]).reduce((s,v)=>s+v,0));
+  $('#rres').innerHTML=`<h4>ROUGH READINESS</h4>${sc.map(s=>{const c=s[1]>=75?'#2ECC71':s[1]>=50?'#1565D8':'#E60012';return `<div class="rb"><div><span>${s[0]}</span><span style="color:${c}">${s[1]}%</span></div><div class="tr"><i style="width:${s[1]}%;background:${c}"></i></div></div>`}).join('')}${gaps.length?`<h4 style="margin-top:16px">FIRST GAPS TO CLOSE</h4><ol class="gaps">${gaps.slice(0,4).map(g=>`<li>${g[0][2]}</li>`).join('')}</ol>`:'<p style="color:#0c7a3b;font-weight:600">Strong foundations. A formal gap assessment is the next step.</p>'}<p class="note" style="margin-top:12px">Simplified scoring for illustration.</p>`};
+ $('#rq').addEventListener('click',e=>{const b=e.target.closest('.yn button');if(b){a[+b.dataset.i]=+b.dataset.v;draw()}});draw()}
+
+/* evidence */
+{const E=[['i-key','MFA coverage report','Identity system · A.8.5 · CC6.1'],['i-user','Quarterly access review','HR + identity · A.5.18 · CC6.2'],['i-cloud','Cloud storage public-access settings','Cloud console · A.8.12'],['i-server','Backup job and restore test log','Backup tool · A.8.13 · A1.2'],['i-dev','Endpoint encryption status','Device management · A.8.24'],['i-file','Policy acknowledgements','HR system · A.6.3 · CC2.2'],['i-bug','Latest VAPT report and fixes','Ticketing · A.8.8'],['i-bell','Incident tickets and post-mortems','Ticketing · A.5.26 · CC7.4']];
+ const s=E.map(()=>'d');let c=E.length;
+ const draw=()=>{$('#evl').innerHTML=E.map((e,i)=>`<div class="evr"><span class="ib"><svg class="ic"><use href="#${e[0]}"/></svg></span><div><b>${e[1]}</b><small>${e[2]}</small></div><span class="evs ${s[i]}">${s[i]==='d'?'✓ COLLECTED':s[i]==='r'?'COLLECTING…':'PENDING'}</span></div>`).join('');$('#evC').textContent=s.filter(x=>x==='d').length;$('#evT').textContent=E.length};
+ draw();$('#evGo').onclick=()=>{s.fill('p');draw();E.forEach((_,i)=>{setTimeout(()=>{s[i]='r';draw()},RM?0:i*450);setTimeout(()=>{s[i]='d';draw()},RM?0:i*450+700)})}}
+
+/* policies */
+{const P={'Information Security':['Purpose and scope','Roles: board, CISO, owners, staff','Risk assessment approach','Control framework (ISO 27001 Annex A)','Exceptions and approvals','Review cycle: yearly'],
+ 'Access Control':['Joiners, movers and leavers','Least privilege and role design','MFA requirements','Privileged access and admin accounts','Quarterly access reviews','Removal within 24 hours of exit'],
+ 'Incident Response':['What counts as an incident','Roles and on-call contacts','Severity levels','CERT-In 6-hour reporting','DPDP breach intimation to the Board and affected people','Lessons-learned review'],
+ 'Data Protection & Retention':['Personal data inventory','Purpose and consent (DPDP)','Retention periods by data type','Secure deletion','Data principal requests','Cross-border transfers'],
+ 'Vendor Management':['Vendor tiering','Due diligence before onboarding','Contract and DPA requirements','Ongoing monitoring','Breach notification by vendors','Exit and data return'],
+ 'Acceptable Use':['Company devices and accounts','Personal devices (BYOD)','Email, internet and messaging','Use of AI tools and company data','Reporting suspicious activity','Consequences of misuse']};
+ let cur='Information Security';let tm;const draw=()=>{$('#pol').innerHTML=Object.keys(P).map(k=>`<button class="pob${k===cur?' on':''}"><svg class="ic"><use href="#i-file"/></svg>${k}</button>`).join('');$('#pdN').textContent=cur.toUpperCase()+' POLICY';
+  $('#docb').innerHTML=`<h3>${cur} Policy</h3><div class="meta2">YourCompany Pvt. Ltd. · Owner: CISO · Frameworks: ISO 27001, DPDP${cur==='Incident Response'?', CERT-In':''}</div><ol>${P[cur].map((s,i)=>`<li style="animation-delay:${i*90}ms"><b>${s}</b></li>`).join('')}</ol><p class="note" style="margin-top:14px">Outline only. Full drafts are tailored and reviewed with your team.</p>`};
+ $('#pol').addEventListener('click',e=>{const b=e.target.closest('.pob');if(b){cur=b.textContent.trim();draw()}});draw()}
+
+
+{const Q=window.__FAQ;$('#faqL').innerHTML=Q.map(q=>`<div class="q"><button aria-expanded="false">${q[0]}<svg class="ic"><use href="#i-plus"/></svg></button><div class="a"><p>${q[1]}</p></div></div>`).join('');
+ $$('.q button').forEach(b=>b.onclick=()=>{const q=b.parentNode,a=$('.a',q),o=q.classList.toggle('open');b.setAttribute('aria-expanded',o);a.style.maxHeight=o?a.scrollHeight+'px':0});
+ const s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:Q.map(q=>({"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});document.head.appendChild(s)}
+const rev=el=>{el.classList.add('in');$$('[data-n]',el).forEach(count);if(el.matches('[data-n]'))count(el);el.dispatchEvent(new Event('reveal'))};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rev(e.target);io.unobserve(e.target)}}),{threshold:.05,rootMargin:'0px 0px -5% 0px'});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)});
+const vis=()=>$$('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){rev(el);io.unobserve(el)}});
+setTimeout(vis,1200);
+const m=$('#mcta'),hero=$('.hero'),cta=$('#cta');
+addEventListener('scroll',()=>{m.classList.toggle('on',scrollY>hero.offsetHeight&&scrollY+innerHeight<cta.getBoundingClientRect().top+scrollY+100);setTimeout(vis,500)},{passive:true});
+
+}
+</script>
+</body>
+</html>

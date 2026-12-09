@@ -98,6 +98,10 @@ const suppliedPageRoutes: Routes = [
     path: 'vendor-partners/barracuda',
     title: 'All Barracuda Products in India | XcellHost',
     data: { suppliedPageSlug: 'barracuda-services', pageTitle: 'All Barracuda Products in India | XcellHost', searchTitle: 'Barracuda Services', searchDescription: 'Explore Barracuda email protection, application security, network security, backup and managed XDR solutions from XcellHost.' },
+  },  {
+    path: 'vendor-partners/qnulabs',
+    title: 'All QNu Labs Products in India | XcellHost',
+    data: { suppliedPageSlug: 'vendor-partners/qnulabs', pageTitle: 'All QNu Labs Products in India | XcellHost', searchTitle: 'QNu Labs Products', searchDescription: 'Explore QNu Labs quantum key distribution, quantum random number generation, post-quantum cryptography, quantum key management and deployment services from XcellHost.', completeSuppliedContent: true },
   },
   {
     path: 'sama-compliance',
@@ -255,12 +259,28 @@ const suppliedPageRoutes: Routes = [
 }));
 
 export const routes: Routes = [
-  ...FULL_STACK_CYBER_RESILIENCE_SERVICES.map(({ href, title, desc }) => ({
-    path: href.slice(1),
-    title: `${title} | XcellHost`,
-    data: { productSlug: href.slice(1), searchTitle: title, searchDescription: desc },
-    loadComponent: () => import('./pages/product.page').then((m) => m.ProductPage),
-  })),
+  ...FULL_STACK_CYBER_RESILIENCE_SERVICES.map(({ href, title, desc }) => {
+    const path = href.slice(1);
+    const riskContentFile: Record<string, string> = {
+      'risk-monitoring': 'risk-monitoring.html',
+      'third-party-risk-management-service': 'third-party-risk.html',
+      'workforce-risk-management': 'workforce-risk.html',
+      'threat-intelligence-service': 'threat-intelligence.html',
+      'cyber-risk-quantification': 'cyber-risk-quantification.html',
+      grc: 'grc.html',
+    };
+    const contentFile = riskContentFile[path];
+    return {
+      path,
+      title: `${title} | XcellHost`,
+      data: contentFile
+        ? { riskContentFile: contentFile, riskTitle: title, riskDescription: desc, searchTitle: title, searchDescription: desc }
+        : { productSlug: path, searchTitle: title, searchDescription: desc },
+      loadComponent: contentFile
+        ? () => import('./pages/risk-monitoring.page').then(m => m.RiskMonitoringPage)
+        : () => import('./pages/product.page').then((m) => m.ProductPage),
+    };
+  }),
 
   { path: 'tools/dns-lookup', title: 'DNS Lookup | XcellHost Tools', loadComponent: () => import('./pages/dns-lookup.page').then(m => m.DnsLookupPage) },
   { path: 'tools/all-dns-records', title: 'All DNS Records | XcellHost Tools', loadComponent: () => import('./pages/all-dns-records.page').then(m => m.AllDnsRecordsPage) },
@@ -1167,6 +1187,18 @@ export const routes: Routes = [
   {
     path: 'managed-redis',
     loadComponent: () => import('./pages/managed-redis.page').then((m) => m.ManagedRedisPage),
+  },
+  {
+    path: 'agriculture-cloud',
+    title: 'Agriculture Cloud: Cloud, Cyber Security, DPDPA, AI, Accounting & Audit Automation | XcellHost',
+    data: {
+      suppliedPageSlug: 'agriculture-cloud',
+      pageTitle: 'Agriculture Cloud: Cloud, Cyber Security, DPDPA, AI, Accounting & Audit Automation | XcellHost',
+      searchTitle: 'Agriculture Cloud',
+      searchDescription: 'XcellHost Agriculture Cloud: digital transformation for FPOs, PACS, agri co-operatives, agri-input firms, food processors, cold chains and agritech using Cloud, Cyber Security, DPDPA compliance, AI, Accounting Automation, Audit Automation and AI Training.',
+      completeSuppliedContent: true,
+    },
+    loadComponent: () => import('./pages/supplied-content.page').then((m) => m.SuppliedContentPage),
   },
   ...[...MENU_SERVICE_PAGES, ...INDUSTRY_CLOUD_PAGES].filter((page) => page.slug !== 'smart-qr-and-nfc-automation' && page.slug !== 'gcc-cloud' && page.slug !== 'bfsi-cloud' && page.slug !== 'retail-cloud' && page.slug !== 'healthcare-cloud' && page.slug !== 'government-cloud' && page.slug !== 'higher-education-cloud' && page.slug !== 'construction-cloud' && page.slug !== 'pharmaceutical-cloud' && page.slug !== 'logistics-cloud' && page.slug !== 'hospitality-cloud' && page.slug !== 'manufacturing-cloud' && page.slug !== 'insurance-cloud' && page.slug !== 'smb-cloud').map((page) => ({
     path: page.slug,

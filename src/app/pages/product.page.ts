@@ -311,6 +311,7 @@ import { ResellerProgramContentComponent } from '../sections/reseller-program-co
 import { SovereignPerformanceComponent } from '../sections/sovereign-performance.component';
 import { ScrutinyEdrContentComponent } from '../sections/scrutiny-edr-content.component';
 import { EdrSeoContentComponent } from '../sections/edr-seo-content.component';
+import { AdvancedEdrTrustComponent } from '../sections/advanced-edr-trust.component';
 import { ScrutinyDlpContentComponent } from './scrutiny-dlp-content.component';
 import { VortexSocContentComponent } from './vortex-soc-content.component';
 import { VortexSegContentComponent } from './vortex-seg-content.component';
@@ -662,6 +663,7 @@ interface ProductTourSlide {
     SovereignPerformanceComponent,
     ScrutinyEdrContentComponent,
     EdrSeoContentComponent,
+    AdvancedEdrTrustComponent,
     ScrutinyDlpContentComponent,
     VortexSocContentComponent,
     VortexSegContentComponent,

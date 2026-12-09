@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Threat Intelligence | XcellHost</title>
+<meta name="description" content="XcellHost Threat Intelligence: threats filtered for your industry, technology and region, turned into clear advisories and blocklists that feed your firewall, SIEM and EDR automatically.">
+<link rel="canonical" href="https://xcellhost.cloud/threat-intelligence">
+<meta property="og:title" content="Threat Intelligence | XcellHost">
+<meta name="theme-color" content="#041E42">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+html,:root,html[data-theme="dark"],html[data-theme="light"]{color-scheme:light;--blue:#1565D8;--navy:#041E42;--navy2:#0C3E8F;--sky:#8AB4FF;--green:#2ECC71;--red:#E60012;--blue-mid:#3B82F6;--bg:#fff;--soft:#F2F6FC;--tint:#E8F0FD;--ink:#041E42;--mut:#51607A;--line:#DCE5F2;--hd:'Sora',system-ui,sans-serif;--bd:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 var(--bd);color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--hd);line-height:1.12;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}.sec{padding:84px 0}.alt{background:var(--soft)}.dark{background:var(--navy);color:#fff}
+.ey{font:600 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);display:flex;gap:8px;align-items:center;margin-bottom:12px}.ey::before{content:"";width:22px;height:2px;background:var(--sky)}.dark .ey{color:var(--sky)}
+h2{font-size:clamp(27px,3.4vw,40px);font-weight:700}.acc{color:var(--blue)}.dark .acc{color:var(--sky)}
+.lead{color:var(--mut);font-size:16.5px;margin:14px 0 0;max-width:72ch}.dark .lead{color:#C7D5EC}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;border:2px solid transparent;font:600 15px var(--hd);white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}.b-o{background:var(--blue);color:#fff}.b-o:hover{box-shadow:0 12px 26px rgba(21,101,216,.18)}.b-g{border-color:rgba(255,255,255,.3);color:#fff}
+.ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+sup.fn{font:600 10px var(--mono);margin-left:2px}sup.fn a{color:var(--blue)}.dark sup.fn a{color:var(--sky)}
+.note{font-size:12.5px;color:var(--mut)}
+.rk{font:600 10px var(--mono);border-radius:6px;padding:3px 7px;white-space:nowrap}.k-c{background:#FEE2E2;color:#B91C1C}.k-h{background:#E8F0FD;color:#0C3E8F}.k-m{background:#FFF7ED;color:#8a6d00}.k-o{background:#DCFCE7;color:#0c7a3b}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}@keyframes dash{to{stroke-dashoffset:0}}@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* top */
+.top{position:sticky;top:0;z-index:50;background:rgba(4,30,66,.92);backdrop-filter:blur(10px);border-bottom:1px solid #173A68;color:#fff}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{font:800 22px var(--hd);letter-spacing:-.03em}.logo .h{color:#E60012}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;padding:10px 11px;border-radius:9px;font-size:14px;font-weight:500;color:#C7D5EC}.nav a:hover,.nav a.on{color:#fff;background:rgba(255,255,255,.08)}
+.top .btn{min-height:40px;padding:0 16px;font-size:14px}
+#prog{position:absolute;left:0;bottom:-1px;height:3px;background:var(--sky);width:0}
+@media(max-width:1000px){.nav{display:none}.top .btn{margin-left:auto}}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.pl{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;position:relative;transition:.3s}
+.pl:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(4,30,66,.1)}
+.pl.best{border:2px solid var(--blue)}.pl .tg{position:absolute;top:-12px;left:24px;background:var(--sky);color:#041E42;font:600 11px var(--mono);border-radius:7px;padding:4px 10px}
+.pl small{font:600 11px var(--mono);letter-spacing:.1em;color:var(--mut)}.pl h3{font-size:22px;margin:6px 0 4px}.pl .pr{font:700 15px var(--hd);color:var(--blue);margin-bottom:14px}
+.pl ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:9px;font-size:14.5px}.pl li{display:flex;gap:10px}.pl li .ic{color:var(--green);margin-top:4px}
+.pl .btn{margin-top:auto;justify-content:center;background:var(--navy);color:#fff}.pl.best .btn{background:var(--blue);color:#fff}
+.india{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--tint);border:1px solid #BFD3F5;border-radius:18px;padding:18px 22px}
+.india b.big{font:800 34px var(--hd);color:var(--blue)}.india p{margin:0;font-size:14.5px}
+@media(max-width:900px){.plans{grid-template-columns:1fr}.india{grid-template-columns:1fr}}
+
+/* faq + cta */
+.faq{max-width:900px;margin-top:26px}
+.q{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px;overflow:hidden}
+.q button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;background:none;border:0;padding:18px 20px;min-height:44px;text-align:left;font:600 16px var(--hd);color:var(--ink)}
+.q button .ic{color:var(--blue);transition:.25s}.q.open button .ic{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .35s}.q .a p{margin:0;padding:0 20px 18px;color:var(--mut)}
+.cta{background:var(--navy);color:#fff;border-radius:26px;padding:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;margin-top:60px;position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;border:2px solid rgba(21,101,216,.5);animation:ping 3s ease-out infinite}
+.cta h2{font-size:clamp(24px,3vw,34px)}.cta p{color:#C7D5EC;margin:12px 0 0}
+.cl{display:grid;gap:10px;position:relative;z-index:1}.cl a,.cl span{display:flex;gap:10px;align-items:center;background:#fff;color:#041E42;border-radius:12px;padding:13px 16px;font-weight:600;transition:.2s;overflow-wrap:anywhere}
+.cl a:first-child{background:var(--blue);color:#fff}.cl a:hover{transform:translateX(6px)}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.rel a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center;font:600 14.5px var(--hd);transition:.2s}.rel a:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:760px){.rel{grid-template-columns:1fr}}
+.src{padding-left:22px;font-size:13px;color:var(--mut);margin:16px 0 0}.src li{margin-bottom:8px}.src a{text-decoration:underline;text-decoration-color:var(--line);color:var(--ink)}
+footer{background:var(--navy);color:#C7D5EC;padding:28px 0;font-size:13px;margin-top:70px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.cta{grid-template-columns:1fr;padding:30px 22px}}
+.mcta{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;transform:translateY(130%);transition:transform .35s}.mcta.on{transform:none}.mcta .btn{width:100%;justify-content:center;box-shadow:0 14px 30px rgba(4,30,66,.35)}@media(max-width:700px){.mcta{display:block}}
+
+
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:52px 0 70px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 420px at 78% 45%,rgba(21,101,216,.22),transparent 70%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--sky);color:var(--sky);border-radius:99px;padding:5px 14px;font:600 11px var(--mono);letter-spacing:.12em;margin-bottom:18px}
+.hero h1{font-size:clamp(32px,4.3vw,54px);font-weight:800;line-height:1.08}.hero h1 em{font-style:normal;color:var(--sky)}
+.hero .sub{color:#C7D5EC;font-size:17.5px;margin:18px 0 26px;max-width:54ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.hchips span{font:500 12.5px var(--mono);color:#C7D5EC;border:1px solid #173A68;border-radius:99px;padding:6px 12px;display:inline-flex;gap:6px;align-items:center}.hchips .ic{color:var(--sky)}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:560px){.hero{padding:38px 0 54px}.hero .sub{font-size:16px}.ctas .btn{flex:1;justify-content:center}}
+.strip{background:var(--tint);color:var(--navy)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.sbox{padding:26px 20px;border-right:1px solid rgba(4,30,66,.15)}.sbox:last-child{border-right:0}
+.sbox b{display:block;font:800 clamp(26px,3.4vw,40px) var(--hd);letter-spacing:-.03em;line-height:1}
+.sbox span{display:block;margin-top:8px;font-size:14px;font-weight:500}
+@media(max-width:900px){.strip .wrap{grid-template-columns:1fr 1fr}.sbox{border-bottom:1px solid rgba(4,30,66,.15)}}
+
+
+.ic2{background:#062A5C;border:1px solid #173A68;border-radius:22px;padding:16px;font:500 12.5px var(--mono)}
+.ich{display:flex;justify-content:space-between;color:#AFC2DF;font:600 11px var(--mono);letter-spacing:.08em;margin-bottom:10px}
+.cats2{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.ct{background:#0C3E8F;border-radius:12px;padding:10px}.ct small{display:block;font:600 9.5px var(--mono);color:#AFC2DF;letter-spacing:.06em}.ct b{font:800 22px var(--hd);color:#fff}
+.ct .tr{height:4px;background:#173A68;border-radius:2px;margin-top:6px;overflow:hidden}.ct .tr i{display:block;height:100%;transition:width .6s}
+.feed2{display:grid;gap:6px;height:270px;overflow:hidden}
+.it{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:#0C3E8F;border-radius:10px;padding:9px 11px;color:#C7D5EC;animation:slide .45s both}
+@keyframes slide{from{opacity:0;transform:translateX(-14px)}}
+.it .ty{font:700 9.5px var(--mono);border-radius:5px;padding:3px 6px;color:#041E42}.it b{color:#fff;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.it .r{font:700 10px var(--mono)}
+@media(max-width:560px){.cats2{grid-template-columns:1fr 1fr}}
+
+.pb2{display:grid;grid-template-columns:.85fr 1.15fr;gap:26px;margin-top:30px;align-items:start}
+.pk h4{font:600 11px var(--mono);letter-spacing:.12em;color:var(--mut);margin:0 0 10px}
+.chs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.ch{min-height:40px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:#fff;font:600 13.5px var(--hd);color:var(--ink)}
+.ch.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tl2{display:grid;gap:10px}
+.tc{display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;animation:pop .35s both}
+.tc .rk2{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font:800 17px var(--hd);color:#fff}
+.tc b{font:600 15.5px var(--hd);display:block}.tc p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.tc .why{font:600 11px var(--mono);color:var(--blue);display:block;margin-top:6px}
+.tc .lv{font:700 10.5px var(--mono);border-radius:6px;padding:4px 8px}
+@media(max-width:900px){.pb2{grid-template-columns:1fr}}
+
+.lvl{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;margin-top:30px;align-items:center}
+.pyr{display:grid;gap:8px;justify-items:center}
+.pyr button{border:0;color:#fff;font:700 15px var(--hd);min-height:62px;border-radius:12px;transition:.3s;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}
+.pyr button small{font:500 11px var(--mono);opacity:.8}
+.pyr button.on{box-shadow:0 0 0 3px #fff;transform:scale(1.04)}
+.lvd{background:#0C3E8F;border:1px solid #173A68;border-radius:20px;padding:24px;animation:pop .3s both}
+.lvd .k{font:600 11px var(--mono);letter-spacing:.12em;color:var(--sky)}.lvd h3{font-size:24px;margin:6px 0 10px}
+.lvd dl{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;margin:0;font-size:14.5px;color:#C7D5EC}.lvd dt{font:600 11px var(--mono);color:#AFC2DF;padding-top:3px}.lvd dd{margin:0}
+.lvd .ex{background:#041E42;border-radius:10px;padding:10px 12px;font:500 12.5px/1.6 var(--mono);color:#8AB4FF}
+@media(max-width:860px){.lvl{grid-template-columns:1fr}}
+
+.pipe{margin-top:34px;position:relative}
+#pipe{width:100%;height:auto;display:block}
+.pst{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.ps{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.ps b{font:800 28px var(--hd);display:block}.ps small{font:600 11px var(--mono);color:var(--mut);letter-spacing:.06em}
+@media(max-width:800px){.pst{grid-template-columns:1fr 1fr}}
+
+.adv{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;max-width:960px}
+.advh{background:var(--navy);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.advh h3{font-size:19px}.advh span{font:600 12px var(--mono);color:#AFC2DF}
+.k-l{background:#E8F0FD;color:#0C3E8F}
+.ai2{border-bottom:1px solid var(--line)}.ai2:last-child{border-bottom:0}
+.ai2>button{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px 22px;background:none;border:0;text-align:left;color:var(--ink)}
+.ai2>button b{font:600 15.5px var(--hd)}.ai2>button .ic{color:var(--blue);transition:.25s}.ai2.open>button .ic{transform:rotate(45deg)}
+.ai2 .bd{max-height:0;overflow:hidden;transition:max-height .35s}.ai2 .bd>div{padding:0 22px 18px 22px;display:grid;grid-template-columns:1fr 1fr;gap:18px;font-size:14.5px;color:var(--mut)}
+.ai2 .bd h4{font:600 11px var(--mono);letter-spacing:.1em;color:var(--blue);margin-bottom:6px}.ai2 .bd ul{margin:0;padding-left:18px}
+@media(max-width:700px){.ai2 .bd>div{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M6 12h10"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8a4 4 0 0 1-1 10z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-app" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
+<symbol id="i-ghost" viewBox="0 0 24 24"><path d="M5 21V10a7 7 0 0 1 14 0v11l-2.5-2-2.3 2-2.2-2-2.2 2-2.3-2z"/><path d="M9.5 10h.01M14.5 10h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="14" r="4"/><path d="m11 11 9-9M16 6l3 3M14 8l2 2"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 7V4M9 4l1.5 3M15 4l-1.5 3M3 12h4M17 12h4M4 18l3-2M20 18l-3-2M4 7l3 2M20 7l-3 2"/></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-dev" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+</defs></svg>
+
+
+<section class="hero" id="top"><div class="wrap">
+<div>
+<div class="badge">THREAT INTELLIGENCE · XCELLHOST</div>
+<h1>Thousands of threats a day. <em>Only the ones aimed at you.</em></h1>
+<p class="sub">We filter global threat data for your industry, technology and region, then turn it into plain-language advisories and blocklists that go straight into your firewall, SIEM and EDR.</p>
+<div class="ctas"><a class="btn b-o" href="#profile">Build my threat profile <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn b-g" href="#advisory">See a sample advisory</a></div>
+<div class="hchips"><span><svg class="ic"><use href="#i-bug"/></svg>Exploited CVEs</span><span><svg class="ic"><use href="#i-warn"/></svg>Ransomware</span><span><svg class="ic"><use href="#i-mail"/></svg>Phishing infrastructure</span><span><svg class="ic"><use href="#i-shield"/></svg>CERT-In advisories</span></div>
+</div>
+<div class="ic2" aria-label="Sample threat intelligence console">
+<div class="ich"><span>INTEL FEED · FILTERED FOR: BFSI · INDIA · SAMPLE</span><span id="ticN">0</span></div>
+<div class="cats2" id="cats2"></div>
+<div class="feed2" id="feed2"></div>
+</div>
+</div></section>
+
+<section class="strip"><div class="wrap">
+<div class="sbox rv"><b data-n="1810">0</b><span>vulnerabilities on CISA’s known-exploited list by 30 Nov 2026<sup class="fn"><a href="#s1">1</a></sup></span></div>
+<div class="sbox rv"><b data-n="45" data-s="%">0</b><span>more known-exploited flaws added in 2026 than the same period of 2025<sup class="fn"><a href="#s1">1</a></sup></span></div>
+<div class="sbox rv"><b data-n="48" data-s="%">0</b><span>of breaches included ransomware (Verizon DBIR 2026)<sup class="fn"><a href="#s3">3</a></sup></span></div>
+<div class="sbox rv"><b data-n="43">0</b><span>days median to fully patch: attackers move faster<sup class="fn"><a href="#s4">4</a></sup></span></div>
+</div></section>
+
+<section class="sec alt" id="profile"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · threat profile</div><h2>Which threats <span class="acc">fit your business?</span></h2>
+<p class="lead">Pick your industry and the technologies you run. The list re-ranks to show the threats most relevant to you. This is a simplified example of how we tailor intelligence.</p></div>
+<div class="pb2">
+<div class="pk rv"><h4>INDUSTRY</h4><div class="chs" id="cI"></div><h4>TECHNOLOGY YOU RUN</h4><div class="chs" id="cS"></div></div>
+<div class="tl2 rv" id="tlist"></div>
+</div>
+</div></section>
+
+<section class="sec dark" id="levels"><div class="wrap">
+<div class="rv"><div class="ey">Four levels of intelligence</div><h2>The right intel <span class="acc">for each audience</span></h2>
+<p class="lead">The board does not need IP addresses, and the SOC does not need market trends. Pick a level.</p></div>
+<div class="lvl"><div class="pyr rv" id="pyr"></div><div id="lvd"></div></div>
+</div></section>
+
+<section class="sec" id="pipeline"><div class="wrap">
+<div class="rv"><div class="ey">From feed to firewall</div><h2>Indicators that <span class="acc">block attacks automatically</span></h2>
+<p class="lead">Raw indicators are collected, checked, scored and pushed to your tools. Low-confidence and expired items are dropped, so you do not block good traffic. Sample flow.</p></div>
+<div class="pipe rv"><svg id="pipe" viewBox="0 0 1000 260"></svg></div>
+<div class="pst rv"><div class="ps"><b id="pc1">0</b><small>COLLECTED TODAY</small></div><div class="ps"><b id="pc2">0</b><small>AFTER DE-DUPLICATION</small></div><div class="ps"><b id="pc3">0</b><small>RELEVANT, HIGH CONFIDENCE</small></div><div class="ps"><b id="pc4">0</b><small>PUSHED TO YOUR TOOLS</small></div></div>
+<p class="note" style="margin-top:10px">Sample daily volumes for illustration.</p>
+</div></section>
+
+<section class="sec alt" id="advisory"><div class="wrap">
+<div class="rv"><div class="ey">What you receive</div><h2>A weekly briefing <span class="acc">you can act on</span></h2>
+<p class="lead">Short, prioritised and specific to you. Tap an item. Sample advisory with made-up details.</p></div>
+<div class="adv rv"><div class="advh"><h3>Weekly threat briefing · Week 49 · SAMPLE</h3><span>FOR: YOURCOMPANY · BFSI · INDIA</span></div><div id="advL"></div></div>
+</div></section>
+
+<section class="sec" id="plans"><div class="wrap">
+<div class="rv"><div class="ey">Plans</div><h2>From briefings to <span class="acc">automated blocking</span></h2>
+<p class="lead">Pricing depends on the number of tools integrated and report depth. Ask for a quote.</p></div>
+<div class="plans">
+<div class="pl rv"><small>BRIEFINGS</small><h3>Aware</h3><div class="pr">Price on request</div><ul><li><svg class="ic"><use href="#i-check"/></svg>Weekly tailored briefing</li><li><svg class="ic"><use href="#i-check"/></svg>Urgent advisories by email and WhatsApp</li><li><svg class="ic"><use href="#i-check"/></svg>Monthly management summary</li></ul><a class="btn" href="#cta">Get a quote</a></div>
+<div class="pl best rv"><span class="tg">MOST CHOSEN</span><small>BRIEFINGS + FEEDS</small><h3>Defend</h3><div class="pr">Price on request</div><ul><li><svg class="ic"><use href="#i-check"/></svg>Everything in Aware</li><li><svg class="ic"><use href="#i-check"/></svg>Curated indicator feeds</li><li><svg class="ic"><use href="#i-check"/></svg>Push to firewall, SIEM, EDR</li><li><svg class="ic"><use href="#i-check"/></svg>Exposure check against your assets</li></ul><a class="btn" href="#cta">Get a quote</a></div>
+<div class="pl rv"><small>WITH ANALYSTS</small><h3>Hunt</h3><div class="pr">Price on request</div><ul><li><svg class="ic"><use href="#i-check"/></svg>Everything in Defend</li><li><svg class="ic"><use href="#i-check"/></svg>Analyst requests (RFIs)</li><li><svg class="ic"><use href="#i-check"/></svg>Threat hunts from new intel</li><li><svg class="ic"><use href="#i-check"/></svg>Quarterly board briefing</li></ul><a class="btn" href="#cta">Talk to us</a></div>
+</div>
+</div></section>
+
+<section class="sec alt" id="faq"><div class="wrap">
+<div class="rv"><div class="ey">FAQ</div><h2>Threat intelligence <span class="acc">questions</span></h2></div>
+<div class="faq" id="faqL"></div>
+<div class="cta rv" id="cta"><div><h2>Hear about the threats aimed at you, not everyone</h2><p>Tell us your industry, key technologies and where you operate. We will send a first tailored threat briefing with the actions that matter this month.</p></div>
+<div class="cl"><a href="https://xcellhost.cloud/"><svg class="ic"><use href="#i-arrow"/></svg>Request my briefing</a><span><svg class="ic"><use href="#i-mail"/></svg>support@xcellhost.cloud</span><span><svg class="ic"><use href="#i-phone"/></svg>+91-22-67111555</span></div></div>
+<h3 style="font-size:17px;margin-top:54px">Related XcellHost services</h3>
+<div class="rel"><a href="ai-soc.html">AI SOC <svg class="ic"><use href="#i-arrow"/></svg></a><a href="dark-web-monitoring.html">Dark Web Monitoring <svg class="ic"><use href="#i-arrow"/></svg></a><a href="attack-surface.html">Attack Surface Management <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+<h3 style="font-size:17px;margin-top:44px">Sources</h3>
+<ol class="src"><li id="s1"><a href="https://www.stingrai.io/blog/cisa-kev-catalog-statistics-2026" target="_blank" rel="noopener">Stingrai — CISA KEV statistics: 1,810 entries on 30 Nov 2026; 326 added in 2026, 45% more than the same period of 2025</a>, 3 Dec 2026</li><li id="s2"><a href="https://www.verizon.com/about/news/breach%2Dindustry%2Dwide%2Ddbir%2Dfinds" target="_blank" rel="noopener">Verizon — 2026 DBIR: vulnerability exploitation is the top initial access vector at 31%</a>, 19 May 2026</li><li id="s3"><a href="https://www.esecurityplanet.com/threats/2026-verizon-dbir-the-new-era-of-cyber-threats/" target="_blank" rel="noopener">eSecurity Planet — DBIR 2026: ransomware present in 48% of breaches</a>, May 2026</li><li id="s4"><a href="https://www.securityweek.com/verizon-dbir-2026-vulnerability-exploitation-overtakes-credential-theft-as-top-breach-vector/amp/" target="_blank" rel="noopener">SecurityWeek — DBIR 2026: median time to fully patch rose to 43 days</a>, May 2026</li></ol>
+</div></section>
+<div class="mcta" id="mcta"><a class="btn b-o" href="#cta">Get my threat briefing</a></div>
+<footer><div class="wrap"><span>© 2026 XcellHost Cloud Services Pvt. Ltd. · Mumbai · ISO 27001 · ISO 20000-1</span><span>Intelligence is advisory; act on it within your own change process.</span></div></footer>
+<script>
+{
+
+const $=(s,c)=>(c||document).querySelector(s),$$=(s,c)=>[...(c||document).querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const count=el=>{const to=+el.dataset.n,s=el.dataset.s||'',p=el.dataset.p||'',d=+(el.dataset.d||0),t0=performance.now();const f=t=>{const k=RM?1:Math.min(1,(t-t0)/1200);const v=to*(1-Math.pow(1-k,3));el.textContent=p+(d?v.toFixed(d):Math.round(v).toLocaleString('en-IN'))+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+
+window.__FAQ=[["What is threat intelligence?", "Information about who is attacking, how and with what, gathered from many sources and turned into decisions: what to patch first, what to block and what to watch for."], ["How is this different from free threat feeds?", "Free feeds are huge and generic. We filter them for your industry, technology and region, remove noise, add context from analysts and deliver only what you can act on."], ["Which sources do you use?", "Government advisories such as CERT-In and CISA, vulnerability and exploit databases, malware and phishing trackers, dark web and Telegram monitoring, and commercial and community feeds."], ["Can it plug into our security tools?", "Yes. Blocklists and indicators can be pushed to firewalls, SIEM, EDR and email security in standard formats such as STIX/TAXII, CSV or API, depending on what your tools support."], ["How often will we hear from you?", "Urgent advisories as soon as they are confirmed, a weekly briefing for the security team and a monthly summary for management."], ["Does it help with compliance?", "Yes. Threat intelligence is a control in ISO 27001:2022 (5.7) and is expected under SEBI CSCRF and RBI frameworks. Our reports provide the evidence."]];
+
+/* hero console */
+{const C=[['EXPLOITED CVE','#E60012',0],['RANSOMWARE','#1565D8',0],['PHISHING','#1565D8',0],['IOC','#6b8fd6',0]];
+ const I=[[0,'Edge VPN flaw added to KEV list','Patch'],[2,'Lookalike bank login domain registered','Block'],[3,'C2 IP linked to stealer malware','Block'],[1,'Group posting Indian NBFC victims','Watch'],[2,'SMS phishing kit targeting UPI users','Watch'],[0,'Email gateway zero-day, exploit public','Patch'],[3,'Malicious hash in fake invoice ZIP','Block'],[1,'Ransomware targeting virtual servers','Patch']];
+ let k=0,n=0;const d=()=>{$('#cats2').innerHTML=C.map(c=>`<div class="ct"><small>${c[0]}</small><b>${c[2]}</b><div class="tr"><i style="width:${Math.min(100,c[2]*8)}%;background:${c[1]}"></i></div></div>`).join('')};
+ const add=()=>{const it=I[k++%I.length];C[it[0]][2]++;n++;$('#ticN').textContent=n+' RELEVANT TODAY';d();const el=document.createElement('div');el.className='it';el.innerHTML=`<span class="ty" style="background:${C[it[0]][1]}">${C[it[0]][0].split(' ').pop()}</span><b>${it[1]}</b><span class="r" style="color:${it[2]==='Block'?'#ff9a9d':it[2]==='Patch'?'#8AB4FF':'#8fb6ff'}">${it[2].toUpperCase()}</span>`;$('#feed2').prepend(el);while($('#feed2').children.length>7)$('#feed2').lastChild.remove()};
+ for(let i=0;i<5;i++)add();if(!RM)setInterval(add,2200)}
+
+/* profile */
+{const IND=['BFSI','Manufacturing','Healthcare','IT & ITeS','Retail & e-commerce','Government'],STK=['Microsoft 365','VPN / firewall appliances','VMware / hypervisors','SAP or Oracle ERP','WordPress websites','Mobile banking / UPI apps'];
+ const T=[['Business email compromise','Fake invoices and CEO requests to move money.',{ind:{'BFSI':3,'Manufacturing':3,'Retail & e-commerce':2,'IT & ITeS':2},stk:{'Microsoft 365':3}}],
+ ['Exploited edge devices','Attacks on VPNs and firewalls using known flaws, often before patches are applied.',{ind:{'BFSI':2,'Government':3,'IT & ITeS':2,'Manufacturing':2},stk:{'VPN / firewall appliances':4}}],
+ ['Ransomware with data theft','Encryption plus threat to publish stolen data.',{ind:{'Manufacturing':3,'Healthcare':4,'Government':2,'BFSI':2,'Retail & e-commerce':2,'IT & ITeS':2},stk:{'VMware / hypervisors':3}}],
+ ['Customer-facing fraud and phishing','Fake apps, SMS and lookalike sites aimed at your customers.',{ind:{'BFSI':4,'Retail & e-commerce':3},stk:{'Mobile banking / UPI apps':3}}],
+ ['ERP and business app flaws','Exploits in large business systems holding finance and HR data.',{ind:{'Manufacturing':2,'Government':1,'Retail & e-commerce':1},stk:{'SAP or Oracle ERP':4}}],
+ ['Website plugin exploits','Outdated CMS plugins used for defacement, skimming or malware hosting.',{ind:{'Retail & e-commerce':2,'Government':2,'Healthcare':1},stk:{'WordPress websites':4}}],
+ ['Session token theft','Stolen cookies that bypass MFA on cloud apps.',{ind:{'IT & ITeS':3,'BFSI':2},stk:{'Microsoft 365':2}}],
+ ['Hacktivist DDoS and defacement','Disruptive attacks timed with political events.',{ind:{'Government':4,'BFSI':1},stk:{'WordPress websites':1}}]];
+ let ind='BFSI';const st=new Set(['Microsoft 365','VPN / firewall appliances']);
+ const draw=()=>{$('#cI').innerHTML=IND.map(x=>`<button class="ch${x===ind?' on':''}" data-t="i">${x}</button>`).join('');$('#cS').innerHTML=STK.map(x=>`<button class="ch${st.has(x)?' on':''}" data-t="s">${x}</button>`).join('');
+  const sc=T.map(t=>{let s=t[2].ind[ind]||0,why=[];if(s)why.push(ind);st.forEach(x=>{if(t[2].stk[x]){s+=t[2].stk[x];why.push(x)}});return [t,s,why]}).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  $('#tlist').innerHTML=sc.map((x,i)=>{const lv=x[1]>=6?['HIGH','#E60012','#FEE2E2','#B91C1C']:x[1]>=3?['MEDIUM','#1565D8','#E8F0FD','#0C3E8F']:['LOW','#6b8fd6','#E8F0FD','#0C3E8F'];return `<div class="tc" style="animation-delay:${i*60}ms"><span class="rk2" style="background:${lv[1]}">${i+1}</span><div><b>${x[0][0]}</b><p>${x[0][1]}</p><span class="why">${x[2].length?'RELEVANT BECAUSE: '+x[2].join(' · '):'GENERAL BACKGROUND RISK'}</span></div><span class="lv" style="background:${lv[2]};color:${lv[3]}">${lv[0]}</span></div>`}).join('')+'<p class="note">Simplified example ranking, not a threat assessment.</p>'};
+ const pk=e=>{const b=e.target.closest('.ch');if(!b)return;if(b.dataset.t==='i')ind=b.textContent;else{const v=b.textContent;st.has(v)?st.delete(v):st.add(v)}draw()};$('#cI').addEventListener('click',pk);$('#cS').addEventListener('click',pk);draw()}
+
+/* levels */
+{const L=[['Strategic','Board & leadership','#1565D8',52,'Trends, likely attackers and business impact.','Quarterly','"Ransomware groups are targeting Indian NBFCs through IT vendors; our exposure is moderate."'],
+ ['Operational','Security managers','#3B82F6',68,'Campaigns underway, who is behind them and how they work.','Weekly','"A phishing campaign is using fake RBI circulars; expect it in finance inboxes this week."'],
+ ['Tactical','SOC & IT teams','#1565D8',84,'Attacker techniques mapped to MITRE ATT&CK, and what to detect.','Daily','"Watch for new inbox forwarding rules and MFA prompts outside office hours (T1114, T1621)."'],
+ ['Technical','Firewalls, SIEM, EDR','#E60012',100,'Indicators: IPs, domains, file hashes, URLs.','Continuous','203.0.113.45 · kyc-verify-rbi[.]in · 9f2c…e41a (SHA-256)']];
+ let cur=0;const draw=()=>{$('#pyr').innerHTML=L.map((l,i)=>`<button class="${i===cur?'on':''}" data-i="${i}" style="width:${l[3]}%;background:${l[2]}">${l[0]}<small>${l[1]}</small></button>`).join('');
+  const l=L[cur];$('#lvd').innerHTML=`<div class="lvd"><div class="k">LEVEL ${cur+1} OF 4</div><h3>${l[0]} intelligence</h3><dl><dt>FOR</dt><dd>${l[1]}</dd><dt>COVERS</dt><dd>${l[4]}</dd><dt>HOW OFTEN</dt><dd>${l[5]}</dd><dt>EXAMPLE</dt><dd><div class="ex">${esc(l[6])}</div></dd></dl></div>`};
+ $('#pyr').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;draw()}});draw()}
+
+/* pipeline */
+{const st=[['COLLECT','Feeds, advisories,\\ndark web',90],['ENRICH','Context, owner,\\nfirst/last seen',330],['SCORE','Confidence and\\nrelevance to you',570],['DELIVER','Firewall · SIEM\\nEDR · email',810]];
+ let h='<defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#1565D8"/><stop offset="1" stop-color="#1565D8"/></linearGradient></defs><path d="M60 45 H950" stroke="url(#pg)" stroke-width="4" stroke-linecap="round" opacity=".45"/>';
+ st.forEach(s=>{h+=`<g><rect x="${s[2]-80}" y="70" width="180" height="100" rx="18" fill="#041E42"/><text x="${s[2]+10}" y="110" text-anchor="middle" fill="#1565D8" style="font:700 13px var(--mono)">${s[0]}</text>${s[1].split('\\n').map((t,i)=>`<text x="${s[2]+10}" y="${134+i*17}" text-anchor="middle" fill="#C7D5EC" style="font:500 12px var(--bd)">${t}</text>`).join('')}</g>`});
+ h+='<g id="pk"></g><text x="500" y="230" text-anchor="middle" fill="#51607A" style="font:600 11px var(--mono)">LOW-CONFIDENCE AND EXPIRED INDICATORS ARE DROPPED AT EACH STEP</text>';$('#pipe').innerHTML=h;
+ const g=$('#pk');if(!RM){setInterval(()=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');const drop=Math.random()<.55;c.setAttribute('r',6);c.setAttribute('cy',45);c.setAttribute('fill',drop?'#E60012':'#2ECC71');g.appendChild(c);let x=60;const end=drop?250+Math.random()*420:950;const t=setInterval(()=>{x+=6;c.setAttribute('cx',x);if(x>=end){clearInterval(t);c.remove()}},16)},420)}
+ const go=()=>{[[1,48210],[2,17940],[3,612],[4,588]].forEach(([i,v])=>{const el=$('#pc'+i);el.dataset.n=v;count(el)})};$('#pipe').closest('.rv').addEventListener('reveal',go)}
+
+/* advisory */
+{const A=[['k-c','URGENT','VPN appliance flaw now exploited in India','A flaw in a widely used VPN appliance was added to the CISA KEV list and exploitation was seen against Indian targets.',['You run 2 affected appliances (from your asset list)','Exposed to the internet: yes'],['Apply the vendor patch within 24 hours','Check VPN logs since 1 Dec for unknown sessions','We have pushed 14 related IPs to your firewall blocklist']],
+ ['k-h','HIGH','Phishing using fake RBI circulars','Emails with fake circulars ask finance staff to "update KYC records" via a lookalike portal.',['Sector: BFSI · Language: English and Hindi','6 lookalike domains registered this week'],['Domains added to your email and proxy blocklists','Short warning sent for your staff newsletter']],
+ ['k-m','MEDIUM','Ransomware group shifts to hypervisors','A group known for attacks on Indian manufacturers is now encrypting virtual servers directly.',['You run VMware hosts: 3 internet-isolated','Backups: offline copy confirmed last month'],['Restrict hypervisor management to a separate network','Test restore of one critical VM this month']],
+ ['k-l','INFO','CERT-In advisories this week','Summary of 5 new CERT-In advisories, 2 of which affect software you use.',['Browser update (all staff)','Database patch (2 servers)'],['Patches added to your monthly cycle','No emergency action needed']]];
+ $('#advL').innerHTML=A.map(a=>`<div class="ai2"><button aria-expanded="false"><span class="rk ${a[0]}" style="font:600 10px var(--mono);border-radius:6px;padding:4px 8px">${a[1]}</span><b>${a[2]}</b><svg class="ic"><use href="#i-plus"/></svg></button><div class="bd"><div><div><p style="margin:0 0 10px;color:var(--ink)">${a[3]}</p><h4>WHY IT MATTERS TO YOU</h4><ul>${a[4].map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>WHAT TO DO</h4><ul>${a[5].map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div></div>`).join('');
+ $$('.ai2>button').forEach(b=>b.onclick=()=>{const q=b.parentNode,a=$('.bd',q),o=q.classList.toggle('open');b.setAttribute('aria-expanded',o);a.style.maxHeight=o?a.scrollHeight+'px':0});
+ setTimeout(()=>$('.ai2>button').click(),300)}
+
+
+{const Q=window.__FAQ;$('#faqL').innerHTML=Q.map(q=>`<div class="q"><button aria-expanded="false">${q[0]}<svg class="ic"><use href="#i-plus"/></svg></button><div class="a"><p>${q[1]}</p></div></div>`).join('');
+ $$('.q button').forEach(b=>b.onclick=()=>{const q=b.parentNode,a=$('.a',q),o=q.classList.toggle('open');b.setAttribute('aria-expanded',o);a.style.maxHeight=o?a.scrollHeight+'px':0});
+ const s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:Q.map(q=>({"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});document.head.appendChild(s)}
+const rev=el=>{el.classList.add('in');$$('[data-n]',el).forEach(count);if(el.matches('[data-n]'))count(el);el.dispatchEvent(new Event('reveal'))};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rev(e.target);io.unobserve(e.target)}}),{threshold:.05,rootMargin:'0px 0px -5% 0px'});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)});
+const vis=()=>$$('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){rev(el);io.unobserve(el)}});
+setTimeout(vis,1200);
+const m=$('#mcta'),hero=$('.hero'),cta=$('#cta');
+addEventListener('scroll',()=>{m.classList.toggle('on',scrollY>hero.offsetHeight&&scrollY+innerHeight<cta.getBoundingClientRect().top+scrollY+100);setTimeout(vis,500)},{passive:true});
+
+}
+</script>
+</body>
+</html>
