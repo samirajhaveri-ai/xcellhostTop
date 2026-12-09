@@ -1,4 +1,4 @@
-﻿/**
+/**
  * The header mega-menu tree: 8 top-level menus,
  * 29 tabs, 208 links.
  *
@@ -2824,6 +2824,13 @@ export const MEGA_MENU: MenuTop[] = [
             "body": "Inventory cryptography, prioritise quantum risk and plan your migration.",
             "image": "/assets/images/menu-digital-trust-quantum-central-v2.jpeg",
             "link": "/digicert-quantum-central"
+          },
+          {
+            "label": "Quantum Security",
+            "title": "QNu Labs Products",
+            "body": "Quantum key distribution, quantum random numbers and post-quantum security.",
+            "image": "/assets/images/menu-digital-trust-quantum-cryptography-v1.png",
+            "link": "/vendor-partners/qnulabs"
           }
         ],
         "groups": [
@@ -2847,6 +2854,39 @@ export const MEGA_MENU: MenuTop[] = [
                 "href": "/x9-certificate",
                 "pill": null,
                 "desc": "Explore DigiCert X9 certificates for mutual TLS and financial networks."
+              },
+              {
+                "title": "QNu Labs Products",
+                "href": "/vendor-partners/qnulabs",
+                "pill": null,
+                "desc": "Explore QNu Labs quantum security products and deployment services."
+              },
+            ]
+          }
+        ]
+      },
+      {
+        "g": "QNu Labs",
+        "label": "QNu Labs",
+        "on": false,
+        "featureCards": [
+          {
+            "label": "Quantum Security",
+            "title": "QNu Labs Products",
+            "body": "Explore QNu Labs quantum security products and deployment services.",
+            "image": "/assets/images/menu-digital-trust-quantum-cryptography-v1.png",
+            "link": "/vendor-partners/qnulabs"
+          }
+        ],
+        "groups": [
+          {
+            "heading": "QNu Labs Products",
+            "items": [
+              {
+                "title": "QNu Labs Products",
+                "href": "/vendor-partners/qnulabs",
+                "pill": null,
+                "desc": "Quantum key distribution, quantum random numbers and post-quantum security from QNu Labs."
               }
             ]
           }

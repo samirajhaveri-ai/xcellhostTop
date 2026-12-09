@@ -98,6 +98,10 @@ const suppliedPageRoutes: Routes = [
     path: 'vendor-partners/barracuda',
     title: 'All Barracuda Products in India | XcellHost',
     data: { suppliedPageSlug: 'barracuda-services', pageTitle: 'All Barracuda Products in India | XcellHost', searchTitle: 'Barracuda Services', searchDescription: 'Explore Barracuda email protection, application security, network security, backup and managed XDR solutions from XcellHost.' },
+  },  {
+    path: 'vendor-partners/qnulabs',
+    title: 'All QNu Labs Products in India | XcellHost',
+    data: { suppliedPageSlug: 'vendor-partners/qnulabs', pageTitle: 'All QNu Labs Products in India | XcellHost', searchTitle: 'QNu Labs Products', searchDescription: 'Explore QNu Labs quantum key distribution, quantum random number generation, post-quantum cryptography, quantum key management and deployment services from XcellHost.', completeSuppliedContent: true },
   },
   {
     path: 'sama-compliance',
