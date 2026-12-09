@@ -2847,6 +2847,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "href": "/x9-certificate",
                 "pill": null,
                 "desc": "Explore DigiCert X9 certificates for mutual TLS and financial networks."
+              },
+              {
+                "title": "QNu Labs",
+                "href": "/qnulabs",
+                "pill": null,
+                "desc": "Browse QNu Labs products for quantum-safe encryption, key management and random number generation."
               }
             ]
           }

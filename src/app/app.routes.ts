@@ -100,6 +100,16 @@ const suppliedPageRoutes: Routes = [
     data: { suppliedPageSlug: 'barracuda-services', pageTitle: 'All Barracuda Products in India | XcellHost', searchTitle: 'Barracuda Services', searchDescription: 'Explore Barracuda email protection, application security, network security, backup and managed XDR solutions from XcellHost.' },
   },
   {
+    path: 'qnulabs',
+    title: 'All QNu Labs Products in India | XcellHost',
+    data: {
+      suppliedPageSlug: 'qnulabs',
+      pageTitle: 'All QNu Labs Products in India | XcellHost',
+      searchTitle: 'QNu Labs',
+      searchDescription: 'Explore QNu Labs QShield, Armos QKD, Tropos QRNG, Hodos PQC and KyntraQ, with deployment, support and procurement from XcellHost.',
+    },
+  },
+  {
     path: 'sama-compliance',
     title: 'SAMA Compliance Saudi Arabia | XcellHost',
     data: { suppliedPageSlug: 'sama-compliance', pageTitle: 'SAMA Compliance Saudi Arabia | XcellHost', searchTitle: 'SAMA Compliance', searchDescription: 'SAMA Cyber Security Framework gap assessment, maturity readiness, NCA ECC and PDPL alignment delivered by XcellComply and XcellHost.' },
@@ -323,6 +333,7 @@ export const routes: Routes = [
   { path: 'dhruva-certifications', redirectTo: 'druva-certifications', pathMatch: 'full' },
   { path: 'xcellshield-social-investigator', redirectTo: 'xcellsecure-social-investigator', pathMatch: 'full' },
   { path: 'xcellsquare-social-investigator', redirectTo: 'xcellsecure-social-investigator', pathMatch: 'full' },
+  { path: 'vendor-partners/qnulabs', redirectTo: '/qnulabs', pathMatch: 'full' },
   ...suppliedPageRoutes,
 
   ...[
