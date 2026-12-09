@@ -58,6 +58,7 @@ type InteractiveContentSource =
   | 'ai-vector-database'
   | 'applied-blockchain-security'
   | 'enterprise-rag-as-a-service'
+  | 'agriculture-cloud'
   | 'bfsi-cloud'
   | 'industrial-park-digital-transformation'
   | 'microsoft-365-security-assessment'
@@ -418,6 +419,7 @@ export class ImportedInteractiveContentComponent implements AfterViewInit, OnCha
     'email-security-smb': '/imported-email-security-smb.html',
     'media-and-entertainment': '/imported-media-and-entertainment.html',
     'retail-cloud': '/imported-retail-cloud.html',
+    'agriculture-cloud': '/imported-agriculture-cloud.html',
     'healthcare-cloud': '/imported-healthcare-cloud.html',
     'government-cloud': '/imported-government-cloud.html',
     'higher-education-cloud': '/imported-higher-education-cloud.html',
@@ -767,6 +769,7 @@ export class ImportedInteractiveContentComponent implements AfterViewInit, OnCha
     'email-security-smb': 'Email Security SMB: plans, mailbox configurator, phishing-risk quiz and cost calculator',
     'media-and-entertainment': 'Media & Entertainment Cloud: media workflows, plans, readiness assessment and render-hours estimator',
     'retail-cloud': 'Retail Cloud: retail stack, plans, readiness assessment and peak-season calculator',
+    'agriculture-cloud': 'Agriculture Cloud strategy briefing',
     'healthcare-cloud': 'HealthCare Cloud: healthcare stack, plans, readiness assessment and PACS storage calculator',
     'government-cloud': 'Government Cloud: government workloads, plans, readiness assessment and portal-surge calculator',
     'higher-education-cloud': 'Higher Education Cloud: academic workflows, plans, readiness assessment and exam-day calculator',

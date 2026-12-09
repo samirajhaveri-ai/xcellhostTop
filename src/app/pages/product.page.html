@@ -529,6 +529,8 @@
         <xh-imported-interactive-content source="sitelock" />
       } @else if (slug() === 'nvidia-b300') {
         <xh-nvidia-b300-overview [hero]="true" (quoteRequested)="requestB300Reservation($event.configuration)" />
+      } @else if (slug() === 'agriculture-cloud') {
+        <xh-imported-interactive-content source="agriculture-cloud" />
       } @else {
       @if (!isVmc() && !isCmc() && slug() !== 'performance-cloud' && slug() !== 'gpu-servers') {
       <div
@@ -2408,7 +2410,7 @@
       }
       }
 
-      @if (slug() !== 'dpdpa-for-enterprise' && slug() !== 'cloud-disaster-recovery-for-smb' && slug() !== 'synapsem-ai-training-live-online' && slug() !== 'ai-training-for-educators' && slug() !== 'web-security-sitelock' && !isDigiCert() && slug() !== 'digicert-smime-ov' && slug() !== 'performance-cloud' && slug() !== 'gpu-servers' && !isResellerProgram() && !isMicrosoftEnterprisePage() && slug() !== 'cloud-devops-services' && slug() !== 'server-management' && slug() !== 'microsoft-365-backup' && slug() !== 'domain-whois-lookup' && slug() !== 'managed-oracle-cloud' && slug() !== 'ai-voice-bot') {
+      @if (slug() !== 'agriculture-cloud' && slug() !== 'dpdpa-for-enterprise' && slug() !== 'cloud-disaster-recovery-for-smb' && slug() !== 'synapsem-ai-training-live-online' && slug() !== 'ai-training-for-educators' && slug() !== 'web-security-sitelock' && !isDigiCert() && slug() !== 'digicert-smime-ov' && slug() !== 'performance-cloud' && slug() !== 'gpu-servers' && !isResellerProgram() && !isMicrosoftEnterprisePage() && slug() !== 'cloud-devops-services' && slug() !== 'server-management' && slug() !== 'microsoft-365-backup' && slug() !== 'domain-whois-lookup' && slug() !== 'managed-oracle-cloud' && slug() !== 'ai-voice-bot') {
         <div class="pp-trust" [class.reference-trust]="referenceSectionNav() !== null">
           <div class="wrap">
             @if (isCopilotStudio()) {
@@ -3378,7 +3380,7 @@
                    } @else if (slug() === 'nvidia-b300') {
                       <xh-nvidia-b300-overview (quoteRequested)="openCallback($event.event, $event.configuration)" />
                       <xh-nvidia-b300-overview [details]="true" (quoteRequested)="requestB300Reservation($event.configuration)" />
-                   } @else if (!isTally() && slug() !== 'google-my-business' && slug() !== 'hrm-attendance' && slug() !== 'instagram-automation' && slug() !== 'instant-website' && slug() !== 'lead-generation-and-pipeline-crm' && slug() !== 'nvidia-vera-rubin' && slug() !== 'microsoft-365-to-google-workspace-migration' && slug() !== 'sectigo-ssl-certificates' && slug() !== 'email-backup' && slug() !== 'odoo-hosting' && slug() !== 'erp-next-hosting' && !isFrameworkDetail() && slug() !== 'storage-servers' && slug() !== 'gaming-servers' && slug() !== 'virtualization-servers' && slug() !== 'agent-studio' && slug() !== 'smart-qr-and-nfc-automation' && slug() !== 'aiops') {
+                   } @else if (slug() !== 'agriculture-cloud' && !isTally() && slug() !== 'google-my-business' && slug() !== 'hrm-attendance' && slug() !== 'instagram-automation' && slug() !== 'instant-website' && slug() !== 'lead-generation-and-pipeline-crm' && slug() !== 'nvidia-vera-rubin' && slug() !== 'microsoft-365-to-google-workspace-migration' && slug() !== 'sectigo-ssl-certificates' && slug() !== 'email-backup' && slug() !== 'odoo-hosting' && slug() !== 'erp-next-hosting' && !isFrameworkDetail() && slug() !== 'storage-servers' && slug() !== 'gaming-servers' && slug() !== 'virtualization-servers' && slug() !== 'agent-studio' && slug() !== 'smart-qr-and-nfc-automation' && slug() !== 'aiops') {
                       <div class="pp-sec">Overview</div>
                       <p class="pp-ov" id="ppOv">{{ v.overview }}</p>
                     }
@@ -4192,7 +4194,7 @@
                 } @else if (slug() === 'cloud-disaster-recovery-for-enterprise') {
                   <xh-enterprise-dr-details (quoteRequested)="openCallback($event, 'Enterprise disaster recovery quote')" />
                 } @else if (
-                  slug() !== 'google-my-business' && slug() !== 'hrm-attendance' && slug() !== 'instagram-automation' && slug() !== 'instant-website' && slug() !== 'lead-generation-and-pipeline-crm' && slug() !== 'nvidia-vera-rubin' && slug() !== 'microsoft-365-to-google-workspace-migration' && slug() !== 'sectigo-ssl-certificates' && slug() !== 'email-backup' && slug() !== 'odoo-hosting' && slug() !== 'erp-next-hosting' && !isFrameworkDetail() && slug() !== 'storage-servers' && slug() !== 'gaming-servers' && slug() !== 'virtualization-servers' && slug() !== 'agent-studio' && slug() !== 'smart-qr-and-nfc-automation' && slug() !== 'aiops' &&
+                  slug() !== 'agriculture-cloud' && slug() !== 'google-my-business' && slug() !== 'hrm-attendance' && slug() !== 'instagram-automation' && slug() !== 'instant-website' && slug() !== 'lead-generation-and-pipeline-crm' && slug() !== 'nvidia-vera-rubin' && slug() !== 'microsoft-365-to-google-workspace-migration' && slug() !== 'sectigo-ssl-certificates' && slug() !== 'email-backup' && slug() !== 'odoo-hosting' && slug() !== 'erp-next-hosting' && !isFrameworkDetail() && slug() !== 'storage-servers' && slug() !== 'gaming-servers' && slug() !== 'virtualization-servers' && slug() !== 'agent-studio' && slug() !== 'smart-qr-and-nfc-automation' && slug() !== 'aiops' &&
                   !isAdvancedEdr() &&
                   !isSmbCyber() &&
                   !isRmm() &&
@@ -4417,7 +4419,7 @@
                 } @else if (slug() === 'vciso-as-a-service') {
                   <!-- The supplied pricing and programme replace the generic features. -->
                 } @else if (
-                  slug() !== 'google-my-business' && slug() !== 'hrm-attendance' && slug() !== 'instagram-automation' && slug() !== 'instant-website' && slug() !== 'lead-generation-and-pipeline-crm' && slug() !== 'nvidia-vera-rubin' && slug() !== 'microsoft-365-to-google-workspace-migration' && slug() !== 'sectigo-ssl-certificates' && slug() !== 'email-backup' && slug() !== 'odoo-hosting' && slug() !== 'erp-next-hosting' && !isFrameworkDetail() && slug() !== 'storage-servers' && slug() !== 'gaming-servers' && slug() !== 'virtualization-servers' && slug() !== 'agent-studio' && slug() !== 'smart-qr-and-nfc-automation' && slug() !== 'aiops' &&
+                  slug() !== 'agriculture-cloud' && slug() !== 'google-my-business' && slug() !== 'hrm-attendance' && slug() !== 'instagram-automation' && slug() !== 'instant-website' && slug() !== 'lead-generation-and-pipeline-crm' && slug() !== 'nvidia-vera-rubin' && slug() !== 'microsoft-365-to-google-workspace-migration' && slug() !== 'sectigo-ssl-certificates' && slug() !== 'email-backup' && slug() !== 'odoo-hosting' && slug() !== 'erp-next-hosting' && !isFrameworkDetail() && slug() !== 'storage-servers' && slug() !== 'gaming-servers' && slug() !== 'virtualization-servers' && slug() !== 'agent-studio' && slug() !== 'smart-qr-and-nfc-automation' && slug() !== 'aiops' &&
                   slug() !== 'imunify360' &&
                   slug() !== 'plesk-servers' && slug() !== 'cpanel-servers' &&
                   !isSmbCyber() &&
@@ -5080,7 +5082,7 @@
                 } @else if (slug() === 'vciso-as-a-service') {
                   <!-- The supplied configurator and programme replace the generic benefits. -->
                 } @else if (
-                  slug() !== 'google-my-business' && slug() !== 'hrm-attendance' && slug() !== 'instagram-automation' && slug() !== 'instant-website' && slug() !== 'lead-generation-and-pipeline-crm' && slug() !== 'nvidia-vera-rubin' && slug() !== 'microsoft-365-to-google-workspace-migration' && slug() !== 'sectigo-ssl-certificates' && slug() !== 'email-backup' && slug() !== 'odoo-hosting' && slug() !== 'erp-next-hosting' && !isFrameworkDetail() && slug() !== 'storage-servers' && slug() !== 'gaming-servers' && slug() !== 'virtualization-servers' && slug() !== 'agent-studio' && slug() !== 'smart-qr-and-nfc-automation' && slug() !== 'aiops' &&
+                  slug() !== 'agriculture-cloud' && slug() !== 'google-my-business' && slug() !== 'hrm-attendance' && slug() !== 'instagram-automation' && slug() !== 'instant-website' && slug() !== 'lead-generation-and-pipeline-crm' && slug() !== 'nvidia-vera-rubin' && slug() !== 'microsoft-365-to-google-workspace-migration' && slug() !== 'sectigo-ssl-certificates' && slug() !== 'email-backup' && slug() !== 'odoo-hosting' && slug() !== 'erp-next-hosting' && !isFrameworkDetail() && slug() !== 'storage-servers' && slug() !== 'gaming-servers' && slug() !== 'virtualization-servers' && slug() !== 'agent-studio' && slug() !== 'smart-qr-and-nfc-automation' && slug() !== 'aiops' &&
                   slug() !== 'imunify360' &&
                   !isSmbCyber() &&
                   !isRmm() &&
@@ -5788,7 +5790,7 @@
                   slug() !== 'vortex-seg' &&
                   slug() !== 'soc-as-a-services'
                 ) {
-                  @if (slug() !== 'cybird' && slug() !== 'managed-oracle-cloud' && slug() !== 'ai-voice-bot' && slug() !== 'thawte-ssl-certificates') {
+                  @if (slug() !== 'agriculture-cloud' && slug() !== 'cybird' && slug() !== 'managed-oracle-cloud' && slug() !== 'ai-voice-bot' && slug() !== 'thawte-ssl-certificates') {
                   <div class="pp-sec">Use cases</div>
                   <div
                     class="pp-uses"
@@ -6080,7 +6082,7 @@
                 </div>
                 <p class="pp-secfoot">XcellHost is ISO 27001 and ISO 20000-1 certified · Indian Tier-4 datacenters · DPDPA and RBI aligned · 24×7 NOC and SOC.</p>
               </section>
-            } @else if (slug() !== 'claude-backup' && slug() !== 'linux-servers' && slug() !== 'windows-servers' && slug() !== 'nvidia-a100' && slug() !== 'ai-resilience' && slug() !== 'cyber-resilience' && slug() !== 'data-resilience' && slug() !== 'cloud-repatriation' && !isSmbCyber() && !isRmm() && slug() !== 'acronis-backup-advanced' && slug() !== 'acronis-ot' && slug() !== 'scrutiny-dlp' && slug() !== 'cloud-migration') {
+            } @else if (slug() !== 'agriculture-cloud' && slug() !== 'claude-backup' && slug() !== 'linux-servers' && slug() !== 'windows-servers' && slug() !== 'nvidia-a100' && slug() !== 'ai-resilience' && slug() !== 'cyber-resilience' && slug() !== 'data-resilience' && slug() !== 'cloud-repatriation' && !isSmbCyber() && !isRmm() && slug() !== 'acronis-backup-advanced' && slug() !== 'acronis-ot' && slug() !== 'scrutiny-dlp' && slug() !== 'cloud-migration') {
               @if (slug() === 'co-location-services') {
                 <xh-data-center-infrastructure />
               }
@@ -6700,7 +6702,7 @@
             </section>
           }
           @if (slug() !== 'comodo-personal-authentication' && slug() !== 'digicert-smime-class-1' && slug() !== 'nvidia-a100' && slug() !== 'ai-resilience' && slug() !== 'cyber-resilience' && slug() !== 'data-resilience' && slug() !== 'cloud-repatriation') {
-          @if (!isZohoWorkspace() && slug() !== 'zoom-conferenceing' && slug() !== 'microsoft-365-to-google-workspace-migration') { <div class="pp-sec" [attr.id]="isTally() ? 'tallyTestimonials' : slug() === 'cpu-optimized' ? 'cpuTestimonials' : slug() === 'memory-optimized' ? 'memoryTestimonials' : usesContainerRegistryTemplate() ? 'registryTestimonials' : null" [style.margin-top.px]="slug() === 'performance-cloud' || slug() === 'ai-chat-bot' || slug() === 'gpu-clusters' || slug() === 'microsoft-copilot-training' || slug() === 'acronis-mdr' ? 56 : null">What customers say</div> }
+          @if (!isZohoWorkspace() && slug() !== 'zoom-conferenceing' && slug() !== 'microsoft-365-to-google-workspace-migration') { <div class="pp-sec" [attr.id]="isTally() ? 'tallyTestimonials' : slug() === 'cpu-optimized' ? 'cpuTestimonials' : slug() === 'memory-optimized' ? 'memoryTestimonials' : usesContainerRegistryTemplate() ? 'registryTestimonials' : null" [style.margin-top.px]="slug() === 'agriculture-cloud' || slug() === 'performance-cloud' || slug() === 'ai-chat-bot' || slug() === 'gpu-clusters' || slug() === 'microsoft-copilot-training' || slug() === 'acronis-mdr' ? 56 : null">What customers say</div> }
           @if (slug() === 'microsoft-365-to-google-workspace-migration') { <xh-customer-testimonials pageSlug="microsoft-365-to-google-workspace-migration" /> }
           @if (slug() === 'zoom-conferenceing') { <xh-customer-testimonials pageSlug="zoom-conferenceing" /> }
           @if (isZohoWorkspace()) { <xh-customer-testimonials pageSlug="zoho-workspace" /> }
@@ -6811,11 +6813,11 @@
               <xh-digicert-smime-related />
             }
           } @else {
-          @if (slug() !== 'dpdpa-for-enterprise' && slug() !== 'cloud-disaster-recovery-for-smb') {
+          @if (slug() !== 'agriculture-cloud' && slug() !== 'dpdpa-for-enterprise' && slug() !== 'cloud-disaster-recovery-for-smb') {
           <div class="pp-sec pp-faq-heading" [attr.id]="usesVpsPageTemplate() ? (slug() === 'cpanel-vps' ? 'cpanelFaq' : 'openclawFaq') : isTally() ? 'tallyFaq' : slug() === 'cpu-optimized' ? 'cpuFaq' : slug() === 'memory-optimized' ? 'memoryFaq' : usesContainerRegistryTemplate() ? 'registryFaq' : null" [style.margin-top.px]="slug() === 'performance-cloud' || slug() === 'ai-chat-bot' || slug() === 'gpu-clusters' || slug() === 'managed-devops' || slug() === 'microsoft-365-training' || slug() === 'microsoft-copilot-training' || slug() === 'acronis-mdr' ? 56 : null">Frequently asked questions</div>
           }
-          @if (slug() === 'dpdpa-for-enterprise') {
-            <!-- The supplied platform content includes its FAQ. -->
+          @if (slug() === 'agriculture-cloud' || slug() === 'dpdpa-for-enterprise') {
+            <!-- The imported content includes its FAQ. -->
           } @else if (slug() === 'cloud-disaster-recovery-for-smb') {
             <xh-imported-interactive-content id="ppFaq" source="cloud-disaster-recovery-smb-faq" />
           } @else if (slug() === 'managed-pki') {
