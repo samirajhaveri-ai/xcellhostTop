@@ -9,7 +9,8 @@ const { parse } = require('parse5');
 const sourcePath = process.argv[2];
 if (!sourcePath) throw new Error('Pass the supplied xcellshield-social-investigator.html file.');
 const source = fs.readFileSync(sourcePath, 'utf8')
-  .replaceAll('XcellShield', 'XcellSecure')
+  .replaceAll('XcellShield', 'FaceOff')
+  .replace(/FaceOff\s*(?:&#183;|·)\s*FaceOff Social Investigator/g, 'FaceOff Social Investigator')
   .replace(/\s*(?:&#183;|·)\s*On-prem in India/g, '');
 const root = path.resolve(__dirname, '..');
 const document = parse(source, { sourceCodeLocationInfo: true });
@@ -55,7 +56,7 @@ const bridge = `
   XH.cart = { add: function (item) { XH.toast(item.name + ' added to quote cart'); } };
   XH.addCart = function (label) {
     const total = Number((document.getElementById('eSub')?.textContent || '').replace(/[^0-9.]/g, ''));
-    XH.cart.add({ name: 'XcellSecure Social Investigator', sub: label, price: total, qty: 1 });
+    XH.cart.add({ name: 'FaceOff Social Investigator', sub: label, price: total, qty: 1 });
   };
   // Preserve keyboard access while using the host's callback form.
   document.addEventListener('keydown', function (event) {
@@ -68,7 +69,7 @@ const bridge = `
 new vm.Script(bridge);
 const imported = `<!doctype html><html lang="en-IN" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>XcellSecure Social Investigator | XcellHost</title>
+<title>FaceOff Social Investigator | XcellHost</title>
 ${fonts}${styles}
 <style>[data-source-stubs]{display:none!important}body{margin:0}main{display:block}</style>
 </head><body>${content}
@@ -77,7 +78,7 @@ ${fonts}${styles}
 ${scripts.join('\n')}
 <script>${bridge}</script>
 </body></html>\n`;
-const destination = path.join(root, 'public/imported-pages/xcellsecure-social-investigator.html');
+const destination = path.join(root, 'public/imported-pages/faceoff-social-investigator.html');
 fs.mkdirSync(path.dirname(destination), { recursive: true });
 fs.writeFileSync(destination, imported);
 console.log(`Imported ${main.childNodes.filter(node => node.tagName === 'section').length} sections and preserved the supplied animation/interaction scripts: ${path.relative(root, destination)}`);

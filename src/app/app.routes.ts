@@ -17,12 +17,12 @@ const blockchainInfrastructureRedirect: RedirectFunction = ({ queryParams, fragm
 
 const suppliedPageRoutes: Routes = [
   {
-    path: 'xcellsecure-social-investigator',
-    title: 'XcellSecure Social Investigator | XcellHost',
+    path: 'faceoff-social-investigator',
+    title: 'FaceOff Social Investigator | XcellHost',
     data: {
-      suppliedPageSlug: 'xcellsecure-social-investigator',
-      pageTitle: 'XcellSecure Social Investigator | XcellHost',
-      searchTitle: 'XcellSecure Social Investigator',
+      suppliedPageSlug: 'faceoff-social-investigator',
+      pageTitle: 'FaceOff Social Investigator | XcellHost',
+      searchTitle: 'FaceOff Social Investigator',
       searchDescription: 'On-premises social-media and OSINT investigation, deepfake analysis, case management and evidence workflows from XcellHost.',
       completeSuppliedContent: true,
     },
@@ -305,8 +305,9 @@ export const routes: Routes = [
   { path: 'tools/dkim-lookup', title: 'DKIM Lookup | XcellHost Tools', loadComponent: () => import('./pages/dkim-lookup.page').then(m => m.DkimLookupPage) },
 
   { path: 'dhruva-certifications', redirectTo: 'druva-certifications', pathMatch: 'full' },
-  { path: 'xcellshield-social-investigator', redirectTo: 'xcellsecure-social-investigator', pathMatch: 'full' },
-  { path: 'xcellsquare-social-investigator', redirectTo: 'xcellsecure-social-investigator', pathMatch: 'full' },
+  { path: 'xcellshield-social-investigator', redirectTo: 'faceoff-social-investigator', pathMatch: 'full' },
+  { path: 'xcellsquare-social-investigator', redirectTo: 'faceoff-social-investigator', pathMatch: 'full' },
+  { path: 'xcellsecure-social-investigator', redirectTo: 'faceoff-social-investigator', pathMatch: 'full' },
   ...suppliedPageRoutes,
 
   ...[
