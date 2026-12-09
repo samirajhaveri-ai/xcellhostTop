@@ -17,12 +17,12 @@ const blockchainInfrastructureRedirect: RedirectFunction = ({ queryParams, fragm
 
 const suppliedPageRoutes: Routes = [
   {
-    path: 'xcellsecure-social-investigator',
-    title: 'XcellSecure Social Investigator | XcellHost',
+    path: 'faceoff-social-investigator',
+    title: 'FaceOff Social Investigator | XcellHost',
     data: {
-      suppliedPageSlug: 'xcellsecure-social-investigator',
-      pageTitle: 'XcellSecure Social Investigator | XcellHost',
-      searchTitle: 'XcellSecure Social Investigator',
+      suppliedPageSlug: 'faceoff-social-investigator',
+      pageTitle: 'FaceOff Social Investigator | XcellHost',
+      searchTitle: 'FaceOff Social Investigator',
       searchDescription: 'On-premises social-media and OSINT investigation, deepfake analysis, case management and evidence workflows from XcellHost.',
       completeSuppliedContent: true,
     },
@@ -98,6 +98,10 @@ const suppliedPageRoutes: Routes = [
     path: 'vendor-partners/barracuda',
     title: 'All Barracuda Products in India | XcellHost',
     data: { suppliedPageSlug: 'barracuda-services', pageTitle: 'All Barracuda Products in India | XcellHost', searchTitle: 'Barracuda Services', searchDescription: 'Explore Barracuda email protection, application security, network security, backup and managed XDR solutions from XcellHost.' },
+  },  {
+    path: 'vendor-partners/qnulabs',
+    title: 'All QNu Labs Products in India | XcellHost',
+    data: { suppliedPageSlug: 'vendor-partners/qnulabs', pageTitle: 'All QNu Labs Products in India | XcellHost', searchTitle: 'QNu Labs Products', searchDescription: 'Explore QNu Labs quantum key distribution, quantum random number generation, post-quantum cryptography, quantum key management and deployment services from XcellHost.', completeSuppliedContent: true },
   },
   {
     path: 'qnulabs',
@@ -331,10 +335,15 @@ export const routes: Routes = [
   { path: 'tools/dkim-lookup', title: 'DKIM Lookup | XcellHost Tools', loadComponent: () => import('./pages/dkim-lookup.page').then(m => m.DkimLookupPage) },
 
   { path: 'dhruva-certifications', redirectTo: 'druva-certifications', pathMatch: 'full' },
+
   { path: 'xcellshield-social-investigator', redirectTo: 'xcellsecure-social-investigator', pathMatch: 'full' },
   { path: 'xcellsquare-social-investigator', redirectTo: 'xcellsecure-social-investigator', pathMatch: 'full' },
   { path: 'vendor-partners/qnulabs', redirectTo: '/qnulabs', pathMatch: 'full' },
-  ...suppliedPageRoutes,
+
+  { path: 'xcellshield-social-investigator', redirectTo: 'faceoff-social-investigator', pathMatch: 'full' },
+  { path: 'xcellsquare-social-investigator', redirectTo: 'faceoff-social-investigator', pathMatch: 'full' },
+  { path: 'xcellsecure-social-investigator', redirectTo: 'faceoff-social-investigator', pathMatch: 'full' },
+
 
   ...[
     { path: 'devsecops', name: 'DevSecOps', description: 'Secure delivery pipelines with code, dependency, secrets, infrastructure and container checks, signed releases and managed triage.' },
