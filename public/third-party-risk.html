@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Third-Party Risk Management | XcellHost</title>
+<meta name="description" content="XcellHost Third-Party Risk Management: tier your vendors, monitor them continuously for breaches and weak security, see fourth-party dependencies and close contract gaps. RBI, SEBI CSCRF, IRDAI and DPDP ready.">
+<link rel="canonical" href="https://xcellhost.cloud/third-party-risk">
+<meta property="og:title" content="Third-Party Risk Management | XcellHost">
+<meta name="theme-color" content="#041E42">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+html,:root,html[data-theme="dark"],html[data-theme="light"]{color-scheme:light;--blue:#1565D8;--navy:#041E42;--navy2:#0C3E8F;--sky:#8AB4FF;--green:#2ECC71;--red:#E60012;--blue-mid:#3B82F6;--bg:#fff;--soft:#F2F6FC;--tint:#E8F0FD;--ink:#041E42;--mut:#51607A;--line:#DCE5F2;--hd:'Sora',system-ui,sans-serif;--bd:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 var(--bd);color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--hd);line-height:1.12;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}.sec{padding:84px 0}.alt{background:var(--soft)}.dark{background:var(--navy);color:#fff}
+.ey{font:600 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);display:flex;gap:8px;align-items:center;margin-bottom:12px}.ey::before{content:"";width:22px;height:2px;background:var(--sky)}.dark .ey{color:var(--sky)}
+h2{font-size:clamp(27px,3.4vw,40px);font-weight:700}.acc{color:var(--blue)}.dark .acc{color:var(--sky)}
+.lead{color:var(--mut);font-size:16.5px;margin:14px 0 0;max-width:72ch}.dark .lead{color:#C7D5EC}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;border:2px solid transparent;font:600 15px var(--hd);white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}.b-o{background:var(--blue);color:#fff}.b-o:hover{box-shadow:0 12px 26px rgba(21,101,216,.18)}.b-g{border-color:rgba(255,255,255,.3);color:#fff}
+.ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+sup.fn{font:600 10px var(--mono);margin-left:2px}sup.fn a{color:var(--blue)}.dark sup.fn a{color:var(--sky)}
+.note{font-size:12.5px;color:var(--mut)}
+.rk{font:600 10px var(--mono);border-radius:6px;padding:3px 7px;white-space:nowrap}.k-c{background:#FEE2E2;color:#B91C1C}.k-h{background:#E8F0FD;color:#0C3E8F}.k-m{background:#FFF7ED;color:#8a6d00}.k-o{background:#DCFCE7;color:#0c7a3b}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}@keyframes dash{to{stroke-dashoffset:0}}@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* top */
+.top{position:sticky;top:0;z-index:50;background:rgba(4,30,66,.92);backdrop-filter:blur(10px);border-bottom:1px solid #173A68;color:#fff}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{font:800 22px var(--hd);letter-spacing:-.03em}.logo .h{color:#E60012}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;padding:10px 11px;border-radius:9px;font-size:14px;font-weight:500;color:#C7D5EC}.nav a:hover,.nav a.on{color:#fff;background:rgba(255,255,255,.08)}
+.top .btn{min-height:40px;padding:0 16px;font-size:14px}
+#prog{position:absolute;left:0;bottom:-1px;height:3px;background:var(--sky);width:0}
+@media(max-width:1000px){.nav{display:none}.top .btn{margin-left:auto}}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.pl{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;position:relative;transition:.3s}
+.pl:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(4,30,66,.1)}
+.pl.best{border:2px solid var(--blue)}.pl .tg{position:absolute;top:-12px;left:24px;background:var(--sky);color:#041E42;font:600 11px var(--mono);border-radius:7px;padding:4px 10px}
+.pl small{font:600 11px var(--mono);letter-spacing:.1em;color:var(--mut)}.pl h3{font-size:22px;margin:6px 0 4px}.pl .pr{font:700 15px var(--hd);color:var(--blue);margin-bottom:14px}
+.pl ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:9px;font-size:14.5px}.pl li{display:flex;gap:10px}.pl li .ic{color:var(--green);margin-top:4px}
+.pl .btn{margin-top:auto;justify-content:center;background:var(--navy);color:#fff}.pl.best .btn{background:var(--blue);color:#fff}
+.india{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--tint);border:1px solid #BFD3F5;border-radius:18px;padding:18px 22px}
+.india b.big{font:800 34px var(--hd);color:var(--blue)}.india p{margin:0;font-size:14.5px}
+@media(max-width:900px){.plans{grid-template-columns:1fr}.india{grid-template-columns:1fr}}
+
+/* faq + cta */
+.faq{max-width:900px;margin-top:26px}
+.q{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px;overflow:hidden}
+.q button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;background:none;border:0;padding:18px 20px;min-height:44px;text-align:left;font:600 16px var(--hd);color:var(--ink)}
+.q button .ic{color:var(--blue);transition:.25s}.q.open button .ic{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .35s}.q .a p{margin:0;padding:0 20px 18px;color:var(--mut)}
+.cta{background:var(--navy);color:#fff;border-radius:26px;padding:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;margin-top:60px;position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;border:2px solid rgba(21,101,216,.5);animation:ping 3s ease-out infinite}
+.cta h2{font-size:clamp(24px,3vw,34px)}.cta p{color:#C7D5EC;margin:12px 0 0}
+.cl{display:grid;gap:10px;position:relative;z-index:1}.cl a,.cl span{display:flex;gap:10px;align-items:center;background:#fff;color:#041E42;border-radius:12px;padding:13px 16px;font-weight:600;transition:.2s;overflow-wrap:anywhere}
+.cl a:first-child{background:var(--blue);color:#fff}.cl a:hover{transform:translateX(6px)}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.rel a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center;font:600 14.5px var(--hd);transition:.2s}.rel a:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:760px){.rel{grid-template-columns:1fr}}
+.src{padding-left:22px;font-size:13px;color:var(--mut);margin:16px 0 0}.src li{margin-bottom:8px}.src a{text-decoration:underline;text-decoration-color:var(--line);color:var(--ink)}
+footer{background:var(--navy);color:#C7D5EC;padding:28px 0;font-size:13px;margin-top:70px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.cta{grid-template-columns:1fr;padding:30px 22px}}
+.mcta{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;transform:translateY(130%);transition:transform .35s}.mcta.on{transform:none}.mcta .btn{width:100%;justify-content:center;box-shadow:0 14px 30px rgba(4,30,66,.35)}@media(max-width:700px){.mcta{display:block}}
+
+
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:52px 0 70px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 420px at 78% 45%,rgba(21,101,216,.22),transparent 70%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--sky);color:var(--sky);border-radius:99px;padding:5px 14px;font:600 11px var(--mono);letter-spacing:.12em;margin-bottom:18px}
+.hero h1{font-size:clamp(32px,4.3vw,54px);font-weight:800;line-height:1.08}.hero h1 em{font-style:normal;color:var(--sky)}
+.hero .sub{color:#C7D5EC;font-size:17.5px;margin:18px 0 26px;max-width:54ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.hchips span{font:500 12.5px var(--mono);color:#C7D5EC;border:1px solid #173A68;border-radius:99px;padding:6px 12px;display:inline-flex;gap:6px;align-items:center}.hchips .ic{color:var(--sky)}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:560px){.hero{padding:38px 0 54px}.hero .sub{font-size:16px}.ctas .btn{flex:1;justify-content:center}}
+.strip{background:var(--tint);color:var(--navy)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.sbox{padding:26px 20px;border-right:1px solid rgba(4,30,66,.15)}.sbox:last-child{border-right:0}
+.sbox b{display:block;font:800 clamp(26px,3.4vw,40px) var(--hd);letter-spacing:-.03em;line-height:1}
+.sbox span{display:block;margin-top:8px;font-size:14px;font-weight:500}
+@media(max-width:900px){.strip .wrap{grid-template-columns:1fr 1fr}.sbox{border-bottom:1px solid rgba(4,30,66,.15)}}
+
+
+.vn{background:#062A5C;border:1px solid #173A68;border-radius:22px;padding:14px}
+#vnet{width:100%;height:auto;display:block;aspect-ratio:520/460}
+#vnet .v{cursor:pointer}#vnet line{stroke:#2b3c6b;stroke-width:1.3;transition:stroke .3s}
+#vnet line.hl{stroke:#1565D8;stroke-width:2.5}
+.vfeed{font:500 12.5px var(--mono);color:#C7D5EC;border-top:1px solid #173A68;padding-top:10px;margin-top:6px;min-height:70px}
+.vfeed div{display:flex;gap:8px;align-items:center;padding:3px 0;animation:pop .4s both}.vfeed i{width:8px;height:8px;border-radius:50%;flex:none}
+
+.tw{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-top:30px;align-items:start}
+.tq{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:12px}
+.tq b{font:600 15.5px var(--hd);display:block;margin-bottom:10px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}.opts button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font:600 13.5px var(--hd);color:var(--ink)}
+.opts button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tr2{background:var(--navy);color:#fff;border-radius:22px;padding:26px;position:sticky;top:86px}
+.tr2 .t{font:800 64px var(--hd);line-height:1}.tr2 .k{font:600 11px var(--mono);letter-spacing:.12em;color:var(--sky)}
+.tr2 ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}.tr2 li{display:flex;gap:10px;color:#C7D5EC;font-size:14.5px}.tr2 li .ic{color:#5fd38d;margin-top:3px}
+@media(max-width:900px){.tw{grid-template-columns:1fr}.tr2{position:static}}
+
+.pf{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.pfc{display:flex;gap:8px;flex-wrap:wrap;padding:14px 16px;background:var(--soft);border-bottom:1px solid var(--line);align-items:center}
+.pfc button{min-height:38px;padding:0 13px;border-radius:9px;border:1px solid var(--line);background:#fff;font:600 13px var(--hd)}.pfc button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pfc span{margin-left:auto;font:600 12px var(--mono);color:var(--mut)}
+.prow{display:grid;grid-template-columns:1.4fr .7fr 1fr .9fr 1.2fr;gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line);font-size:14px;animation:pop .3s both}
+.prow:last-child{border-bottom:0}.prow.h{font:600 11px var(--mono);letter-spacing:.06em;color:var(--mut);background:#fff;animation:none}
+.prow b{font:600 14.5px var(--hd)}.prow small{display:block;color:var(--mut);font-size:12px}
+.tb{font:700 11px var(--mono);border-radius:6px;padding:3px 8px}.t1{background:#FEE2E2;color:#B91C1C}.t2{background:#E8F0FD;color:#0C3E8F}.t3{background:#E8F0FD;color:#0C3E8F}
+.sc2{display:flex;gap:8px;align-items:center}.sc2 .tr{flex:1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}.sc2 .tr i{display:block;height:100%;border-radius:4px}
+.sg2{font:600 12.5px var(--hd)}
+@media(max-width:820px){.prow{grid-template-columns:1fr 1fr}.prow.h{display:none}.prow>div:first-child{grid-column:1/-1}}
+
+.fw{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px;align-items:center}
+.fp{display:grid;gap:10px}
+.fpb{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:#0C3E8F;border:1px solid #173A68;border-radius:14px;padding:14px 16px;text-align:left;color:#fff;width:100%;transition:.25s}
+.fpb b{font:600 15px var(--hd)}.fpb small{display:block;color:#AFC2DF;font-size:12.5px}
+.fpb .n{font:800 22px var(--hd);color:var(--sky)}
+.fpb.on{border-color:var(--sky);background:#1a2a54}
+.fpd{background:#fff;color:var(--ink);border-radius:20px;padding:22px;animation:pop .3s both}
+.fpd h3{font-size:20px;margin-bottom:8px}.fpd p{color:var(--mut);margin:0 0 12px;font-size:14.5px}
+.fpd .vs{display:flex;flex-wrap:wrap;gap:6px}.fpd .vs span{font:600 12px var(--mono);background:var(--tint);color:var(--blue);border-radius:7px;padding:5px 9px}
+.cbar{height:14px;border-radius:7px;background:var(--soft);overflow:hidden;margin:6px 0 14px}.cbar i{display:block;height:100%;background:linear-gradient(90deg,#1565D8,#E60012);transition:width .8s}
+@media(max-width:900px){.fw{grid-template-columns:1fr}}
+
+.cc{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-top:30px;align-items:start}
+.cl2{display:grid;gap:8px}
+.clb{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px;text-align:left;width:100%;color:var(--ink)}
+.clb .ck{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;color:transparent}
+.clb[aria-pressed="true"] .ck{background:var(--green);border-color:var(--green);color:#fff}
+.clb b{font:600 14.5px var(--hd);display:block}.clb small{color:var(--mut);font-size:12.5px}
+.clb .w{font:600 10.5px var(--mono);color:var(--mut)}
+.cres{background:var(--navy);color:#fff;border-radius:22px;padding:24px;position:sticky;top:86px}
+.cres .big{font:800 58px var(--hd);line-height:1}.cres .k{font:600 11px var(--mono);letter-spacing:.12em;color:var(--sky)}
+.cres h4{font:600 11px var(--mono);letter-spacing:.1em;color:#AFC2DF;margin:18px 0 8px}
+.cres ul{margin:0;padding-left:18px;color:#ffb3b5;font-size:14px}.cres li{margin-bottom:4px}
+@media(max-width:900px){.cc{grid-template-columns:1fr}.cres{position:static}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M6 12h10"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8a4 4 0 0 1-1 10z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-app" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
+<symbol id="i-ghost" viewBox="0 0 24 24"><path d="M5 21V10a7 7 0 0 1 14 0v11l-2.5-2-2.3 2-2.2-2-2.2 2-2.3-2z"/><path d="M9.5 10h.01M14.5 10h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="14" r="4"/><path d="m11 11 9-9M16 6l3 3M14 8l2 2"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 7V4M9 4l1.5 3M15 4l-1.5 3M3 12h4M17 12h4M4 18l3-2M20 18l-3-2M4 7l3 2M20 7l-3 2"/></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-dev" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+</defs></svg>
+
+
+<section class="hero" id="top"><div class="wrap">
+<div>
+<div class="badge">THIRD-PARTY RISK MANAGEMENT · XCELLHOST</div>
+<h1>Your vendors hold your data. <em>Know which ones could leak it.</em></h1>
+<p class="sub">We tier every supplier by how much of your data and systems they touch, watch them for breaches and weak security all year, map who they depend on, and help you close gaps in contracts.</p>
+<div class="ctas"><a class="btn b-o" href="#tier">Tier a vendor <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn b-g" href="#cta">Review my vendors</a></div>
+<div class="hchips"><span><svg class="ic"><use href="#i-chart"/></svg>Continuous scores</span><span><svg class="ic"><use href="#i-file"/></svg>Questionnaires</span><span><svg class="ic"><use href="#i-branch"/></svg>Fourth parties</span><span><svg class="ic"><use href="#i-shield"/></svg>RBI · SEBI · DPDP</span></div>
+</div>
+<div class="vn" aria-label="Sample vendor network"><svg id="vnet" viewBox="-40 -10 520 460"></svg><div class="vfeed" id="vfeed"></div></div>
+</div></section>
+
+<section class="strip"><div class="wrap">
+<div class="sbox rv"><b data-n="48" data-s="%">0</b><span>of breaches involved a third party (Verizon DBIR 2026)<sup class="fn"><a href="#s1">1</a></sup></span></div>
+<div class="sbox rv"><b data-n="30" data-s="%">0</b><span>the year before: third-party breaches grew 60% in one year<sup class="fn"><a href="#s2">2</a></sup></span></div>
+<div class="sbox rv"><b data-n="250" data-p="₹" data-s=" Cr">0</b><span>maximum DPDP penalty for failing to keep reasonable security safeguards, including through processors<sup class="fn"><a href="#s3">3</a></sup></span></div>
+<div class="sbox rv"><b>13 May 2027</b><span>when DPDP’s main obligations take full effect<sup class="fn"><a href="#s4">4</a></sup></span></div>
+</div></section>
+
+<section class="sec alt" id="tier"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · vendor tiering</div><h2>Not every vendor needs <span class="acc">the same scrutiny</span></h2>
+<p class="lead">Answer four questions about a vendor to see its tier and what a proportionate review looks like. Tiering keeps effort on the vendors that matter.</p></div>
+<div class="tw"><div class="rv" id="tqs"></div>
+<div class="tr2 rv" id="tres"></div></div>
+</div></section>
+
+<section class="sec" id="portfolio"><div class="wrap">
+<div class="rv"><div class="ey">Vendor portfolio</div><h2>Every supplier, <span class="acc">scored and sorted</span></h2>
+<p class="lead">A sample portfolio. Filter by tier and see what changed. In the service, scores update as new signals arrive.</p></div>
+<div class="pf rv"><div class="pfc" id="pfc"></div><div id="pfl"></div></div>
+</div></section>
+
+<section class="sec dark" id="fourth"><div class="wrap">
+<div class="rv"><div class="ey">Fourth-party risk</div><h2>Your vendors’ vendors <span class="acc">are your risk too</span></h2>
+<p class="lead">When many of your suppliers depend on the same provider, one outage or breach there hits you several times. Pick a provider to see who depends on it. Highlighted lines also show on the network at the top of the page.</p></div>
+<div class="fw"><div class="fp rv" id="fp"></div><div id="fpd"></div></div>
+</div></section>
+
+<section class="sec alt" id="contract"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · contract check</div><h2>Does your vendor contract <span class="acc">protect you?</span></h2>
+<p class="lead">Tick the clauses your contract with a key vendor already has. We review contracts and data processing agreements against a checklist like this one.</p></div>
+<div class="cc"><div class="cl2 rv" id="cl2"></div><div class="cres rv" id="cres"></div></div>
+</div></section>
+
+<section class="sec" id="plans"><div class="wrap">
+<div class="rv"><div class="ey">Plans</div><h2>Sized to your <span class="acc">vendor list</span></h2>
+<p class="lead">Pricing depends on the number of vendors and how many are critical. Ask for a quote.</p></div>
+<div class="plans">
+<div class="pl rv"><small>UP TO 50 VENDORS</small><h3>Start</h3><div class="pr">Price on request</div><ul><li><svg class="ic"><use href="#i-check"/></svg>Vendor tiering</li><li><svg class="ic"><use href="#i-check"/></svg>External scores for critical vendors</li><li><svg class="ic"><use href="#i-check"/></svg>Breach alerts</li><li><svg class="ic"><use href="#i-check"/></svg>Quarterly summary</li></ul><a class="btn" href="#cta">Get a quote</a></div>
+<div class="pl best rv"><span class="tg">MOST CHOSEN</span><small>FULL PROGRAMME</small><h3>Manage</h3><div class="pr">Price on request</div><ul><li><svg class="ic"><use href="#i-check"/></svg>Everything in Start</li><li><svg class="ic"><use href="#i-check"/></svg>Questionnaires and evidence portal</li><li><svg class="ic"><use href="#i-check"/></svg>Contract and DPA review</li><li><svg class="ic"><use href="#i-check"/></svg>Fourth-party mapping</li><li><svg class="ic"><use href="#i-check"/></svg>Regulator-ready reports</li></ul><a class="btn" href="#cta">Get a quote</a></div>
+<div class="pl rv"><small>MANAGED FOR YOU</small><h3>Outsource</h3><div class="pr">Price on request</div><ul><li><svg class="ic"><use href="#i-check"/></svg>Everything in Manage</li><li><svg class="ic"><use href="#i-check"/></svg>Our analysts chase vendors</li><li><svg class="ic"><use href="#i-check"/></svg>On-site audits for critical vendors</li><li><svg class="ic"><use href="#i-check"/></svg>Board and regulator presentations</li></ul><a class="btn" href="#cta">Talk to us</a></div>
+</div>
+</div></section>
+
+<section class="sec alt" id="faq"><div class="wrap">
+<div class="rv"><div class="ey">FAQ</div><h2>Third-party risk <span class="acc">questions</span></h2></div>
+<div class="faq" id="faqL"></div>
+<div class="cta rv" id="cta"><div><h2>Know which vendors could hurt you</h2><p>Send us your vendor list as a spreadsheet. We will tier it, run a first external check on your critical vendors and share the results.</p></div>
+<div class="cl"><a href="https://xcellhost.cloud/"><svg class="ic"><use href="#i-arrow"/></svg>Send my vendor list</a><span><svg class="ic"><use href="#i-mail"/></svg>support@xcellhost.cloud</span><span><svg class="ic"><use href="#i-phone"/></svg>+91-22-67111555</span></div></div>
+<h3 style="font-size:17px;margin-top:54px">Related XcellHost services</h3>
+<div class="rel"><a href="risk-monitoring.html">Risk Monitoring <svg class="ic"><use href="#i-arrow"/></svg></a><a href="grc.html">GRC Automation <svg class="ic"><use href="#i-arrow"/></svg></a><a href="dark-web-monitoring.html">Dark Web Monitoring <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+<h3 style="font-size:17px;margin-top:44px">Sources</h3>
+<ol class="src"><li id="s1"><a href="https://www.verizon.com/about/news/breach%2Dindustry%2Dwide%2Ddbir%2Dfinds" target="_blank" rel="noopener">Verizon — 2026 DBIR: breaches involving a third party now 48% of all breaches, up 60%</a>, 19 May 2026</li><li id="s2"><a href="https://www.techtarget.com/news/Verizon-2026-DBIR-6-key-takeaways-for-CISOs/836215/?amp=1" target="_blank" rel="noopener">TechTarget — DBIR 2026: third-party breaches were 30% the previous year</a>, May 2026</li><li id="s3"><a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2190655" target="_blank" rel="noopener">PIB — DPDP Rules 2025 notified; penalty up to ₹250 crore for failing to keep reasonable security safeguards</a>, 17 Nov 2025</li><li id="s4"><a href="https://www.barandbench.com/law-firms/view-point/the-1-trillion-digital-ambition-hits-its-regulatory-clock-managing-enterprise-risk-under-indias-dpdp-regime" target="_blank" rel="noopener">Bar & Bench — DPDP principal obligations take full effect on 13 May 2027</a>, 2026</li></ol>
+</div></section>
+<div class="mcta" id="mcta"><a class="btn b-o" href="#cta">Review my vendors</a></div>
+<footer><div class="wrap"><span>© 2026 XcellHost Cloud Services Pvt. Ltd. · Mumbai · ISO 27001 · ISO 20000-1</span><span>Vendor monitoring uses public and consented data only. Nothing is installed on vendor systems.</span></div></footer>
+<script>
+{
+
+const $=(s,c)=>(c||document).querySelector(s),$$=(s,c)=>[...(c||document).querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const count=el=>{const to=+el.dataset.n,s=el.dataset.s||'',p=el.dataset.p||'',d=+(el.dataset.d||0),t0=performance.now();const f=t=>{const k=RM?1:Math.min(1,(t-t0)/1200);const v=to*(1-Math.pow(1-k,3));el.textContent=p+(d?v.toFixed(d):Math.round(v).toLocaleString('en-IN'))+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+
+window.__FAQ=[["What is third-party risk management?", "A way of finding out which suppliers, service providers and partners could expose your data or disrupt your business, checking their security, and keeping an eye on them over time."], ["How is this different from an annual questionnaire?", "Questionnaires show what a vendor says once a year. We add continuous outside-in monitoring, such as breaches, leaked credentials, exposed systems and ransomware posts, so you hear about problems when they happen."], ["Do vendors need to install anything?", "No. Monitoring uses external signals. Vendors only fill in questionnaires and share documents through a secure portal."], ["What is fourth-party risk?", "Your vendors’ own suppliers, such as the cloud provider or payroll software they use. If many of your vendors depend on one provider, an outage or breach there hits you several times over."], ["Which regulations does it help with?", "Outsourcing and vendor requirements from RBI, SEBI CSCRF and IRDAI, DPDP obligations for data processors, and supplier controls in ISO 27001 and SOC 2."], ["How fast can we start?", "Upload a vendor spreadsheet or connect your procurement system. Tiering and a first external check on critical vendors usually follow within days."]];
+
+/* vendor network */
+const V=[['PayRoll Co','t1',58,['AWS','Microsoft 365']],['CloudCRM','t1',74,['AWS','SMS API']],['Courier One','t2',66,['Azure']],['SMS Gateway','t2',49,['SMS API','AWS']],['Ad Agency','t3',61,['Google Cloud','Microsoft 365']],['Backup Vendor','t1',83,['Azure']],['Call Centre','t2',55,['Microsoft 365','AWS']],['IT Support','t1',70,['Microsoft 365']]];
+const FP={'AWS':'Cloud hosting','Microsoft 365':'Email and files','Azure':'Cloud hosting','SMS API':'Messaging API','Google Cloud':'Cloud hosting'};
+{const s=$('#vnet'),cx=220,cy=220;let h='';const vp=V.map((v,i)=>{const a=i/V.length*2*Math.PI-Math.PI/2;return [cx+120*Math.cos(a),cy+120*Math.sin(a)]});
+ const fk=Object.keys(FP),fpp=fk.map((f,i)=>{const a=i/fk.length*2*Math.PI-Math.PI/2+.63;return [cx+205*Math.cos(a),cy+200*Math.sin(a)]});
+ V.forEach((v,i)=>{h+=`<line x1="${cx}" y1="${cy}" x2="${vp[i][0]}" y2="${vp[i][1]}"/>`;v[3].forEach(f=>{const j=fk.indexOf(f);h+=`<line class="fl" data-f="${f}" x1="${vp[i][0]}" y1="${vp[i][1]}" x2="${fpp[j][0]}" y2="${fpp[j][1]}" stroke-dasharray="3 4"/>`})});
+ const c=x=>x>=70?'#2ECC71':x>=60?'#1565D8':'#E60012';
+ h+=fk.map((f,i)=>`<g><rect x="${fpp[i][0]-f.length*3.4-12}" y="${fpp[i][1]-11}" width="${f.length*6.8+24}" height="22" rx="11" fill="#0C3E8F" stroke="#4d6aa8"/><text x="${fpp[i][0]}" y="${fpp[i][1]+4}" text-anchor="middle" fill="#AFC2DF" style="font:600 9.5px var(--mono)">${f}</text></g>`).join('');
+ h+=V.map((v,i)=>`<g class="v"><circle cx="${vp[i][0]}" cy="${vp[i][1]}" r="22" fill="${c(v[2])}"/><text x="${vp[i][0]}" y="${vp[i][1]+4}" text-anchor="middle" fill="#041E42" style="font:800 12px var(--hd)">${v[2]}</text><text x="${vp[i][0]}" y="${vp[i][1]+36}" text-anchor="middle" fill="#C7D5EC" style="font:500 10px var(--mono)">${v[0]}</text></g>`).join('');
+ h+=`<circle cx="${cx}" cy="${cy}" r="34" fill="#1565D8"/><text x="${cx}" y="${cy+5}" text-anchor="middle" fill="#fff" style="font:800 14px var(--hd)">YOU</text>`;s.innerHTML=h;
+ const F=[['#E60012','PayRoll Co: staff credentials found in stealer log'],['#2ECC71','Backup Vendor: questionnaire completed, score +6'],['#1565D8','SMS Gateway: TLS certificate expired on API'],['#E60012','Call Centre: named on ransomware leak site'],['#2ECC71','CloudCRM: patched exposed admin panel']];let k=0;
+ const dr=()=>{$('#vfeed').innerHTML='<div style="color:#fff;font-weight:600">VENDOR EVENTS · SAMPLE</div>'+[0,1].map(j=>F[(k+j)%F.length]).map(f=>`<div><i style="background:${f[0]}"></i>${f[1]}</div>`).join('');k++};dr();if(!RM)setInterval(dr,3000)}
+
+/* tiering */
+{const Q=[['What data does the vendor handle?',[['None or public',0],['Internal business data',1],['Customer personal or financial data',3]]],['What access do they have to your systems?',[['None',0],['Limited, e.g. one app',1],['Network or admin access',3]]],['How critical are they to operations?',[['Easy to replace',0],['Disruptive if down for a day',1],['Business stops without them',3]]],['Is the service regulated (RBI, SEBI, IRDAI outsourcing)?',[['No',0],['Partly',1],['Yes, material outsourcing',2]]]];
+ const a=[2,1,1,0];
+ const draw=()=>{$('#tqs').innerHTML=Q.map((q,i)=>`<div class="tq"><b>${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<button class="${a[i]===j?'on':''}" data-q="${i}" data-j="${j}">${o[0]}</button>`).join('')}</div></div>`).join('');
+  const s=Q.reduce((t,q,i)=>t+q[1][a[i]][1],0);const T=s>=7?[1,'#E60012','Critical vendor',['Full security questionnaire and evidence','Continuous external monitoring','Annual on-site or remote audit','Contract and DPA review','Exit and continuity plan']]:s>=3?[2,'#1565D8','Important vendor',['Short questionnaire (SIG Lite style)','Continuous external monitoring','Review every 2 years','Standard security clauses']]:[3,'#6b8fd6','Low-risk vendor',['Self-declaration at onboarding','Breach news alerts','Review only on change']];
+  $('#tres').innerHTML=`<div class="k">RESULT · SCORE ${s} OF 11</div><div class="t" style="color:${T[1]}">Tier ${T[0]}</div><div style="font:600 18px var(--hd);margin-top:6px">${T[2]}</div><ul>${T[3].map(x=>`<li><svg class="ic"><use href="#i-check"/></svg>${x}</li>`).join('')}</ul><p class="note" style="color:#AFC2DF;margin-top:14px">A simple illustration. Your tiering rules are agreed with you.</p>`};
+ $('#tqs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){a[+b.dataset.q]=+b.dataset.j;draw()}});draw()}
+
+/* portfolio */
+{const D={'PayRoll Co':'Payroll processing','CloudCRM':'Customer CRM','Courier One':'Logistics','SMS Gateway':'OTP and alerts','Ad Agency':'Marketing','Backup Vendor':'Offsite backups','Call Centre':'Customer support','IT Support':'Managed IT'};
+ const C={'PayRoll Co':['▼ 9','Staff credentials leaked'],'CloudCRM':['▲ 4','Admin panel patched'],'Courier One':['—','No change'],'SMS Gateway':['▼ 6','Expired certificate'],'Ad Agency':['—','No change'],'Backup Vendor':['▲ 6','Questionnaire done'],'Call Centre':['▼ 12','Named on leak site'],'IT Support':['▲ 2','MFA rolled out']};
+ let f='all';const draw=()=>{const L=V.filter(v=>f==='all'||v[1]===f).sort((a,b)=>a[2]-b[2]);
+  $('#pfc').innerHTML=[['all','All'],['t1','Tier 1'],['t2','Tier 2'],['t3','Tier 3']].map(x=>`<button class="${f===x[0]?'on':''}" data-f="${x[0]}">${x[1]}</button>`).join('')+`<span>${L.length} VENDORS · SAMPLE · LOWEST SCORE FIRST</span>`;
+  $('#pfl').innerHTML='<div class="prow h"><div>VENDOR</div><div>TIER</div><div>SCORE</div><div>30-DAY CHANGE</div><div>LATEST SIGNAL</div></div>'+L.map((v,i)=>{const col=v[2]>=70?'#2ECC71':v[2]>=60?'#1565D8':'#E60012';const ch=C[v[0]];return `<div class="prow" style="animation-delay:${i*40}ms"><div><b>${v[0]}</b><small>${D[v[0]]}</small></div><div><span class="tb ${v[1]}">${v[1].toUpperCase().replace('T','TIER ')}</span></div><div class="sc2"><b>${v[2]}</b><div class="tr"><i style="width:${v[2]}%;background:${col}"></i></div></div><div class="sg2" style="color:${ch[0][0]==='▼'?'#B91C1C':ch[0][0]==='▲'?'#0c7a3b':'#51607A'}">${ch[0]}</div><div style="color:var(--mut)">${ch[1]}</div></div>`}).join('')};
+ $('#pfc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){f=b.dataset.f;draw()}});draw()}
+
+/* fourth parties */
+{const fk=Object.keys(FP);let cur='AWS';
+ const draw=()=>{$('#fp').innerHTML=fk.map(k=>{const n=V.filter(v=>v[3].includes(k)).length;return `<button class="fpb${k===cur?' on':''}" data-k="${k}"><span><b>${k}</b><small>${FP[k]}</small></span><span class="n">${n}</span></button>`}).join('');
+  const dep=V.filter(v=>v[3].includes(cur));const pct=Math.round(dep.length/V.length*100);
+  $('#fpd').innerHTML=`<div class="fpd"><h3>${cur}</h3><p>${dep.length} of your ${V.length} sample vendors depend on this provider for ${FP[cur].toLowerCase()}.</p><div class="note" style="font-family:var(--mono)">CONCENTRATION ${pct}%</div><div class="cbar"><i style="width:${pct}%"></i></div><div class="vs">${dep.map(v=>`<span>${v[0]}</span>`).join('')}</div><p style="margin-top:14px">${pct>=35?'High concentration: an outage here would affect several services at once. Check each vendor’s continuity plan.':'Moderate concentration. Keep it on the watch list.'}</p></div>`;
+  $$('#vnet .fl').forEach(l=>l.classList.toggle('hl',l.dataset.f===cur))};
+ $('#fp').addEventListener('click',e=>{const b=e.target.closest('.fpb');if(b){cur=b.dataset.k;draw()}});draw()}
+
+/* contract */
+{const C=[['Breach notification deadline','Vendor must tell you within a fixed time, e.g. 6–24 hours',3,1],['Right to audit','You or your auditor can check their controls',2,1],['Data processing agreement (DPA)','Purpose, security and deletion duties for personal data',3,0],['Sub-processor approval','They must tell you before using new subcontractors',2,0],['Data return and deletion on exit','Your data comes back or is deleted when the contract ends',2,1],['Minimum security standards','MFA, encryption, patching and logging requirements',2,0],['Cyber insurance','Vendor holds cover for incidents they cause',1,0],['Liability for data breaches','Clear responsibility and caps for breach costs',2,0]];
+ const on=new Set(C.map((c,i)=>c[3]?i:-1).filter(i=>i>=0));
+ const draw=()=>{$('#cl2').innerHTML=C.map((c,i)=>`<button class="clb" aria-pressed="${on.has(i)}" data-i="${i}"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><span><b>${c[0]}</b><small>${c[1]}</small></span><span class="w">${['','LOW','MED','HIGH'][c[2]]}</span></button>`).join('');
+  const tot=C.reduce((a,c)=>a+c[2],0),got=[...on].reduce((a,i)=>a+C[i][2],0),p=Math.round(got/tot*100);const miss=C.filter((_,i)=>!on.has(i)).sort((a,b)=>b[2]-a[2]);
+  $('#cres').innerHTML=`<div class="k">CONTRACT COVERAGE</div><div class="big" style="color:${p>=80?'#5fd38d':p>=50?'#1565D8':'#ff8a80'}">${p}%</div><p style="color:#C7D5EC;margin:6px 0 0">${on.size} of ${C.length} clauses present, weighted by importance.</p>${miss.length?`<h4>GAPS TO CLOSE FIRST</h4><ul>${miss.slice(0,4).map(m=>`<li>${m[0]}</li>`).join('')}</ul>`:'<h4>NO GAPS</h4>'}<p class="note" style="color:#AFC2DF;margin-top:14px">A checklist guide, not legal advice. Your legal team owns the final wording.</p>`};
+ $('#cl2').addEventListener('click',e=>{const b=e.target.closest('.clb');if(!b)return;const i=+b.dataset.i;on.has(i)?on.delete(i):on.add(i);draw()});draw()}
+
+
+{const Q=window.__FAQ;$('#faqL').innerHTML=Q.map(q=>`<div class="q"><button aria-expanded="false">${q[0]}<svg class="ic"><use href="#i-plus"/></svg></button><div class="a"><p>${q[1]}</p></div></div>`).join('');
+ $$('.q button').forEach(b=>b.onclick=()=>{const q=b.parentNode,a=$('.a',q),o=q.classList.toggle('open');b.setAttribute('aria-expanded',o);a.style.maxHeight=o?a.scrollHeight+'px':0});
+ const s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:Q.map(q=>({"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});document.head.appendChild(s)}
+const rev=el=>{el.classList.add('in');$$('[data-n]',el).forEach(count);if(el.matches('[data-n]'))count(el);el.dispatchEvent(new Event('reveal'))};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rev(e.target);io.unobserve(e.target)}}),{threshold:.05,rootMargin:'0px 0px -5% 0px'});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)});
+const vis=()=>$$('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){rev(el);io.unobserve(el)}});
+setTimeout(vis,1200);
+const m=$('#mcta'),hero=$('.hero'),cta=$('#cta');
+addEventListener('scroll',()=>{m.classList.toggle('on',scrollY>hero.offsetHeight&&scrollY+innerHeight<cta.getBoundingClientRect().top+scrollY+100);setTimeout(vis,500)},{passive:true});
+
+}
+</script>
+</body>
+</html>

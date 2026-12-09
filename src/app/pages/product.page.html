@@ -6811,6 +6811,9 @@
               <xh-digicert-smime-related />
             }
           } @else {
+          @if (isAdvancedEdr()) {
+            <xh-advanced-edr-trust />
+          }
           @if (slug() !== 'dpdpa-for-enterprise' && slug() !== 'cloud-disaster-recovery-for-smb') {
           <div class="pp-sec pp-faq-heading" [attr.id]="usesVpsPageTemplate() ? (slug() === 'cpanel-vps' ? 'cpanelFaq' : 'openclawFaq') : isTally() ? 'tallyFaq' : slug() === 'cpu-optimized' ? 'cpuFaq' : slug() === 'memory-optimized' ? 'memoryFaq' : usesContainerRegistryTemplate() ? 'registryFaq' : null" [style.margin-top.px]="slug() === 'performance-cloud' || slug() === 'ai-chat-bot' || slug() === 'gpu-clusters' || slug() === 'managed-devops' || slug() === 'microsoft-365-training' || slug() === 'microsoft-copilot-training' || slug() === 'acronis-mdr' ? 56 : null">Frequently asked questions</div>
           }

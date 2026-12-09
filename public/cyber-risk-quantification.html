@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Cyber Risk Quantification | XcellHost</title>
+<meta name="description" content="XcellHost Cyber Risk Quantification: put cyber risk in rupees with FAIR-based Monte Carlo modelling, compare the return on security spend and size cyber insurance cover. Board-ready reports.">
+<link rel="canonical" href="https://xcellhost.cloud/cyber-risk-quantification">
+<meta property="og:title" content="Cyber Risk Quantification | XcellHost">
+<meta name="theme-color" content="#041E42">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+html,:root,html[data-theme="dark"],html[data-theme="light"]{color-scheme:light;--blue:#1565D8;--navy:#041E42;--navy2:#0C3E8F;--sky:#8AB4FF;--green:#2ECC71;--red:#E60012;--blue-mid:#3B82F6;--bg:#fff;--soft:#F2F6FC;--tint:#E8F0FD;--ink:#041E42;--mut:#51607A;--line:#DCE5F2;--hd:'Sora',system-ui,sans-serif;--bd:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 var(--bd);color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--hd);line-height:1.12;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}.sec{padding:84px 0}.alt{background:var(--soft)}.dark{background:var(--navy);color:#fff}
+.ey{font:600 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);display:flex;gap:8px;align-items:center;margin-bottom:12px}.ey::before{content:"";width:22px;height:2px;background:var(--sky)}.dark .ey{color:var(--sky)}
+h2{font-size:clamp(27px,3.4vw,40px);font-weight:700}.acc{color:var(--blue)}.dark .acc{color:var(--sky)}
+.lead{color:var(--mut);font-size:16.5px;margin:14px 0 0;max-width:72ch}.dark .lead{color:#C7D5EC}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;border:2px solid transparent;font:600 15px var(--hd);white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}.b-o{background:var(--blue);color:#fff}.b-o:hover{box-shadow:0 12px 26px rgba(21,101,216,.18)}.b-g{border-color:rgba(255,255,255,.3);color:#fff}
+.ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+sup.fn{font:600 10px var(--mono);margin-left:2px}sup.fn a{color:var(--blue)}.dark sup.fn a{color:var(--sky)}
+.note{font-size:12.5px;color:var(--mut)}
+.rk{font:600 10px var(--mono);border-radius:6px;padding:3px 7px;white-space:nowrap}.k-c{background:#FEE2E2;color:#B91C1C}.k-h{background:#E8F0FD;color:#0C3E8F}.k-m{background:#FFF7ED;color:#8a6d00}.k-o{background:#DCFCE7;color:#0c7a3b}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}@keyframes dash{to{stroke-dashoffset:0}}@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* top */
+.top{position:sticky;top:0;z-index:50;background:rgba(4,30,66,.92);backdrop-filter:blur(10px);border-bottom:1px solid #173A68;color:#fff}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{font:800 22px var(--hd);letter-spacing:-.03em}.logo .h{color:#E60012}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;padding:10px 11px;border-radius:9px;font-size:14px;font-weight:500;color:#C7D5EC}.nav a:hover,.nav a.on{color:#fff;background:rgba(255,255,255,.08)}
+.top .btn{min-height:40px;padding:0 16px;font-size:14px}
+#prog{position:absolute;left:0;bottom:-1px;height:3px;background:var(--sky);width:0}
+@media(max-width:1000px){.nav{display:none}.top .btn{margin-left:auto}}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.pl{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;position:relative;transition:.3s}
+.pl:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(4,30,66,.1)}
+.pl.best{border:2px solid var(--blue)}.pl .tg{position:absolute;top:-12px;left:24px;background:var(--sky);color:#041E42;font:600 11px var(--mono);border-radius:7px;padding:4px 10px}
+.pl small{font:600 11px var(--mono);letter-spacing:.1em;color:var(--mut)}.pl h3{font-size:22px;margin:6px 0 4px}.pl .pr{font:700 15px var(--hd);color:var(--blue);margin-bottom:14px}
+.pl ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:9px;font-size:14.5px}.pl li{display:flex;gap:10px}.pl li .ic{color:var(--green);margin-top:4px}
+.pl .btn{margin-top:auto;justify-content:center;background:var(--navy);color:#fff}.pl.best .btn{background:var(--blue);color:#fff}
+.india{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--tint);border:1px solid #BFD3F5;border-radius:18px;padding:18px 22px}
+.india b.big{font:800 34px var(--hd);color:var(--blue)}.india p{margin:0;font-size:14.5px}
+@media(max-width:900px){.plans{grid-template-columns:1fr}.india{grid-template-columns:1fr}}
+
+/* faq + cta */
+.faq{max-width:900px;margin-top:26px}
+.q{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px;overflow:hidden}
+.q button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;background:none;border:0;padding:18px 20px;min-height:44px;text-align:left;font:600 16px var(--hd);color:var(--ink)}
+.q button .ic{color:var(--blue);transition:.25s}.q.open button .ic{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .35s}.q .a p{margin:0;padding:0 20px 18px;color:var(--mut)}
+.cta{background:var(--navy);color:#fff;border-radius:26px;padding:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;margin-top:60px;position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;border:2px solid rgba(21,101,216,.5);animation:ping 3s ease-out infinite}
+.cta h2{font-size:clamp(24px,3vw,34px)}.cta p{color:#C7D5EC;margin:12px 0 0}
+.cl{display:grid;gap:10px;position:relative;z-index:1}.cl a,.cl span{display:flex;gap:10px;align-items:center;background:#fff;color:#041E42;border-radius:12px;padding:13px 16px;font-weight:600;transition:.2s;overflow-wrap:anywhere}
+.cl a:first-child{background:var(--blue);color:#fff}.cl a:hover{transform:translateX(6px)}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.rel a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center;font:600 14.5px var(--hd);transition:.2s}.rel a:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:760px){.rel{grid-template-columns:1fr}}
+.src{padding-left:22px;font-size:13px;color:var(--mut);margin:16px 0 0}.src li{margin-bottom:8px}.src a{text-decoration:underline;text-decoration-color:var(--line);color:var(--ink)}
+footer{background:var(--navy);color:#C7D5EC;padding:28px 0;font-size:13px;margin-top:70px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.cta{grid-template-columns:1fr;padding:30px 22px}}
+.mcta{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;transform:translateY(130%);transition:transform .35s}.mcta.on{transform:none}.mcta .btn{width:100%;justify-content:center;box-shadow:0 14px 30px rgba(4,30,66,.35)}@media(max-width:700px){.mcta{display:block}}
+
+
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:52px 0 70px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 420px at 78% 45%,rgba(21,101,216,.22),transparent 70%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--sky);color:var(--sky);border-radius:99px;padding:5px 14px;font:600 11px var(--mono);letter-spacing:.12em;margin-bottom:18px}
+.hero h1{font-size:clamp(32px,4.3vw,54px);font-weight:800;line-height:1.08}.hero h1 em{font-style:normal;color:var(--sky)}
+.hero .sub{color:#C7D5EC;font-size:17.5px;margin:18px 0 26px;max-width:54ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.hchips span{font:500 12.5px var(--mono);color:#C7D5EC;border:1px solid #173A68;border-radius:99px;padding:6px 12px;display:inline-flex;gap:6px;align-items:center}.hchips .ic{color:var(--sky)}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:560px){.hero{padding:38px 0 54px}.hero .sub{font-size:16px}.ctas .btn{flex:1;justify-content:center}}
+.strip{background:var(--tint);color:var(--navy)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.sbox{padding:26px 20px;border-right:1px solid rgba(4,30,66,.15)}.sbox:last-child{border-right:0}
+.sbox b{display:block;font:800 clamp(26px,3.4vw,40px) var(--hd);letter-spacing:-.03em;line-height:1}
+.sbox span{display:block;margin-top:8px;font-size:14px;font-weight:500}
+@media(max-width:900px){.strip .wrap{grid-template-columns:1fr 1fr}.sbox{border-bottom:1px solid rgba(4,30,66,.15)}}
+
+
+.ale{background:#062A5C;border:1px solid #173A68;border-radius:22px;padding:20px;color:#fff}
+.ale .k{font:600 11px var(--mono);letter-spacing:.1em;color:#AFC2DF;display:flex;justify-content:space-between}
+.ale .big{font:800 54px var(--hd);line-height:1;margin:8px 0 2px}.ale .big small{font:600 16px var(--hd);color:#AFC2DF}
+.stk{display:flex;height:18px;border-radius:9px;overflow:hidden;gap:2px;margin:16px 0 10px}.stk i{display:block;height:100%;width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.sl2{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 16px;font:500 12px var(--mono);color:#C7D5EC}.sl2 span{display:flex;gap:6px;align-items:center}.sl2 i{width:9px;height:9px;border-radius:3px}
+.scn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.scn div{background:#0C3E8F;border-radius:12px;padding:10px 12px}.scn small{display:block;font:600 9.5px var(--mono);color:#AFC2DF;letter-spacing:.06em}.scn b{font:800 18px var(--hd)}
+#spark{width:100%;height:70px;display:block;margin-top:14px}
+
+.mdl{display:grid;grid-template-columns:.85fr 1.15fr;gap:26px;margin-top:30px;align-items:start}
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.stabs button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font:600 13.5px var(--hd)}.stabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.inp2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.inp2 label{display:flex;justify-content:space-between;gap:10px;font:600 14px var(--hd)}.inp2 label b{font:700 14px var(--mono);color:var(--blue);white-space:nowrap}
+.inp2 input{width:100%;accent-color:var(--blue);margin-top:8px;height:26px}.inp2 small{color:var(--mut);font-size:12px}
+.out2{background:var(--navy);color:#fff;border-radius:22px;padding:22px;position:sticky;top:86px}
+.kp3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kp3 div{background:#0C3E8F;border-radius:14px;padding:12px}.kp3 small{display:block;font:600 10px var(--mono);color:#AFC2DF;letter-spacing:.06em}.kp3 b{font:800 24px var(--hd)}
+#lec{width:100%;height:auto;display:block;margin-top:14px}
+.brk{margin-top:12px;display:grid;gap:6px}.br{display:grid;grid-template-columns:140px 1fr 70px;gap:10px;align-items:center;font:600 12px var(--mono);color:#C7D5EC}.br .tr{height:12px;background:#0C3E8F;border-radius:6px;overflow:hidden}.br .tr i{display:block;height:100%;transition:width .6s}.br b{text-align:right;color:#fff}
+@media(max-width:900px){.mdl{grid-template-columns:1fr}.out2{position:static}.kp3 b{font-size:19px}}
+
+.roi{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-top:30px;align-items:start}
+.cs{display:grid;gap:8px}
+.cb2{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:#0C3E8F;border:1px solid #173A68;border-radius:14px;padding:13px 15px;text-align:left;color:#fff;width:100%}
+.cb2 .ck{width:24px;height:24px;border-radius:7px;border:2px solid #4d6aa8;display:grid;place-items:center;color:transparent}
+.cb2[aria-pressed="true"]{border-color:var(--sky)}.cb2[aria-pressed="true"] .ck{background:var(--sky);border-color:var(--sky);color:#041E42}
+.cb2 b{font:600 14.5px var(--hd);display:block}.cb2 small{color:#AFC2DF;font-size:12.5px}.cb2 .c{font:700 12.5px var(--mono);color:#C7D5EC;text-align:right}
+.rr{background:#fff;color:var(--ink);border-radius:22px;padding:22px;position:sticky;top:86px}
+.rr .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}.rr .row b{font:700 16px var(--hd)}
+.rr .big{font:800 52px var(--hd);line-height:1;margin-top:14px}
+@media(max-width:900px){.roi{grid-template-columns:1fr}.rr{position:static}}
+
+.ins{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px;align-items:center}
+.ibox{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
+#ins{width:100%;height:auto;display:block}
+.iv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.iv div{background:var(--soft);border-radius:12px;padding:12px}.iv small{display:block;font:600 10px var(--mono);color:var(--mut);letter-spacing:.06em}.iv b{font:800 20px var(--hd)}
+.verdict{margin-top:14px;border-radius:14px;padding:14px 16px;font-size:15px}
+@media(max-width:900px){.ins{grid-template-columns:1fr}}
+
+.slide{margin-top:30px;background:#fff;color:var(--ink);border-radius:20px;max-width:980px;padding:4%;display:grid;grid-template-rows:auto 1fr auto;gap:3%;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.slide h3{font-size:clamp(16px,2.3vw,26px)}.slide .sub2{font:600 clamp(9px,1vw,12px) var(--mono);color:var(--mut);letter-spacing:.08em}
+.sg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3%}
+.sg3 div{background:var(--soft);border-radius:14px;padding:6%}.sg3 small{display:block;font:600 clamp(8px,.9vw,11px) var(--mono);color:var(--mut)}.sg3 b{display:block;font:800 clamp(18px,2.8vw,34px) var(--hd);margin:4% 0}.sg3 p{margin:0;font-size:clamp(10px,1.1vw,13.5px);color:var(--mut)}
+.ask{background:var(--navy);color:#fff;border-radius:14px;padding:2% 3%;font:600 clamp(11px,1.3vw,16px) var(--hd);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ask span{color:var(--sky)}
+@media(max-width:640px){.slide{aspect-ratio:auto;padding:18px}.sg3{grid-template-columns:1fr;gap:10px}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M6 12h10"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8a4 4 0 0 1-1 10z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-app" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
+<symbol id="i-ghost" viewBox="0 0 24 24"><path d="M5 21V10a7 7 0 0 1 14 0v11l-2.5-2-2.3 2-2.2-2-2.2 2-2.3-2z"/><path d="M9.5 10h.01M14.5 10h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="14" r="4"/><path d="m11 11 9-9M16 6l3 3M14 8l2 2"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 7V4M9 4l1.5 3M15 4l-1.5 3M3 12h4M17 12h4M4 18l3-2M20 18l-3-2M4 7l3 2M20 7l-3 2"/></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-dev" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+</defs></svg>
+
+
+<section class="hero" id="top"><div class="wrap">
+<div>
+<div class="badge">CYBER RISK QUANTIFICATION · XCELLHOST</div>
+<h1>Stop saying “high risk”. <em>Start saying “₹ crore”.</em></h1>
+<p class="sub">We model how often a cyber event could hit you and what it could cost, using the FAIR method and thousands of simulations. Your board gets a clear rupee range, the return on each security investment, and how much insurance you really need.</p>
+<div class="ctas"><a class="btn b-o" href="#model">Run the loss model <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn b-g" href="#board">See the board slide</a></div>
+<div class="hchips"><span><svg class="ic"><use href="#i-chart"/></svg>FAIR-based</span><span><svg class="ic"><use href="#i-bolt"/></svg>Monte Carlo</span><span><svg class="ic"><use href="#i-shield"/></svg>Insurance sizing</span><span><svg class="ic"><use href="#i-file"/></svg>Board-ready</span></div>
+</div>
+<div class="ale" aria-label="Sample annual loss exposure">
+<div class="k"><span>ANNUALISED LOSS EXPOSURE · SAMPLE</span><span>₹ CRORE</span></div>
+<div class="big"><span id="hA">0</span> <small>Cr / year expected</small></div>
+<div class="stk" id="hstk"></div>
+<div class="sl2" id="hlg"></div>
+<div class="scn"><div><small>1-IN-10 YEAR</small><b id="h10">–</b></div><div><small>1-IN-20 YEAR</small><b id="h20">–</b></div><div><small>1-IN-100 YEAR</small><b id="h100">–</b></div></div>
+<svg id="spark" viewBox="0 0 400 70" preserveAspectRatio="none"></svg>
+</div>
+</div></section>
+
+<section class="strip"><div class="wrap">
+<div class="sbox rv"><b data-n="25.5" data-d="1" data-p="₹" data-s=" Cr">0</b><span>average cost of a data breach in India in 2026 (IBM)<sup class="fn"><a href="#s1">1</a></sup></span></div>
+<div class="sbox rv"><b data-n="40.9" data-d="1" data-p="₹" data-s=" Cr">0</b><span>average for Indian financial services, the highest sector<sup class="fn"><a href="#s2">2</a></sup></span></div>
+<div class="sbox rv"><b data-n="250" data-p="₹" data-s=" Cr">0</b><span>maximum DPDP penalty for failing to keep reasonable security safeguards<sup class="fn"><a href="#s3">3</a></sup></span></div>
+<div class="sbox rv"><b data-n="10.3" data-d="1" data-p="₹" data-s=" Cr">0</b><span>lower average breach cost with extensive security AI and automation<sup class="fn"><a href="#s4">4</a></sup></span></div>
+</div></section>
+
+<section class="sec alt" id="model"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · loss model</div><h2>What could a cyber event <span class="acc">cost you in a year?</span></h2>
+<p class="lead">Pick a scenario and adjust the inputs. The model runs 5,000 simulated years in your browser and shows the spread of outcomes. Loss ranges inside the model are illustrative assumptions; a real engagement uses your data.</p></div>
+<div class="mdl">
+<div class="rv"><div class="stabs" id="stabs"></div><div id="ins2"></div></div>
+<div class="out2 rv"><div class="kp3"><div><small>EXPECTED / YEAR</small><b id="oA">–</b></div><div><small>1-IN-10 YEAR</small><b id="o10">–</b></div><div><small>1-IN-100 YEAR</small><b id="o100">–</b></div></div>
+<svg id="lec" viewBox="0 0 520 260"></svg>
+<div class="brk" id="brk"></div>
+<p class="note" style="color:#AFC2DF;margin-top:12px">Loss exceedance curve: chance that a year’s losses exceed each amount. ₹ crore. Illustrative model.</p></div>
+</div>
+</div></section>
+
+<section class="sec dark" id="roi"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · return on security spend</div><h2>Which controls <span class="acc">pay for themselves?</span></h2>
+<p class="lead">Select controls to add. The model re-runs the scenario above with lower frequency or impact and compares the risk reduction with the yearly cost. Costs and effects are illustrative.</p></div>
+<div class="roi"><div class="cs rv" id="cs"></div><div class="rr rv" id="rr"></div></div>
+</div></section>
+
+<section class="sec" id="insure"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · insurance sizing</div><h2>Is your cyber cover <span class="acc">big enough?</span></h2>
+<p class="lead">Move the cover limit to see how often a year’s modelled losses would go beyond it. Uses the scenario and controls you set above.</p></div>
+<div class="ins">
+<div class="ibox rv"><div class="inp2" style="border:0;padding:0"><label for="lim">Cover limit <b id="limV"></b></label><input type="range" id="lim" min="1" max="100" step="1" value="10"></div>
+<div class="inp2" style="border:0;padding:0;margin-top:10px"><label for="ded">Deductible <b id="dedV"></b></label><input type="range" id="ded" min="0" max="5" step=".25" value="0.5"></div>
+<svg id="ins" viewBox="0 0 520 200"></svg></div>
+<div class="rv"><div class="iv"><div><small>CHANCE LOSS > LIMIT</small><b id="pX">–</b></div><div><small>AVG UNINSURED / YR</small><b id="uX">–</b></div><div><small>1-IN-100 LOSS</small><b id="tX">–</b></div></div><div class="verdict" id="vX"></div><p class="note" style="margin-top:10px">Illustrative only. Not insurance advice; discuss limits and terms with your broker.</p></div>
+</div>
+</div></section>
+
+<section class="sec alt" id="board"><div class="wrap">
+<div class="rv"><div class="ey">What the board sees</div><h2>One slide, <span class="acc">one decision</span></h2>
+<p class="lead">This slide updates from the model above. It is the kind of summary we prepare for board and audit committee meetings.</p></div>
+<div class="slide rv" id="slide"></div>
+</div></section>
+
+<section class="sec" id="plans"><div class="wrap">
+<div class="rv"><div class="ey">Plans</div><h2>From one scenario to <span class="acc">a full risk register</span></h2>
+<p class="lead">Pricing depends on the number of scenarios and business units. Ask for a quote.</p></div>
+<div class="plans">
+<div class="pl rv"><small>STARTER</small><h3>Snapshot</h3><div class="pr">Price on request</div><ul><li><svg class="ic"><use href="#i-check"/></svg>Top 3 scenarios modelled</li><li><svg class="ic"><use href="#i-check"/></svg>Expected and 1-in-100 year loss</li><li><svg class="ic"><use href="#i-check"/></svg>Board one-pager</li></ul><a class="btn" href="#cta">Get a quote</a></div>
+<div class="pl best rv"><span class="tg">MOST CHOSEN</span><small>PROGRAMME</small><h3>Quantify</h3><div class="pr">Price on request</div><ul><li><svg class="ic"><use href="#i-check"/></svg>Up to 10 scenarios</li><li><svg class="ic"><use href="#i-check"/></svg>Control ROI for your roadmap</li><li><svg class="ic"><use href="#i-check"/></svg>Insurance limit analysis</li><li><svg class="ic"><use href="#i-check"/></svg>Quarterly model refresh</li></ul><a class="btn" href="#cta">Get a quote</a></div>
+<div class="pl rv"><small>ENTERPRISE</small><h3>Govern</h3><div class="pr">Price on request</div><ul><li><svg class="ic"><use href="#i-check"/></svg>Everything in Quantify</li><li><svg class="ic"><use href="#i-check"/></svg>Linked to live risk monitoring</li><li><svg class="ic"><use href="#i-check"/></svg>Business-unit breakdown</li><li><svg class="ic"><use href="#i-check"/></svg>Board and regulator sessions</li></ul><a class="btn" href="#cta">Talk to us</a></div>
+</div>
+</div></section>
+
+<section class="sec alt" id="faq"><div class="wrap">
+<div class="rv"><div class="ey">FAQ</div><h2>Risk quantification <span class="acc">questions</span></h2></div>
+<div class="faq" id="faqL"></div>
+<div class="cta rv" id="cta"><div><h2>Put a rupee figure on your cyber risk</h2><p>Share your revenue band, data volumes and key systems. We will build a first loss model for your top scenarios and a one-page summary for your board.</p></div>
+<div class="cl"><a href="https://xcellhost.cloud/"><svg class="ic"><use href="#i-arrow"/></svg>Request a risk model</a><span><svg class="ic"><use href="#i-mail"/></svg>support@xcellhost.cloud</span><span><svg class="ic"><use href="#i-phone"/></svg>+91-22-67111555</span></div></div>
+<h3 style="font-size:17px;margin-top:54px">Related XcellHost services</h3>
+<div class="rel"><a href="risk-monitoring.html">Risk Monitoring <svg class="ic"><use href="#i-arrow"/></svg></a><a href="grc.html">GRC Automation <svg class="ic"><use href="#i-arrow"/></svg></a><a href="vapt.html">VAPT <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+<h3 style="font-size:17px;margin-top:44px">Sources</h3>
+<ol class="src"><li id="s1"><a href="https://in.newsroom.ibm.com/India-Records-its-Highest-Average-Cost-of-a-Data-Breach-2026" target="_blank" rel="noopener">IBM India newsroom — Cost of a Data Breach 2026: India average ₹25.5 crore</a>, 3 Aug 2026</li><li id="s2"><a href="https://www.businesstoday.in/amp/technology/artificial-intelligence/story/data-breach-costs-for-indian-firms-hit-record-rs25-crore-as-ai-driven-cyber-threats-surge-546939-2026-08-03" target="_blank" rel="noopener">Business Today — IBM 2026 India: financial services highest at ₹40.9 crore</a>, 3 Aug 2026</li><li id="s3"><a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2190655" target="_blank" rel="noopener">PIB — DPDP Act: highest penalty up to ₹250 crore for failing to maintain reasonable security safeguards</a>, 17 Nov 2025</li><li id="s4"><a href="https://freepressjournal.in/tech/indias-data-breach-costs-hit-record-255-crore-in-2026-as-ai-generated-cyberattacks-surge" target="_blank" rel="noopener">Free Press Journal — IBM 2026 India: ₹31.6 crore with no security AI vs ₹21.3 crore with extensive use</a>, Aug 2026</li><li id="s5"><a href="https://www.fairinstitute.org/" target="_blank" rel="noopener">The FAIR Institute — Factor Analysis of Information Risk (FAIR) standard</a></li></ol>
+</div></section>
+<div class="mcta" id="mcta"><a class="btn b-o" href="#cta">Quantify my cyber risk</a></div>
+<footer><div class="wrap"><span>© 2026 XcellHost Cloud Services Pvt. Ltd. · Mumbai · ISO 27001 · ISO 20000-1</span><span>Model outputs are estimates based on stated assumptions, not predictions or financial advice.</span></div></footer>
+<script>
+{
+
+const $=(s,c)=>(c||document).querySelector(s),$$=(s,c)=>[...(c||document).querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const count=el=>{const to=+el.dataset.n,s=el.dataset.s||'',p=el.dataset.p||'',d=+(el.dataset.d||0),t0=performance.now();const f=t=>{const k=RM?1:Math.min(1,(t-t0)/1200);const v=to*(1-Math.pow(1-k,3));el.textContent=p+(d?v.toFixed(d):Math.round(v).toLocaleString('en-IN'))+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+
+window.__FAQ=[["What is cyber risk quantification?", "Expressing cyber risk as money: how often a damaging event might happen and how much it could cost, as a range, rather than \"high, medium, low\". It lets you compare risks and security spend on the same scale as other business decisions."], ["Which method do you use?", "We follow the FAIR model, which breaks risk into how often an event happens and how much each event costs, and run thousands of Monte Carlo simulations to show a range of outcomes rather than a single guess."], ["Where do the numbers come from?", "Your own data (revenue, records held, downtime costs, controls in place), industry loss studies such as IBM’s Cost of a Data Breach, regulatory penalty ranges such as DPDP, and our incident experience. Every assumption is written down and can be challenged."], ["Which scenarios can you model?", "Ransomware, customer data breach, business email compromise and payment fraud, cloud outage, insider data theft and third-party breach, among others."], ["Can it help size cyber insurance?", "Yes. Comparing your modelled 1-in-20 and 1-in-100 year losses with your cover limit and deductible shows whether you are under- or over-insured. Insurance decisions remain yours and your broker’s."], ["Why do boards prefer this?", "Boards make decisions in money. \"There is a 1-in-10 chance of losing more than ₹18 crore this year, and this ₹1.2 crore project cuts that in half\" is easier to act on than a red square on a heat map."]];
+
+/* model core */
+const SC={'Ransomware':{f:.25,dt:7,rec:5,col:'#E60012'},'Customer data breach':{f:.2,dt:1,rec:20,col:'#1565D8'},'Email payment fraud':{f:.5,dt:0,rec:0,col:'#1565D8'}};
+const st={sc:'Ransomware',rev:500,f:.25,dt:7,rec:5},ctl=new Set([0,2]);
+const CT=[['MFA everywhere','Cuts account takeover',12,{f:.7}],['EDR with 24x7 SOC','Stops attacks earlier',60,{f:.75,m:.7}],['Offline, tested backups','Faster recovery',25,{dt:.4}],['Phishing training','Fewer clicks',8,{f:.85}],['Payment call-back rule','Stops payment fraud',2,{bec:.3}],['Data minimisation','Fewer records at risk',20,{rec:.6}]];
+const rnd=()=>Math.random();const tri=(a,m,b)=>{const u=rnd(),c=(m-a)/(b-a);return u<c?a+Math.sqrt(u*(b-a)*(m-a)):b-Math.sqrt((1-u)*(b-a)*(b-m))};
+const pois=l=>{let L=Math.exp(-l),k=0,p=1;do{k++;p*=rnd()}while(p>L);return k-1};
+function sim(useCtl,N=5000){let f=st.f,dt=st.dt,rec=st.rec,mag=1,bec=1;if(useCtl)ctl.forEach(i=>{const e=CT[i][3];if(e.f)f*=e.f;if(e.dt)dt*=e.dt;if(e.rec)rec*=e.rec;if(e.m)mag*=e.m;if(e.bec)bec*=e.bec});
+ const out=[],parts=[0,0,0,0];const day=st.rev/365;
+ for(let y=0;y<N;y++){const n=pois(st.sc==='Email payment fraud'?f*bec:f);let L=0;for(let e=0;e<n;e++){
+   const resp=tri(.3,1,3.5)*mag,bi=day*dt*tri(.3,.6,1)*mag,noti=rec*tri(.02,.06,.15)*mag,reg=(rec>0&&rnd()<.08)?tri(1,8,60):0,fraud=st.sc==='Email payment fraud'?tri(.2,1.2,6):0;
+   L+=resp+bi+noti+reg+fraud;parts[0]+=resp;parts[1]+=bi;parts[2]+=noti+fraud;parts[3]+=reg}out.push(L)}
+ out.sort((a,b)=>a-b);const mean=out.reduce((a,b)=>a+b,0)/N;const q=p=>out[Math.min(N-1,Math.floor(p*N))];return {out,mean,p90:q(.9),p95:q(.95),p99:q(.99),parts:parts.map(x=>x/N)}}
+const cr=v=>v>=100?Math.round(v)+'':v>=10?v.toFixed(1):v.toFixed(2);
+const PN=[['Response & recovery','#1565D8'],['Business interruption','#1565D8'],['Customers & fraud','#1565D8'],['Regulatory penalties','#E60012']];
+let base,withC;
+function lec(svg,r,r2){const W=520,H=260,mx=Math.max(1,r.p99*1.3),x=v=>40+v/mx*(W-60),y=p=>H-30-p*(H-50);let h='';[0,.25,.5,.75,1].forEach(p=>h+=`<line x1="40" x2="${W-20}" y1="${y(p)}" y2="${y(p)}" stroke="#173A68"/><text x="34" y="${y(p)+4}" text-anchor="end" fill="#AFC2DF" style="font:500 10px var(--mono)">${p*100}%</text>`);
+ [0,.25,.5,.75,1].forEach(t=>h+=`<text x="${x(mx*t)}" y="${H-12}" text-anchor="middle" fill="#AFC2DF" style="font:500 10px var(--mono)">₹${cr(mx*t)}</text>`);
+ const path=(o,c,w)=>{let d='',N=o.length;for(let i=0;i<=60;i++){const v=mx*i/60;let k=0,lo=0,hi=N;while(lo<hi){const m=(lo+hi)>>1;o[m]<=v?lo=m+1:hi=m}k=1-lo/N;d+=(i?'L':'M')+x(v).toFixed(1)+' '+y(k).toFixed(1)}return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`};
+ h+=path(r.out,'#1565D8',3);if(r2)h+=path(r2.out,'#5fd38d',3)+`<text x="${W-24}" y="30" text-anchor="end" fill="#5fd38d" style="font:600 11px var(--mono)">WITH CONTROLS</text><text x="${W-24}" y="46" text-anchor="end" fill="#1565D8" style="font:600 11px var(--mono)">TODAY</text>`;svg.innerHTML=h}
+function runAll(){base=sim(false);withC=ctl.size?sim(true):null;const r=withC||base;
+ $('#oA').textContent='₹'+cr(r.mean);$('#o10').textContent='₹'+cr(r.p90);$('#o100').textContent='₹'+cr(r.p99);lec($('#lec'),base,withC);
+ const tot=r.parts.reduce((a,b)=>a+b,0)||1;$('#brk').innerHTML=PN.map((p,i)=>`<div class="br"><span>${p[0]}</span><div class="tr"><i style="width:${r.parts[i]/tot*100}%;background:${p[1]}"></i></div><b>₹${cr(r.parts[i])}</b></div>`).join('');
+ roi();insure();slide()}
+
+/* hero */
+{const r=sim(false,4000);const el=$('#hA');el.dataset.n=r.mean.toFixed(1);el.dataset.d=1;count(el);const tot=r.parts.reduce((a,b)=>a+b,0);
+ $('#hstk').innerHTML=PN.map((p,i)=>`<i style="background:${p[1]}" data-w="${r.parts[i]/tot*100}"></i>`).join('');$('#hlg').innerHTML=PN.map((p,i)=>`<span><i style="background:${p[1]}"></i>${p[0]} ₹${cr(r.parts[i])}</span>`).join('');
+ setTimeout(()=>$$('#hstk i').forEach(i=>i.style.width=i.dataset.w+'%'),200);$('#h10').textContent='₹'+cr(r.p90)+' Cr';$('#h20').textContent='₹'+cr(r.p95)+' Cr';$('#h100').textContent='₹'+cr(r.p99)+' Cr';
+ let h='';const b=40,mx=r.p99;const bins=Array(b).fill(0);r.out.forEach(v=>{if(v>0&&v<mx)bins[Math.floor(v/mx*b)]++});const M=Math.max(...bins.slice(1),1);bins.forEach((c,i)=>{const hh=Math.min(66,c/M*66);h+=`<rect x="${i*10}" y="${70-hh}" width="8" height="${hh}" rx="2" fill="${i/b>.9?'#E60012':i/b>.5?'#1565D8':'#4d6aa8'}"/>`});$('#spark').innerHTML=h}
+
+/* inputs */
+{const I=[['rev','Annual revenue',50,5000,50,v=>'₹'+v+' Cr','Used for business interruption cost'],['f','Events per year',.02,1.5,.01,v=>v.toFixed(2)+' (1 in '+Math.max(1,Math.round(1/v))+' yrs)','How often this scenario succeeds'],['dt','Days of disruption',0,30,1,v=>v+' days','Systems down or degraded'],['rec','Customer records held',0,200,1,v=>v+' lakh','Drives notification and penalty exposure']];
+ const draw=()=>{$('#stabs').innerHTML=Object.keys(SC).map(k=>`<button class="${k===st.sc?'on':''}">${k}</button>`).join('');
+  $('#ins2').innerHTML=I.map(i=>`<div class="inp2"><label for="i_${i[0]}">${i[1]} <b id="v_${i[0]}">${i[5](st[i[0]])}</b></label><input type="range" id="i_${i[0]}" min="${i[2]}" max="${i[3]}" step="${i[4]}" value="${st[i[0]]}"><small>${i[6]}</small></div>`).join('');
+  I.forEach(i=>{const el=$('#i_'+i[0]);el.addEventListener('input',()=>{st[i[0]]=+el.value;$('#v_'+i[0]).textContent=i[5](st[i[0]])});el.addEventListener('change',runAll)})};
+ $('#stabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.sc=b.textContent;const s=SC[st.sc];st.f=s.f;st.dt=s.dt;st.rec=s.rec;draw();runAll()});draw()}
+
+/* roi */
+function roi(){$('#cs').innerHTML=CT.map((c,i)=>`<button class="cb2" aria-pressed="${ctl.has(i)}" data-i="${i}"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><span><b>${c[0]}</b><small>${c[1]}</small></span><span class="c">₹${c[2]} L/yr</span></button>`).join('');
+ const cost=[...ctl].reduce((a,i)=>a+CT[i][2],0)/100,red=withC?base.mean-withC.mean:0,net=red-cost,rosi=cost?net/cost:0;
+ $('#rr').innerHTML=`<div class="note" style="font-family:var(--mono);letter-spacing:.1em">SCENARIO: ${st.sc.toUpperCase()}</div><div class="row"><span>Expected loss today</span><b>₹${cr(base.mean)} Cr</b></div><div class="row"><span>With selected controls</span><b>₹${cr(withC?withC.mean:base.mean)} Cr</b></div><div class="row"><span>Risk reduced per year</span><b style="color:#0c7a3b">₹${cr(red)} Cr</b></div><div class="row"><span>Yearly cost of controls</span><b>₹${cr(cost)} Cr</b></div>
+ <div class="big" style="color:${!ctl.size?'#51607A':rosi>=0?'#0c7a3b':'#B91C1C'}">${ctl.size?(rosi>=0?'+':'')+Math.round(rosi*100)+'%':'—'}</div><div class="note">${ctl.size?'Return on security investment for this scenario alone. Controls usually reduce several scenarios at once.':'Select controls to see the return.'}</div>`}
+$('#cs').addEventListener('click',e=>{const b=e.target.closest('.cb2');if(!b)return;const i=+b.dataset.i;ctl.has(i)?ctl.delete(i):ctl.add(i);runAll()});
+
+/* insurance */
+function insure(){const r=withC||base,L=+$('#lim').value,D=+$('#ded').value;$('#limV').textContent='₹'+L+' Cr';$('#dedV').textContent='₹'+D+' Cr';
+ const N=r.out.length,over=r.out.filter(v=>v>L+D).length/N,un=r.out.reduce((a,v)=>a+Math.min(v,D)+Math.max(0,v-L-D),0)/N;
+ $('#pX').textContent=(over*100).toFixed(1)+'%';$('#uX').textContent='₹'+cr(un)+' Cr';$('#tX').textContent='₹'+cr(r.p99)+' Cr';
+ const v=L+D<r.p95?['#FEE2E2','#8f1d22','Likely under-insured: a 1-in-20 year loss would exceed your cover. Discuss a higher limit with your broker.']:L>r.p99*1.5?['#E8F0FD','#7a4300','Cover is well above the modelled 1-in-100 year loss. You may be paying for more than you need.']:['#DCFCE7','#0c5a2e','Cover sits between the modelled 1-in-20 and 1-in-100 year losses. A reasonable range for most firms.'];
+ $('#vX').style.background=v[0];$('#vX').style.color=v[1];$('#vX').textContent=v[2];
+ const W=520,H=200,mx=Math.max(r.p99*1.3,L+D+1),b=50,bins=Array(b).fill(0);r.out.forEach(x=>{if(x>0&&x<mx)bins[Math.floor(x/mx*b)]++});const M=Math.max(...bins,1),bw=(W-40)/b;
+ let h=bins.map((c,i)=>{const hh=c/M*(H-50),x0=20+i*bw,mid=(i+.5)/b*mx;return `<rect x="${x0}" y="${H-30-hh}" width="${bw-2}" height="${hh}" rx="2" fill="${mid>L+D?'#E60012':mid<D?'#AFC2DF':'#1565D8'}"/>`}).join('');
+ const lx=20+(L+D)/mx*(W-40);h+=`<line x1="${lx}" x2="${lx}" y1="10" y2="${H-30}" stroke="#041E42" stroke-width="2" stroke-dasharray="4 4"/><text x="${lx+6}" y="22" fill="#041E42" style="font:600 11px var(--mono)">LIMIT + DEDUCTIBLE</text><text x="20" y="${H-10}" fill="#51607A" style="font:500 10px var(--mono)">₹0</text><text x="${W-20}" y="${H-10}" text-anchor="end" fill="#51607A" style="font:500 10px var(--mono)">₹${cr(mx)} Cr</text>`;$('#ins').innerHTML=h}
+['lim','ded'].forEach(id=>$('#'+id).addEventListener('input',insure));
+
+/* board slide */
+function slide(){const r=withC||base,sel=[...ctl].map(i=>CT[i][0]),cost=[...ctl].reduce((a,i)=>a+CT[i][2],0);
+ $('#slide').innerHTML=`<div><div class="sub2">CYBER RISK · BOARD UPDATE · SAMPLE</div><h3>${st.sc}: expected loss ₹${cr(base.mean)} Cr a year; 1-in-100 year loss ₹${cr(base.p99)} Cr</h3></div>
+ <div class="sg3"><div><small>TODAY</small><b style="color:#B91C1C">₹${cr(base.p90)} Cr</b><p>1-in-10 year loss with current controls.</p></div><div><small>WITH PLAN</small><b style="color:#0c7a3b">₹${cr(r.p90)} Cr</b><p>${sel.length?sel.slice(0,3).join(', ')+(sel.length>3?' +more':''):'Select controls in the ROI section to build a plan.'}</p></div><div><small>INVESTMENT</small><b>₹${cost} L</b><p>Per year. Reduces expected loss by ₹${cr(withC?base.mean-withC.mean:0)} Cr.</p></div></div>
+ <div class="ask">Decision requested: <span>${sel.length?'approve the plan':'choose a plan'}</span></div>`}
+
+runAll();
+
+
+{const Q=window.__FAQ;$('#faqL').innerHTML=Q.map(q=>`<div class="q"><button aria-expanded="false">${q[0]}<svg class="ic"><use href="#i-plus"/></svg></button><div class="a"><p>${q[1]}</p></div></div>`).join('');
+ $$('.q button').forEach(b=>b.onclick=()=>{const q=b.parentNode,a=$('.a',q),o=q.classList.toggle('open');b.setAttribute('aria-expanded',o);a.style.maxHeight=o?a.scrollHeight+'px':0});
+ const s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:Q.map(q=>({"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});document.head.appendChild(s)}
+const rev=el=>{el.classList.add('in');$$('[data-n]',el).forEach(count);if(el.matches('[data-n]'))count(el);el.dispatchEvent(new Event('reveal'))};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rev(e.target);io.unobserve(e.target)}}),{threshold:.05,rootMargin:'0px 0px -5% 0px'});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)});
+const vis=()=>$$('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){rev(el);io.unobserve(el)}});
+setTimeout(vis,1200);
+const m=$('#mcta'),hero=$('.hero'),cta=$('#cta');
+addEventListener('scroll',()=>{m.classList.toggle('on',scrollY>hero.offsetHeight&&scrollY+innerHeight<cta.getBoundingClientRect().top+scrollY+100);setTimeout(vis,500)},{passive:true});
+
+}
+</script>
+</body>
+</html>

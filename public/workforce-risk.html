@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Workforce & Insider Risk | XcellHost</title>
+<meta name="description" content="XcellHost Workforce Risk: score people-related cyber risk from access, MFA, leaked credentials, phishing results and unusual data movement, and close access the moment someone leaves. Privacy-first, no message reading.">
+<link rel="canonical" href="https://xcellhost.cloud/workforce-risk">
+<meta property="og:title" content="Workforce & Insider Risk | XcellHost">
+<meta name="theme-color" content="#041E42">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+html,:root,html[data-theme="dark"],html[data-theme="light"]{color-scheme:light;--blue:#1565D8;--navy:#041E42;--navy2:#0C3E8F;--sky:#8AB4FF;--green:#2ECC71;--red:#E60012;--blue-mid:#3B82F6;--bg:#fff;--soft:#F2F6FC;--tint:#E8F0FD;--ink:#041E42;--mut:#51607A;--line:#DCE5F2;--hd:'Sora',system-ui,sans-serif;--bd:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 var(--bd);color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--hd);line-height:1.12;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}.sec{padding:84px 0}.alt{background:var(--soft)}.dark{background:var(--navy);color:#fff}
+.ey{font:600 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);display:flex;gap:8px;align-items:center;margin-bottom:12px}.ey::before{content:"";width:22px;height:2px;background:var(--sky)}.dark .ey{color:var(--sky)}
+h2{font-size:clamp(27px,3.4vw,40px);font-weight:700}.acc{color:var(--blue)}.dark .acc{color:var(--sky)}
+.lead{color:var(--mut);font-size:16.5px;margin:14px 0 0;max-width:72ch}.dark .lead{color:#C7D5EC}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;border:2px solid transparent;font:600 15px var(--hd);white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}.b-o{background:var(--blue);color:#fff}.b-o:hover{box-shadow:0 12px 26px rgba(21,101,216,.18)}.b-g{border-color:rgba(255,255,255,.3);color:#fff}
+.ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+sup.fn{font:600 10px var(--mono);margin-left:2px}sup.fn a{color:var(--blue)}.dark sup.fn a{color:var(--sky)}
+.note{font-size:12.5px;color:var(--mut)}
+.rk{font:600 10px var(--mono);border-radius:6px;padding:3px 7px;white-space:nowrap}.k-c{background:#FEE2E2;color:#B91C1C}.k-h{background:#E8F0FD;color:#0C3E8F}.k-m{background:#FFF7ED;color:#8a6d00}.k-o{background:#DCFCE7;color:#0c7a3b}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}@keyframes dash{to{stroke-dashoffset:0}}@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* top */
+.top{position:sticky;top:0;z-index:50;background:rgba(4,30,66,.92);backdrop-filter:blur(10px);border-bottom:1px solid #173A68;color:#fff}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{font:800 22px var(--hd);letter-spacing:-.03em}.logo .h{color:#E60012}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;padding:10px 11px;border-radius:9px;font-size:14px;font-weight:500;color:#C7D5EC}.nav a:hover,.nav a.on{color:#fff;background:rgba(255,255,255,.08)}
+.top .btn{min-height:40px;padding:0 16px;font-size:14px}
+#prog{position:absolute;left:0;bottom:-1px;height:3px;background:var(--sky);width:0}
+@media(max-width:1000px){.nav{display:none}.top .btn{margin-left:auto}}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.pl{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;position:relative;transition:.3s}
+.pl:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(4,30,66,.1)}
+.pl.best{border:2px solid var(--blue)}.pl .tg{position:absolute;top:-12px;left:24px;background:var(--sky);color:#041E42;font:600 11px var(--mono);border-radius:7px;padding:4px 10px}
+.pl small{font:600 11px var(--mono);letter-spacing:.1em;color:var(--mut)}.pl h3{font-size:22px;margin:6px 0 4px}.pl .pr{font:700 15px var(--hd);color:var(--blue);margin-bottom:14px}
+.pl ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:9px;font-size:14.5px}.pl li{display:flex;gap:10px}.pl li .ic{color:var(--green);margin-top:4px}
+.pl .btn{margin-top:auto;justify-content:center;background:var(--navy);color:#fff}.pl.best .btn{background:var(--blue);color:#fff}
+.india{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--tint);border:1px solid #BFD3F5;border-radius:18px;padding:18px 22px}
+.india b.big{font:800 34px var(--hd);color:var(--blue)}.india p{margin:0;font-size:14.5px}
+@media(max-width:900px){.plans{grid-template-columns:1fr}.india{grid-template-columns:1fr}}
+
+/* faq + cta */
+.faq{max-width:900px;margin-top:26px}
+.q{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px;overflow:hidden}
+.q button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;background:none;border:0;padding:18px 20px;min-height:44px;text-align:left;font:600 16px var(--hd);color:var(--ink)}
+.q button .ic{color:var(--blue);transition:.25s}.q.open button .ic{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .35s}.q .a p{margin:0;padding:0 20px 18px;color:var(--mut)}
+.cta{background:var(--navy);color:#fff;border-radius:26px;padding:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;margin-top:60px;position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;border:2px solid rgba(21,101,216,.5);animation:ping 3s ease-out infinite}
+.cta h2{font-size:clamp(24px,3vw,34px)}.cta p{color:#C7D5EC;margin:12px 0 0}
+.cl{display:grid;gap:10px;position:relative;z-index:1}.cl a,.cl span{display:flex;gap:10px;align-items:center;background:#fff;color:#041E42;border-radius:12px;padding:13px 16px;font-weight:600;transition:.2s;overflow-wrap:anywhere}
+.cl a:first-child{background:var(--blue);color:#fff}.cl a:hover{transform:translateX(6px)}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.rel a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center;font:600 14.5px var(--hd);transition:.2s}.rel a:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:760px){.rel{grid-template-columns:1fr}}
+.src{padding-left:22px;font-size:13px;color:var(--mut);margin:16px 0 0}.src li{margin-bottom:8px}.src a{text-decoration:underline;text-decoration-color:var(--line);color:var(--ink)}
+footer{background:var(--navy);color:#C7D5EC;padding:28px 0;font-size:13px;margin-top:70px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.cta{grid-template-columns:1fr;padding:30px 22px}}
+.mcta{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;transform:translateY(130%);transition:transform .35s}.mcta.on{transform:none}.mcta .btn{width:100%;justify-content:center;box-shadow:0 14px 30px rgba(4,30,66,.35)}@media(max-width:700px){.mcta{display:block}}
+
+
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:52px 0 70px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 420px at 78% 45%,rgba(21,101,216,.22),transparent 70%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--sky);color:var(--sky);border-radius:99px;padding:5px 14px;font:600 11px var(--mono);letter-spacing:.12em;margin-bottom:18px}
+.hero h1{font-size:clamp(32px,4.3vw,54px);font-weight:800;line-height:1.08}.hero h1 em{font-style:normal;color:var(--sky)}
+.hero .sub{color:#C7D5EC;font-size:17.5px;margin:18px 0 26px;max-width:54ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.hchips span{font:500 12.5px var(--mono);color:#C7D5EC;border:1px solid #173A68;border-radius:99px;padding:6px 12px;display:inline-flex;gap:6px;align-items:center}.hchips .ic{color:var(--sky)}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:560px){.hero{padding:38px 0 54px}.hero .sub{font-size:16px}.ctas .btn{flex:1;justify-content:center}}
+.strip{background:var(--tint);color:var(--navy)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.sbox{padding:26px 20px;border-right:1px solid rgba(4,30,66,.15)}.sbox:last-child{border-right:0}
+.sbox b{display:block;font:800 clamp(26px,3.4vw,40px) var(--hd);letter-spacing:-.03em;line-height:1}
+.sbox span{display:block;margin-top:8px;font-size:14px;font-weight:500}
+@media(max-width:900px){.strip .wrap{grid-template-columns:1fr 1fr}.sbox{border-bottom:1px solid rgba(4,30,66,.15)}}
+
+
+.org{background:#062A5C;border:1px solid #173A68;border-radius:22px;padding:16px}
+.orgh{display:flex;justify-content:space-between;font:600 11px var(--mono);color:#AFC2DF;letter-spacing:.08em;margin-bottom:10px}
+.pgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.pp{aspect-ratio:1;border-radius:50%;background:#173A68;transition:background .5s,transform .3s;position:relative}
+.pp.h{background:#E60012;transform:scale(1.15)}.pp.m{background:#1565D8}.pp.l{background:#1d3b72}
+.pp.s::after{content:"";position:absolute;inset:-4px;border:2px solid #fff;border-radius:50%;animation:ping 1.4s ease-out infinite}
+.olist{margin-top:12px;display:grid;gap:6px;font:500 12px var(--mono)}
+.ol{display:grid;grid-template-columns:1fr auto;gap:8px;background:#0C3E8F;border-radius:10px;padding:8px 10px;color:#C7D5EC;animation:pop .35s both}
+.ol b{color:#fff;font-weight:600}.ol span{font:700 11px var(--mono);border-radius:6px;padding:2px 7px}
+
+.sw2{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-top:30px;align-items:start}
+.sigs{display:grid;gap:8px}
+.sig{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px;text-align:left;width:100%;color:var(--ink)}
+.sig .t{width:44px;height:26px;border-radius:99px;background:#d5dbe7;position:relative;transition:.25s}.sig .t::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.25s}
+.sig[aria-pressed="true"]{border-color:#f5a3a5;background:#FFF8F8}.sig[aria-pressed="true"] .t{background:var(--red)}.sig[aria-pressed="true"] .t::after{left:21px}
+.sig b{font:600 14.5px var(--hd);display:block}.sig small{color:var(--mut);font-size:12.5px}.sig .w{font:700 12px var(--mono);color:var(--mut)}
+.card2{background:var(--navy);color:#fff;border-radius:22px;padding:24px;position:sticky;top:86px}
+.pers{display:flex;gap:14px;align-items:center}.pers .av{width:56px;height:56px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font:800 20px var(--hd)}
+.pers b{font:700 17px var(--hd);display:block}.pers small{color:#AFC2DF;font:500 12.5px var(--mono)}
+.rsc{display:flex;align-items:flex-end;gap:12px;margin:20px 0 8px}.rsc b{font:800 64px var(--hd);line-height:1}.rsc span{font:700 12px var(--mono);border-radius:7px;padding:5px 10px;margin-bottom:10px}
+.rbar{height:10px;border-radius:5px;background:#0C3E8F;overflow:hidden}.rbar i{display:block;height:100%;transition:width .6s,background .6s}
+.why{margin-top:16px;font-size:14px;color:#C7D5EC}.why h4{font:600 11px var(--mono);letter-spacing:.1em;color:var(--sky);margin-bottom:6px}.why ul{margin:0;padding-left:18px}.why li{margin-bottom:4px}
+@media(max-width:900px){.sw2{grid-template-columns:1fr}.card2{position:static}}
+
+.ty{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;margin-top:30px;align-items:center}
+#donut{width:100%;max-width:320px;justify-self:center;display:block}
+#donut .sg{cursor:pointer;transition:opacity .3s}
+.tyl{display:grid;gap:10px}
+.tyb{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:#0C3E8F;border:1px solid #173A68;border-radius:16px;padding:16px;text-align:left;color:#fff;width:100%;transition:.25s}
+.tyb i{width:14px;height:14px;border-radius:4px}.tyb b{font:600 16px var(--hd);display:block}.tyb small{color:#AFC2DF;font-size:13.5px;display:block;margin-top:2px}
+.tyb .p{font:800 26px var(--hd)}.tyb.on{border-color:var(--sky);transform:translateX(6px)}
+.tyb .ex{display:none;color:#C7D5EC;font-size:13.5px;margin-top:8px}.tyb.on .ex{display:block}
+@media(max-width:860px){.ty{grid-template-columns:1fr}.tyb.on{transform:none}}
+
+.ob{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.obc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
+.obc h3{font-size:18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.obc h3 span{font:700 12px var(--mono);border-radius:7px;padding:4px 10px}
+.st{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}.st:last-child{border-bottom:0}
+.st .d{font:600 11px var(--mono);color:var(--mut)}.st .s{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;background:#d5dbe7;transition:.3s}
+.st.ok .s{background:var(--green)}.st.bad .s{background:var(--red)}.st.wait .s{background:var(--blue-mid)}
+.obctl{margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.obctl button{min-height:46px;padding:0 20px;border-radius:12px;border:0;background:var(--sky);font:600 15px var(--hd);display:inline-flex;gap:8px;align-items:center}
+@media(max-width:860px){.ob{grid-template-columns:1fr}}
+
+.pv{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}
+.pvc{border-radius:22px;padding:24px}.pvc h3{display:flex;gap:10px;align-items:center;font-size:20px;margin-bottom:14px}
+.pvc ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.pvc li{display:flex;gap:10px;font-size:15px}.pvc li .ic{margin-top:3px}
+.pvc.y{background:#F3FBF6;border:1px solid #bfe5cd}.pvc.y .ic{color:var(--green)}.pvc.n{background:#FFF8F8;border:1px solid #f5c9cb}.pvc.n .ic{color:var(--red)}
+@media(max-width:800px){.pv{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M6 12h10"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8a4 4 0 0 1-1 10z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-app" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
+<symbol id="i-ghost" viewBox="0 0 24 24"><path d="M5 21V10a7 7 0 0 1 14 0v11l-2.5-2-2.3 2-2.2-2-2.2 2-2.3-2z"/><path d="M9.5 10h.01M14.5 10h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="14" r="4"/><path d="m11 11 9-9M16 6l3 3M14 8l2 2"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 7V4M9 4l1.5 3M15 4l-1.5 3M3 12h4M17 12h4M4 18l3-2M20 18l-3-2M4 7l3 2M20 7l-3 2"/></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-dev" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+</defs></svg>
+
+
+<section class="hero" id="top"><div class="wrap">
+<div>
+<div class="badge">WORKFORCE &amp; INSIDER RISK · XCELLHOST</div>
+<h1>Most breaches start with a person. <em>Know which accounts to worry about.</em></h1>
+<p class="sub">We score every account by what it can reach and the warning signs around it: missing MFA, leaked passwords, phishing clicks and unusual data movement. When someone leaves, we make sure their access leaves with them.</p>
+<div class="ctas"><a class="btn b-o" href="#score">Build a risk score <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn b-g" href="#offboard">See offboarding</a></div>
+<div class="hchips"><span><svg class="ic"><use href="#i-user"/></svg>Per-person scores</span><span><svg class="ic"><use href="#i-key"/></svg>Access &amp; MFA</span><span><svg class="ic"><use href="#i-x"/></svg>Leaver access</span><span><svg class="ic"><use href="#i-eye"/></svg>No content reading</span></div>
+</div>
+<div class="org" aria-label="Sample workforce risk overview">
+<div class="orgh"><span>120 ACCOUNTS · SAMPLE</span><span id="orgS">SCANNING…</span></div>
+<div class="pgrid" id="pgrid"></div>
+<div class="olist" id="olist"></div>
+</div>
+</div></section>
+
+<section class="strip"><div class="wrap">
+<div class="sbox rv"><b data-n="62" data-s="%">0</b><span>of breaches involved the human element (Verizon DBIR 2026)<sup class="fn"><a href="#s4">4</a></sup></span></div>
+<div class="sbox rv"><b data-n="19.5" data-d="1" data-p="$" data-s=" mn">0</b><span>average yearly cost of insider risk per organisation (Ponemon 2026)<sup class="fn"><a href="#s1">1</a></sup></span></div>
+<div class="sbox rv"><b data-n="53" data-s="%">0</b><span>of insider incidents came from negligence, not malice<sup class="fn"><a href="#s2">2</a></sup></span></div>
+<div class="sbox rv"><b data-n="67">0</b><span>days on average to contain an insider incident<sup class="fn"><a href="#s1">1</a></sup></span></div>
+</div></section>
+
+<section class="sec alt" id="score"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · risk score</div><h2>What makes one account <span class="acc">riskier than another?</span></h2>
+<p class="lead">Switch signals on for a sample employee and watch the score change. Every score comes with its reasons, so it can be checked and challenged.</p></div>
+<div class="sw2"><div class="sigs rv" id="sigs"></div><div class="card2 rv" id="card2"></div></div>
+</div></section>
+
+<section class="sec dark" id="types"><div class="wrap">
+<div class="rv"><div class="ey">Insider types</div><h2>Most insider risk is <span class="acc">accidental</span></h2>
+<p class="lead">Ponemon’s 2026 study splits insider incidents three ways. Each needs a different response. Tap a type.</p></div>
+<div class="ty"><svg id="donut" viewBox="0 0 220 220" class="rv"></svg><div class="tyl rv" id="tyl"></div></div>
+</div></section>
+
+<section class="sec" id="offboard"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · offboarding</div><h2>When people leave, <span class="acc">their access should too</span></h2>
+<p class="lead">Leftover accounts are a favourite way in. Run the same resignation through a manual process and a connected HR-and-IT workflow. Sample timeline.</p></div>
+<div class="ob rv"><div class="obc" id="obM"></div><div class="obc" id="obA"></div></div>
+<div class="obctl rv"><button id="obRun"><svg class="ic"><use href="#i-play"/></svg>Run offboarding</button><span class="note">Last working day: Day 0. Sample steps and timings.</span></div>
+</div></section>
+
+<section class="sec alt" id="privacy"><div class="wrap">
+<div class="rv"><div class="ey">Privacy first</div><h2>Watching for risk, <span class="acc">not watching people</span></h2>
+<p class="lead">Trust matters as much as security. This is the line we hold.</p></div>
+<div class="pv">
+<div class="pvc y rv"><h3><svg class="ic" style="color:var(--green)"><use href="#i-check"/></svg>What we look at</h3><ul>
+<li><svg class="ic"><use href="#i-check"/></svg>Who has access to what, and admin rights</li>
+<li><svg class="ic"><use href="#i-check"/></svg>MFA status and sign-in patterns</li>
+<li><svg class="ic"><use href="#i-check"/></svg>Leaked work credentials</li>
+<li><svg class="ic"><use href="#i-check"/></svg>Phishing simulation results</li>
+<li><svg class="ic"><use href="#i-check"/></svg>File volumes moved, not file contents</li></ul></div>
+<div class="pvc n rv"><h3><svg class="ic" style="color:var(--red)"><use href="#i-x"/></svg>What we never look at</h3><ul>
+<li><svg class="ic"><use href="#i-x"/></svg>Email, chat or document content</li>
+<li><svg class="ic"><use href="#i-x"/></svg>Personal devices or personal accounts</li>
+<li><svg class="ic"><use href="#i-x"/></svg>Keystrokes, screenshots or webcams</li>
+<li><svg class="ic"><use href="#i-x"/></svg>Browsing history</li>
+<li><svg class="ic"><use href="#i-x"/></svg>Location tracking</li></ul></div>
+</div>
+</div></section>
+
+<section class="sec" id="plans"><div class="wrap">
+<div class="rv"><div class="ey">Plans</div><h2>Pick your <span class="acc">starting point</span></h2>
+<p class="lead">Pricing depends on headcount and connected systems. Ask for a quote.</p></div>
+<div class="plans">
+<div class="pl rv"><small>ACCESS HYGIENE</small><h3>Clean-up</h3><div class="pr">Price on request</div><ul><li><svg class="ic"><use href="#i-check"/></svg>One-time access and MFA review</li><li><svg class="ic"><use href="#i-check"/></svg>Leftover and dormant accounts</li><li><svg class="ic"><use href="#i-check"/></svg>Leaked credential check</li><li><svg class="ic"><use href="#i-check"/></svg>Fix list</li></ul><a class="btn" href="#cta">Get a quote</a></div>
+<div class="pl best rv"><span class="tg">MOST CHOSEN</span><small>CONTINUOUS</small><h3>Workforce</h3><div class="pr">Price on request</div><ul><li><svg class="ic"><use href="#i-check"/></svg>Per-person risk scores</li><li><svg class="ic"><use href="#i-check"/></svg>HR-linked offboarding checks</li><li><svg class="ic"><use href="#i-check"/></svg>Unusual data movement alerts</li><li><svg class="ic"><use href="#i-check"/></svg>Monthly review with HR and IT</li></ul><a class="btn" href="#cta">Get a quote</a></div>
+<div class="pl rv"><small>INSIDER PROGRAMME</small><h3>Insider</h3><div class="pr">Price on request</div><ul><li><svg class="ic"><use href="#i-check"/></svg>Everything in Workforce</li><li><svg class="ic"><use href="#i-check"/></svg>Insider risk policy and playbooks</li><li><svg class="ic"><use href="#i-check"/></svg>Investigation support</li><li><svg class="ic"><use href="#i-check"/></svg>Board reporting</li></ul><a class="btn" href="#cta">Talk to us</a></div>
+</div>
+</div></section>
+
+<section class="sec alt" id="faq"><div class="wrap">
+<div class="rv"><div class="ey">FAQ</div><h2>Workforce risk <span class="acc">questions</span></h2></div>
+<div class="faq" id="faqL"></div>
+<div class="cta rv" id="cta"><div><h2>See which accounts carry the most risk</h2><p>Connect your identity system in read-only mode. We will send a first workforce risk view: risky accounts, missing MFA, leaked credentials and leftover access.</p></div>
+<div class="cl"><a href="https://xcellhost.cloud/"><svg class="ic"><use href="#i-arrow"/></svg>Request a workforce risk view</a><span><svg class="ic"><use href="#i-mail"/></svg>support@xcellhost.cloud</span><span><svg class="ic"><use href="#i-phone"/></svg>+91-22-67111555</span></div></div>
+<h3 style="font-size:17px;margin-top:54px">Related XcellHost services</h3>
+<div class="rel"><a href="phishing-simulation.html">Phishing Simulation <svg class="ic"><use href="#i-arrow"/></svg></a><a href="dark-web-monitoring.html">Dark Web Monitoring <svg class="ic"><use href="#i-arrow"/></svg></a><a href="ai-soc.html">AI SOC <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+<h3 style="font-size:17px;margin-top:44px">Sources</h3>
+<ol class="src"><li id="s1"><a href="https://www.helpnetsecurity.com/2026/02/26/insider-risk-costs-2026/" target="_blank" rel="noopener">Help Net Security — Ponemon/DTEX 2026 Cost of Insider Risks: US$19.5 million average annual cost; 67 days to contain</a>, 26 Feb 2026</li><li id="s2"><a href="https://heimdalsecurity.com/blog/insider-threat-statistics/" target="_blank" rel="noopener">Heimdal — 2026 insider incidents: 53% negligence, 27% malicious, 20% outsmarted (credential theft)</a>, 2026</li><li id="s3"><a href="https://ponemonsullivanreport.com/2026/05/2026-cost-of-insider-risks-globa" target="_blank" rel="noopener">Ponemon Sullivan Report — 2026: containment over 90 days averages US$21.9 million vs US$14.2 million under 30 days</a>, May 2026</li><li id="s4"><a href="https://www.techrepublic.com/article/news-verizon-dbir-vulnerability-exploitation-2026/" target="_blank" rel="noopener">TechRepublic — Verizon DBIR 2026: human involvement in 62% of breaches</a>, May 2026</li></ol>
+</div></section>
+<div class="mcta" id="mcta"><a class="btn b-o" href="#cta">Assess my workforce risk</a></div>
+<footer><div class="wrap"><span>© 2026 XcellHost Cloud Services Pvt. Ltd. · Mumbai · ISO 27001 · ISO 20000-1</span><span>We never read email, chat or file content. Monitoring follows your HR and privacy policies.</span></div></footer>
+<script>
+{
+
+const $=(s,c)=>(c||document).querySelector(s),$$=(s,c)=>[...(c||document).querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const count=el=>{const to=+el.dataset.n,s=el.dataset.s||'',p=el.dataset.p||'',d=+(el.dataset.d||0),t0=performance.now();const f=t=>{const k=RM?1:Math.min(1,(t-t0)/1200);const v=to*(1-Math.pow(1-k,3));el.textContent=p+(d?v.toFixed(d):Math.round(v).toLocaleString('en-IN'))+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+
+window.__FAQ=[["What is workforce risk management?", "Finding the people-related security risks in your organisation, such as excess access, missing MFA, leaked passwords, phishing-prone teams and unusual data movement, and fixing them before they lead to an incident."], ["Do you read employees’ emails or messages?", "No. We use account and activity signals such as sign-ins, access rights, file download volumes and leak alerts. We never read the content of email, chat or files."], ["How are risk scores calculated?", "Each person’s score combines what they can access with signals such as missing MFA, leaked credentials, recent phishing clicks and unusual activity. Every score shows the reasons behind it, so it can be checked and challenged."], ["Can it detect insider threats?", "It flags patterns that often come before insider incidents, such as large downloads after a resignation or access outside normal hours, for your security and HR teams to review. A flag is a prompt to look, not proof of wrongdoing."], ["Does it work for remote and hybrid teams?", "Yes. Signals come from cloud identity, email and file platforms, so location does not matter and nothing needs installing on personal devices."], ["How is employee privacy protected?", "Monitoring follows a written policy agreed with HR and legal, data is minimised and kept for a set period, and access to individual results is limited to named people. It is designed to fit DPDP principles."]];
+
+/* hero org */
+{const g=$('#pgrid');g.innerHTML=Array.from({length:120},()=>'<i class="pp"></i>').join('');const ps=$$('.pp',g);
+ const H=[[17,'h','Ex-employee account still active'],[44,'h','Admin, no MFA, password leaked'],[63,'m','Finance user clicked 2 phishing tests'],[88,'m','8 GB downloaded after resignation'],[101,'h','Shared service account with no owner'],[29,'m','Dormant admin, 120 days unused'],[75,'m','Sign-ins from new country']];
+ let k=0;const scan=()=>{if(k>=ps.length){$('#orgS').textContent='4 HIGH · 3 MEDIUM';return}for(let j=0;j<8&&k<ps.length;j++,k++){const h=H.find(x=>x[0]===k);ps[k].className='pp '+(h?h[1]:'l')+(h?' s':'')}setTimeout(scan,RM?0:90)};
+ setTimeout(scan,300);let li=0;const L=()=>{const s=[0,1,2].map(j=>H[(li+j)%H.length]);$('#olist').innerHTML=s.map(h=>`<div class="ol"><b>${h[2]}</b><span style="background:${h[1]==='h'?'#4a1f22':'#4a3a14'};color:${h[1]==='h'?'#ff9a9d':'#8AB4FF'}">${h[1]==='h'?'HIGH':'MED'}</span></div>`).join('');li++};L();if(!RM)setInterval(L,2600)}
+
+/* score builder */
+{const S=[['Has admin rights','Can change systems and other accounts',18,1],['MFA not enabled','Password alone protects the account',20,1],['Work password found in a leak','From dark web or breach data',22,0],['Clicked 2+ phishing tests','In the last 6 months',12,0],['Handed in resignation','Notice period running',10,0],['Large downloads vs normal','8x usual volume this week',15,0],['Sign-ins at unusual hours or places','New country or 3 am logins',8,0]];
+ const on=new Set(S.map((s,i)=>s[3]?i:-1).filter(i=>i>=0));
+ $('#sigs').innerHTML=S.map((s,i)=>`<button class="sig" aria-pressed="${on.has(i)}" data-i="${i}"><span class="t"></span><span><b>${s[0]}</b><small>${s[1]}</small></span><span class="w">+${s[2]}</span></button>`).join('');
+ const up=()=>{const v=Math.min(100,8+[...on].reduce((a,i)=>a+S[i][2],0));const lv=v>=70?['HIGH','#E60012','Review this account now: confirm activity with the manager and tighten access.']:v>=40?['MEDIUM','#1565D8','Fix the basics: MFA, password reset, remove unneeded access.']:['LOW','#2ECC71','No action needed beyond normal reviews.'];
+  $('#card2').innerHTML=`<div class="pers"><div class="av">RK</div><div><b>Ravi K. · Finance</b><small>SAMPLE EMPLOYEE</small></div></div><div class="rsc"><b>${v}</b><span style="background:${lv[1]};color:#041E42">${lv[0]}</span></div><div class="rbar"><i style="width:${v}%;background:${lv[1]}"></i></div><div class="why"><h4>WHY THIS SCORE</h4>${on.size?`<ul>${[...on].sort((a,b)=>S[b][2]-S[a][2]).map(i=>`<li>${S[i][0]} (+${S[i][2]})</li>`).join('')}</ul>`:'<p style="margin:0">Baseline only. No risk signals.</p>'}<h4 style="margin-top:14px">SUGGESTED ACTION</h4><p style="margin:0">${lv[2]}</p></div><p class="note" style="color:#AFC2DF;margin-top:14px">Illustrative weights. Yours are agreed during set-up.</p>`};
+ $('#sigs').addEventListener('click',e=>{const b=e.target.closest('.sig');if(!b)return;const i=+b.dataset.i;on.has(i)?on.delete(i):on.add(i);b.setAttribute('aria-pressed',on.has(i));up()});up()}
+
+/* insider types */
+{const T=[['Negligent','Mistakes, shortcuts and policy slips',53,'#1565D8','Sending files to personal email, sharing links publicly, pasting data into unapproved AI tools.','Training, safer defaults and data loss alerts.'],['Malicious','Deliberate theft or sabotage',27,'#E60012','A leaver copying customer lists, an admin creating a hidden account.','Access reviews, offboarding checks and download alerts.'],['Outsmarted','Tricked or had credentials stolen',20,'#6b8fd6','Phished employee, stolen session cookies, MFA fatigue attack.','MFA, leaked credential monitoring and phishing training.']];
+ let cur=0;const draw=()=>{let off=0,h='';T.forEach((t,i)=>{h+=`<circle class="sg" data-i="${i}" cx="110" cy="110" r="80" fill="none" stroke="${t[3]}" stroke-width="${i===cur?40:30}" pathLength="100" stroke-dasharray="${t[2]-.8} ${100-t[2]+.8}" stroke-dashoffset="${-off+25}" style="opacity:${i===cur?1:.55}"/>`;off+=t[2]});
+  h+=`<text x="110" y="108" text-anchor="middle" fill="#fff" style="font:800 38px var(--hd)">${T[cur][2]}%</text><text x="110" y="132" text-anchor="middle" fill="#AFC2DF" style="font:600 11px var(--mono)">${T[cur][0].toUpperCase()}</text>`;$('#donut').innerHTML=h;
+  $('#tyl').innerHTML=T.map((t,i)=>`<button class="tyb${i===cur?' on':''}" data-i="${i}"><i style="background:${t[3]}"></i><span><b>${t[0]}</b><small>${t[1]}</small><span class="ex"><b style="font-size:12px;font-family:var(--mono);color:#8AB4FF">EXAMPLES</b> ${t[4]}<br><b style="font-size:12px;font-family:var(--mono);color:#5fd38d">WHAT HELPS</b> ${t[5]}</span></span><span class="p">${t[2]}%</span></button>`).join('')};
+ const pick=e=>{const b=e.target.closest('[data-i]');if(b){cur=+b.dataset.i;draw()}};$('#tyl').addEventListener('click',pick);$('#donut').addEventListener('click',pick);draw()}
+
+/* offboarding */
+{const M=[['Day −14','Resignation emailed to manager','ok'],['Day −10','HR updates records','ok'],['Day 0','Laptop returned','ok'],['Day 0','Email disabled by IT','ok'],['Day +6','VPN account still active','bad'],['Day +21','CRM and file-share access still active','bad'],['Day +45','Shared admin password never changed','bad']];
+ const A=[['Day −14','HR system flags resignation','ok'],['Day −14','Download monitoring raised for notice period','wait'],['Day −3','Manager confirms handover of files','ok'],['Day 0, 6 pm','All accounts disabled automatically','ok'],['Day 0, 6 pm','Sessions revoked, MFA devices removed','ok'],['Day +1','Shared passwords they knew rotated','ok'],['Day +1','Access report sent to HR and IT','ok']];
+ const draw=(n)=>{const col=(L,t,tag,c)=>`<h3>${t}<span style="background:${c[0]};color:${c[1]}">${tag}</span></h3>`+L.map((s,i)=>`<div class="st ${i<n?s[2]:''}"><span class="d">${s[0]}</span><span>${s[1]}</span><span class="s">${i<n?(s[2]==='bad'?'!':s[2]==='wait'?'…':'✓'):''}</span></div>`).join('');
+  $('#obM').innerHTML=col(M,'Manual process',n>=7?'3 GAPS':'RUNNING',['#FEE2E2','#B91C1C']);$('#obA').innerHTML=col(A,'Connected workflow',n>=7?'0 GAPS':'RUNNING',['#DCFCE7','#0c7a3b'])};
+ let n=7,t;draw(n);$('#obRun').onclick=()=>{clearInterval(t);n=0;draw(n);t=setInterval(()=>{n++;draw(n);if(n>=7)clearInterval(t)},RM?0:600)}}
+
+
+{const Q=window.__FAQ;$('#faqL').innerHTML=Q.map(q=>`<div class="q"><button aria-expanded="false">${q[0]}<svg class="ic"><use href="#i-plus"/></svg></button><div class="a"><p>${q[1]}</p></div></div>`).join('');
+ $$('.q button').forEach(b=>b.onclick=()=>{const q=b.parentNode,a=$('.a',q),o=q.classList.toggle('open');b.setAttribute('aria-expanded',o);a.style.maxHeight=o?a.scrollHeight+'px':0});
+ const s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:Q.map(q=>({"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});document.head.appendChild(s)}
+const rev=el=>{el.classList.add('in');$$('[data-n]',el).forEach(count);if(el.matches('[data-n]'))count(el);el.dispatchEvent(new Event('reveal'))};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rev(e.target);io.unobserve(e.target)}}),{threshold:.05,rootMargin:'0px 0px -5% 0px'});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)});
+const vis=()=>$$('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){rev(el);io.unobserve(el)}});
+setTimeout(vis,1200);
+const m=$('#mcta'),hero=$('.hero'),cta=$('#cta');
+addEventListener('scroll',()=>{m.classList.toggle('on',scrollY>hero.offsetHeight&&scrollY+innerHeight<cta.getBoundingClientRect().top+scrollY+100);setTimeout(vis,500)},{passive:true});
+
+}
+</script>
+</body>
+</html>
