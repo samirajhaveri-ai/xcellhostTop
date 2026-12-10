@@ -320,12 +320,6 @@ export const DIRECTORY: DirectoryEntry[] = [
     "group": "Cloud Infra"
   },
   {
-    "name": "Cyber Frames",
-    "desc": "Secure, AI-powered hyperconverged infrastructure (HCI) & IaaS",
-    "cat": "Cloud",
-    "group": "Cloud Infra"
-  },
-  {
     "name": "Cloud Backup",
     "desc": "Safeguard all your files with secure online data protection",
     "cat": "Cloud",
