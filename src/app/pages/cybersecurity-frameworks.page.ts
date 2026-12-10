@@ -24,7 +24,7 @@ export class CybersecurityFrameworksPage implements OnDestroy {
   constructor() {
     this.seo.set(
       'Cybersecurity Frameworks | XcellHost',
-      'Explore 118 cybersecurity frameworks, standards and regulations across 13 security domains, with interactive search and XcellHost service mappings.',
+      'Explore 119 cybersecurity frameworks, standards and regulations across 13 security domains, with interactive search and XcellHost service mappings.',
       '/cybersecurity-frameworks/',
     );
   }

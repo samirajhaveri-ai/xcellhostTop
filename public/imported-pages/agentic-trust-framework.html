@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Agentic Trust Framework (ATF): AI Agent Governance in India | XcellHost</title>
+<meta name="description" content="Govern AI agents with the Agentic Trust Framework: 5 core elements and 4 maturity levels built on Zero Trust. XcellHost helps Indian businesses assess, implement and monitor ATF controls.">
+<link rel="canonical" href="https://xcellhost.cloud/agentic-trust-framework/">
+<meta name="theme-color" content="#041E42">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+html,:root{color-scheme:light;--blue:#1565D8;--blue2:#1769FF;--sky:#69B6FF;--navy:#041E42;--deep:#03112A;--orange:#FF8C1A;--green:#2ECC71;--gd:#12924f;--red:#E60012;--purple:#7B3FE4;--ink:#1C2A3A;--mut:#667085;--soft:#F3F7FF;--tint:#EAF2FF;--line:#DCE7F8;--hd:'Sora',system-ui,sans-serif;--bd:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 var(--bd);color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,h4{font-family:var(--hd);line-height:1.14;margin:0;letter-spacing:-.02em;text-wrap:balance;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}.sec{padding:84px 0;position:relative}.soft{background:linear-gradient(180deg,#F3F7FF,#fff)}
+.ey{font:600 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+h2{font-size:clamp(27px,3.3vw,40px);font-weight:700;color:#0B1736}
+.acc{color:var(--blue);background:linear-gradient(transparent 88%,rgba(105,182,255,.35) 88%) no-repeat 0 0/0 100%;transition:background-size 1s .3s}.in .acc{background-size:100% 100%}
+.lead{color:var(--mut);font-size:16.5px;margin:12px 0 0;max-width:76ch}
+.note{font-size:12.5px;color:var(--mut)}
+.ic{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 14.5px var(--hd);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(21,101,216,.15)}.btn.b{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.o{background:var(--orange);border-color:var(--orange);color:#03112A;position:relative;overflow:hidden}.btn.o::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.2s ease-in-out infinite}
+.btn.g{background:transparent;border-color:rgba(156,200,255,.4);color:#fff}
+@keyframes shine{60%,100%{left:130%}}@keyframes pop{from{opacity:0;transform:scale(.95)}}@keyframes bob{50%{transform:translateY(-8px)}}@keyframes blink{50%{opacity:0}}@keyframes drift{to{background-position:260px 130px}}@keyframes dash{to{stroke-dashoffset:-24}}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.card{background:linear-gradient(145deg,#fff,#F3F7FF);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px rgba(4,30,66,.05)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:48px 0 70px;background:radial-gradient(900px 520px at 78% 45%,rgba(21,101,216,.28),transparent 65%),radial-gradient(700px 400px at 10% 0%,rgba(105,182,255,.12),transparent 60%),linear-gradient(170deg,#06204A,#041E42 55%,#03112A)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(127,168,232,.45) 1.4px,transparent 1.7px) 0 0/26px 26px;-webkit-mask:radial-gradient(ellipse 60% 60% at 60% 45%,#000 30%,transparent 75%);mask:radial-gradient(ellipse 60% 60% at 60% 45%,#000 30%,transparent 75%);opacity:.5;animation:drift 40s linear infinite;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.02fr;gap:40px;align-items:center;position:relative}
+.crumb{font:500 11px var(--mono);letter-spacing:.08em;color:#9FB8D8;text-transform:uppercase}.crumb b{color:var(--sky);font-weight:500}
+.kick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 12px}.kick .ai{font:700 11px var(--mono);letter-spacing:.1em;background:var(--red);color:#fff;border-radius:99px;padding:4px 10px}.kick span:last-child{font:600 13px var(--hd);color:#C7D9F5}
+.hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:800}.hero h1 em{font-style:normal;color:var(--sky)}
+.sub{color:#C7D9F5;font-size:17px;margin:16px 0 14px;max-width:56ch}
+.tw{font:600 17px var(--hd);color:var(--sky);min-height:26px;margin-bottom:16px}.tw span{border-right:2px solid var(--sky);padding-right:3px;animation:blink .8s steps(1) infinite}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:0 0 22px;padding:0;list-style:none}.chk li{display:flex;gap:8px;align-items:center;font-size:14.5px;color:#DCE7F8}
+.chk li::before{content:"";flex:none;width:17px;height:17px;border-radius:4px;background:#1565D8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.hst{display:flex;gap:30px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(156,200,255,.2);margin-bottom:22px}.hst b{display:block;font:800 30px var(--hd)}.hst small{font-size:12.5px;color:#9FB8D8}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.dashw{position:relative;margin-top:30px}
+.dash{background:#fff;color:var(--ink);border-radius:20px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45);border:6px solid #0C2244}
+.dh{display:flex;justify-content:space-between;align-items:center;font:600 12px var(--mono);color:var(--mut);padding:2px 4px 10px}.dh b{font:700 14px var(--hd);color:#0B1736}.dh i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 0 4px rgba(46,204,113,.2)}
+.kp4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kp4 div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.kp4 small{font:600 10px var(--mono);color:var(--mut);letter-spacing:.06em}.kp4 b{display:block;font:800 19px var(--hd);color:#0B1736}.kp4 b.g{color:var(--gd)}.kp4 b.r{color:var(--red)}
+.dg{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-top:8px}
+.chart{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.chart small{font:600 10px var(--mono);color:var(--mut)}.chart svg{width:100%;height:96px;display:block}
+.wol{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;align-content:start;min-height:130px}
+.wo{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-size:11.5px;animation:pop .35s both}.wo em{font:700 9.5px var(--mono);font-style:normal;border-radius:4px;padding:1px 5px;color:#fff;grid-row:span 2;align-self:center}.wo b{font:600 11.5px var(--hd)}.wo span{color:var(--mut);font-size:10.5px}
+.aib{margin-top:8px;display:flex;gap:8px;align-items:center;background:linear-gradient(90deg,#EFE8FF,#EAF2FF);border-radius:10px;padding:8px 10px;font-size:12.5px;color:#3d2a7a}.aib b{font:700 10px var(--mono);background:var(--purple);color:#fff;border-radius:5px;padding:2px 6px}
+.fl{position:absolute;z-index:2;display:flex;gap:8px;align-items:center;background:rgba(6,32,74,.94);border:1px solid rgba(105,182,255,.4);border-radius:12px;padding:8px 12px;font:600 12px var(--hd);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:bob 4s ease-in-out infinite}.fl small{display:block;font:500 10.5px var(--mono);color:#9FB8D8}.fl i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.fl.a{top:-38px;left:8px}.fl.c{top:-38px;right:8px;background:var(--orange);border-color:var(--orange);color:#03112A;animation-delay:-1s}.fl.c small{color:#4a2a00}.fl.b{bottom:-40px;right:30px;animation-delay:-2s}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.chk{grid-template-columns:1fr}.kp4{grid-template-columns:1fr 1fr}.dg{grid-template-columns:1fr}.fl.a,.fl.b{display:none}.ctas .btn{flex:1;justify-content:center}}
+
+.trust{background:#fff;border-bottom:1px solid var(--line);padding:16px 0}.trust .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center}.trust span{display:flex;gap:8px;align-items:center;font:600 13.5px var(--hd)}.trust .ic{color:var(--blue)}
+
+
+/* hero network */
+.net{background:rgba(3,17,42,.6);border:1px solid rgba(156,200,255,.25);border-radius:22px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.neth{display:flex;justify-content:space-between;align-items:center;font:600 11px var(--mono);color:#9FB8D8;padding:2px 4px 10px;gap:8px}.neth i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 0 4px rgba(46,204,113,.2)}
+#hn{width:100%;aspect-ratio:16/11;display:block;border-radius:14px;background:radial-gradient(circle at 50% 50%,#0A2A57,#03112A)}
+.qs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}.qs div{background:#06204A;border:1px solid rgba(156,200,255,.2);border-radius:10px;padding:7px 6px;text-align:center;font:600 10.5px var(--mono);color:#9FB8D8;transition:.3s}.qs div b{display:block;font:700 12px var(--hd);color:#fff;margin-top:2px}.qs div.on{background:var(--blue);border-color:var(--sky);color:#fff}
+.hlog{margin-top:8px;font:500 11.5px var(--mono);color:#C7D9F5;min-height:20px}
+@media(max-width:600px){.qs{grid-template-columns:repeat(3,1fr)}}
+
+/* why */
+.wg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.wc{padding:22px;transition:.35s;position:relative;overflow:hidden}.wc:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(21,101,216,.13)}
+.wc .ib{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:14px;background:var(--tint);color:var(--blue)}.wc:nth-child(2) .ib{background:#EFE8FF;color:var(--purple)}.wc:nth-child(3) .ib{background:#FFF1E3;color:#E07600}.wc:nth-child(4) .ib{background:#E6F7EE;color:var(--gd)}
+.wc h3{font-size:17px;margin-bottom:6px}.wc p{margin:0;color:var(--mut);font-size:14.5px}
+.wc .k{position:absolute;right:16px;top:12px;font:800 40px var(--hd);color:var(--tint)}
+@media(max-width:1000px){.wg{grid-template-columns:1fr 1fr}}@media(max-width:560px){.wg{grid-template-columns:1fr}}
+
+/* elements */
+.ew{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:28px;align-items:center}
+.pent{position:relative;max-width:460px;margin:0 auto;width:100%;aspect-ratio:1}
+.pent svg{width:100%;height:100%}
+.pent .seg{cursor:pointer;transition:.3s}.pent .seg path{transition:.3s;stroke:#fff;stroke-width:3}.pent .seg:hover path{filter:brightness(1.08)}
+.pent .seg text{pointer-events:none}
+.pent .ring{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:6 8;animation:dash 1.5s linear infinite}
+.ed{padding:26px;animation:pop .35s both}.ed .code{display:inline-block;font:700 12px var(--mono);letter-spacing:.08em;border-radius:99px;padding:4px 12px;color:#fff}
+.ed h3{font-size:26px;margin:12px 0 4px}.ed .qq{font:600 19px var(--hd);color:var(--blue);margin:0 0 12px}.ed p{color:var(--mut);margin:0 0 14px}
+.ed h4{font:600 11px var(--mono);letter-spacing:.12em;color:var(--mut);margin:16px 0 8px}
+.ed ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}.ed li{display:flex;gap:9px;font-size:14.5px}.ed li .ic{color:var(--gd);margin-top:4px}
+.ednav{display:flex;gap:8px;margin-top:18px}
+@media(max-width:900px){.ew{grid-template-columns:1fr}}
+
+/* posture */
+.pw{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px;align-items:stretch}
+.pq{padding:22px}.pr2{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.pr2:last-child{border:0}
+.pr2 b{font:600 14.5px var(--hd)}.pr2 small{display:block;font:500 11px var(--mono);color:var(--mut)}
+.seg4{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}.seg4 button{border:0;background:none;border-radius:7px;padding:7px 4px;font:600 12px var(--hd);color:var(--mut)}
+.seg4 button.on[data-v="0"]{background:#FDE7E8;color:#B4232A}.seg4 button.on[data-v="1"]{background:#FFF1E3;color:#B25E00}.seg4 button.on[data-v="2"]{background:#EAF2FF;color:var(--blue)}.seg4 button.on[data-v="3"]{background:#E6F7EE;color:var(--gd)}
+.po{background:linear-gradient(135deg,#EAF2FF,#fff);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+.po svg{width:100%;max-width:300px;margin:0 auto;display:block}
+.po .poly{transition:all .6s cubic-bezier(.2,.7,.2,1)}
+.po small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--blue)}.po .sc{font:800 48px var(--hd);color:#0B1736;line-height:1;margin:6px 0}.po .lv{font:700 16px var(--hd);color:var(--purple)}.po p{color:var(--mut);font-size:14px;margin:8px 0 0}
+.po .tog{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+@media(max-width:900px){.pw{grid-template-columns:1fr}}@media(max-width:560px){.po{grid-template-columns:1fr}.pr2{grid-template-columns:1fr}}
+
+/* maturity */
+.mw{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-top:28px;align-items:start}
+.lad{display:grid;gap:10px}
+.lv4{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:16px 18px;text-align:left;transition:.35s;width:100%}
+.lv4 .n{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font:800 26px var(--hd);color:var(--mut);background:var(--soft);transition:.35s}
+.lv4 b{font:700 18px var(--hd);display:block}.lv4 small{color:var(--mut);font-size:13.5px}
+.lv4 .md{font:600 11px var(--mono);letter-spacing:.06em;border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--mut);white-space:nowrap}
+.lv4.on{border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,101,216,.12),0 14px 30px rgba(21,101,216,.12)}.lv4.on .n{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff}
+.lv4.done .n{background:#E6F7EE;color:var(--gd)}
+.lv4:nth-child(1){margin-left:0}.lv4:nth-child(2){margin-left:4%}.lv4:nth-child(3){margin-left:8%}.lv4:nth-child(4){margin-left:12%;width:88%}.lv4:nth-child(3){width:92%}.lv4:nth-child(2){width:96%}
+.ag{padding:22px;position:sticky;top:80px}
+.ag .who{display:flex;gap:12px;align-items:center}.ag .av{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;color:#fff;font:800 20px var(--hd);transition:.3s}.ag .av.bad{background:linear-gradient(135deg,#E60012,#FF8C1A);animation:shake .4s 2}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ag .who b{font:700 17px var(--hd);display:block}.ag .who small{color:var(--mut)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.kv div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 11px}.kv small{font:600 10.5px var(--mono);color:var(--mut);letter-spacing:.06em}.kv b{display:block;font:600 14px var(--hd)}
+.crit{margin:0;padding:0;list-style:none;display:grid;gap:6px}.crit li{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer;padding:6px 8px;border-radius:8px;background:#fff;border:1px solid var(--line);transition:.2s}
+.crit li i{width:18px;height:18px;border-radius:5px;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-style:normal;color:#fff;font-size:12px;transition:.2s}.crit li.ok i{background:var(--gd);border-color:var(--gd)}.crit li.ok{border-color:#B7E7CB;background:#F2FBF6}
+.agb{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.agb .btn{min-height:40px;font-size:13.5px}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+.alog{margin-top:12px;font:500 12px var(--mono);display:grid;gap:5px;max-height:120px;overflow:auto}.alog div{background:var(--soft);border-radius:8px;padding:5px 9px;animation:pop .3s both}
+@media(max-width:900px){.mw{grid-template-columns:1fr}.ag{position:static}.lv4{width:100%!important;margin-left:0!important}.lv4 .md{display:none}}
+
+/* containment sim */
+.cw{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;margin-top:28px;align-items:center}
+.simc{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);border-radius:22px;padding:14px;box-shadow:0 20px 50px rgba(4,30,66,.25)}
+#sim{width:100%;aspect-ratio:16/10;display:block;border-radius:14px}
+.sb{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.steps{display:grid;gap:10px}
+.stp{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:center;padding:14px;transition:.35s;opacity:.55}.stp.on{opacity:1;border-color:var(--red);box-shadow:0 0 0 3px rgba(230,0,18,.1)}.stp.ok{opacity:1;border-color:#B7E7CB}
+.stp i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font:800 15px var(--hd);font-style:normal;background:var(--soft);color:var(--mut)}.stp.on i{background:var(--red);color:#fff}.stp.ok i{background:var(--gd);color:#fff}
+.stp b{font:600 15px var(--hd);display:block}.stp small{color:var(--mut);font-size:13px}
+.simstat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.simstat div{background:#06204A;border:1px solid rgba(156,200,255,.2);border-radius:10px;padding:8px 10px;color:#fff}.simstat small{font:600 10px var(--mono);color:#9FB8D8;letter-spacing:.06em}.simstat b{display:block;font:800 18px var(--hd)}
+@media(max-width:900px){.cw{grid-template-columns:1fr}}
+
+/* stats */
+.stw{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.stc{padding:24px;text-align:left}.stc b{font:800 52px var(--hd);line-height:1;display:block;color:var(--blue)}.stc:nth-child(2) b{color:var(--red)}.stc:nth-child(3) b{color:#E07600}.stc:nth-child(4) b{color:var(--purple)}
+.stc p{margin:10px 0 4px;font:600 15px var(--hd)}.stc small{color:var(--mut);font-size:12.5px}
+.bar86{height:8px;border-radius:99px;background:var(--line);margin-top:12px;overflow:hidden}.bar86 i{display:block;height:100%;width:0;border-radius:99px;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:1000px){.stw{grid-template-columns:1fr 1fr}}@media(max-width:520px){.stw{grid-template-columns:1fr}}
+
+/* crosswalk */
+.xt{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}.xt button{min-height:42px;padding:0 15px;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 14px var(--hd)}.xt button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.xw{display:grid;grid-template-columns:1fr 80px 1fr;gap:0;align-items:center;margin-top:16px}
+.xb{padding:22px;animation:pop .35s both}.xb small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--mut)}.xb h3{font-size:20px;margin:6px 0 8px}.xb p{margin:0;color:var(--mut)}
+.xb.atf{background:linear-gradient(135deg,#1565D8,#0B3FA8);color:#fff;border:0}.xb.atf small{color:#C7D9F5}.xb.atf p{color:#DCE7F8}
+.xa{display:grid;place-items:center}.xa svg{width:70px;height:30px}.xa path{stroke:var(--blue);stroke-width:2.5;fill:none;stroke-dasharray:6 6;animation:dash 1s linear infinite}
+.xo{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mut)}.xo span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 11px;color:var(--ink);font-weight:500}
+@media(max-width:800px){.xw{grid-template-columns:1fr}.xa{transform:rotate(90deg);height:60px}}
+
+/* assessment */
+.aw{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:28px;align-items:start}
+.qz{padding:24px}.qp{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:16px}.qp i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));width:0;transition:width .4s}
+.qz .qn{font:600 11px var(--mono);letter-spacing:.1em;color:var(--blue)}.qz h3{font-size:20px;margin:8px 0 16px;min-height:52px}
+.qa{display:grid;gap:8px}.qa button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font:500 15px var(--bd);transition:.2s}.qa button:hover{border-color:var(--blue);background:var(--tint);transform:translateX(4px)}
+.qnav{display:flex;justify-content:space-between;margin-top:14px}.qnav button{border:0;background:none;font:600 13.5px var(--hd);color:var(--mut)}
+.qr{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);color:#fff;border-radius:20px;padding:24px;min-height:100%}
+.qr small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--sky)}.qr h3{font-size:24px;margin:8px 0 6px}.qr p{color:#C7D9F5;margin:0 0 12px;font-size:14.5px}
+.qbars{display:grid;gap:8px;margin:14px 0}.qbars div{display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;font-size:13px;color:#C7D9F5}.qbars i{display:block;height:10px;border-radius:99px;background:rgba(156,200,255,.2);overflow:hidden}.qbars i em{display:block;height:100%;background:var(--sky);border-radius:99px;transition:width .8s;width:0}.qbars span:last-child{text-align:right;font-family:var(--mono)}
+.qr ul{margin:0 0 14px;padding-left:18px;color:#DCE7F8;font-size:14px}
+@media(max-width:900px){.aw{grid-template-columns:1fr}}
+
+/* services */
+.svg2{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.sv{padding:20px;transition:.3s}.sv:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(21,101,216,.12)}
+.sv .tg{display:inline-block;font:700 10.5px var(--mono);border-radius:99px;padding:3px 9px;color:#fff;margin-bottom:10px}.sv h3{font-size:17px;margin-bottom:6px}.sv p{margin:0;color:var(--mut);font-size:14px}
+@media(max-width:900px){.svg2{grid-template-columns:1fr 1fr}}@media(max-width:560px){.svg2{grid-template-columns:1fr}}
+/* deliver / faq / cta */
+.dlv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.dc{padding:20px}.dc .n{font:800 28px var(--hd);color:var(--tint);-webkit-text-stroke:1.5px var(--blue);line-height:1}.dc h3{font-size:17px;margin:10px 0 6px}.dc p{margin:0;color:var(--mut);font-size:14px}
+@media(max-width:900px){.dlv{grid-template-columns:1fr 1fr}}@media(max-width:560px){.dlv{grid-template-columns:1fr}}
+.faq{max-width:920px;margin-top:22px}.q{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px;overflow:hidden}
+.q button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;background:none;border:0;padding:17px 20px;text-align:left;font:600 16px var(--hd)}.q button .ic{color:var(--blue);transition:.25s}.q.open button .ic{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .35s}.q .a p{margin:0;padding:0 20px 18px;color:var(--mut)}
+.faq .a a{text-decoration:underline}
+</style>
+<link rel="stylesheet" href="/assets/styles/faq-layout.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 7 6-3 6 3-2-7"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 16h6"/></symbol>
+<symbol id="i-drift" viewBox="0 0 24 24"><path d="M3 17c3-6 6 2 9-4s6 0 9-6"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></symbol>
+<symbol id="i-chain" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></symbol>
+</defs></svg>
+
+<main data-customer-testimonials="off">
+<section class="hero" id="top"><div class="wrap">
+<div>
+<div class="crumb">Home › Security › AI › <b>Agentic Trust Framework</b></div>
+<div class="kick"><span class="ai">ZERO TRUST FOR AI</span><span>Open standard · ATF v1 · CC BY 4.0</span></div>
+<h1>Govern your AI agents <em>before they govern you.</em></h1>
+<p class="sub">The Agentic Trust Framework is an open specification for governing AI agents with Zero Trust principles: five questions every agent must answer, and four levels of autonomy it must earn. XcellHost helps you assess, implement and monitor it.</p>
+<div class="tw">Every agent must answer: <span id="tw"></span></div>
+<ul class="chk"><li>Verifiable identity per agent</li><li>Behaviour baselines &amp; drift alerts</li><li>Data in / data out controls</li><li>Segmented blast radius</li><li>One-click agent containment</li><li>Autonomy earned, not granted</li></ul>
+<div class="hst"><div><b data-n="5">0</b><small>core elements</small></div><div><b data-n="4">0</b><small>maturity levels</small></div><div><b data-n="86" data-s="%">0</b><small>agents ship unapproved*</small></div><div><b data-n="26" data-s="%">0</b><small>firms have AI policy*</small></div></div>
+<div class="ctas"><a class="btn o" href="#assess">Take the 2-minute check <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn g" href="#elements">Explore the framework</a></div>
+<p style="font-size:12px;color:#9FB8D8;margin:14px 0 0">*Gravitee (Feb 2026) and CSA survey (RSAC 2026), as cited by the ATF site.</p>
+</div>
+<div class="dashw">
+<div class="fl a"><i></i><span>Agent identity verified<small>ATF-ID · attested</small></span></div>
+<div class="fl c"><span>Level 3 · Senior<small>act + notify</small></span></div>
+<div class="fl b"><i></i><span>PII blocked in output<small>ATF-DAT · 0.4 s</small></span></div>
+<div class="net">
+<div class="neth"><span><i></i>AGENT MESH · LIVE TRUST CHECKS (SIMULATION)</span><span id="hc">0 checks</span></div>
+<canvas id="hn" width="800" height="550"></canvas>
+<div class="qs" id="qs"><div>ATF-ID<b>Who?</b></div><div>ATF-BEH<b>Doing?</b></div><div>ATF-DAT<b>Data?</b></div><div>ATF-SEG<b>Where?</b></div><div>ATF-RES<b>Rogue?</b></div></div>
+<div class="hlog" id="hlog">▸ Starting trust checks…</div>
+</div>
+</div>
+</div></section>
+
+<div class="trust"><div class="wrap"><span><svg class="ic"><use href="#i-shield"/></svg>XcellHost: ISO 27001</span><span><svg class="ic"><use href="#i-check"/></svg>ISO 20000-1</span><span><svg class="ic"><use href="#i-award"/></svg>Microsoft Gold Partner</span><span><svg class="ic"><use href="#i-clock"/></svg>Since 1999</span><span><svg class="ic"><use href="#i-eye"/></svg>24×7 SOC &amp; NOC</span><span><svg class="ic"><use href="#i-pin"/></svg>Indian data centres</span></div></div>
+
+<section class="sec" id="why"><div class="wrap">
+<div class="rv"><div class="ey">Why agents need their own framework</div><h2>Built for humans and static systems, <span class="acc">not for agents</span></h2>
+<p class="lead">Traditional security frameworks assume a person at the keyboard and software that does what it did yesterday. AI agents break both assumptions in four ways.</p></div>
+<div class="wg">
+<div class="card wc rv"><span class="k">01</span><div class="ib"><svg class="ic"><use href="#i-bot"/></svg></div><h3>No human in the loop</h3><p>Agents make decisions on their own, at machine speed.</p></div>
+<div class="card wc rv"><span class="k">02</span><div class="ib"><svg class="ic"><use href="#i-drift"/></svg></div><h3>They learn and drift</h3><p>Trust can’t be a one-time check at deployment.</p></div>
+<div class="card wc rv"><span class="k">03</span><div class="ib"><svg class="ic"><use href="#i-key"/></svg></div><h3>Real credentials</h3><p>Agents hold data access, keys and system permissions.</p></div>
+<div class="card wc rv"><span class="k">04</span><div class="ib"><svg class="ic"><use href="#i-chain"/></svg></div><h3>Agents talk to agents</h3><p>Creating authorisation chains nobody mapped.</p></div>
+</div>
+</div></section>
+
+<section class="sec soft" id="elements"><div class="wrap">
+<div class="rv"><div class="ey">Five core elements</div><h2>Five questions, <span class="acc">answered continuously</span></h2>
+<p class="lead">Each element is a question every agent must answer all the time, not once at deployment. Click a segment of the wheel.</p></div>
+<div class="ew">
+<div class="pent rv" id="pent"></div>
+<div class="card ed" id="ed"></div>
+</div>
+</div></section>
+
+<section class="sec" id="posture"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · your posture</div><h2>Where does your organisation <span class="acc">stand today?</span></h2>
+<p class="lead">Rate each element. The chart starts at the typical company posture shown on the ATF site; adjust it to match yours.</p></div>
+<div class="pw">
+<div class="card pq rv" id="pq"></div>
+<div class="po rv"><svg viewBox="-150 -150 300 300" id="radar"></svg><div><small>TRUST POSTURE SCORE</small><div class="sc" id="psc">0</div><div class="lv" id="plv"></div><p id="pdx"></p><div class="tog"><button class="btn" id="pTyp">Typical company</button><button class="btn" id="pAll">All governed</button></div></div></div>
+</div>
+</div></section>
+
+<section class="sec soft" id="maturity"><div class="wrap">
+<div class="rv"><div class="ey">Agent maturity model</div><h2>Autonomy is earned, <span class="acc">not granted</span></h2>
+<p class="lead">Agents start as interns and are promoted only after proving reliability, and demoted after incidents. Try it: tick the promotion criteria, then promote, or trigger an incident.</p></div>
+<div class="mw">
+<div class="lad rv" id="lad"></div>
+<div class="card ag rv">
+<div class="who"><span class="av" id="av">L1</span><span><b>agent-finops-07</b><small id="agSub">Invoice reconciliation agent</small></span></div>
+<div class="kv" id="kv"></div>
+<h4 style="font:600 11px var(--mono);letter-spacing:.12em;color:var(--mut);margin:0 0 8px">PROMOTION CRITERIA</h4>
+<ul class="crit" id="crit"></ul>
+<div class="agb"><button class="btn b" id="prom">Promote ↑</button><button class="btn" id="inc" style="border-color:#F5B5B9;color:#B4232A">Trigger incident</button><button class="btn" id="rst">Reset</button></div>
+<div class="alog" id="alog"></div>
+</div>
+</div>
+</div></section>
+
+<section class="sec" id="contain"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · incident response</div><h2>One agent goes rogue. <span class="acc">The business keeps running.</span></h2>
+<p class="lead">ATF-RES aims to contain a single agent quickly by revoking its identity, without halting everything else. Press the button and watch segmentation limit the blast radius.</p></div>
+<div class="cw">
+<div class="simc rv"><canvas id="sim" width="800" height="500"></canvas>
+<div class="simstat"><div><small>AGENTS RUNNING</small><b id="sR">12 / 12</b></div><div><small>BLAST RADIUS</small><b id="sB">—</b></div><div><small>TIME TO CONTAIN</small><b id="sT">—</b></div></div>
+<div class="sb"><button class="btn o" id="go">Simulate rogue agent</button><button class="btn g" id="sreset">Reset</button></div></div>
+<div class="steps" id="steps"></div>
+</div>
+<p class="note" style="margin-top:10px">Simulation for illustration; timings are not measurements.</p>
+</div></section>
+
+<section class="sec soft" id="numbers"><div class="wrap">
+<div class="rv"><div class="ey">The gap</div><h2>Agents are shipping faster than <span class="acc">governance</span></h2></div>
+<div class="stw">
+<div class="card stc rv"><b data-n="86" data-s="%">0</b><p>of AI agents ship without security approval</p><small>Gravitee, Feb 2026</small><div class="bar86"><i data-w="86" style="background:var(--blue)"></i></div></div>
+<div class="card stc rv"><b data-n="26" data-s="%">0</b><p>of companies have any AI governance policy</p><small>CSA survey, RSAC 2026</small><div class="bar86"><i data-w="26" style="background:var(--red)"></i></div></div>
+<div class="card stc rv"><b data-n="5">0</b><p>core elements in the standard</p><small>ATF v1</small><div class="bar86"><i data-w="100" style="background:#E07600"></i></div></div>
+<div class="card stc rv"><b data-n="4">0</b><p>maturity levels to earn</p><small>Intern → Principal</small><div class="bar86"><i data-w="100" style="background:var(--purple)"></i></div></div>
+</div>
+<p class="note" style="margin-top:10px">Survey figures as cited on agentictrustframework.ai.</p>
+</div></section>
+
+<section class="sec" id="crosswalk"><div class="wrap">
+<div class="rv"><div class="ey">Works with what you have</div><h2>ATF doesn’t replace your frameworks. <span class="acc">It makes them implementable.</span></h2>
+<p class="lead">It turns existing threat models and principles into controls you can deploy and audit. Pick a framework.</p></div>
+<div class="xt rv" id="xt"></div>
+<div class="xw"><div class="card xb" id="xl"></div><div class="xa"><svg viewBox="0 0 70 30"><path d="M2 15h62M56 7l8 8-8 8"/></svg></div><div class="card xb atf" id="xr"></div></div>
+<div class="xo rv">Crosswalks also published for: <span>CSA AICM</span><span>NIST AI RMF</span><span>SOC 2</span><span>ISO 42001</span><span>EU AI Act</span></div>
+</div></section>
+
+<section class="sec soft" id="assess"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · quick readiness check</div><h2>Ten questions. <span class="acc">Two minutes.</span></h2>
+<p class="lead">A quick XcellHost check based on the five ATF elements. It is not the official ATF assessment; use it to see where to start.</p></div>
+<div class="aw">
+<div class="card qz rv"><div class="qp"><i id="qpb"></i></div><div class="qn" id="qn"></div><h3 id="qt"></h3><div class="qa" id="qa"></div><div class="qnav"><button id="qb">← Back</button><button id="qre">Restart</button></div></div>
+<div class="qr rv" id="qr"></div>
+</div>
+</div></section>
+
+<section class="sec" id="services"><div class="wrap">
+<div class="rv"><div class="ey">How XcellHost helps</div><h2>From agent sprawl to <span class="acc">governed autonomy</span></h2>
+<p class="lead">Services mapped to each ATF element. Scope and pricing are confirmed after a readiness review.</p></div>
+<div class="svg2">
+<div class="card sv rv"><span class="tg" style="background:#1565D8">ATF-ID</span><h3>Agent inventory &amp; identity</h3><p>Discover every agent, give each its own identity, and retire shared keys.</p></div>
+<div class="card sv rv"><span class="tg" style="background:#7B3FE4">ATF-BEH</span><h3>Behaviour monitoring</h3><p>Baselines and drift alerts fed into XcellHost’s 24×7 SOC.</p></div>
+<div class="card sv rv"><span class="tg" style="background:#E07600">ATF-DAT</span><h3>Data guardrails</h3><p>PII masking, secret detection and output checks on prompts and responses, aligned to DPDP.</p></div>
+<div class="card sv rv"><span class="tg" style="background:#12924f">ATF-SEG</span><h3>Segmentation</h3><p>Least-privilege access, network zones and firewall policy per agent.</p></div>
+<div class="card sv rv"><span class="tg" style="background:#E60012">ATF-RES</span><h3>Containment playbooks</h3><p>Kill-switches, identity revocation and tested incident runbooks.</p></div>
+<div class="card sv rv"><span class="tg" style="background:#0B1736">MATURITY</span><h3>Governance &amp; promotion</h3><p>Policy, approval workflows and level-by-level promotion reviews.</p></div>
+</div>
+</div></section>
+
+<section class="sec soft" id="faq"><div class="wrap">
+<div class="rv"><div class="ey">FAQ</div><h2>Agentic Trust Framework, <span class="acc">answered</span></h2></div>
+<div class="faq" id="faqL"></div>
+</div></section>
+</main>
+
+<script>
+(function(){
+const $=(s,c)=>(c||document).querySelector(s),$$=(s,c)=>[...(c||document).querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const count=el=>{const to=+el.dataset.n,s=el.dataset.s||'',t0=performance.now();const f=t=>{const k=RM?1:Math.min(1,(t-t0)/1300),v=to*(1-Math.pow(1-k,3));el.textContent=Math.round(v)+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+
+const EL=[['ATF-ID','Identity','Who are you?','#1565D8','Every agent gets a verifiable, attested identity, so each action can be traced and proven.',['Unique identity per agent, no shared keys','Attestation of model, version and owner','Every action signed and attributable','Short-lived, rotating credentials']],
+ ['ATF-BEH','Behaviour','What are you doing?','#7B3FE4','Establish what normal looks like so anomalies, drift and intent that doesn’t match the task stand out.',['Behaviour baselines per agent','Drift and anomaly detection','Task-to-action intent checks','Alerts into the SOC']],
+ ['ATF-DAT','Data governance','What are you eating and serving?','#E07600','Control the data entering and leaving agents: protect PII, catch secrets and validate outputs.',['PII detection and masking','Secret and credential detection','Input filtering for prompt injection','Output validation before release']],
+ ['ATF-SEG','Segmentation','Where can you go?','#12924f','Limit each agent to the systems it needs, and bound the blast radius if it is compromised.',['Least-privilege tool and API scopes','Network and data zones per agent','Mapped agent-to-agent permissions','Explicit deny by default']],
+ ['ATF-RES','Incident response','What if you go rogue?','#E60012','Contain a single agent quickly by revoking its identity, without halting the business.',['Per-agent kill-switch','Identity revocation in one step','Forensic logs preserved','Tested runbooks and demotion']]];
+
+/* typed */
+const TW=EL.map(e=>e[2]);let ti=0,tc=0,td=1;
+(function tick(){if(RM){$('#tw').textContent=TW[0];return}const w=TW[ti];tc+=td;$('#tw').textContent=w.slice(0,tc);let d=td>0?60:28;if(tc===w.length){td=-1;d=1500}else if(tc===0){td=1;ti=(ti+1)%TW.length;d=300}setTimeout(tick,d)})();
+
+/* hero mesh */
+const hc=$('#hn'),hx=hc.getContext('2d');const W=800,H=550;
+const nodes=Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2;return{x:W/2+Math.cos(a)*(170+(i%3)*45),y:H/2+Math.sin(a)*(150+(i%2)*40),r:i%4?11:15,st:0}});
+nodes.push({x:W/2,y:H/2,r:30,hub:1,st:0});
+const edges=[];nodes.forEach((n,i)=>{if(!n.hub){edges.push([i,14]);if(i%3===0)edges.push([i,(i+3)%14])}});
+let pkts=[],checks=0,gate=0,hl=['Agent identity attested','Behaviour within baseline','PII stripped from output','Access limited to finance zone','Kill-switch armed'];
+function spawn(){const e=edges[Math.random()*edges.length|0];pkts.push({e,t:0,sp:.008+Math.random()*.01,bad:Math.random()<.06})}
+function hdraw(){hx.clearRect(0,0,W,H);
+ hx.strokeStyle='rgba(105,182,255,.18)';hx.lineWidth=1.5;edges.forEach(([a,b])=>{hx.beginPath();hx.moveTo(nodes[a].x,nodes[a].y);hx.lineTo(nodes[b].x,nodes[b].y);hx.stroke()});
+ const t=Date.now()/1000;
+ hx.strokeStyle='rgba(105,182,255,.25)';hx.setLineDash([4,8]);[90,120].forEach((r,i)=>{hx.beginPath();hx.arc(W/2,H/2,r+Math.sin(t*1.5+i)*4,0,7);hx.stroke()});hx.setLineDash([]);
+ pkts.forEach(p=>{if(!RM)p.t+=p.sp;const[a,b]=p.e,A=nodes[a],B=nodes[b];const x=A.x+(B.x-A.x)*p.t,y=A.y+(B.y-A.y)*p.t;hx.fillStyle=p.bad?'#E60012':'#69B6FF';hx.beginPath();hx.arc(x,y,p.bad?5:3.5,0,7);hx.fill();if(p.t>=1&&!p.done){p.done=1;checks++;if(p.bad){nodes[a].st=60}}});
+ pkts=pkts.filter(p=>p.t<1);
+ nodes.forEach(n=>{if(n.hub){const g=hx.createRadialGradient(n.x,n.y,0,n.x,n.y,n.r*2.2);g.addColorStop(0,'rgba(21,101,216,.9)');g.addColorStop(1,'rgba(21,101,216,0)');hx.fillStyle=g;hx.beginPath();hx.arc(n.x,n.y,n.r*2.2,0,7);hx.fill();hx.fillStyle='#1565D8';hx.beginPath();hx.arc(n.x,n.y,n.r,0,7);hx.fill();hx.fillStyle='#fff';hx.font='700 14px Sora,sans-serif';hx.textAlign='center';hx.fillText('ATF',n.x,n.y+5);return}
+  const bad=n.st>0;if(bad&&!RM)n.st--;hx.fillStyle=bad?'#E60012':'#06204A';hx.strokeStyle=bad?'#FF8C1A':'#69B6FF';hx.lineWidth=2;hx.beginPath();hx.arc(n.x,n.y,n.r,0,7);hx.fill();hx.stroke();
+  hx.fillStyle=bad?'#fff':'#69B6FF';hx.font='600 9px "IBM Plex Mono",monospace';hx.textAlign='center';hx.fillText(bad?'!':'AI',n.x,n.y+3)});
+ $('#hc').textContent=checks.toLocaleString('en-IN')+' checks';
+ if(!RM)requestAnimationFrame(hdraw)}
+hdraw();if(!RM){setInterval(spawn,120);setInterval(()=>{$$('#qs div').forEach((d,i)=>d.classList.toggle('on',i===gate));$('#hlog').textContent='▸ '+EL[gate][0]+' · '+hl[gate];gate=(gate+1)%5},1300)}
+
+/* pentagon wheel */
+let ek=0;
+(function wheel(){const R=200,r=90,cx=230,cy=230;let h=`<svg viewBox="0 0 460 460"><circle class="ring" cx="230" cy="230" r="218"/>`;
+ EL.forEach((e,i)=>{const a0=-Math.PI/2+i*2*Math.PI/5-Math.PI/5,a1=a0+2*Math.PI/5;const P=(rr,a)=>[cx+rr*Math.cos(a),cy+rr*Math.sin(a)];const[x0,y0]=P(R,a0),[x1,y1]=P(R,a1),[x2,y2]=P(r,a1),[x3,y3]=P(r,a0);const am=(a0+a1)/2,[tx,ty]=P((R+r)/2,am);
+  h+=`<g class="seg" data-i="${i}"><path d="M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} L${x2} ${y2} A${r} ${r} 0 0 0 ${x3} ${y3}Z" fill="${e[3]}" opacity=".35"/><text x="${tx}" y="${ty-6}" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono" font-weight="700" font-size="11">${e[0]}</text><text x="${tx}" y="${ty+12}" text-anchor="middle" fill="#fff" font-family="Sora" font-weight="700" font-size="14">${e[1]}</text></g>`});
+ h+=`<circle cx="230" cy="230" r="80" fill="#fff" stroke="#DCE7F8" stroke-width="2"/><text x="230" y="222" text-anchor="middle" font-family="Sora" font-weight="800" font-size="22" fill="#0B1736">ATF</text><text x="230" y="244" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#667085">ZERO TRUST</text><text x="230" y="260" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#667085">FOR AGENTS</text></svg>`;
+ $('#pent').innerHTML=h;$$('.seg').forEach(g=>g.onclick=()=>{clearInterval(et);sel(+g.dataset.i)})})();
+function sel(i){ek=i;$$('.seg path').forEach((p,j)=>{p.setAttribute('opacity',j===i?'1':'.35');p.style.transform=j===i?'scale(1.04)':'';p.style.transformOrigin='230px 230px'});const e=EL[i];
+ $('#ed').innerHTML=`<span class="code" style="background:${e[3]}">0${i+1} · ${e[0]}</span><h3>${e[1]}</h3><p class="qq">“${e[2]}”</p><p>${e[4]}</p><h4>EXAMPLE CONTROLS (XCELLHOST IMPLEMENTATION)</h4><ul>${e[5].map(c=>`<li><svg class="ic"><use href="#i-check"/></svg>${c}</li>`).join('')}</ul><div class="ednav"><button class="btn" id="ep">← Prev</button><button class="btn b" id="en">Next →</button></div>`;
+ $('#ed').style.animation='none';$('#ed').offsetHeight;$('#ed').style.animation='';
+ $('#ep').onclick=()=>{clearInterval(et);sel((ek+4)%5)};$('#en').onclick=()=>{clearInterval(et);sel((ek+1)%5)}}
+sel(0);let et=RM?0:setInterval(()=>sel((ek+1)%5),5000);
+
+/* posture */
+const LV=['Unknown','Ungoverned','Partial','Governed'],TYP=[3,2,1,0,2];let pv=[...TYP];
+$('#pq').innerHTML=EL.map((e,i)=>`<div class="pr2"><span><b>${e[1]}</b><small>${e[0]}</small></span><div class="seg4" data-i="${i}">${LV.map((l,v)=>`<button data-v="${v}">${l}</button>`).join('')}</div></div>`).join('');
+$$('#pq .seg4').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;pv[+g.dataset.i]=+b.dataset.v;dp()});
+function dp(){$$('#pq .seg4').forEach((g,i)=>$$('button',g).forEach(b=>b.classList.toggle('on',+b.dataset.v===pv[i])));
+ const P=(v,i)=>{const a=-Math.PI/2+i*2*Math.PI/5,r=30+v*35;return[Math.cos(a)*r,Math.sin(a)*r]};
+ let g='';for(let k=0;k<4;k++)g+=`<polygon points="${EL.map((_,i)=>P(k,i).join(',')).join(' ')}" fill="none" stroke="#DCE7F8"/>`;
+ g+=EL.map((e,i)=>{const[x,y]=P(3,i),[lx,ly]=P(3.9,i);return `<line x1="0" y1="0" x2="${x}" y2="${y}" stroke="#DCE7F8"/><text x="${lx}" y="${ly+4}" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" font-weight="700" fill="${e[3]}">${e[0].slice(4)}</text>`}).join('');
+ g+=`<polygon class="poly" points="${pv.map((v,i)=>P(v,i).join(',')).join(' ')}" fill="rgba(21,101,216,.22)" stroke="#1565D8" stroke-width="2.5"/>`+pv.map((v,i)=>{const[x,y]=P(v,i);return `<circle cx="${x}" cy="${y}" r="5" fill="${EL[i][3]}"/>`}).join('');
+ $('#radar').innerHTML=g;const sc=Math.round(pv.reduce((a,b)=>a+b,0)/15*100);$('#psc').textContent=sc+'/100';
+ const lvl=sc<35?['Keep agents at Level 1 (Intern)','Read-only agents until identity and data controls are in place.']:sc<60?['Ready for Level 2 (Junior)','Agents can recommend; a person approves every action.']:sc<85?['Ready for Level 3 (Senior)','Agents can act within guardrails and notify afterwards.']:['Ready for Level 4 (Principal)','Autonomy within bounds, with strategic oversight.'];
+ $('#plv').textContent=lvl[0];const weak=EL.filter((_,i)=>pv[i]<2).map(e=>e[1]);$('#pdx').textContent=lvl[1]+(weak.length?' Fix first: '+weak.join(', ')+'.':'')}
+$('#pTyp').onclick=()=>{pv=[...TYP];dp()};$('#pAll').onclick=()=>{pv=[3,3,3,3,3];dp()};dp();
+
+/* maturity */
+const ML=[['Intern','Observe + report','Read-only','Continuous','Monitors security logs and flags suspicious patterns for an analyst.'],['Junior','Recommend + human approves','Suggestions only','Approval for every action','Drafts customer responses for human review.'],['Senior','Act + notify','Acts within guardrails','Post-action notification','Auto-scales infrastructure and notifies ops.'],['Principal','Autonomous within bounds','Self-directed in its domain','Strategic oversight + edge-case escalation','Triages and contains incidents within playbooks.']];
+const CR=['Sustained accuracy','Clean incident record','Passed security audit','Explicit governance sign-off'];
+let lvl=0,ok=new Set();
+$('#lad').innerHTML=ML.map((m,i)=>`<div class="card lv4" data-i="${i}"><span class="n">${i+1}</span><span><b>${m[0]}</b><small>${m[4]}</small></span><span class="md">${m[1]}</span></div>`).slice().reverse().join('');
+const log=t=>{const d=document.createElement('div');d.textContent=new Date().toTimeString().slice(0,8)+'  '+t;$('#alog').prepend(d)};
+function dm(){$$('.lv4').forEach(c=>{const i=+c.dataset.i;c.classList.toggle('on',i===lvl);c.classList.toggle('done',i<lvl)});const m=ML[lvl];$('#av').textContent='L'+(lvl+1);
+ $('#kv').innerHTML=`<div><small>LEVEL</small><b>${lvl+1} · ${m[0]}</b></div><div><small>MODE</small><b>${m[1]}</b></div><div><small>AUTONOMY</small><b>${m[2]}</b></div><div><small>OVERSIGHT</small><b>${m[3]}</b></div>`;
+ $('#crit').innerHTML=CR.map((c,i)=>`<li class="${ok.has(i)?'ok':''}" data-i="${i}"><i>${ok.has(i)?'✓':''}</i>${c}</li>`).join('');$$('#crit li').forEach(l=>l.onclick=()=>{const i=+l.dataset.i;ok.has(i)?ok.delete(i):ok.add(i);dm()});
+ $('#prom').disabled=lvl===3||ok.size<4;$('#prom').textContent=lvl===3?'Top level reached':ok.size<4?`Promote ↑ (${ok.size}/4 criteria)`:'Promote ↑'}
+$('#prom').onclick=()=>{if(lvl<3&&ok.size===4){lvl++;ok.clear();log(`Promoted to Level ${lvl+1} · ${ML[lvl][0]} after governance sign-off`);dm()}};
+$('#inc').onclick=()=>{$('#av').classList.remove('bad');$('#av').offsetWidth;$('#av').classList.add('bad');ok.clear();if(lvl>0){lvl--;log(`Incident: output drift detected → demoted to Level ${lvl+1} · ${ML[lvl][0]}`)}else log('Incident logged at Level 1 · stays read-only');dm()};
+$('#rst').onclick=()=>{lvl=0;ok.clear();$('#alog').innerHTML='';$('#av').classList.remove('bad');dm()};dm();log('Agent registered at Level 1 · Intern');
+
+/* containment sim */
+const sc2=$('#sim'),sx=sc2.getContext('2d');const SW=800,SH=500;
+const ZN=[['FINANCE',40,40,340,200],['CUSTOMER OPS',420,40,340,200],['IT OPS',40,270,340,200],['DATA',420,270,340,200]];
+const AG=[];ZN.forEach((z,zi)=>{for(let k=0;k<3;k++)AG.push({x:z[1]+70+k*100,y:z[2]+115,z:zi,st:'ok'})});
+const STP=[['Detect','ATF-BEH flags behaviour outside baseline'],['Isolate','ATF-SEG holds it inside its zone'],['Revoke','ATF-RES revokes the agent’s identity'],['Contain','ATF-ID blocks every credential it held'],['Recover','Others keep running; agent demoted to Level 1']];
+$('#steps').innerHTML=STP.map((s,i)=>`<div class="card stp"><i>${i+1}</i><span><b>${s[0]}</b><small>${s[1]}</small></span></div>`).join('');
+let phase=-1,rogue=null,tm=[],t0s=0,spk=[];
+function sdraw(){sx.clearRect(0,0,SW,SH);
+ ZN.forEach((z,i)=>{const hot=rogue&&rogue.z===i&&phase>=1;sx.fillStyle=hot?'rgba(230,0,18,.10)':'rgba(105,182,255,.06)';sx.strokeStyle=hot?'rgba(255,140,26,.9)':'rgba(105,182,255,.35)';sx.lineWidth=hot?3:1.5;sx.setLineDash(hot?[]:[6,6]);sx.beginPath();sx.roundRect(z[1],z[2],z[3],z[4],14);sx.fill();sx.stroke();sx.setLineDash([]);sx.fillStyle='#9FB8D8';sx.font='700 12px "IBM Plex Mono",monospace';sx.textAlign='left';sx.fillText(z[0],z[1]+14,z[2]+24)});
+ if(!RM&&Math.random()<.25){const a=AG[Math.random()*AG.length|0],b=AG.filter(x=>x.z===a.z&&x!==a)[Math.random()*2|0];if(a.st==='ok'&&b&&b.st==='ok')spk.push({a,b,t:0})}
+ spk.forEach(p=>{p.t+=.04;sx.fillStyle='#69B6FF';sx.beginPath();sx.arc(p.a.x+(p.b.x-p.a.x)*p.t,p.a.y+(p.b.y-p.a.y)*p.t,3,0,7);sx.fill()});spk=spk.filter(p=>p.t<1);
+ if(rogue&&phase>=0&&phase<1){const tg=AG.filter(a=>a.z!==rogue.z);tg.forEach((a,i)=>{if(i%2)return;sx.strokeStyle='rgba(230,0,18,.5)';sx.setLineDash([5,6]);sx.beginPath();sx.moveTo(rogue.x,rogue.y);sx.lineTo(a.x,a.y);sx.stroke();sx.setLineDash([])})}
+ if(rogue&&phase>=1){sx.strokeStyle='#FF8C1A';sx.lineWidth=2;const z=ZN[rogue.z];[[z[1]+z[3],rogue.y],[rogue.x,z[2]+z[4]]].forEach(([x,y])=>{sx.beginPath();sx.moveTo(rogue.x,rogue.y);sx.lineTo(x,y);sx.stroke();sx.fillStyle='#FF8C1A';sx.font='700 16px sans-serif';sx.textAlign='center';sx.fillText('⛔',x-(x===rogue.x?0:12),y-(y===rogue.y?0:10))})}
+ const pul=(Math.sin(Date.now()/200)+1)/2;
+ AG.forEach(a=>{const c=a.st==='rogue'?'#E60012':a.st==='dead'?'#667085':'#2ECC71';if(a.st==='rogue'){sx.fillStyle=`rgba(230,0,18,${.2+pul*.2})`;sx.beginPath();sx.arc(a.x,a.y,30+pul*8,0,7);sx.fill()}
+  sx.fillStyle='#06204A';sx.strokeStyle=c;sx.lineWidth=3;sx.beginPath();sx.arc(a.x,a.y,20,0,7);sx.fill();sx.stroke();sx.fillStyle=c;sx.font='700 11px "IBM Plex Mono",monospace';sx.textAlign='center';sx.fillText(a.st==='dead'?'OFF':a.st==='rogue'?'!!':'AI',a.x,a.y+4)});
+ requestAnimationFrame(sdraw)}
+sdraw();
+function setStep(i){phase=i;$$('.stp').forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('ok',j<i||(i===4&&j===4))})}
+$('#go').onclick=()=>{tm.forEach(clearTimeout);tm=[];AG.forEach(a=>a.st='ok');rogue=AG[1];rogue.st='rogue';t0s=performance.now();$('#go').disabled=true;$('#sR').textContent='12 / 12';$('#sB').textContent='—';$('#sT').textContent='…';
+ const d=RM?50:1300;setStep(0);tm.push(setTimeout(()=>{setStep(1);$('#sB').textContent='1 zone'},d));tm.push(setTimeout(()=>setStep(2),d*2));tm.push(setTimeout(()=>{setStep(3);rogue.st='dead';$('#sR').textContent='11 / 12'},d*3));tm.push(setTimeout(()=>{setStep(4);$('#sT').textContent=((d*3)/1000).toFixed(1)+' s*';$('#sB').textContent='1 agent';$('#go').disabled=false},d*4))};
+$('#sreset').onclick=()=>{tm.forEach(clearTimeout);AG.forEach(a=>a.st='ok');rogue=null;phase=-1;$$('.stp').forEach(s=>s.classList.remove('on','ok'));$('#sR').textContent='12 / 12';$('#sB').textContent='—';$('#sT').textContent='—';$('#go').disabled=false};
+
+/* crosswalk */
+const XW=[['MAESTRO','Threat model','Models threats across 7 layers.','Provides governance controls for those threats.'],['OWASP Top 10 for Agentic Apps','Threat list','Names the top threats to agentic applications.','Provides the controls that mitigate them.'],['NIST SP 800-207','Zero Trust architecture','Defines Zero Trust principles.','Applies those principles to AI agents.'],['AWS Agentic Scoping Matrix','Scoping model','Defines agent scopes 1–4.','Four maturity levels map directly to AWS Scopes 1–4.']];
+let xk=0;$('#xt').innerHTML=XW.map((x,i)=>`<button class="${i?'':'on'}" data-i="${i}">${x[0]}</button>`).join('');
+const dx=()=>{$$('#xt button').forEach((b,i)=>b.classList.toggle('on',i===xk));const x=XW[xk];$('#xl').innerHTML=`<small>${x[1].toUpperCase()}</small><h3>${x[0]}</h3><p>${x[2]}</p>`;$('#xr').innerHTML=`<small>AGENTIC TRUST FRAMEWORK</small><h3>What ATF adds</h3><p>${x[3]}</p>`;['#xl','#xr'].forEach(s=>{$(s).style.animation='none';$(s).offsetHeight;$(s).style.animation=''})};
+$('#xt').onclick=e=>{const b=e.target.closest('button');if(b){xk=+b.dataset.i;dx()}};dx();
+
+/* assessment */
+const Q=[[0,'Does every AI agent have its own identity, separate from human or shared service accounts?'],[0,'Can you trace any action back to the specific agent and version that took it?'],[1,'Do you know what “normal” looks like for each agent’s behaviour?'],[1,'Would you be alerted if an agent started doing something outside its task?'],[2,'Are prompts and outputs checked for personal data and secrets?'],[2,'Do you validate agent outputs before they reach customers or systems?'],[3,'Is each agent limited to only the systems and data it needs?'],[3,'Have you mapped which agents can call or instruct other agents?'],[4,'Can you shut down one agent in minutes without stopping the others?'],[4,'Do you have a written, tested runbook for a misbehaving agent?']];
+const AO=[['Yes, fully',2],['Partly',1],['No / not sure',0]];let qi=0,ans=[];
+function dq(){if(qi>=Q.length)return res();const q=Q[qi];$('#qpb').style.width=(qi/Q.length*100)+'%';$('#qn').textContent=`QUESTION ${qi+1} OF ${Q.length} · ${EL[q[0]][0]}`;$('#qt').textContent=q[1];
+ $('#qa').innerHTML=AO.map((o,i)=>`<button data-v="${o[1]}">${o[0]}</button>`).join('');$$('#qa button').forEach(b=>b.onclick=()=>{ans[qi]=+b.dataset.v;qi++;dq();res(true)})}
+function res(partial){const per=EL.map((_,e)=>{const qs=Q.map((q,i)=>q[0]===e?i:-1).filter(i=>i>=0);return qs.reduce((a,i)=>a+(ans[i]||0),0)/(qs.length*2)*100});const done=ans.filter(a=>a!==undefined).length;const tot=Math.round(ans.reduce((a,b)=>a+(b||0),0)/(Q.length*2)*100);
+ const lv=tot<30?['Level 1 · Intern','Keep agents read-only while you build identity and data controls.']:tot<55?['Level 2 · Junior','Agents can recommend, with a person approving every action.']:tot<80?['Level 3 · Senior','Agents can act within guardrails and notify afterwards.']:['Level 4 · Principal','Strong foundations for bounded autonomy with strategic oversight.'];
+ const weak=EL.map((e,i)=>[e[1],per[i]]).sort((a,b)=>a[1]-b[1]).slice(0,2);
+ if(qi>=Q.length){$('#qpb').style.width='100%';$('#qn').textContent='COMPLETE';$('#qt').textContent='Your readiness snapshot is ready.';$('#qa').innerHTML=`<a class="btn o" href="mailto:support@xcellhost.cloud?subject=${encodeURIComponent('ATF readiness: '+tot+'/100')}&body=${encodeURIComponent('Score: '+tot+'/100\nSuggested ceiling: '+lv[0]+'\n'+EL.map((e,i)=>e[1]+': '+Math.round(per[i])+'%').join('\n')+'\n\nCompany:\nContact:')}">Send my results to XcellHost</a>`}
+ $('#qr').innerHTML=`<small>${done<Q.length?`LIVE SCORE · ${done}/${Q.length} ANSWERED`:'YOUR RESULT'}</small><h3>${tot}/100 · ${lv[0]}</h3><p>${lv[1]}</p><div class="qbars">${EL.map((e,i)=>`<div><span>${e[1]}</span><i><em style="width:${per[i]}%;background:${e[3]}"></em></i><span>${Math.round(per[i])}%</span></div>`).join('')}</div>${done?`<h4 style="font:600 11px var(--mono);letter-spacing:.12em;color:#69B6FF;margin:0 0 6px">START WITH</h4><ul>${weak.map(w=>`<li>${w[0]} (${Math.round(w[1])}%)</li>`).join('')}</ul>`:''}<p class="note" style="color:#9FB8D8">Indicative only; not the official ATF assessment.</p>`}
+$('#qb').onclick=()=>{if(qi>0){qi--;ans.length=qi;dq();res()}};$('#qre').onclick=()=>{qi=0;ans=[];dq();res()};dq();res();
+
+/* faq */
+const F=[['What is the Agentic Trust Framework?','An open specification for governing AI agents using Zero Trust principles. It defines five core elements every agent must satisfy continuously and four maturity levels that set how much autonomy an agent has earned.'],
+ ['Who created ATF?','It was written by Josh Woodruff of MassiveScale.AI, is stewarded by the CSAI Foundation and published through the Cloud Security Alliance under a CC BY 4.0 licence. XcellHost is an implementation partner, not its author.'],
+ ['What are the five elements?','Identity (who are you?), Behaviour (what are you doing?), Data governance (what are you eating and serving?), Segmentation (where can you go?) and Incident response (what if you go rogue?).'],
+ ['What are the four maturity levels?','Intern (observe and report), Junior (recommend, human approves), Senior (act and notify) and Principal (autonomous within bounds). Agents are promoted after sustained accuracy, a clean incident record, a passed security audit and governance sign-off, and can be demoted after incidents.'],
+ ['Does ATF replace ISO 27001, NIST or OWASP?','No. It turns existing threat models and principles into implementable controls, with crosswalks to MAESTRO, OWASP, NIST SP 800-207, AWS, CSA AICM, NIST AI RMF, SOC 2, ISO 42001 and the EU AI Act.'],
+ ['Is the quick check on this page the official assessment?','No. It is an XcellHost indicative check based on the five elements. The ATF site offers its own free assessment.'],
+ ['How does this relate to India’s DPDP Act?','The data governance element (PII protection, output validation) supports DPDP obligations when agents handle personal data. XcellHost maps controls to both.'],
+ ['What does XcellHost deliver?','An agent inventory, identity and access controls, data guardrails, segmentation, SOC monitoring and containment runbooks, with promotion reviews as agents earn autonomy. Scope is confirmed after a readiness review.']];
+F.push(["Where can I read the original framework?","Agentic Trust Framework, <a href=\"https://agentictrustframework.ai/\" target=\"_blank\" rel=\"noopener\">agentictrustframework.ai</a> (read December 2026). Framework elements, maturity levels, crosswalks and survey figures are summarised from that site under CC BY 4.0. XcellHost is not the author or steward of ATF."]);
+$('#faqL').innerHTML=F.map(q=>`<div class="q faq-item"><button aria-expanded="false">${q[0]}<svg class="ic"><use href="#i-plus"/></svg></button><div class="a"><p>${q[1]}</p></div></div>`).join('');
+$$('.q button').forEach(b=>b.onclick=()=>{const q=b.parentNode,a=$('.a',q),o=q.classList.toggle('open');b.setAttribute('aria-expanded',o);a.style.maxHeight=o?a.scrollHeight+'px':0});
+const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:F.map(q=>({"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});document.head.appendChild(ld);
+
+/* reveal + nav */
+const rev=el=>{el.classList.add('in');$$('[data-n]',el).forEach(count);$$('.bar86 i',el).forEach(i=>i.style.width=i.dataset.w+'%')};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rev(e.target);io.unobserve(e.target)}}),{threshold:.05});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*60)+'ms';io.observe(el)});
+$$('.hst [data-n]').forEach(count);
+const vis=()=>$$('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)rev(el)});setTimeout(vis,1000);
+addEventListener('scroll', () => setTimeout(vis, 400), { passive: true });
+})();
+</script>
+</body>
+</html>

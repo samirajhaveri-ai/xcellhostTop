@@ -2856,12 +2856,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "desc": "Explore DigiCert X9 certificates for mutual TLS and financial networks."
               },
               {
-
                 "title": "QNu Labs",
                 "href": "/qnulabs",
                 "pill": null,
                 "desc": "Browse QNu Labs products for quantum-safe encryption, key management and random number generation."
-
+              },
+              {
                 "title": "QNu Labs Products",
                 "href": "/vendor-partners/qnulabs",
                 "pill": null,
@@ -3929,6 +3929,12 @@ export const MEGA_MENU: MenuTop[] = [
                   "pill": null,
                   "desc": "Bring your team and AI agents together in one workspace",
                   "href": "/ai-workers"
+                },
+                {
+                  "title": "Vision AI",
+                  "pill": null,
+                  "desc": "Turn existing CCTV into real-time video analytics and alerts",
+                  "href": "/vision-ai"
                 },
               
               
@@ -5304,6 +5310,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "pill": null,
                 "desc": "Model factories, buildings and supply chains with live data",
                 "href": "/digital-twin"
+              },
+              {
+                "title": "PlantOps",
+                "pill": null,
+                "desc": "AI-powered predictive maintenance and real-time machine monitoring",
+                "href": "/plantops"
               }
             ]
           }

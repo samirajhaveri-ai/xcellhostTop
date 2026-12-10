@@ -37,10 +37,17 @@
   }
   <div class="wrap">
     <section class="pp-cta" id="defaultStart" aria-labelledby="defaultStartTitle">
-      <div><h3 id="defaultStartTitle">Ready to start with {{ name() }}?</h3><p>{{ closingOnly() ? 'FREE Consultation · FREE Demo · FREE Trial · 24×7 support in English & Hindi' : training() ? 'Discuss course formats, upcoming batches and a cohort for your team.' : 'FREE Consultation · Discuss your design and deployment with XcellHost.' }}</p></div>
+      <div>
+        <h3 id="defaultStartTitle">Ready to start with {{ name() }}?</h3>
+        @if (consultationOnly()) {
+          <p>Book a free readiness review to assess your AI agents and plan governance controls.</p>
+        } @else {
+          <p>{{ closingOnly() ? 'FREE Consultation · FREE Demo · FREE Trial · 24×7 support in English & Hindi' : training() ? 'Discuss course formats, upcoming batches and a cohort for your team.' : 'FREE Consultation · Discuss your design and deployment with XcellHost.' }}</p>
+        }
+      </div>
       <div class="default-actions">
         <button class="btn btn-primary" type="button" (click)="request()">Request a callback</button>
-        <button class="btn btn-ghost" type="button" (click)="request(true)">⚡ Buy Now</button>
+        <button class="btn btn-ghost" type="button" (click)="request(true)">{{ consultationOnly() ? 'Request a quote' : '⚡ Buy Now' }}</button>
         <button class="btn btn-ghost" type="button" (click)="document('infosheet')">↓ Infosheet</button>
         <button class="btn btn-ghost" type="button" (click)="document('presentation')">▣ Presentation</button>
         <a class="btn btn-ghost" [href]="whatsapp()" target="_blank" rel="noopener noreferrer">Talk on WhatsApp</a>

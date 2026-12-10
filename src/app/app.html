@@ -1,4 +1,4 @@
-@if (!hasStandaloneShell()) {
+@if (shellMode() === 'standard') {
   <div class="site-progress" [style.width.%]="scrollProgress()" aria-hidden="true"></div>
   <xh-utility-bar />
   <xh-promo-bar />
@@ -16,10 +16,10 @@
   </section>
 }
 
-@if (!hasStandaloneShell()) {
-  @if (showContactOptions()) {
-    <xh-contact-options />
-  }
+@if (shellMode() !== 'standalone' && showContactOptions()) {
+  <xh-contact-options />
+}
+@if (shellMode() !== 'standalone') {
   <xh-footer />
 }
 
@@ -39,7 +39,7 @@
 <xh-partner-modal />
 <xh-doc-modal />
 <xh-datasheet-modal />
-@if (!hasStandaloneShell()) {
+@if (shellMode() === 'standard') {
   <xh-whatsapp-fab />
   <xh-back-to-top />
 }
