@@ -1272,7 +1272,6 @@ export const routes: Routes = [
       searchTitle: 'Agentic Trust Framework (ATF)',
       searchDescription: 'Govern AI agents with the Agentic Trust Framework: 5 core elements and 4 maturity levels built on Zero Trust. XcellHost helps Indian businesses assess, implement and monitor ATF controls.',
       completeSuppliedContent: true,
-      siteFooterOnly: true,
       showClosingSection: true,
     },
     loadComponent: () => import('./pages/supplied-content.page').then((m) => m.SuppliedContentPage),

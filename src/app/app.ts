@@ -135,19 +135,13 @@ export class App {
   private readonly pendingTasks = inject(PendingTasks);
   private readonly seo = inject(SeoService);
   private readonly banners = inject(BannerActionsService);
-  readonly shellMode = toSignal(
+  readonly hasStandaloneShell = toSignal(
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
       startWith(null),
-      map(() => {
-        const route = this.leafRoute(this.router.routerState.snapshot.root);
-        if (route.data['siteFooterOnly'] === true) return 'footer-only';
-        return /^\/(?:signup|(?:customer|partner|vendor|employee)-login)(?:[/?#]|$)/.test(this.router.url)
-          ? 'standalone'
-          : 'standard';
-      }),
+      map(() => /^\/(?:signup|(?:customer|partner|vendor|employee)-login)(?:[/?#]|$)/.test(this.router.url)),
     ),
-    { initialValue: 'standard' },
+    { initialValue: false },
   );
   readonly showContactOptions = toSignal(
     this.router.events.pipe(
