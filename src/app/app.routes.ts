@@ -1557,11 +1557,13 @@ export const routes: Routes = [
   },
   {
     path: 'digicert-vmc',
+    title: 'DigiCert VMC | XcellHost',
     data: { productSlug: 'verified-mark-certificates-vmc' },
     loadComponent: () => import('./pages/digicert-vmc.page').then((m) => m.DigicertVmcPage),
   },
   {
     path: 'digicert-cmc',
+    title: 'DigiCert CMC | XcellHost',
     data: { productSlug: 'digicert-cmc' },
     loadComponent: () => import('./pages/digicert-cmc.page').then((m) => m.DigicertCmcPage),
   },
@@ -1811,7 +1813,7 @@ export const routes: Routes = [
     path: 'anti-ransomware-warranty',
     loadComponent: () => import('./pages/anti-ransomware-warranty.page').then((m) => m.AntiRansomwareWarrantyPage),
   },
-  ...(['acronis-cyber-intelligence', 'acronis-cyber-frame', 'acronis-workflow-automation'] as const).map(source => ({
+  ...(['acronis-cyber-intelligence', 'acronis-workflow-automation'] as const).map(source => ({
     path: source,
     data: { source },
     loadComponent: () => import('./pages/acronis-solutions.page').then(m => m.AcronisSolutionsPage),
@@ -1849,6 +1851,10 @@ export const routes: Routes = [
   { path: 'enterprise-dpdp-platform', redirectTo: 'dpdpa-for-enterprise', pathMatch: 'full' },
   { path: 'nvidia-rtx-6000-ada', title: 'NVIDIA RTX 6000 Ada | XcellHost', data: { productSlug: 'nvidia-rtx-6000-ada' }, loadComponent: () => import('./pages/product.page').then((m) => m.ProductPage) },
   { path: 'rtx-a6000', title: 'RTX A6000 | XcellHost', data: { productSlug: 'rtx-a6000' }, loadComponent: () => import('./pages/product.page').then((m) => m.ProductPage) },
+  ...['cyber-frames', 'acronis-cyber-frame', 'acronis-cyber-frame-hci'].map(path => ({
+    path, redirectTo: '404', pathMatch: 'full' as const,
+  })),
+  { path: 'dimake-icert-vmc', redirectTo: 'digicert-vmc', pathMatch: 'full' },
   { path: ':slug', loadComponent: () => import('./pages/product.page').then((m) => m.ProductPage) },
   { path: '**', title: '404 - Page Not Found | XcellHost', loadComponent: () => import('./pages/not-found.page').then((m) => m.NotFoundPage) },
 ];

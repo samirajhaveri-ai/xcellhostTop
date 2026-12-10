@@ -2744,7 +2744,7 @@ export const MEGA_MENU: MenuTop[] = [
           },
           {
             "label": "Digital Trust",
-            "title": "Digicert VMC",
+            "title": "DigiCert VMC",
             "body": "Explore DigiCert Verified Mark Certificates.",
             "image": "/assets/images/menu-digital-trust-digicert-vmc-v2.jpeg",
             "link": "/digicert-vmc"
@@ -2752,7 +2752,7 @@ export const MEGA_MENU: MenuTop[] = [
         ],
         "groups": [
           {
-            "heading": "Mark Certificate",
+            "heading": "Mark Certificates",
             "items": [
               {
                 "title": "Verified Mark Certificates (VMC)",
@@ -2760,12 +2760,14 @@ export const MEGA_MENU: MenuTop[] = [
                 "desc": null
               },
               {
-                "title": "Dimake icert VMC ",
+                "title": "DigiCert VMC",
+                "href": "/digicert-vmc",
                 "pill": null,
                 "desc": null
               },
               {
-                "title": "Digicert CMC",
+                "title": "DigiCert CMC",
+                "href": "/digicert-cmc",
                 "pill": null,
                 "desc": null
               },
@@ -2856,12 +2858,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "desc": "Explore DigiCert X9 certificates for mutual TLS and financial networks."
               },
               {
-
                 "title": "QNu Labs",
                 "href": "/qnulabs",
                 "pill": null,
                 "desc": "Browse QNu Labs products for quantum-safe encryption, key management and random number generation."
-
+              },
+              {
                 "title": "QNu Labs Products",
                 "href": "/vendor-partners/qnulabs",
                 "pill": null,
@@ -4644,13 +4646,6 @@ export const MEGA_MENU: MenuTop[] = [
             "body": "Explore infrastructure planning and data center build services.",
             "image": "/assets/images/menu-marketplace-data-center-build-v2.png",
             "link": "/data-center-build-services"
-          },
-          {
-            "label": "Marketplace",
-            "title": "Acronis Cyber Frame (HCI)",
-            "body": "Explore Acronis Cyber Frame hyperconverged infrastructure.",
-            "image": "/assets/images/acronis-cyber-frame-hrci-banner-v1.png",
-            "link": "/acronis-cyber-frame-hci"
           }
         ],
         "groups": [
@@ -4659,11 +4654,6 @@ export const MEGA_MENU: MenuTop[] = [
             "items": [
               {
                 "title": "Data Center Build Services",
-                "pill": null,
-                "desc": null
-              },
-              {
-                "title": "Acronis Cyber Frame (HCI)",
                 "pill": null,
                 "desc": null
               },
@@ -6189,12 +6179,6 @@ export const MEGA_MENU: MenuTop[] = [
                 "href": "/acronis-cyber-intelligence",
                 "pill": "In focus",
                 "desc": "AI dashboards, analytics and client-ready reports in Acronis Cyber Console"
-              },
-              {
-                "title": "Acronis Cyber Frame",
-                "href": "/acronis-cyber-frame",
-                "pill": "In focus",
-                "desc": "Compute, storage and networking with built-in cyber protection"
               },
               {
                 "title": "Acronis Cyber Platform",

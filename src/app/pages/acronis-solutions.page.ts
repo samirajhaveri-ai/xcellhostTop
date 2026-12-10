@@ -11,10 +11,6 @@ const PAGES = {
     title: 'Acronis Cyber Intelligence',
     description: 'Explore Acronis analytics, dashboards and client reporting with deployment, licensing and support from XcellHost.',
   },
-  'acronis-cyber-frame': {
-    title: 'Acronis Cyber Frame',
-    description: 'Explore Acronis HCI and IaaS, deployment options, workload sizing and migration support from XcellHost.',
-  },
   'acronis-workflow-automation': {
     title: 'Acronis Workflow Automation',
     description: 'Explore Acronis no-code workflows, automation templates and savings estimates with onboarding and support from XcellHost.',

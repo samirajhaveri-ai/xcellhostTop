@@ -4727,7 +4727,7 @@ class ProductPageComponent {
       'MDR', 'Managed XDR', 'Advanced Endpoint Security (EDR)',
       'Advanced Email Security', 'Cloud Security Posture Mgmt',
       'Security Awareness Training', 'Cloud DLP', 'Scrutiny DLP',
-      'Cyber Frames', 'Cloud Backup', 'Microsoft 365 Backup',
+      'Cloud Backup', 'Microsoft 365 Backup',
       'E-Mail Backup / Archiving', 'Cloud Disaster Recovery',
       'Cloud Object Storage', 'Cloud Drive', 'Acronis GenAI',
       'Remote Monitoring & Mgmt (RMM)',
