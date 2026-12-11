@@ -1106,3 +1106,25 @@
   padding: 24px;
   object-fit: contain;
 }
+.article-table-scroll {
+  margin: 1.25rem 0;
+  overflow-x: auto;
+}
+
+.article-table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.article-table-scroll th,
+.article-table-scroll td {
+  padding: 0.8rem 1rem;
+  border: 1px solid #d7e1ef;
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-table-scroll th {
+  background: #eef4ff;
+  color: #0a2857;
+}

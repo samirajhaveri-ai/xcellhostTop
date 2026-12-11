@@ -32,6 +32,10 @@ function isSocialImage(image) {
   return typeof image === 'string' && /\.(?:png|jpe?g)$/i.test(image);
 }
 
+function absoluteImageUrl(image) {
+  return /^https?:\/\//i.test(image) ? image : siteUrl + image;
+}
+
 const { DIRECTORY } = loadTypeScriptModule('directory.data.ts');
 const { RICH_PRODUCTS } = loadTypeScriptModule('products.data.ts');
 const { PRODUCT_HERO_IMAGES, CATEGORY_HERO_IMAGES } = loadTypeScriptModule(
@@ -97,6 +101,7 @@ for (const [slug, preview] of Object.entries(SMB_SOCIAL_PREVIEWS)) {
 }
 
 function imageMetadata(image) {
+  if (typeof image !== 'string') return {};
   const relativePath = image.replace(/^\/assets\//, '');
   const candidates = [
     path.join(root, 'src', 'assets', relativePath),
@@ -141,7 +146,7 @@ for (const entry of DIRECTORY) {
       .replace(/\s+/g, ' ')
       .trim()
       .slice(0, 180),
-    image: siteUrl + image,
+    image: absoluteImageUrl(image),
     ...imageMetadata(image),
   };
 }
@@ -151,19 +156,20 @@ for (const [slug, image] of Object.entries(overrides)) {
   routes[key] = routes[key] || {
     title: `${slug.split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' ')} — XcellHost`,
     description: 'Managed cloud and cybersecurity services from XcellHost, backed by 24×7 expert support.',
-    image: siteUrl + image,
+    image: absoluteImageUrl(image),
   };
-  routes[key].image = siteUrl + image;
+  routes[key].image = absoluteImageUrl(image);
   Object.assign(routes[key], imageMetadata(image));
   if (specialCopy[slug]) Object.assign(routes[key], specialCopy[slug]);
 }
 
 // Keep generated sharing previews in sync with curated route metadata.
 for (const [slug, metadata] of Object.entries(PAGE_SEO)) {
+  const image = metadata.image || defaultImage;
   routes[`/${slug}`] = {
     ...metadata,
-    image: siteUrl + metadata.image,
-    ...imageMetadata(metadata.image),
+    image: absoluteImageUrl(image),
+    ...imageMetadata(image),
   };
 }
 
@@ -171,7 +177,7 @@ const manifest = {
   default: {
     title: 'Managed Cloud & Cybersecurity Services India | XcellHost',
     description: 'Managed cloud, cybersecurity and digital trust for Indian businesses since 1999.',
-    image: siteUrl + defaultImage,
+    image: absoluteImageUrl(defaultImage),
     ...imageMetadata(defaultImage),
   },
   routes,

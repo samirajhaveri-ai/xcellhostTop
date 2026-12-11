@@ -102,11 +102,17 @@ describe('CaseStudiesApiService', () => {
       slug: 'aegis-dpdpa',
       description: 'Privacy work moved into governed workflows.',
       author: 'Aegis Finance',
+      date: '2026-12-10',
+      time: '17:30:00.000',
       category: 'Case Study',
       content: 'Industry: BFSI\nProfile: Enterprise\nMetric: 8 weeks\nOutcome: Core workflow readiness\nServices: SecureSetu, vDPO\n\n## Challenge\nEvidence was spread across trackers.\n\n## Solution\nXcellHost configured privacy workflows.\n\n## Results\n- Owners were assigned\n- Evidence became searchable',
       coverImage: { url: '/uploads/aegis.jpg' },
     }] });
     expect(selected?.customer).toBe('Aegis Finance');
+    expect(selected?.author).toBe('Aegis Finance');
+    expect(selected?.date).toBe('2026-12-10');
+    expect(selected?.time).toBe('17:30:00.000');
+    expect(selected?.content).toContain('## Challenge');
     expect(selected?.challenge).toBe('Evidence was spread across trackers.');
     expect(selected?.impact).toEqual(['Owners were assigned', 'Evidence became searchable']);
     expect(selected?.coverImageUrl).toContain('/uploads/aegis.jpg');

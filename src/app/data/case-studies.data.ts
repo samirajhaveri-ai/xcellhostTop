@@ -2,6 +2,12 @@ export interface CaseStudy {
   readonly id: string;
   readonly documentId?: string;
   readonly publishedAt?: string;
+  /** Full Markdown/rich-text body when the story is authored in Strapi. */
+  readonly content?: string;
+  readonly author?: string;
+  readonly date?: string;
+  readonly time?: string;
+  readonly updatedAt?: string;
   readonly coverImageUrl?: string | null;
   readonly coverImageAlt?: string | null;
   readonly relatedPages?: readonly string[];

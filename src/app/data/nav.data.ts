@@ -2858,11 +2858,6 @@ export const MEGA_MENU: MenuTop[] = [
                 "desc": "Explore DigiCert X9 certificates for mutual TLS and financial networks."
               },
               {
-
-                "title": "QNu Labs Products",
-                "href": "/qnulabs",
-                "pill": null,
-
                 "title": "QNu Labs",
                 "href": "/qnulabs",
                 "pill": null,
