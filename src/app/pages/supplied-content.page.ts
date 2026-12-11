@@ -9,7 +9,7 @@ import {
   inject,
 } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { CartService } from '../core/cart.service';
 import { BannerActionsService } from '../core/banner-actions.service';
@@ -42,7 +42,7 @@ interface ImportedPageWindow extends Window {
 @Component({
   selector: 'xh-supplied-content-page',
   standalone: true,
-  imports: [InsightsSectionComponent, ServiceDefaultSectionsComponent],
+  imports: [RouterLink, InsightsSectionComponent, ServiceDefaultSectionsComponent],
   template: `
     <iframe
       #frame
@@ -53,16 +53,24 @@ interface ImportedPageWindow extends Window {
     ></iframe>
     @if (!completeSuppliedContent) {
       <xh-insights-section [pageSlug]="slug" />
+    } @else if (showClosingSection) {
+      <div class="closing-insights">
+        <a class="btn btn-ghost" routerLink="/insights">Browse Insights <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    }
+    @if (!completeSuppliedContent || showClosingSection) {
       <xh-service-default-sections
         [name]="pageName"
         [pageSlug]="slug"
         [closingOnly]="true"
+        [consultationOnly]="showClosingSection"
       />
     }
   `,
   styles: [`
     :host { display: block; width: 100%; min-width: 0; overflow: hidden; }
     iframe { display: block; width: 100%; min-height: 720px; border: 0; }
+    .closing-insights { margin: 24px 0 42px; text-align: center; }
   `],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -80,6 +88,7 @@ export class SuppliedContentPage implements AfterViewInit, OnDestroy {
 
   readonly slug = String(this.route.snapshot.data['suppliedPageSlug'] || '');
   readonly completeSuppliedContent = this.route.snapshot.data['completeSuppliedContent'] === true;
+  readonly showClosingSection = this.route.snapshot.data['showClosingSection'] === true;
   readonly pageName = String(this.route.snapshot.data['searchTitle'] || this.route.snapshot.data['pageTitle'] || 'XcellHost');
   readonly contentTitle = String(this.route.snapshot.data['pageTitle'] || 'XcellHost');
   readonly contentUrl: SafeResourceUrl = this.sanitizer.bypassSecurityTrustResourceUrl(

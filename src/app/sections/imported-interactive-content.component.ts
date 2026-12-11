@@ -96,7 +96,7 @@ type InteractiveContentSource =
   | 'ai-factory'
 
   | IdentitySecuritySource
-  | 'acronis-cyber-intelligence' | 'acronis-cyber-frame' | 'acronis-workflow-automation'
+  | 'acronis-cyber-intelligence' | 'acronis-workflow-automation'
   | 'microsoft-defender'
   | 'mobile-app-security'
   | 'data-center-build-services'
@@ -544,7 +544,6 @@ export class ImportedInteractiveContentComponent implements AfterViewInit, OnCha
     'cloudops': '/imported-cloudops.html',
     'dataops': '/imported-dataops.html',
     'acronis-cyber-intelligence': '/imported-acronis-cyber-intelligence.html',
-    'acronis-cyber-frame': '/imported-acronis-cyber-frame.html',
     'acronis-workflow-automation': '/imported-acronis-workflow-automation.html',
     'resilience-operations': '/imported-resilience-operations.html',
     'cloud-operations': '/imported-cloud-operations.html',
@@ -899,7 +898,6 @@ export class ImportedInteractiveContentComponent implements AfterViewInit, OnCha
     'cloudops': 'CloudOps: cloud operations, cost and SLO tools, service configuration',
     'dataops': 'DataOps: data pipelines, contracts, observability and service configuration',
     'acronis-cyber-intelligence': 'Acronis Cyber Intelligence',
-    'acronis-cyber-frame': 'Acronis Cyber Frame',
     'acronis-workflow-automation': 'Acronis Workflow Automation',
     'resilience-operations': 'Resilience Operations',
     'cloud-operations': 'Cloud Operations',
@@ -1254,7 +1252,7 @@ export class ImportedInteractiveContentComponent implements AfterViewInit, OnCha
         : this.source.startsWith('ai-training-') ? this.sourceTitles[this.source]
         : this.source === 'microsoft-defender' ? 'Microsoft Defender'
         : this.source in IDENTITY_SECURITY_PAGES ? this.sourceTitles[this.source]
-        : ['acronis-cyber-intelligence', 'acronis-cyber-frame', 'acronis-workflow-automation'].includes(this.source) ? this.sourceTitles[this.source]
+        : ['acronis-cyber-intelligence', 'acronis-workflow-automation'].includes(this.source) ? this.sourceTitles[this.source]
 
         : this.source === 'acronis-cyberfit-score' ? 'Acronis #CyberFit Score'
         : this.source === 'purple-team-assessment' ? 'Purple Team Assessment'
@@ -1412,7 +1410,7 @@ export class ImportedInteractiveContentComponent implements AfterViewInit, OnCha
       else if (this.source === 'digicert-catalogue') this.overlay.open('trial', 'DigiCert SSL Certificates');
       else if (this.source.startsWith('ai-training-')) this.overlay.open('trial', this.sourceTitles[this.source]);
       else if (this.source in IDENTITY_SECURITY_PAGES) this.overlay.open('trial', this.sourceTitles[this.source]);
-      else if (['acronis-cyber-intelligence', 'acronis-cyber-frame', 'acronis-workflow-automation'].includes(this.source)) this.overlay.open('trial', this.sourceTitles[this.source]);
+      else if (['acronis-cyber-intelligence', 'acronis-workflow-automation'].includes(this.source)) this.overlay.open('trial', this.sourceTitles[this.source]);
     };
     const identityEnquiry = async (event: Event) => {
       if (!(this.source in IDENTITY_SECURITY_PAGES)) return;

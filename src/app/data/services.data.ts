@@ -4201,42 +4201,6 @@ export const SERVICES_RICH: Record<string, ServiceRich> = {
       ]
     ]
   },
-  "cyber frames": {
-    "price": "Appliance + subscription",
-    "ov": "Hyperconverged infrastructure with security built into its DNA — Cyber Frames collapses compute, storage and protection into AI-powered appliances that deploy as private cloud in hours, not months.",
-    "f": [
-      [
-        "HCI simplicity",
-        "Compute + storage + virtualisation in one"
-      ],
-      [
-        "Security-integrated",
-        "Protection woven in, not bolted on"
-      ],
-      [
-        "AI-assisted operations",
-        "Predictive health and optimisation"
-      ],
-      [
-        "Rapid deployment",
-        "Private cloud running in hours"
-      ]
-    ],
-    "q": [
-      [
-        "How does this differ from traditional HCI?",
-        "Cyber protection and backup are native to the platform rather than add-ons."
-      ],
-      [
-        "Can it scale later?",
-        "Yes — add nodes to grow compute and storage linearly."
-      ],
-      [
-        "Who manages it?",
-        "Self-managed with our support, or fully managed by XcellHost."
-      ]
-    ]
-  },
   "business e-mail": {
     "price": "Per-mailbox/mo",
     "ov": "you@yourcompany.com costs less than you think and says more than you know. Professional business email with generous mailboxes, spam protection, mobile sync and 99.9% uptime — without Gmail ads or free-domain embarrassment.",

@@ -28,7 +28,7 @@ const aliases={
   'managed-google-cloud':'managed-google-cloud-gcp','xcellhost-managed-sentinel':'managed-microsoft-sentinel','xcellhost-genian-nac':'genian-nac',
   'xcellhost-entra-private-access':'microsoft-entra-private-access','xcellhost-entra-internet-access':'microsoft-entra-internet-access','xcellhost-entra-id-p1':'microsoft-entra-id-p1',
   'xcellhost-managed-grc':'managed-grc','managed-google-workspace':'managed-gws','xcellhost-sarv-workspace':'xcellworkspace','xcellhost-zoho-assist':'company/remote-assist',
-  'acronis-cyber-frame':'acronis-cyber-frame-hci','managed-dns':'dns','azure-services':'vendor-partners/microsoft-azure','xcellhost-gcc-cloud':'gcc-cloud',
+  'managed-dns':'dns','azure-services':'vendor-partners/microsoft-azure','xcellhost-gcc-cloud':'gcc-cloud',
   'sql-server-editions-comparison':'managed-microsoft-sql','sap-b1-hana-on-cloud':'sap-b1-cloud','sap-s4hana-private-cloud':'sap-s4-hana-private-cloud','sage-300-erp-hosting':'sage-300-hosting',
   'mxdr-for-microsoft':'managed-microsoft-xdr','microsoft-sentinel-implementation':'managed-microsoft-sentinel',
 };
@@ -72,6 +72,6 @@ for(const p of products){
   const css=['consulting-faq','faq-layout','hosting-tools','section-navigation-flow','managed-operations'].map(n=>'<link rel="stylesheet" href="/assets/styles/'+n+'.css">').join('');
   const output='<!doctype html><html lang="en-IN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+p.name+' | XcellHost</title>'+links+styles+css+'</head><body>'+localLinks(main)+'<script src="/assets/scripts/hosting-tools-viewport.js"></script>'+core+bridge+localLinks(script)+'</body></html>';
   for(const [i,s] of [...output.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].entries())new(require('node:vm').Script)(s[1],{filename:p.slug+'-'+i});
-  fs.writeFileSync(path.join(root,'public/imported-'+p.slug+'.html'),replaceReferenceSections(output.replace(/[ \t]+$/gm,''), path.join(root,'public/imported-'+p.slug+'.html')));
+  fs.writeFileSync(path.join(root,'public/imported-'+p.slug+'.html'),require('./remove-retired-service-links.cjs').removeRetiredServiceLinks(replaceReferenceSections(output.replace(/[ \t]+$/gm,''), path.join(root,'public/imported-'+p.slug+'.html'))));
   console.log('Imported '+p.name+' with original tools and FAQ answers.');
 }

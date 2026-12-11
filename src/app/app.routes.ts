@@ -419,8 +419,32 @@ export const routes: Routes = [
   { path: 'azure-ai-foundry-copilot-studio', title: 'Azure AI Foundry & Copilot Studio India | XcellHost', loadComponent: () => import('./pages/azure-ai-foundry-copilot-studio.page').then(m => m.AzureAiFoundryCopilotStudioPage) },
   { path: 'cloud-native-security-platform', title: 'Cloud Native Security Platform (CNAPP) India | XcellHost', loadComponent: () => import('./pages/cloud-native-security-platform.page').then(m => m.CloudNativeSecurityPlatformPage) },
   { path: 'digital-twin', title: 'Digital Twin as a Service India | XcellHost', loadComponent: () => import('./pages/digital-twin.page').then(m => m.DigitalTwinPage) },
+  {
+    path: 'plantops',
+    title: 'AI-Powered Predictive Maintenance with PlantOps360 | XcellHost',
+    data: {
+      suppliedPageSlug: 'plantops',
+      pageTitle: 'AI-Powered Predictive Maintenance with PlantOps360 | XcellHost',
+      searchTitle: 'PlantOps360',
+      searchDescription: 'PlantOps360 AI predictive maintenance through XcellHost: real-time machine monitoring, failure prediction up to 30 days out, integrated CMMS, 9 industrial protocols and a 4–8 week rollout.',
+      completeSuppliedContent: true,
+    },
+    loadComponent: () => import('./pages/supplied-content.page').then(m => m.SuppliedContentPage),
+  },
   { path: 'dpdp-compliance-platform', title: 'DPDP Compliance Platform India | XcellHost', loadComponent: () => import('./pages/dpdp-compliance-platform.page').then(m => m.DpdpCompliancePlatformPage) },
   { path: 'ai-workers', title: 'AI Workers Workspace India | XcellHost', loadComponent: () => import('./pages/ai-workers.page').then(m => m.AiWorkersPage) },
+  {
+    path: 'vision-ai',
+    title: 'XcellHost Vision AI | AI Video Analytics on your existing CCTV',
+    data: {
+      suppliedPageSlug: 'vision-ai',
+      pageTitle: 'XcellHost Vision AI | AI Video Analytics on your existing CCTV',
+      searchTitle: 'Vision AI',
+      searchDescription: 'XcellHost Vision AI turns existing CCTV into real-time alerts and analytics across 9 capability domains and 14 industries. Edge-ready, hosted in India, no new hardware.',
+      completeSuppliedContent: true,
+    },
+    loadComponent: () => import('./pages/supplied-content.page').then(m => m.SuppliedContentPage),
+  },
   { path: 'uk-go-to-market-strategy', title: 'UK Go-to-Market Strategy | XcellHost', loadComponent: () => import('./pages/uk-go-to-market.page').then(m => m.UkGoToMarketPage) },
   { path: 'saudi-arabia-go-to-market-strategy', title: 'Saudi Arabia Go-to-Market Strategy | XcellHost', loadComponent: () => import('./pages/saudi-arabia-go-to-market.page').then(m => m.SaudiArabiaGoToMarketPage) },
   { path: 'rwanda-go-to-market-strategy', title: 'Rwanda Go-to-Market Strategy | XcellHost', loadComponent: () => import('./pages/rwanda-go-to-market.page').then(m => m.RwandaGoToMarketPage) },
@@ -1236,6 +1260,19 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/cybersecurity-frameworks.page').then((m) => m.CybersecurityFrameworksPage),
   },
   {
+    path: 'agentic-trust-framework',
+    title: 'Agentic Trust Framework (ATF): AI Agent Governance in India | XcellHost',
+    data: {
+      suppliedPageSlug: 'agentic-trust-framework',
+      pageTitle: 'Agentic Trust Framework (ATF): AI Agent Governance in India | XcellHost',
+      searchTitle: 'Agentic Trust Framework (ATF)',
+      searchDescription: 'Govern AI agents with the Agentic Trust Framework: 5 core elements and 4 maturity levels built on Zero Trust. XcellHost helps Indian businesses assess, implement and monitor ATF controls.',
+      completeSuppliedContent: true,
+      showClosingSection: true,
+    },
+    loadComponent: () => import('./pages/supplied-content.page').then((m) => m.SuppliedContentPage),
+  },
+  {
     path: 'managed-mysql',
     data: { databaseSlug: 'managed-mysql', title: 'Managed MySQL' },
     loadComponent: () => import('./pages/managed-database.page').then((m) => m.ManagedDatabasePage),
@@ -1553,11 +1590,13 @@ export const routes: Routes = [
   },
   {
     path: 'digicert-vmc',
+    title: 'DigiCert VMC | XcellHost',
     data: { productSlug: 'verified-mark-certificates-vmc' },
     loadComponent: () => import('./pages/digicert-vmc.page').then((m) => m.DigicertVmcPage),
   },
   {
     path: 'digicert-cmc',
+    title: 'DigiCert CMC | XcellHost',
     data: { productSlug: 'digicert-cmc' },
     loadComponent: () => import('./pages/digicert-cmc.page').then((m) => m.DigicertCmcPage),
   },
@@ -1807,7 +1846,7 @@ export const routes: Routes = [
     path: 'anti-ransomware-warranty',
     loadComponent: () => import('./pages/anti-ransomware-warranty.page').then((m) => m.AntiRansomwareWarrantyPage),
   },
-  ...(['acronis-cyber-intelligence', 'acronis-cyber-frame', 'acronis-workflow-automation'] as const).map(source => ({
+  ...(['acronis-cyber-intelligence', 'acronis-workflow-automation'] as const).map(source => ({
     path: source,
     data: { source },
     loadComponent: () => import('./pages/acronis-solutions.page').then(m => m.AcronisSolutionsPage),
@@ -1845,6 +1884,10 @@ export const routes: Routes = [
   { path: 'enterprise-dpdp-platform', redirectTo: 'dpdpa-for-enterprise', pathMatch: 'full' },
   { path: 'nvidia-rtx-6000-ada', title: 'NVIDIA RTX 6000 Ada | XcellHost', data: { productSlug: 'nvidia-rtx-6000-ada' }, loadComponent: () => import('./pages/product.page').then((m) => m.ProductPage) },
   { path: 'rtx-a6000', title: 'RTX A6000 | XcellHost', data: { productSlug: 'rtx-a6000' }, loadComponent: () => import('./pages/product.page').then((m) => m.ProductPage) },
+  ...['cyber-frames', 'acronis-cyber-frame', 'acronis-cyber-frame-hci'].map(path => ({
+    path, redirectTo: '404', pathMatch: 'full' as const,
+  })),
+  { path: 'dimake-icert-vmc', redirectTo: 'digicert-vmc', pathMatch: 'full' },
   { path: ':slug', loadComponent: () => import('./pages/product.page').then((m) => m.ProductPage) },
   { path: '**', title: '404 - Page Not Found | XcellHost', loadComponent: () => import('./pages/not-found.page').then((m) => m.NotFoundPage) },
 ];

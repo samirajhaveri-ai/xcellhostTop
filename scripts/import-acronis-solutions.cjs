@@ -1,4 +1,4 @@
-// One directory imports Cyber Intelligence, Cyber Frame and Workflow Automation.
+// One directory imports Cyber Intelligence and Workflow Automation.
 // Three file arguments import AI Platform, CyberFit Score and Ransomware Warranty.
 if (process.argv.length > 3) {
   require('./import-acronis-platform.cjs');
@@ -8,7 +8,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const input = process.argv[2];
-if (!input) throw new Error('Pass the directory containing the three supplied Acronis documents.');
+if (!input) throw new Error('Pass the directory containing the supplied Acronis documents.');
 
 const pages = {
   'acronis-cyber-intelligence': {
@@ -23,19 +23,6 @@ const pages = {
       ['Evidence & Review', 'Agree review intervals, report owners and the evidence required for internal governance.'],
     ],
     reason: ['Reporting Setup', 'Build dashboards and scheduled reports around the services your team actually uses.'],
-  },
-  'acronis-cyber-frame': {
-    title: 'Acronis Cyber Frame', prefix: 'cf',
-    intro: 'Plan infrastructure access, workload protection and recovery responsibilities together. The agreed deployment location and service scope determine the controls available for your environment.',
-    controls: [
-      ['Deployment Location', 'Agree whether workloads run in a cloud tenancy, provider cluster or supported local infrastructure.'],
-      ['Access Governance', 'Define administrator roles, tenant access and authentication requirements before handover.'],
-      ['Workload Protection', 'Review the backup, recovery and security policies selected for each workload.'],
-      ['Network Separation', 'Plan tenant networks, management access and workload connectivity with your infrastructure team.'],
-      ['Recovery Validation', 'Agree recovery objectives and test procedures for the workloads in scope.'],
-      ['Operational Evidence', 'Document change ownership, monitoring and the reporting needed for internal reviews.'],
-    ],
-    reason: ['Migration Planning', 'Assess workloads, size the deployment and plan a phased migration with your team.'],
   },
   'acronis-workflow-automation': {
     title: 'Acronis Workflow Automation', prefix: 'wa',
@@ -131,7 +118,7 @@ for (const [slug, config] of Object.entries(pages)) {
   const css = ['consulting-faq','faq-layout','hosting-tools','acronis-solutions-integration'].map(n=>'<link rel="stylesheet" href="/assets/styles/'+n+'.css">').join('');
   const output = '<!doctype html><html lang="en-IN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+config.title+' | XcellHost</title>'+links+styles+css+'</head><body>'+main+'<div id="acronisToast" role="status" hidden></div><script src="/assets/scripts/hosting-tools-viewport.js"></script>'+core+bridge+'<script>'+runtime+'</script></body></html>';
   for (const [i,m] of [...output.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].entries()) new vm.Script(m[1],{filename:slug+'-'+i});
-  fs.writeFileSync(path.join(root,'public/imported-'+slug+'.html'),output);
+  fs.writeFileSync(path.join(root,'public/imported-'+slug+'.html'),require('./remove-retired-service-links.cjs').removeRetiredServiceLinks(output));
   console.log('Imported '+slug);
 }
 
