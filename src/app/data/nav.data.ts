@@ -2830,7 +2830,7 @@ export const MEGA_MENU: MenuTop[] = [
             "title": "QNu Labs Products",
             "body": "Quantum key distribution, quantum random numbers and post-quantum security.",
             "image": "/assets/images/menu-digital-trust-quantum-cryptography-v1.png",
-            "link": "/vendor-partners/qnulabs"
+            "link": "/qnulabs"
           }
         ],
         "groups": [
@@ -2856,44 +2856,10 @@ export const MEGA_MENU: MenuTop[] = [
                 "desc": "Explore DigiCert X9 certificates for mutual TLS and financial networks."
               },
               {
-
-                "title": "QNu Labs",
+                "title": "QNu Labs Products",
                 "href": "/qnulabs",
                 "pill": null,
-                "desc": "Browse QNu Labs products for quantum-safe encryption, key management and random number generation."
-
-                "title": "QNu Labs Products",
-                "href": "/vendor-partners/qnulabs",
-                "pill": null,
                 "desc": "Explore QNu Labs quantum security products and deployment services."
-              },
-            ]
-          }
-        ]
-      },
-      {
-        "g": "QNu Labs",
-        "label": "QNu Labs",
-        "on": false,
-        "featureCards": [
-          {
-            "label": "Quantum Security",
-            "title": "QNu Labs Products",
-            "body": "Explore QNu Labs quantum security products and deployment services.",
-            "image": "/assets/images/menu-digital-trust-quantum-cryptography-v1.png",
-            "link": "/vendor-partners/qnulabs"
-          }
-        ],
-        "groups": [
-          {
-            "heading": "QNu Labs Products",
-            "items": [
-              {
-                "title": "QNu Labs Products",
-                "href": "/vendor-partners/qnulabs",
-                "pill": null,
-                "desc": "Quantum key distribution, quantum random numbers and post-quantum security from QNu Labs."
-
               }
             ]
           }
