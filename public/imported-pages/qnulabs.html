@@ -11,6 +11,8 @@
 <meta name="theme-color" content="#0B132B">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles/faq-layout.css">
+<link rel="stylesheet" href="/assets/styles/credentials-strip.css">
 <style>
 html,:root,html[data-theme="dark"],html[data-theme="light"]{color-scheme:light;--blue:#0066FF;--navy:#0B132B;--navy2:#131F40;--orange:#FF8A00;--green:#12a150;--red:#e5484d;--violet:#6b4dd6;--teal:#0e9f9a;--bg:#fff;--soft:#F4F6FA;--tint:#EEF3FF;--ink:#0B132B;--mut:#56607a;--line:#E2E7F0;--hd:'Sora',system-ui,sans-serif;--bd:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -32,18 +34,18 @@ sup.fn{font:600 10px var(--mono);margin-left:2px}sup.fn a{color:var(--blue)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 
 /* hero */
-.hero{background:linear-gradient(180deg,#F5F8FF,#fff);padding:34px 0 64px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;right:-180px;top:-120px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(0,102,255,.12),transparent 65%)}
+.hero{background:var(--navy);color:#fff;padding:34px 0 64px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#93bbff16 1px,transparent 1px),linear-gradient(90deg,#93bbff16 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(#000,transparent 90%)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.crumb{font:500 11.5px var(--mono);letter-spacing:.08em;color:var(--mut);text-transform:uppercase}.crumb b{color:var(--blue);font-weight:500}
+.crumb{font:500 11.5px var(--mono);letter-spacing:.08em;color:#c4d9fa;text-transform:uppercase}.crumb b{color:#fff;font-weight:500}
 .brandl{font:800 21px var(--hd);margin:14px 0 8px}.brandl .x{color:#ff5a47}.brandl .d{color:var(--orange);margin:0 6px}
-.hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:800;line-height:1.05}.hero h1 em{font-style:normal;color:var(--blue)}
-.hero .sub{color:var(--mut);font-size:16.5px;margin:16px 0 20px;max-width:60ch}
+.hero h1{font-size:clamp(28px,3.6vw,44px);font-weight:800;line-height:1.05}.hero h1 em{font-style:normal;color:#ffad49}
+.hero .sub{color:#d8e6ff;font-size:16.5px;margin:16px 0 20px;max-width:60ch}
+.hero .scene,.hero .srch{color:var(--ink)}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
 .kp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.kp b{display:block;font:800 26px var(--hd);color:var(--blue);line-height:1.1}.kp:nth-child(2) b{color:var(--orange)}.kp:nth-child(3) b{color:var(--ink)}.kp small{font-size:12.5px;color:var(--mut)}
 .srch{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:6px 6px 6px 14px;box-shadow:0 10px 30px rgba(11,19,43,.06)}
 .srch input{flex:1;border:0;outline:0;font:500 15px var(--bd);background:none;min-height:38px}.srch kbd{font:500 11px var(--mono);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--mut)}
-.hcta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.hcta .btn{min-height:38px;font-size:13.5px;padding:0 14px}
 .scene{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 30px 70px rgba(11,19,43,.1)}
 .sch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .sch small{display:block;font:600 10.5px var(--mono);letter-spacing:.1em;color:var(--mut)}.sch b{font:700 15px var(--hd)}
@@ -51,7 +53,7 @@ sup.fn{font:600 10px var(--mono);margin-left:2px}sup.fn a{color:var(--blue)}
 #scn{width:100%;height:auto;display:block;margin:8px 0}
 .stabs{display:flex;gap:6px;flex-wrap:wrap}.stabs button{flex:1;min-height:34px;border-radius:99px;border:1px solid var(--line);background:#fff;font:600 12px var(--mono)}.stabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 @media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
-@media(max-width:560px){.kpis{grid-template-columns:1fr 1fr}.hcta .btn{flex:1;justify-content:center}}
+@media(max-width:560px){.kpis{grid-template-columns:1fr 1fr}}
 
 /* catalog */
 .cbar{display:flex;gap:10px;align-items:center;margin-top:26px;flex-wrap:wrap}
@@ -135,11 +137,17 @@ sup.fn{font:600 10px var(--mono);margin-left:2px}sup.fn a{color:var(--blue)}
 @media(max-width:860px){.cmp{grid-template-columns:1fr}}
 
 /* faq/cta */
-.faq{max-width:920px;margin-top:22px}
-.q{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px;overflow:hidden}
-.q button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;background:none;border:0;padding:17px 20px;min-height:44px;text-align:left;font:600 16px var(--hd)}
-.q button .ic{color:var(--blue);transition:.25s}.q.open button .ic{transform:rotate(45deg)}
-.q .a{max-height:0;overflow:hidden;transition:max-height .35s}.q .a p{margin:0;padding:0 20px 18px;color:var(--mut)}
+#faq .ey{display:flex;align-items:center;gap:8px}
+#faq .ey::before{content:"";width:22px;height:2px;background:var(--orange)}
+.faq{margin-top:26px}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#fff}
+.faq-item summary{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:54px;padding:14px 18px;list-style:none;cursor:pointer;font:600 15px/1.4 var(--hd);color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:focus-visible{border-radius:14px;outline-offset:-3px}
+.faq-toggle{display:grid;place-items:center;flex:0 0 24px;height:24px;border-radius:50%;background:var(--tint);color:var(--blue)}
+.faq-toggle .ic{width:12px;height:12px}
+.faq-item[open] .faq-toggle .ic{transform:rotate(45deg)}
+.faq-item p{margin:0;padding:0 18px 16px;color:var(--mut)}
 .cta{background:var(--navy);color:#fff;border-radius:24px;padding:36px;margin-top:50px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
 .cta h2{font-size:clamp(23px,2.8vw,32px)}.cta p{color:#C9D2E6;margin:8px 0 0}
 .cta .bb{display:flex;flex-wrap:wrap;gap:8px}.cta .bb .btn{border-color:#26345C;background:#131F40;color:#fff}.cta .bb .btn.o{background:var(--orange);color:#0B132B;border-color:var(--orange)}
@@ -183,7 +191,10 @@ sup.fn{font:600 10px var(--mono);margin-left:2px}sup.fn a{color:var(--blue)}
 <p class="sub">India’s quantum security line-up in one place: the QShield 2.0 platform and its modules, Armos QKD, Tropos QRNG, Hodos PQC, KyntraQ key management, QConnect, QVerse, Qosmos, assessments and QNu Academy. XcellHost quotes QNu Labs products and runs the cloud, SOC and certificate services around them.</p>
 <div class="kpis"><div class="kp"><b id="kN">0</b><small>products listed</small></div><div class="kp"><b id="kC">0</b><small>categories</small></div><div class="kp"><b>2</b><small>listed on GeM</small></div><div class="kp"><b>24×7</b><small>NOC + SOC, Mumbai</small></div></div>
 <label class="srch"><svg class="ic" style="color:var(--mut)"><use href="#i-search"/></svg><input id="hq" placeholder="Search QNu Labs — e.g. QKD, QRNG, KyntraQ, PQC" aria-label="Search QNu Labs products"><kbd>/</kbd><button class="btn b" id="hgo" style="min-height:38px">Search</button></label>
-<div class="hcta"><a class="btn o" href="#tools">Build your quantum-safe stack <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn" href="#cta">Talk to an expert</a><a class="btn" href="https://wa.me/918657032540" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a><a class="btn n" href="#cta">Free quantum-risk consult</a></div>
+<div class="xh-banner-actions">
+<button class="xh-banner-button" type="button" data-banner-action="trial"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>7 Days Free Trial</button>
+<button class="xh-banner-button xh-banner-primary" type="button" data-banner-action="callback">Let's Talk →</button>
+</div>
 </div>
 <div class="scene" aria-label="Animated product scenes with sample data">
 <div class="sch"><div><small id="sN">SCENE 1 OF 5 · SAMPLE DATA</small><b id="sT">Quantum keys shared over fibre</b></div><span id="sP">Armos QKD</span></div>
@@ -191,6 +202,17 @@ sup.fn{font:600 10px var(--mono);margin-left:2px}sup.fn a{color:var(--blue)}
 <div class="stabs" id="stabs"><button class="on">QKD</button><button>QRNG</button><button>PQC</button><button>Keys</button><button>CBOM</button></div>
 </div>
 </div></section>
+
+<div class="xh-credentials-strip" role="region" aria-label="XcellHost credentials">
+  <ul>
+    <li><b>ISO 27001</b> &amp; <b>20000-1</b> certified</li>
+    <li>Microsoft <b>Gold Partner</b></li>
+    <li><b>10,000+</b> customers</li>
+    <li><b>Since 1999</b></li>
+    <li><b>99.95% uptime SLA</b></li>
+    <li><b>24&times;7</b> NOC + SOC</li>
+  </ul>
+</div>
 
 <section class="sec" id="catalog"><div class="wrap">
 <div class="rv"><h2>All <span id="cN">0</span> QNu Labs products. <span class="acc">One page.</span></h2>
@@ -275,7 +297,7 @@ sup.fn{font:600 10px var(--mono);margin-left:2px}sup.fn a{color:var(--blue)}
 </div>
 </div></section>
 
-<section class="sec alt" id="faq"><div class="wrap">
+<section class="sec" id="faq"><div class="wrap">
 <div class="rv"><div class="ey">FAQ</div><h2>Buying QNu Labs in India, <span class="acc">answered.</span></h2></div>
 <div class="faq" id="faqL"></div>
 <div class="cta rv" id="cta"><div><h2>Ready to start with QNu Labs?</h2><p>FREE consultation · FREE crypto-risk discussion · 24×7 support in English &amp; Hindi</p><div class="trust"><span>ISO 27001</span><span>ISO 20000-1</span><span>Microsoft Gold Partner</span><span>Since 1999</span><span>GeM registered</span></div></div>
@@ -426,8 +448,11 @@ const F=[['How many QNu Labs products are on this page?',`${P.length} entries ac
 ['Can QNu Labs run on-premises or air-gapped?','Yes. QShield 2.0 is built for on-premises sovereign deployment, and KyntraQ supports on-prem and air-gapped installs. QShield is also offered as a subscription for cloud or hybrid use.'],
 ['Why act now if quantum computers are years away?','Data stolen today can be decrypted later ("harvest now, decrypt later"), and migrating cryptography across a large estate takes years. India’s NQM Task Force report calls for critical sectors to begin formal PQC migration by 2027.'],
 ['How is QNu Labs priced?','All QNu Labs products are on quote. XcellHost sends one quotation in INR covering QNu Labs products and our deployment, hosting and 24×7 services.']];
-$('#faqL').innerHTML=F.map(q=>`<div class="q"><button aria-expanded="false">${q[0]}<svg class="ic"><use href="#i-plus"/></svg></button><div class="a"><p>${q[1]}</p></div></div>`).join('');
-$$('.q button').forEach(b=>b.onclick=()=>{const q=b.parentNode,a=$('.a',q),o=q.classList.toggle('open');b.setAttribute('aria-expanded',o);a.style.maxHeight=o?a.scrollHeight+'px':0});
+$('#faqL').innerHTML=F.map(([question,answer])=>`
+ <details class="faq-item">
+  <summary>${question}<span class="faq-toggle" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+  <p>${answer}</p>
+ </details>`).join('');
 const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:F.map(q=>({"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});document.head.appendChild(ld);
 
 /* scenes */
