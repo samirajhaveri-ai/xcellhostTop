@@ -37,6 +37,7 @@ sup.fn{font:600 10px var(--mono);margin-left:2px}sup.fn a{color:var(--blue)}
 @keyframes float{50%{transform:translateY(-10px)}}@keyframes pop{from{opacity:0;transform:scale(.7)}}@keyframes pulse{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="/assets/styles/credentials-strip.css">
 </head>
 <body>
 <main>
@@ -71,11 +72,11 @@ sup.fn{font:600 10px var(--mono);margin-left:2px}sup.fn a{color:var(--blue)}
 
 
 <style>
-.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:64px 0 0}
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:64px 0 24px}
 #lat{position:absolute;inset:0;width:100%;height:100%;opacity:.6}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
 .badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--orange);color:var(--orange);border-radius:99px;padding:5px 14px;font:600 11px var(--mono);letter-spacing:.12em;margin-bottom:18px}
-.hero h1{font-size:clamp(34px,4.6vw,56px);font-weight:800}.hero h1 em{font-style:normal;color:var(--orange)}
+.hero h1{font-size:clamp(28px,3.6vw,44px);font-weight:800}.hero h1 em{font-style:normal;color:var(--orange)}
 .hero p.sub{color:#C3CDE3;font-size:17.5px;margin:18px 0 26px;max-width:56ch}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .certw{position:relative;max-width:440px;justify-self:center;width:100%;animation:float 7s ease-in-out infinite}
@@ -92,13 +93,11 @@ sup.fn{font:600 10px var(--mono);margin-left:2px}sup.fn a{color:var(--blue)}
 .cert-f{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font:500 11.5px var(--mono);color:#56607a}
 .qchip{position:absolute;background:#fff;color:#0B132B;border-radius:12px;padding:9px 13px;font:600 12.5px var(--hd);display:flex;gap:8px;align-items:center;box-shadow:0 14px 34px rgba(0,0,0,.35);animation:float 5s ease-in-out infinite}
 .qchip.c1{top:-18px;left:-22px}.qchip.c1 .ic{color:var(--red)}.qchip.c2{bottom:-16px;right:-18px;animation-delay:-2.5s}.qchip.c2 .ic{color:var(--green)}
-.tiles{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:60px;border-top:1px solid #26345C}
-.tile{padding:22px 18px;border-right:1px solid #26345C}.tile:last-child{border-right:0}
-.tile b{display:block;font:800 26px var(--hd);color:var(--orange);letter-spacing:-.02em}.tile span{font-size:13px;color:#C3CDE3}
-@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}.tile{border-bottom:1px solid #26345C}.qchip.c1{left:0}.qchip.c2{right:0}}
-@media(max-width:520px){.tiles{grid-template-columns:1fr}}
+#top .xh-banner-ai-label{white-space:normal!important;overflow-wrap:anywhere}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}.qchip.c1{left:0}.qchip.c2{right:0}}
+@media(max-width:480px){#top .xh-banner-ai{flex-wrap:wrap!important}#top .xh-banner-ai-label{flex-basis:100%}}
 </style>
-<section class="hero" id="top">
+<section class="hero" id="top" data-product="Post Quantum Certificates" data-banner-ai-suffix="from XcellHost">
 <canvas id="lat" aria-hidden="true"></canvas>
 <div class="wrap">
 <div>
@@ -122,14 +121,18 @@ sup.fn{font:600 10px var(--mono);margin-left:2px}sup.fn a{color:var(--blue)}
 <div class="qchip c2"><svg class="ic"><use href="#i-shield"/></svg>ML-DSA · FIPS 204</div>
 </div>
 </div>
-<div class="wrap"><div class="tiles">
-<div class="tile rv"><b>FIPS 204</b><span>ML-DSA signatures, final Aug 2024</span></div>
-<div class="tile rv"><b>RFC 9881</b><span>ML-DSA in X.509, Oct 2025</span></div>
-<div class="tile rv"><b>2030</b><span>RSA &amp; ECC deprecated by NIST</span></div>
-<div class="tile rv"><b>2035</b><span>RSA &amp; ECC disallowed</span></div>
-<div class="tile rv"><b>Hybrid</b><span>X25519MLKEM768 key exchange</span></div>
-</div></div>
 </section>
+
+<div class="xh-credentials-strip" role="region" aria-label="XcellHost credentials">
+  <ul>
+    <li><b>ISO 27001</b> &amp; <b>20000-1</b> certified</li>
+    <li>Microsoft <b>Gold Partner</b></li>
+    <li><b>10,000+</b> customers</li>
+    <li><b>Since 1999</b></li>
+    <li><b>99.95% uptime SLA</b></li>
+    <li><b>24&times;7</b> NOC + SOC</li>
+  </ul>
+</div>
 
 <nav class="product-section-nav" aria-label="Post Quantum Certificates sections"><a href="#why">Why now</a><a href="#what">What it is</a><a href="#offer">Services</a><a href="#compare">Compare</a><a href="#how">How it works</a><a href="#setup">Setup</a><a href="#lab">Size lab</a><a href="#risk">Risk check</a><a href="#timeline">Timeline</a><a href="#uses">Use cases</a><a href="#faq">FAQ</a></nav>
 
