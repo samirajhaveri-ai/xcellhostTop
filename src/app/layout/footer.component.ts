@@ -19,8 +19,10 @@ const CATALOG_LINKS = [
   { name: 'CloudBaba Performance Cloud', href: 'https://flipbooks.officeinfra.com/books/guzk/' },
   { name: 'BFSI Cloud', href: 'https://flipbooks.officeinfra.com/books/gith/' },
   { name: 'DPDPA Platform', href: 'https://flipbooks.officeinfra.com/books/svfi/' },
-  { name: 'Digital Authenticity Verification', href: 'https://flipbooks.officeinfra.com/books/Digital-Authenticity-Verification-MlhG/' },
+  { name: 'Digital Authenticity Verification', href: 'https://flipbooks.officeinfra.com/books/Digital-Authenticity-Verification-oKus/' },
   { name: 'Video Surveillance as a Service', href: 'https://flipbooks.officeinfra.com/books/uygx/' },
+  { name: 'XcellWorkSpace', href: 'https://flipbooks.officeinfra.com/books/XcellWorkSpace/' },
+  { name: 'FaceOff Social Investigator', href: 'https://flipbooks.officeinfra.com/books/FaceOff-Social-Investigator-pdf/' },
 ];
 /**
  * The site footer: about blurb and socials, the About/Catalog columns, the

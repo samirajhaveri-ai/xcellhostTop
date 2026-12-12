@@ -98,10 +98,6 @@ const suppliedPageRoutes: Routes = [
     path: 'vendor-partners/barracuda',
     title: 'All Barracuda Products in India | XcellHost',
     data: { suppliedPageSlug: 'barracuda-services', pageTitle: 'All Barracuda Products in India | XcellHost', searchTitle: 'Barracuda Services', searchDescription: 'Explore Barracuda email protection, application security, network security, backup and managed XDR solutions from XcellHost.' },
-  },  {
-    path: 'vendor-partners/qnulabs',
-    title: 'All QNu Labs Products in India | XcellHost',
-    data: { suppliedPageSlug: 'vendor-partners/qnulabs', pageTitle: 'All QNu Labs Products in India | XcellHost', searchTitle: 'QNu Labs Products', searchDescription: 'Explore QNu Labs quantum key distribution, quantum random number generation, post-quantum cryptography, quantum key management and deployment services from XcellHost.', completeSuppliedContent: true },
   },
   {
     path: 'qnulabs',
@@ -343,7 +339,7 @@ export const routes: Routes = [
   { path: 'xcellshield-social-investigator', redirectTo: 'faceoff-social-investigator', pathMatch: 'full' },
   { path: 'xcellsquare-social-investigator', redirectTo: 'faceoff-social-investigator', pathMatch: 'full' },
   { path: 'xcellsecure-social-investigator', redirectTo: 'faceoff-social-investigator', pathMatch: 'full' },
-
+  ...suppliedPageRoutes,
 
   ...[
     { path: 'devsecops', name: 'DevSecOps', description: 'Secure delivery pipelines with code, dependency, secrets, infrastructure and container checks, signed releases and managed triage.' },

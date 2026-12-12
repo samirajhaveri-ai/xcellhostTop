@@ -22,10 +22,12 @@ import { ContactOptionsComponent } from '../layout/contact-options.component';
 import { BLOG_RSS_URL, BLOG_RSS_SUBSCRIBE_URL } from '../core/blog-rss-subscription';
 
 interface BodyBlock {
-  readonly kind: 'p' | 'h' | 'ul' | 'img';
+  readonly kind: 'p' | 'h' | 'ul' | 'img' | 'table';
   readonly text: string;
   readonly items: readonly string[];
   readonly imageUrl?: string;
+  readonly headers?: readonly string[];
+  readonly rows?: readonly (readonly string[])[];
 }
 
 interface HeadingEntry {
@@ -299,7 +301,7 @@ export class BlogPage implements OnDestroy {
   private caseStudyArticle(study: CaseStudy, index: number): CmsArticle {
     const image = getCaseStudyImage(study);
     const publishedAt = study.publishedAt ?? '';
-    const content = [
+    const generatedContent = [
       study.summary,
       '## The challenge',
       study.challenge,
@@ -310,6 +312,9 @@ export class BlogPage implements OnDestroy {
       ...(study.services.length ? ['## Services used', ...study.services.map(item => `- ${item}`)] : []),
       ...(study.quote ? ['## Customer perspective', `“${study.quote}”${study.quoteBy ? ` — ${study.quoteBy}` : ''}`] : []),
     ].filter(Boolean).join('\n\n');
+    // A Blog entry marked as Case Study already has the editor's complete body.
+    // Only synthesize the structured template for entries without one.
+    const content = study.content?.trim() || generatedContent;
 
     return {
       id: index + 1,
@@ -318,16 +323,16 @@ export class BlogPage implements OnDestroy {
       slug: study.id,
       description: study.summary,
       content,
-      author: 'XcellHost Editorial Team',
-      date: publishedAt.slice(0, 10),
-      time: publishedAt.slice(11, 16),
+      author: study.author || 'XcellHost Editorial Team',
+      date: study.date || publishedAt.slice(0, 10),
+      time: study.time || publishedAt.slice(11, 16),
       category: study.industry,
       mainCategory: study.mainCategory,
       subCategory: study.subCategory,
       product: study.services.join(', ') || null,
       relatedPages: study.relatedPages?.join(',') ?? null,
       publishedAt,
-      updatedAt: publishedAt,
+      updatedAt: study.updatedAt || publishedAt,
       coverImage: null,
       coverImageUrl: image.src,
     };
@@ -679,8 +684,11 @@ export class BlogPage implements OnDestroy {
       .replace(/\r/g, '')
       .replace(/!\[([^\]]*)\]\s*\n\s*\(\s*((?:https?:\/\/|\/)[^\s)]+)\s*\)/g, '![$1]($2)');
 
-    for (const rawLine of normalizedContent.split('\n')) {
+    const lines = normalizedContent.split('\n');
+    for (let lineIndex = 0; lineIndex < lines.length; lineIndex += 1) {
+      const rawLine = lines[lineIndex];
       const line = rawLine.trim();
+      const nextLine = lines[lineIndex + 1]?.trim() ?? '';
       const spacerOnly = /^(?:(?:&nbsp;|&#160;|<br\s*\/?\s*>|<p[^>]*>\s*<\/p>)\s*)+$/i.test(line);
       const image = line.match(/^(?:---\s*)?!\[([^\]]*)\]\(\s*((?:https?:\/\/|\/)[^\s)]+)\s*\)$/);
       if (!line || spacerOnly) {
@@ -694,6 +702,19 @@ export class BlogPage implements OnDestroy {
         flushParagraph();
         flushList();
         blocks.push({ kind: 'h', text: line.replace(/^#{1,6}\s+/, ''), items: [] });
+      } else if (/^\|.*\|$/.test(line) && /^\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?$/.test(nextLine)) {
+        flushParagraph();
+        flushList();
+        const cells = (row: string) => row.replace(/^\||\|$/g, '').split('|').map(cell => cell.trim());
+        const headers = cells(line);
+        const rows: string[][] = [];
+        lineIndex += 2;
+        while (lineIndex < lines.length && /^\|.*\|$/.test(lines[lineIndex].trim())) {
+          rows.push(cells(lines[lineIndex].trim()));
+          lineIndex += 1;
+        }
+        lineIndex -= 1;
+        blocks.push({ kind: 'table', text: '', items: [], headers, rows });
       } else if (/^[-*]\s+/.test(line)) {
         flushParagraph();
         list.push(line.replace(/^[-*]\s+/, ''));

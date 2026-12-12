@@ -8,11 +8,11 @@ const installations = new WeakMap<Root, () => void>();
 const heroSelector = '.home-hero-slide,section[class*="hero"],section[id$="Hero"],header[class*="hero"],section.xh[aria-labelledby],section.xts,.hero,.pp-hero,#hero,.people-banner,.testimonials-intro';
 const aiSelector = '.lh-ask,.xt-ai,.ask-ai,.ai-ask,[class*="ask-ai"],[class*="askai"],[class*="-ask"],[class*="-ai"],[data-banner-ai]';
 const clean = (text: string | null | undefined) => (text || '').replace(/\s+/g, ' ').trim();
-const askAiLabel = (product: string): string => {
+const askAiLabel = (product: string, suffix = '· XcellHost'): string => {
   const name = clean(product)
     .replace(/^XcellHost\s*/i, '')
     .replace(/\s*(?:·|-)\s*XcellHost\s*$/i, '') || 'XcellHost';
-  return '✦ Ask AI About ' + name + (name === 'XcellHost' ? '' : ' · XcellHost');
+  return '✦ Ask AI About ' + name + (name === 'XcellHost' ? '' : ' ' + suffix);
 };
 export function bannerActionFor(control: HTMLElement): BannerAction | null {
   if (control.closest('form,[role="dialog"],dialog')) return null;
@@ -70,7 +70,7 @@ export function installBannerActions(root: Root, handle: Handler): () => void {
     ai.setAttribute('aria-label', 'Ask AI about ' + product);
     const label = doc.createElement('span');
     label.className = 'xh-service-banner-ai-label';
-    label.textContent = askAiLabel(product);
+    label.textContent = askAiLabel(product, hero.dataset['bannerAiSuffix']);
     const links = doc.createElement('div');
     links.className = 'xh-service-banner-ai-links';
     for (const [name, domain, url] of providers) {
@@ -169,7 +169,9 @@ export function installBannerActions(root: Root, handle: Handler): () => void {
     } else {
       const bar = doc.createElement('div'); bar.className = 'xh-banner-ai xh-banner-ai-nowrap'; bar.dataset['bannerAi'] = '';
       bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Ask AI about ' + product);
-      const label = doc.createElement('span'); label.className = 'xh-banner-ai-label'; label.textContent = askAiLabel(product);
+      const label = doc.createElement('span');
+      label.className = 'xh-banner-ai-label';
+      label.textContent = askAiLabel(product, hero.dataset['bannerAiSuffix']);
       const links = doc.createElement('div'); links.className = 'xh-banner-ai-links';
       const intro = clean(hero.querySelector('p')?.textContent).slice(0, 600);
       const prompt = 'Explain ' + product + ' from XcellHost. ' + intro + ' What are its features, use cases, pricing options and questions to ask before choosing it?';

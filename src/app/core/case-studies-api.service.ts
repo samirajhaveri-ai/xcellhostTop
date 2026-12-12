@@ -12,6 +12,11 @@ interface RawCaseStudy {
   readonly id?: number | string;
   readonly documentId?: string;
   readonly publishedAt?: string;
+  readonly updatedAt?: string;
+  readonly content?: string;
+  readonly author?: string;
+  readonly date?: string;
+  readonly time?: string;
   readonly slug?: string;
   readonly mainCategory?: string | null;
   readonly subCategory?: string | null;
@@ -55,6 +60,9 @@ interface RawBlogCaseStudy {
   readonly description?: string;
   readonly content?: string;
   readonly author?: string;
+  readonly date?: string;
+  readonly time?: string;
+  readonly updatedAt?: string;
   readonly category?: string;
   readonly relatedPages?: string | null;
   readonly publishedAt?: string;
@@ -130,6 +138,11 @@ export class CaseStudiesApiService {
       id: study.slug?.trim() || study.documentId || String(study.id ?? ''),
       documentId: study.documentId,
       publishedAt: study.publishedAt,
+      content: study.content?.trim(),
+      author: study.author?.trim(),
+      date: study.date,
+      time: study.time,
+      updatedAt: study.updatedAt,
       coverImageUrl: coverImage.url,
       coverImageAlt: coverImage.alt,
       mainCategory: study.mainCategory?.trim() || this.parentCategory(study.category || industry),
@@ -193,6 +206,11 @@ export class CaseStudiesApiService {
       id: entry.slug?.trim() || entry.documentId || String(entry.id ?? ''),
       documentId: entry.documentId,
       publishedAt: entry.publishedAt,
+      content,
+      author: entry.author?.trim(),
+      date: entry.date,
+      time: entry.time,
+      updatedAt: entry.updatedAt,
       coverImageUrl: coverImage.url,
       coverImageAlt: coverImage.alt,
       mainCategory: this.metadata(content, 'Main Category') || this.parentCategory(industry),

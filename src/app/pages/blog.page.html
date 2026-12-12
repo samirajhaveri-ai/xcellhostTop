@@ -270,6 +270,18 @@
                     @if (block.text) { <figcaption>{{ block.text }}</figcaption> }
                   </figure>
                 }
+                @case ('table') {
+                  <div class="article-table-scroll">
+                    <table>
+                      <thead><tr>@for (cell of block.headers; track $index) { <th [innerHTML]="inlineMarkdown(cell)"></th> }</tr></thead>
+                      <tbody>
+                        @for (row of block.rows; track $index) {
+                          <tr>@for (cell of row; track $index) { <td [innerHTML]="inlineMarkdown(cell)"></td> }</tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                }
               }
             }
 
