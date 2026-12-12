@@ -466,6 +466,18 @@ export const routes: Routes = [
   { path: 'ethiopia-go-to-market-strategy', title: 'Ethiopia Go-to-Market Strategy | XcellHost', loadComponent: () => import('./pages/ethiopia-go-to-market.page').then(m => m.EthiopiaGoToMarketPage) },
   { path: 'sweden-go-to-market-strategy', title: 'Sweden Go-to-Market Strategy | XcellHost', loadComponent: () => import('./pages/sweden-go-to-market.page').then(m => m.SwedenGoToMarketPage) },
   { path: 'finland-go-to-market-strategy', title: 'Finland Go-to-Market Strategy | XcellHost', loadComponent: () => import('./pages/finland-go-to-market.page').then(m => m.FinlandGoToMarketPage) },
+  {
+    path: 'tunisia-go-to-market-strategy',
+    title: 'Tunisia Go-to-Market Strategy | XcellHost',
+    data: {
+      suppliedPageSlug: 'tunisia-go-to-market-strategy',
+      pageTitle: 'Tunisia Go-to-Market Strategy | XcellHost',
+      searchTitle: 'Tunisia Go-to-Market Strategy',
+      searchDescription: 'Explore the Tunisia strategy briefing across cloud, cyber security, data protection, digital trust and AI, with market analysis, target segments and a partner-led roadmap.',
+      completeSuppliedContent: true,
+    },
+    loadComponent: () => import('./pages/supplied-content.page').then(m => m.SuppliedContentPage),
+  },
   { path: 'ssl-tools', title: 'SSL Tools | XcellHost', loadComponent: () => import('./pages/ssl-tools.page').then(m => m.SslToolsPage) },
   { path: 'endpoint-security', title: 'Endpoint Security | XcellHost', loadComponent: () => import('./pages/endpoint-security.page').then(m => m.EndpointSecurityPage) },
   { path: 'web-application-firewall', title: 'Web Application Firewall | XcellHost', loadComponent: () => import('./pages/web-application-firewall.page').then(m => m.WebApplicationFirewallPage) },
