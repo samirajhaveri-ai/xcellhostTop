@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Aadhaar Data Vault: UIDAI-Compliant Tokenization with HSM | XcellHost</title>
+<meta name="description" content="Aadhaar Data Vault by CryptoBind through XcellHost: replace Aadhaar numbers with reference keys, encrypt with AES-256, keep keys in FIPS 140-3 HSMs and meet UIDAI vault mandates. REST/SOAP APIs, on-prem or hybrid.">
+<link rel="canonical" href="https://xcellhost.cloud/aadhaar-data-vault">
+<meta name="theme-color" content="#041E42">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+html,:root{color-scheme:light;--blue:#1565D8;--blue2:#1769FF;--sky:#69B6FF;--navy:#041E42;--deep:#03112A;--orange:#FF8C1A;--green:#2ECC71;--gd:#12924f;--red:#E60012;--purple:#7B3FE4;--ink:#1C2A3A;--mut:#667085;--soft:#F3F7FF;--tint:#EAF2FF;--line:#DCE7F8;--hd:'Sora',system-ui,sans-serif;--bd:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 var(--bd);color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,h4{font-family:var(--hd);line-height:1.14;margin:0;letter-spacing:-.02em;text-wrap:balance;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}.sec{padding:84px 0;position:relative}.soft{background:linear-gradient(180deg,#F3F7FF,#fff)}
+.ey{font:600 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+h2{font-size:clamp(27px,3.3vw,40px);font-weight:700;color:#0B1736}
+.acc{color:var(--blue);background:linear-gradient(transparent 88%,rgba(105,182,255,.35) 88%) no-repeat 0 0/0 100%;transition:background-size 1s .3s}.in .acc{background-size:100% 100%}
+.lead{color:var(--mut);font-size:16.5px;margin:12px 0 0;max-width:76ch}
+.note{font-size:12.5px;color:var(--mut)}
+.ic{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 14.5px var(--hd);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(21,101,216,.15)}.btn.b{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.o{background:var(--orange);border-color:var(--orange);color:#03112A;position:relative;overflow:hidden}.btn.o::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.2s ease-in-out infinite}
+.btn.g{background:transparent;border-color:rgba(156,200,255,.4);color:#fff}
+@keyframes shine{60%,100%{left:130%}}@keyframes pop{from{opacity:0;transform:scale(.95)}}@keyframes bob{50%{transform:translateY(-8px)}}@keyframes blink{50%{opacity:0}}@keyframes drift{to{background-position:260px 130px}}@keyframes dash{to{stroke-dashoffset:-24}}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.card{background:linear-gradient(145deg,#fff,#F3F7FF);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px rgba(4,30,66,.05)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:48px 0 70px;background:radial-gradient(900px 520px at 78% 45%,rgba(21,101,216,.28),transparent 65%),radial-gradient(700px 400px at 10% 0%,rgba(105,182,255,.12),transparent 60%),linear-gradient(170deg,#06204A,#041E42 55%,#03112A)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(127,168,232,.45) 1.4px,transparent 1.7px) 0 0/26px 26px;-webkit-mask:radial-gradient(ellipse 60% 60% at 60% 45%,#000 30%,transparent 75%);mask:radial-gradient(ellipse 60% 60% at 60% 45%,#000 30%,transparent 75%);opacity:.5;animation:drift 40s linear infinite;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.02fr;gap:40px;align-items:center;position:relative}
+.crumb{font:500 11px var(--mono);letter-spacing:.08em;color:#9FB8D8;text-transform:uppercase}.crumb b{color:var(--sky);font-weight:500}
+.kick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 12px}.kick .ai{font:700 11px var(--mono);letter-spacing:.1em;background:var(--red);color:#fff;border-radius:99px;padding:4px 10px}.kick span:last-child{font:600 13px var(--hd);color:#C7D9F5}
+.hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:800}.hero h1 em{font-style:normal;color:var(--sky)}
+.sub{color:#C7D9F5;font-size:17px;margin:16px 0 14px;max-width:56ch}
+.tw{font:600 17px var(--hd);color:var(--sky);min-height:26px;margin-bottom:16px}.tw span{border-right:2px solid var(--sky);padding-right:3px;animation:blink .8s steps(1) infinite}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:0 0 22px;padding:0;list-style:none}.chk li{display:flex;gap:8px;align-items:center;font-size:14.5px;color:#DCE7F8}
+.chk li::before{content:"";flex:none;width:17px;height:17px;border-radius:4px;background:#1565D8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.hst{display:flex;gap:30px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(156,200,255,.2);margin-bottom:22px}.hst b{display:block;font:800 30px var(--hd)}.hst small{font-size:12.5px;color:#9FB8D8}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.dashw{position:relative;margin-top:30px}
+.dash{background:#fff;color:var(--ink);border-radius:20px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45);border:6px solid #0C2244}
+.dh{display:flex;justify-content:space-between;align-items:center;font:600 12px var(--mono);color:var(--mut);padding:2px 4px 10px}.dh b{font:700 14px var(--hd);color:#0B1736}.dh i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 0 4px rgba(46,204,113,.2)}
+.kp4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kp4 div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.kp4 small{font:600 10px var(--mono);color:var(--mut);letter-spacing:.06em}.kp4 b{display:block;font:800 19px var(--hd);color:#0B1736}.kp4 b.g{color:var(--gd)}.kp4 b.r{color:var(--red)}
+.dg{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-top:8px}
+.chart{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.chart small{font:600 10px var(--mono);color:var(--mut)}.chart svg{width:100%;height:96px;display:block}
+.wol{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;align-content:start;min-height:130px}
+.wo{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-size:11.5px;animation:pop .35s both}.wo em{font:700 9.5px var(--mono);font-style:normal;border-radius:4px;padding:1px 5px;color:#fff;grid-row:span 2;align-self:center}.wo b{font:600 11.5px var(--hd)}.wo span{color:var(--mut);font-size:10.5px}
+.aib{margin-top:8px;display:flex;gap:8px;align-items:center;background:linear-gradient(90deg,#EFE8FF,#EAF2FF);border-radius:10px;padding:8px 10px;font-size:12.5px;color:#3d2a7a}.aib b{font:700 10px var(--mono);background:var(--purple);color:#fff;border-radius:5px;padding:2px 6px}
+.fl{position:absolute;z-index:2;display:flex;gap:8px;align-items:center;background:rgba(6,32,74,.94);border:1px solid rgba(105,182,255,.4);border-radius:12px;padding:8px 12px;font:600 12px var(--hd);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:bob 4s ease-in-out infinite}.fl small{display:block;font:500 10.5px var(--mono);color:#9FB8D8}.fl i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.fl.a{top:-38px;left:8px}.fl.c{top:-38px;right:8px;background:var(--orange);border-color:var(--orange);color:#03112A;animation-delay:-1s}.fl.c small{color:#4a2a00}.fl.b{bottom:-40px;right:30px;animation-delay:-2s}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.chk{grid-template-columns:1fr}.kp4{grid-template-columns:1fr 1fr}.dg{grid-template-columns:1fr}.fl.a,.fl.b{display:none}.ctas .btn{flex:1;justify-content:center}}
+
+.trust{background:#fff;border-bottom:1px solid var(--line);padding:16px 0}.trust .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center}.trust span{display:flex;gap:8px;align-items:center;font:600 13.5px var(--hd)}.trust .ic{color:var(--blue)}
+
+/* deliver / faq / cta */
+.dlv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.dc{padding:20px}.dc .n{font:800 28px var(--hd);color:var(--tint);-webkit-text-stroke:1.5px var(--blue);line-height:1}.dc h3{font-size:17px;margin:10px 0 6px}.dc p{margin:0;color:var(--mut);font-size:14px}
+@media(max-width:900px){.dlv{grid-template-columns:1fr 1fr}}@media(max-width:560px){.dlv{grid-template-columns:1fr}}
+.faq{max-width:920px;margin-top:22px}.q{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px;overflow:hidden}
+.q button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;background:none;border:0;padding:17px 20px;text-align:left;font:600 16px var(--hd)}.q button .ic{color:var(--blue);transition:.25s}.q.open button .ic{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .35s}.q .a p{margin:0;padding:0 20px 18px;color:var(--mut)}
+.cta{background:linear-gradient(135deg,#1565D8,#0B3FA8);color:#fff;border-radius:24px;padding:40px;margin-top:50px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.cta h2{color:#fff;font-size:clamp(26px,3.2vw,40px)}.cta p{color:#DCE7F8;margin:10px 0 0}.cta .bb{display:flex;flex-wrap:wrap;gap:8px}.cta .btn.g{border-color:rgba(255,255,255,.5)}
+@media(max-width:860px){.cta{grid-template-columns:1fr;padding:28px 20px}}
+.src{padding-left:22px;font-size:13px;color:var(--mut);margin:14px 0 0}.src a{text-decoration:underline;color:var(--ink)}
+footer{background:#041E42;color:#C7D9F5;padding:24px 0;font-size:13px;margin-top:60px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.logo{white-space:nowrap}
+/* hero tokenizer */
+.tk{background:rgba(3,17,42,.55);border:1px solid rgba(156,200,255,.25);border-radius:22px;padding:16px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.tkh{display:flex;justify-content:space-between;font:600 11px var(--mono);color:#9FB8D8;padding:2px 4px 10px;gap:8px}.tkh i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 0 4px rgba(46,204,113,.2)}
+.lane{display:grid;grid-template-columns:1fr 70px 1.1fr 70px 1fr;align-items:center;gap:0;margin-top:6px}
+.nd{background:#06204A;border:1px solid rgba(156,200,255,.25);border-radius:14px;padding:12px;text-align:center;min-height:118px;display:flex;flex-direction:column;justify-content:center}
+.nd small{font:600 10px var(--mono);color:#9FB8D8;letter-spacing:.08em}.nd b{display:block;font:700 13px var(--hd);margin-top:4px;color:#fff}
+.nd .val{font:600 14px var(--mono);margin-top:8px;color:#FFB37A;word-break:break-all;min-height:20px}
+.nd.v{background:linear-gradient(160deg,#0B3FA8,#06204A);border-color:#69B6FF;position:relative;overflow:hidden}
+.nd.v .val{color:#2ECC71;font-size:12px}
+.nd.v::after{content:"";position:absolute;left:-40%;top:0;width:30%;height:100%;background:linear-gradient(100deg,transparent,rgba(105,182,255,.35),transparent);animation:sweep 2.4s linear infinite}@keyframes sweep{to{left:130%}}
+.hsm{display:inline-flex;gap:6px;align-items:center;margin-top:8px;align-self:center;font:700 10px var(--mono);background:#12924f;color:#fff;border-radius:6px;padding:3px 8px}
+.pipe{position:relative;height:4px;background:rgba(156,200,255,.2);margin:0 6px;border-radius:99px;overflow:hidden}.pipe i{position:absolute;top:0;left:-30%;width:30%;height:100%;background:#69B6FF;border-radius:99px;animation:flowx 1.2s linear infinite}@keyframes flowx{to{left:100%}}
+.tbtn{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.tbtn button{flex:1;min-height:36px;border-radius:99px;border:1px solid rgba(156,200,255,.3);background:rgba(255,255,255,.05);color:#DCE7F8;font:600 12px var(--mono)}.tbtn button.on{background:var(--sky);color:#03112A;border-color:var(--sky)}
+.tlog{margin-top:10px;font:500 11.5px var(--mono);display:grid;gap:5px;min-height:80px}.tlog div{background:rgba(10,42,87,.8);border-radius:8px;padding:6px 10px;color:#C7D9F5;animation:pop .3s both}.tlog b{color:#2ECC71;font-weight:600}
+@media(max-width:600px){.lane{grid-template-columns:1fr}.pipe{height:24px;width:4px;margin:4px auto}.pipe i{width:100%;height:30%;left:0;top:-30%;animation:flowy 1.2s linear infinite}@keyframes flowy{to{top:100%}}}
+
+/* mandate */
+.mdw{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.md{padding:20px;position:relative}.md .n{font:800 30px var(--hd);color:var(--tint);-webkit-text-stroke:1.5px var(--blue);line-height:1}.md h3{font-size:16px;margin:10px 0 6px}.md p{margin:0;color:var(--mut);font-size:14px}
+.mdn{margin-top:14px;padding:16px 20px;display:flex;gap:14px;align-items:center;border-left:4px solid var(--orange)}.mdn b{font:700 15px var(--hd)}.mdn span{color:var(--mut);font-size:14px}
+@media(max-width:1000px){.mdw{grid-template-columns:1fr 1fr}}@media(max-width:520px){.mdw{grid-template-columns:1fr}}
+
+/* before/after */
+.bat{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;margin-top:26px}.bat button{border:0;background:none;border-radius:10px;padding:10px 18px;font:600 14px var(--hd)}.bat button.on{background:var(--blue);color:#fff}.bat button.on.r{background:var(--red)}
+.baw{display:grid;grid-template-columns:repeat(3,1fr) .9fr;gap:12px;margin-top:16px;align-items:stretch}
+.dbt{padding:14px;transition:.4s;position:relative}.dbt h4{font:700 12px var(--mono);letter-spacing:.08em;color:var(--mut);margin-bottom:8px;display:flex;justify-content:space-between}
+.dbt table{width:100%;border-collapse:collapse;font:500 12px var(--mono)}.dbt td{padding:6px 4px;border-top:1px solid var(--line)}.dbt td.k{transition:color .4s}
+.dbt.scope{border-color:#F5A3A7;background:linear-gradient(145deg,#fff,#FFF0F0)}.dbt.scope h4 span{color:var(--red)}
+.dbt h4 span{font-size:10px;border-radius:6px;padding:2px 6px;background:var(--soft)}
+.dbt.vlt{background:linear-gradient(160deg,#041E42,#0B3FA8);color:#fff;border:0}.dbt.vlt h4{color:#9FB8D8}.dbt.vlt td{border-color:rgba(156,200,255,.2);color:#DCE7F8}.dbt.vlt .lk{color:#2ECC71}
+.bas{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.bas div{padding:16px;text-align:center}.bas b{font:800 30px var(--hd);display:block;transition:color .4s}.bas small{color:var(--mut);font-size:13px}
+@media(max-width:1000px){.baw{grid-template-columns:1fr 1fr}}@media(max-width:560px){.baw,.bas{grid-template-columns:1fr}}
+
+/* how it works */
+.hwt{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}.hwt button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 14px var(--hd);display:flex;gap:8px;align-items:center}.hwt button i{font:800 12px var(--mono);font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--blue)}.hwt button.on{background:var(--blue);color:#fff;border-color:var(--blue)}.hwt button.on i{background:#fff}
+.hww{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;margin-top:16px;align-items:center}
+.flowc{padding:16px}.flowc svg{width:100%;display:block}
+.hwd{padding:24px;animation:pop .35s both}.hwd small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--blue)}.hwd h3{font-size:22px;margin:6px 0 12px}.hwd ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}.hwd li{display:flex;gap:10px;font-size:15px}.hwd li .ic{color:var(--gd);margin-top:4px}
+@media(max-width:900px){.hww{grid-template-columns:1fr}}
+
+/* detok sim */
+.dsw{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;margin-top:28px;align-items:start}
+.dsc{padding:22px}.dsc h4{font:600 11px var(--mono);letter-spacing:.12em;color:var(--mut);margin:0 0 8px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}.roles button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:600 14px var(--hd);transition:.25s}.roles button small{display:block;font:500 12px var(--bd);color:var(--mut)}.roles button.on{border-color:var(--blue);background:var(--tint);box-shadow:0 0 0 3px rgba(21,101,216,.12)}
+.purp{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:500 15px var(--bd);background:#fff;margin-bottom:12px}
+.rk{font:600 13px var(--mono);background:var(--soft);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;word-break:break-all}
+.dso{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);color:#fff;border-radius:20px;padding:22px}
+.dso small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--sky)}
+.chk2{display:grid;gap:8px;margin:12px 0}.chk2 div{display:flex;gap:10px;align-items:center;background:rgba(10,42,87,.8);border-radius:10px;padding:9px 12px;font-size:14px;opacity:.35;transition:.3s}.chk2 div.ok{opacity:1}.chk2 div.no{opacity:1;background:rgba(230,0,18,.2)}.chk2 i{font-style:normal;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font:700 12px var(--mono);background:#3A4863}.chk2 .ok i{background:#12924f}.chk2 .no i{background:#E60012}
+.res{border-radius:12px;padding:12px 14px;font:600 14px var(--hd);min-height:48px}.res.y{background:rgba(46,204,113,.15);border:1px solid rgba(46,204,113,.5);color:#B7F0CF}.res.n{background:rgba(230,0,18,.15);border:1px solid rgba(230,0,18,.5);color:#FFC2C6}
+.aud{margin-top:12px;font:500 11.5px var(--mono);display:grid;gap:5px;max-height:150px;overflow:auto}.aud div{background:rgba(10,42,87,.8);border-radius:8px;padding:6px 10px;color:#C7D9F5;animation:pop .3s both}
+@media(max-width:900px){.dsw{grid-template-columns:1fr}}
+
+/* capabilities carousel */
+.cw{position:relative;margin-top:26px}.ct{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;scrollbar-width:thin}
+.cc{flex:0 0 280px;scroll-snap-align:start;padding:22px;transition:.3s}.cc:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(21,101,216,.13)}
+.cc .ib{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px;background:var(--tint);color:var(--blue)}.cc:nth-child(4n+2) .ib{background:#EFE8FF;color:var(--purple)}.cc:nth-child(4n+3) .ib{background:#FFF1E3;color:#E07600}.cc:nth-child(4n) .ib{background:#E6F7EE;color:var(--gd)}
+.cc h3{font-size:16.5px;margin-bottom:6px}.cc p{margin:0;color:var(--mut);font-size:14px}
+.cn{display:flex;gap:8px;justify-content:flex-end}.cn button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font:700 18px var(--hd)}
+.adv{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:22px}.ad{padding:16px;border-top:3px solid var(--blue)}.ad h3{font-size:14.5px;margin-bottom:6px}.ad p{margin:0;color:var(--mut);font-size:13px}
+@media(max-width:1000px){.adv{grid-template-columns:1fr 1fr}}@media(max-width:520px){.adv{grid-template-columns:1fr}}
+
+/* specs */
+.spg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.sp{padding:20px;position:relative;overflow:hidden}.sp small{font:700 11px var(--mono);letter-spacing:.1em;color:var(--blue)}.sp h3{font-size:16px;margin:8px 0 6px}.sp p{margin:0;color:var(--mut);font-size:14px}
+.sp .bg{position:absolute;right:-6px;bottom:-14px;font:800 64px var(--mono);color:var(--tint);pointer-events:none}
+.keys{margin-top:14px;padding:18px 20px}.keys h4{font:700 12px var(--mono);letter-spacing:.08em;color:var(--mut);margin:0 0 10px}
+.kbar{display:grid;grid-template-columns:120px 1fr 70px;gap:12px;align-items:center;margin:8px 0;font:600 13.5px var(--hd)}.kbar i{display:block;height:12px;border-radius:99px;background:var(--line);overflow:hidden}.kbar i em{display:block;height:100%;border-radius:99px;width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}.kbar span:last-child{font:600 12px var(--mono);color:var(--mut);text-align:right}
+@media(max-width:900px){.spg{grid-template-columns:1fr 1fr}}@media(max-width:520px){.spg{grid-template-columns:1fr}.kbar{grid-template-columns:90px 1fr 56px}}
+
+/* deploy */
+.dpt{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;margin-top:26px;flex-wrap:wrap}.dpt button{border:0;background:none;border-radius:10px;padding:10px 18px;font:600 14px var(--hd)}.dpt button.on{background:var(--blue);color:#fff}
+.dpw{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px;align-items:center}.dpv{padding:22px;animation:pop .35s both}.dpv svg{width:100%;display:block}.dpx{padding:24px;animation:pop .35s both}.dpx h3{font-size:22px;margin-bottom:8px}.dpx p{color:var(--mut);margin:0 0 12px}.dpx ul{margin:0;padding-left:18px;font-size:14.5px}
+@media(max-width:900px){.dpw{grid-template-columns:1fr}}
+
+/* readiness */
+.rw{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:28px;align-items:start}
+.rq{padding:22px}.rqi{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}.rqi:last-child{border:0}
+.yn{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.yn button{border:0;background:#fff;padding:7px 12px;font:600 12.5px var(--hd);color:var(--mut)}.yn button.on[data-v="1"]{background:#E6F7EE;color:var(--gd)}.yn button.on[data-v="0"]{background:#FDE7E8;color:#B4232A}
+.rr{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);color:#fff;border-radius:20px;padding:24px;position:sticky;top:80px}
+.rr small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--sky)}.rg2{width:170px;height:170px;margin:12px auto;position:relative}.rg2 svg{width:100%;height:100%;transform:rotate(-90deg)}.rg2 circle{fill:none;stroke-width:14}.rg2 .t{stroke:rgba(156,200,255,.15)}.rg2 .v{stroke-linecap:round;transition:stroke-dashoffset .8s,stroke .4s}.rg2 div{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.rg2 b{font:800 34px var(--hd);display:block;line-height:1}.rg2 span small{color:#9FB8D8;letter-spacing:0;font:500 12px var(--bd)}
+.rr h3{font-size:19px;text-align:center;margin-bottom:8px}.rr p{color:#C7D9F5;font-size:14px;margin:0 0 12px}.rr ul{margin:0 0 14px;padding-left:18px;color:#DCE7F8;font-size:14px}
+@media(max-width:900px){.rw{grid-template-columns:1fr}.rr{position:static}}
+
+/* industries */
+.ig{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}.in3{padding:18px;transition:.3s;cursor:pointer}.in3:hover,.in3.on{border-color:var(--blue);transform:translateY(-4px);box-shadow:0 12px 26px rgba(21,101,216,.12)}.in3 b{font:700 15.5px var(--hd);display:block}.in3 small{color:var(--mut);font-size:13px}
+.ind2{margin-top:12px;padding:16px 20px;animation:pop .3s both}.ind2 b{font:700 15px var(--hd)}.ind2 span{color:var(--mut)}
+@media(max-width:900px){.ig{grid-template-columns:1fr 1fr}}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}.wy{padding:22px;text-align:center;transition:.3s}.wy:hover{transform:translateY(-5px)}.wy .ib{width:54px;height:54px;margin:0 auto 12px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#1565D8,#7B3FE4);color:#fff}.wy .ib .ic{width:24px;height:24px}.wy h3{font-size:16px}
+@media(max-width:900px){.why{grid-template-columns:1fr 1fr}}
+main :is(h1,h2,h3,h4){text-transform:capitalize}
+#top .xh-banner-ai-nowrap{flex-wrap:wrap!important}
+#top .xh-banner-ai-nowrap>.xh-banner-ai-label{max-width:100%;white-space:normal!important;overflow-wrap:anywhere}
+#top .xh-banner-ai-nowrap>.xh-banner-ai-links{max-width:100%;flex-wrap:wrap}
+</style>
+<link rel="stylesheet" href="/assets/styles/faq-layout.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 7 6-3 6 3-2-7"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6M21 20a5 5 0 0 0-4-5"/></symbol>
+<symbol id="i-api" viewBox="0 0 24 24"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="i-log" viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/></symbol>
+</defs></svg>
+
+<main data-customer-testimonials="off">
+<section class="hero" id="top" data-product="Aadhaar Data Vault"><div class="wrap">
+<div>
+<div class="crumb">Home › Security › Data Protection › <b>Aadhaar Data Vault</b></div>
+<div class="kick"><span class="ai" style="background:#12924f">UIDAI-COMPLIANT</span><span>CryptoBind Aadhaar Data Vault · via XcellHost</span></div>
+<h1>Take Aadhaar numbers out of <em>every business database.</em></h1>
+<p class="sub">A UIDAI-certified vault that replaces Aadhaar numbers with reference keys, encrypts the originals and keeps the keys in a hardware security module, for end-to-end privacy, control and compliance.</p>
+<div class="tw">Every Aadhaar number, <span id="tw"></span></div>
+<ul class="chk"><li>UIDAI-compliant tokenization</li><li>FIPS 140-3 HSM key storage</li><li>AES-256 · RSA 2048/4096</li><li>REST &amp; SOAP APIs</li><li>Role-based de-tokenization</li><li>Full audit trail</li></ul>
+<div class="hst"><div><b>AES-256</b><small>data encryption</small></div><div><b>FIPS 140-3</b><small>HSM key protection</small></div><div><b data-n="1">0</b><small>logical vault per entity</small></div></div>
+<div class="ctas"><a class="btn o" href="#cta">Book a demo <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn g" href="#before">See what changes</a></div>
+</div>
+<div class="dashw">
+<div class="fl a"><i></i><span>Reference key issued<small>Aadhaar never stored in CRM</small></span></div>
+<div class="fl c"><span>De-tokenization denied<small>role not authorised</small></span></div>
+<div class="fl b"><i></i><span>Key stays in HSM<small>FIPS 140-3 · never exported</small></span></div>
+<div class="tk">
+<div class="tkh"><span><i></i>TOKENIZATION · LIVE DEMO (SAMPLE NUMBERS)</span><span id="tc">0 tokens</span></div>
+<div class="lane">
+<div class="nd"><small>BUSINESS APP</small><b>Loan onboarding</b><div class="val" id="vin">—</div></div>
+<div class="pipe"><i></i></div>
+<div class="nd v"><small>AADHAAR DATA VAULT</small><b>Encrypt · tokenize · log</b><div class="val" id="vct">—</div><span class="hsm">🔒 KEY IN HSM</span></div>
+<div class="pipe"><i style="animation-delay:.6s"></i></div>
+<div class="nd"><small>STORED IN APP DB</small><b>Reference key only</b><div class="val" id="vref" style="color:#69B6FF;font-size:11.5px">—</div></div>
+</div>
+<div class="tbtn" id="tbtn"><button>Sample A</button><button>Sample B</button><button>Sample C</button></div>
+<div class="tlog" id="tlog"></div>
+</div>
+</div>
+</div></section>
+
+<div class="trust"><div class="wrap"><span><svg class="ic"><use href="#i-shield"/></svg>XcellHost: ISO 27001</span><span><svg class="ic"><use href="#i-check"/></svg>ISO 20000-1</span><span><svg class="ic"><use href="#i-award"/></svg>Microsoft Gold Partner</span><span><svg class="ic"><use href="#i-clock"/></svg>Since 1999</span><span><svg class="ic"><use href="#i-pin"/></svg>On-prem, private or hybrid</span><span><svg class="ic"><use href="#i-eye"/></svg>24×7 SOC</span></div></div>
+
+<section class="sec" id="mandate"><div class="wrap">
+<div class="rv"><div class="ey">The UIDAI mandate</div><h2>If you store Aadhaar numbers, <span class="acc">you need a vault</span></h2>
+<p class="lead">UIDAI’s Aadhaar Data Vault circular of 25 July 2017 sets how authentication and e-KYC user agencies (AUAs/KUAs) must store Aadhaar numbers. In short:</p></div>
+<div class="mdw">
+<div class="card md rv"><div class="n">01</div><h3>Reference key, not the number</h3><p>Each Aadhaar number is referred to by a reference key. Business systems store only that key.</p></div>
+<div class="card md rv"><div class="n">02</div><h3>One logical vault</h3><p>Aadhaar numbers and related data live only in a single logical Aadhaar Data Vault, with HA/DR at the same security level.</p></div>
+<div class="card md rv"><div class="n">03</div><h3>Encrypted, keys in an HSM</h3><p>Data in the vault is encrypted and the encryption keys are kept in a hardware security module.</p></div>
+<div class="card md rv"><div class="n">04</div><h3>Keys that can’t be reversed</h3><p>The original number must not be computationally recoverable from the reference key alone.</p></div>
+</div>
+<div class="card mdn rv"><b>Updated FAQs, 3 Nov 2025:</b><span>UIDAI refreshed its ADV/HSM FAQs, including how Sub-AUAs/Sub-KUAs may use their AUA’s/KUA’s vault and HSM with logical isolation. Confirm your obligations with your compliance team.</span></div>
+</div></section>
+
+<section class="sec soft" id="before"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · before and after</div><h2>Shrink where Aadhaar lives <span class="acc">to one vault</span></h2>
+<p class="lead">Toggle to see what your databases hold today versus after the vault. Red tables are in Aadhaar audit scope. All numbers are dummy samples.</p></div>
+<div class="bat rv" id="bat"><button class="r on" data-k="0">Before: Aadhaar everywhere</button><button data-k="1">After: Aadhaar Data Vault</button></div>
+<div class="baw" id="baw"></div>
+<div class="bas" id="bas"></div>
+</div></section>
+
+<section class="sec" id="how"><div class="wrap">
+<div class="rv"><div class="ey">How it works</div><h2>From tokenization to <span class="acc">access control</span></h2>
+<p class="lead">Four core workflows. Pick one to watch the data flow.</p></div>
+<div class="hwt rv" id="hwt"></div>
+<div class="hww"><div class="card flowc rv"><svg viewBox="0 0 600 300" id="fsvg"></svg></div><div class="card hwd" id="hwd"></div></div>
+</div></section>
+
+<section class="sec soft" id="detok"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · controlled de-tokenization</div><h2>Who can see the real number? <span class="acc">Only who policy allows.</span></h2>
+<p class="lead">Pick a role and a purpose, then request de-tokenization. The vault checks authentication, role and policy, and logs every attempt (sample policy).</p></div>
+<div class="dsw">
+<div class="card dsc rv"><h4>REQUESTING ROLE</h4><div class="roles" id="roles"></div><h4>PURPOSE</h4><select class="purp" id="purp"><option value="kyc">Re-KYC / periodic verification</option><option value="audit">Regulatory audit</option><option value="mkt">Marketing campaign</option><option value="support">Customer support lookup</option></select><h4>REFERENCE KEY</h4><div class="rk" id="rk"></div><button class="btn o" id="req" style="width:100%;justify-content:center">Request de-tokenization</button></div>
+<div class="dso rv"><small>VAULT DECISION</small><div class="chk2" id="chk2"></div><div class="res" id="res">Choose a role and press request.</div><div class="aud" id="aud"></div></div>
+</div>
+</div></section>
+
+<section class="sec" id="features"><div class="wrap">
+<div class="rv"><div class="ey">Built for security, designed for scale</div><h2>Everything a UIDAI vault <span class="acc">needs to do</span></h2>
+<p class="lead">Scroll or use the arrows.</p></div>
+<div class="cw rv"><div class="ct" id="ct"></div><div class="cn"><button id="cp" aria-label="Previous">‹</button><button id="cx" aria-label="Next">›</button></div></div>
+<h3 class="rv" style="font-size:20px;margin-top:28px">Advanced capabilities</h3>
+<div class="adv" id="adv"></div>
+</div></section>
+
+<section class="sec soft" id="specs"><div class="wrap">
+<div class="rv"><div class="ey">Technical specifications</div><h2>The standards the vault <span class="acc">adheres to</span></h2></div>
+<div class="spg" id="spg"></div>
+<div class="card keys rv" id="keys"><h4>CRYPTOGRAPHY IN USE (KEY SIZE, BITS)</h4></div>
+</div></section>
+
+<section class="sec" id="deploy"><div class="wrap">
+<div class="rv"><div class="ey">Deployment</div><h2>On-premises, private or <span class="acc">hybrid cloud</span></h2>
+<p class="lead">Modular microservices you can run where your compliance team needs them. Pick a model.</p></div>
+<div class="dpt rv" id="dpt"><button class="on" data-k="0">On-premises</button><button data-k="1">Private cloud</button><button data-k="2">Hybrid</button></div>
+<div class="dpw"><div class="card dpv" id="dpv"></div><div class="card dpx" id="dpx"></div></div>
+</div></section>
+
+<section class="sec soft" id="ready"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · readiness check</div><h2>How close are you to <span class="acc">vault compliance?</span></h2>
+<p class="lead">Eight quick questions based on the UIDAI vault circular and FAQs. Indicative only; not a UIDAI audit.</p></div>
+<div class="rw"><div class="card rq rv" id="rq"></div>
+<div class="rr rv"><small style="display:block;text-align:center">READINESS SCORE</small><div class="rg2"><svg viewBox="0 0 170 170"><circle class="t" cx="85" cy="85" r="70"/><circle class="v" id="rv2" cx="85" cy="85" r="70" stroke-dasharray="439.8" stroke-dashoffset="439.8" stroke="#E60012"/></svg><div><span><b id="rs">0%</b><small>answered: <em id="ra" style="font-style:normal">0/8</em></small></span></div></div><h3 id="rh">Answer the questions</h3><p id="rp"></p><ul id="rl"></ul><a class="btn o" id="rmail" href="#cta">Send results to XcellHost</a></div></div>
+</div></section>
+
+<section class="sec" id="industries"><div class="wrap">
+<div class="rv"><div class="ey">Who needs it</div><h2>Any entity that stores <span class="acc">Aadhaar numbers</span></h2>
+<p class="lead">Typical sectors that collect Aadhaar for authentication or e-KYC. Click one.</p></div>
+<div class="ig" id="ig"></div><div class="card ind2" id="ind2"></div>
+</div></section>
+
+<section class="sec soft" id="why"><div class="wrap">
+<div class="rv"><div class="ey">Why CryptoBind Aadhaar Data Vault</div><h2>Traceable. Performant. <span class="acc">Governed.</span></h2></div>
+<div class="why">
+<div class="card wy rv"><div class="ib"><svg class="ic"><use href="#i-award"/></svg></div><h3>UIDAI, MeitY &amp; FIPS 140-3 certified*</h3></div>
+<div class="card wy rv"><div class="ib"><svg class="ic"><use href="#i-key"/></svg></div><h3>Backed by cryptographic expertise</h3></div>
+<div class="card wy rv"><div class="ib"><svg class="ic"><use href="#i-log"/></svg></div><h3>Traceable, performant, governed</h3></div>
+<div class="card wy rv"><div class="ib"><svg class="ic"><use href="#i-sliders"/></svg></div><h3>Customisable &amp; scalable for enterprises</h3></div>
+</div>
+<p class="note" style="margin-top:10px">*Certifications as stated by CryptoBind.</p>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+<div class="rv"><div class="ey">FAQ</div><h2>Aadhaar Data Vault, <span class="acc">answered</span></h2></div>
+<div class="faq" id="faqL"></div>
+<div class="cta rv" id="cta"><div><h2>Ready to secure your Aadhaar data?</h2><p>Book a demo of the CryptoBind Aadhaar Data Vault through XcellHost. We’ll map where Aadhaar sits in your systems today and plan the move to reference keys.</p></div>
+<div class="bb"><a class="btn o" href="mailto:support@xcellhost.cloud?subject=Aadhaar%20Data%20Vault%20demo">Book a demo</a><a class="btn g" href="tel:+912267111555"><svg class="ic"><use href="#i-phone"/></svg>+91-22-67111555</a><a class="btn g" href="https://wa.me/918657032540" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a></div></div>
+<h3 style="font-size:17px;margin-top:40px">Sources</h3>
+<ol class="src"><li>CryptoBind, <a href="https://cryptobind.com/product/aadhaar-data-vault" target="_blank" rel="noopener">Aadhaar Data Vault product page</a> (read December 2026). Product features, specifications and certification claims are from that page.</li>
+<li>UIDAI, <a href="https://uidai.gov.in/images/resource/FAQs_Aadhaar_Data_Vault_v1_0_13122017.pdf" target="_blank" rel="noopener">FAQs on Aadhaar Data Vault / Reference Keys</a>, referencing Circular No. K-11020/205/2017-UIDAI (Auth-I) dated 25.07.2017.</li>
+<li>UIDAI, <a href="https://www.uidai.gov.in/images/54Circular_for_Reference_Key.pdf" target="_blank" rel="noopener">Circular for Reference Key</a>.</li>
+<li>UIDAI, <a href="https://www.uidai.gov.in/images/FAQs_Aadhaar_Data_Vault_03112025_v10.pdf" target="_blank" rel="noopener">FAQs on Aadhaar Data Vault / HSM, updated 03.11.2025</a>.</li></ol>
+</div></section>
+<footer><div class="wrap"><span>© 1999–2026 XcellHost Cloud Services Pvt. Ltd. · Mumbai</span><span>CryptoBind is a brand of JISA Softech. Aadhaar and UIDAI are marks of the Government of India. This page is not issued by UIDAI.</span></div></footer>
+</main>
+
+<script>
+(function(){
+const $=(s,c)=>(c||document).querySelector(s),$$=(s,c)=>[...(c||document).querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const count=el=>{const to=+el.dataset.n,s=el.dataset.s||'',t0=performance.now();const f=t=>{const k=RM?1:Math.min(1,(t-t0)/1300),v=to*(1-Math.pow(1-k,3));el.textContent=Math.round(v)+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const re=el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''};
+const uuid=()=>'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
+const hex=n=>Array.from({length:n},()=>'0123456789abcdef'[Math.random()*16|0]).join('');
+const t=()=>new Date().toTimeString().slice(0,8);
+
+/* typed */
+const TW=['tokenized.','encrypted.','vaulted.','audited.','under your control.'];let ti=0,tc=0,td=1;
+(function tick(){if(RM){$('#tw').textContent=TW[0];return}const w=TW[ti];tc+=td;$('#tw').textContent=w.slice(0,tc);let d=td>0?70:30;if(tc===w.length){td=-1;d=1400}else if(tc===0){td=1;ti=(ti+1)%TW.length;d=300}setTimeout(tick,d)})();
+
+/* hero tokenizer — dummy numbers only */
+const SAMP=['XXXX XXXX 1041 (dummy)','XXXX XXXX 2077 (dummy)','XXXX XXXX 3318 (dummy)'];let tn=0,si=0,tm=[];
+function tok(i){si=i;tm.forEach(clearTimeout);tm=[];$$('#tbtn button').forEach((b,j)=>b.classList.toggle('on',j===i));
+ const ref=uuid();$('#vin').textContent=SAMP[i];$('#vct').textContent='…';$('#vref').textContent='…';
+ const st=[[300,()=>{$('#vct').textContent='AES-256: '+hex(16)+'…';lg('Encrypted with key held in HSM')}],[900,()=>{$('#vref').textContent=ref;lg('Reference key issued: <b>'+ref.slice(0,13)+'…</b>')}],[1400,()=>{tn++;$('#tc').textContent=tn+' tokens';lg('Audit entry written · app stores reference key only')}]];
+ st.forEach(s=>tm.push(setTimeout(s[1],RM?0:s[0])))}
+function lg(h){const d=document.createElement('div');d.innerHTML=t()+'  '+h;$('#tlog').prepend(d);while($('#tlog').children.length>3)$('#tlog').lastChild.remove()}
+let cyc;$$('#tbtn button').forEach((b,i)=>b.onclick=()=>{clearInterval(cyc);tok(i)});tok(0);if(!RM)cyc=setInterval(()=>tok((si+1)%3),4200);
+
+/* before/after */
+const TB=[['CRM · customers',[['C-1001','Asha R.'],['C-1002','Vikram S.'],['C-1003','Neha P.']]],['LOANS · applications',[['L-5521','₹4.5 L'],['L-5522','₹12 L'],['L-5523','₹2.2 L']]],['HR · payroll',[['E-301','Ops'],['E-302','Sales'],['E-303','IT']]]];
+const MSK=['XXXX XXXX 1041','XXXX XXXX 2077','XXXX XXXX 3318'];const RK=[uuid(),uuid(),uuid()];let bk=0;
+function dba(){$$('#bat button').forEach(b=>b.classList.toggle('on',+b.dataset.k===bk));
+ $('#baw').innerHTML=TB.map(tb=>`<div class="card dbt${bk?'':' scope'}"><h4>${tb[0]}<span>${bk?'OUT OF SCOPE':'IN SCOPE'}</span></h4><table>${tb[1].map((r,i)=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="k" style="color:${bk?'#1565D8':'#E60012'}">${bk?RK[i].slice(0,8)+'…':MSK[i]}</td></tr>`).join('')}</table></div>`).join('')+
+ `<div class="card dbt ${bk?'vlt':''}" style="${bk?'':'opacity:.45'}"><h4>${bk?'AADHAAR DATA VAULT':'NO VAULT'}<span style="${bk?'background:#12924f;color:#fff':''}">${bk?'IN SCOPE · ENCRYPTED':'—'}</span></h4>${bk?`<table>${RK.map((k,i)=>`<tr><td class="lk">${k.slice(0,8)}…</td><td>🔒 ${hex(6)}…</td></tr>`).join('')}</table><p style="font:600 11px var(--mono);color:#2ECC71;margin:10px 0 0">KEYS IN HSM · ALL ACCESS LOGGED</p>`:'<p class="note">Aadhaar copies scattered across systems.</p>'}</div>`;
+ const S=bk?[['1','systems holding Aadhaar','#12924f'],['3','apps on reference keys','#1565D8'],['100%','vault access logged','#12924f']]:[['3+','systems holding Aadhaar','#E60012'],['0','apps on reference keys','#E60012'],['?','who viewed which number','#E07600']];
+ $('#bas').innerHTML=S.map(s=>`<div class="card"><b style="color:${s[2]}">${s[0]}</b><small>${s[1]}</small></div>`).join('')}
+$('#bat').onclick=e=>{const b=e.target.closest('button');if(b){bk=+b.dataset.k;dba()}};dba();
+
+/* how it works */
+const HW=[['Tokenization process',['Replaces Aadhaar numbers with randomised reference keys','Uses UIDAI-approved tokenization algorithms','Protects stored and transmitted data against misuse'],['App','API','Vault','HSM','App DB'],'Aadhaar → key']
+ ,['De-tokenization workflow',['Secure reverse-mapping when authorised verification is required','Fully logged for compliance and accountability','Data decryption keys stored exclusively in the HSM'],['App','Auth + policy','Vault','HSM','Verifier'],'key → Aadhaar']
+ ,['Policy & key management',['Centrally define tokenization and encryption rules','Rotate and manage cryptographic keys with minimal manual effort','Integrates with the HSM for signing, encryption and CSR generation'],['Console','Policy engine','Vault','HSM','Key rotation'],'rules & keys']
+ ,['Admin & access control',['Role-based user segmentation and whitelisting','Health monitoring and system status dashboard','Onboard client applications and manage licences easily'],['Admin','RBAC','Vault','Monitor','App onboarding'],'who & what']];
+let hk=0,ht;$('#hwt').innerHTML=HW.map((h,i)=>`<button class="${i?'':'on'}" data-i="${i}"><i>${i+1}</i>${h[0]}</button>`).join('');
+function dhw(){$$('#hwt button').forEach(b=>b.classList.toggle('on',+b.dataset.i===hk));const h=HW[hk];
+ const X=[60,180,300,420,540],col=['#1565D8','#7B3FE4','#12924f','#E60012','#1565D8'];
+ let s=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9FB8D8"/></marker></defs>`;
+ for(let i=0;i<4;i++)s+=`<line x1="${X[i]+46}" y1="150" x2="${X[i+1]-46}" y2="150" stroke="#9FB8D8" stroke-width="2.5" marker-end="url(#ar)"/>`;
+ X.forEach((x,i)=>{const v=i===2;s+=`<rect x="${x-46}" y="${v?100:115}" width="92" height="${v?100:70}" rx="14" fill="${v?'#041E42':'#fff'}" stroke="${col[i]}" stroke-width="2.5"/><text x="${x}" y="${v?146:154}" text-anchor="middle" font-family="Sora" font-weight="700" font-size="${v?14:12.5}" fill="${v?'#fff':'#1C2A3A'}">${h[2][i]}</text>${v?`<text x="${x}" y="168" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#2ECC71">AES-256</text>`:''}`});
+ s+=`<circle r="8" fill="#FF8C1A"><animateMotion dur="${RM?'0.01':'3'}s" repeatCount="indefinite" path="M60 150 L540 150"/></circle><text x="300" y="70" text-anchor="middle" font-family="IBM Plex Mono" font-size="13" font-weight="700" fill="#1565D8">${h[3].toUpperCase()}</text><text x="300" y="250" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#667085">every step written to the audit trail</text>`;
+ $('#fsvg').innerHTML=s;$('#hwd').innerHTML=`<small>WORKFLOW 0${hk+1}</small><h3>${h[0]}</h3><ul>${h[1].map(x=>`<li><svg class="ic"><use href="#i-check"/></svg>${x}</li>`).join('')}</ul>`;re($('#hwd'))}
+$('#hwt').onclick=e=>{const b=e.target.closest('button');if(b){clearInterval(ht);hk=+b.dataset.i;dhw()}};dhw();if(!RM)ht=setInterval(()=>{hk=(hk+1)%4;dhw()},5000);
+
+/* de-tokenization sim */
+const RO=[['KYC officer','Branch, MFA on',{kyc:1,audit:0,mkt:0,support:0}],['Compliance auditor','Read-only, MFA on',{kyc:0,audit:1,mkt:0,support:0}],['Marketing analyst','No vault rights',{kyc:0,audit:0,mkt:0,support:0}],['Support agent','Masked view only',{kyc:0,audit:0,mkt:0,support:0}]];
+let rkI=0;const ref=uuid();$('#rk').textContent=ref;
+$('#roles').innerHTML=RO.map((r,i)=>`<button class="${i?'':'on'}" data-i="${i}">${r[0]}<small>${r[1]}</small></button>`).join('');
+$('#roles').onclick=e=>{const b=e.target.closest('button');if(b){rkI=+b.dataset.i;$$('#roles button').forEach(x=>x.classList.toggle('on',x===b))}};
+const CH=['Multi-step user & system authentication','Application whitelisted for vault API','Role permits de-tokenization','Purpose allowed by policy','HSM decrypts inside the boundary'];
+const dchk=st=>{$('#chk2').innerHTML=CH.map((c,i)=>`<div class="${st[i]===1?'ok':st[i]===0?'no':''}"><i>${st[i]===1?'✓':st[i]===0?'✗':i+1}</i>${c}</div>`).join('')};dchk([]);
+let rt=[];$('#req').onclick=()=>{rt.forEach(clearTimeout);rt=[];const r=RO[rkI],p=$('#purp').value,pn=$('#purp').selectedOptions[0].text;
+ const roleOk=Object.values(r[2]).some(Boolean),purpOk=!!r[2][p];const res=[1,1,roleOk?1:0,roleOk?(purpOk?1:0):null,roleOk&&purpOk?1:null];
+ $('#res').className='res';$('#res').textContent='Checking…';dchk([]);
+ res.forEach((v,i)=>rt.push(setTimeout(()=>{dchk(res.slice(0,i+1));if(v===0||i===4||(v===null&&res[i-1]===0)){}},RM?0:(i+1)*350)));
+ rt.push(setTimeout(()=>{const ok=roleOk&&purpOk;dchk(res);$('#res').className='res '+(ok?'y':'n');$('#res').textContent=ok?'✓ Released for this session: XXXX XXXX 1041 (dummy) · auto-expires in 5 min':`✗ Denied: ${roleOk?'purpose “'+pn+'” not allowed for this role':'role has no de-tokenization right'}`;
+  const d=document.createElement('div');d.textContent=`${t()}  ${ok?'ALLOW':'DENY'} · ${r[0]} · ${pn} · ${ref.slice(0,8)}…`;$('#aud').prepend(d)},RM?0:2000))};
+
+/* features carousel */
+const FT=[['i-sync','Tokenization & de-tokenization engine','Converts Aadhaar numbers into unique tokens and back when needed.'],['i-users','Role-based access control','Assign and manage user permissions with precision.'],['i-api','REST & SOAP API support','Integrate with ERPs, CRMs and third-party applications.'],['i-log','Audit & compliance logs','Capture and retain detailed logs of every transaction.'],['i-sliders','Policy management console','Define tokenization rules, encryption policies and certificate mappings.'],['i-chip','HSM integration','Safeguard keys with FIPS 140-3 certified hardware security modules.'],['i-lock','Encryption at rest & in transit','Keep data confidential with AES and RSA algorithms.'],['i-server','High availability architecture','Built for redundancy, uptime and uninterrupted access.']];
+$('#ct').innerHTML=FT.map(f=>`<div class="card cc"><div class="ib"><svg class="ic"><use href="#${f[0]}"/></svg></div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
+const sc=d=>$('#ct').scrollBy({left:d*294,behavior:RM?'auto':'smooth'});$('#cp').onclick=()=>sc(-1);$('#cx').onclick=()=>sc(1);
+let au=!RM&&setInterval(()=>{const c=$('#ct');if(c.scrollLeft+c.clientWidth>=c.scrollWidth-5)c.scrollTo({left:0,behavior:'smooth'});else sc(1)},3600);$('#ct').addEventListener('pointerdown',()=>clearInterval(au));
+$('#adv').innerHTML=[['Multi-layered authentication','Every reference key generation is verified through multi-step user and system authentication.'],['End-to-end token lifecycle','From generation to de-tokenization, each operation is logged and governed by policy.'],['Dynamic policy mapping','Map applications, tokens and certificates with precise access controls.'],['Logging & audit trails','A verifiable chain of custody for every Aadhaar data transaction.'],['Elastic scalability','Deployable across on-premises, private or hybrid cloud.']].map(a=>`<div class="card ad rv"><h3>${a[0]}</h3><p>${a[1]}</p></div>`).join('');
+
+/* specs */
+$('#spg').innerHTML=[['ENCRYPTION','Encryption standards','AES-256 for data encryption; RSA 2048/4096 for key operations.','AES'],['TOKENIZATION','Tokenization engine','UIDAI-compliant reference key generation and retrieval.','KEY'],['ARCHITECTURE','Modular microservices','Supports on-premises, private and hybrid cloud.','µS'],['INTEGRATION','REST and SOAP APIs','Seamless connectivity with enterprise applications.','API'],['AUDIT','Centralised audit trail','For all operations and access events.','LOG'],['PERFORMANCE','High TPS, low latency','Optimised for high-volume operations with low response times.','TPS']].map(s=>`<div class="card sp rv"><span class="bg">${s[3]}</span><small>${s[0]}</small><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+$('#keys').insertAdjacentHTML('beforeend',[['AES-256',256,'#1565D8','data'],['RSA 2048',2048,'#7B3FE4','keys'],['RSA 4096',4096,'#12924f','keys']].map(k=>`<div class="kbar"><span>${k[0]}</span><i><em data-w="${k[1]/4096*100}" style="background:${k[2]}"></em></i><span>${k[3]}</span></div>`).join('')+'<p class="note" style="margin:8px 0 0">Bar length shows key size only; AES and RSA key sizes are not comparable in strength.</p>');
+
+/* deploy */
+const DP=[['On-premises','Vault and HSM inside your own data centre.',['Full physical control of the HSM','Fits strict audit and data-residency rules','HA/DR pair at the same security level']],['Private cloud','Dedicated vault on a private cloud, with network HSM.',['Faster rollout, no hardware to manage','Single-tenant isolation','Can run on XcellHost’s Indian cloud (scope to be confirmed)']],['Hybrid','Vault in your DC, apps across clouds via APIs.',['Applications anywhere call REST/SOAP APIs','Keys never leave the HSM','Scale API nodes elastically']]];
+let dk=0;const ddp=()=>{$$('#dpt button').forEach(b=>b.classList.toggle('on',+b.dataset.k===dk));const d=DP[dk];
+ const cloud=dk>0,hy=dk===2;$('#dpv').innerHTML=`<svg viewBox="0 0 400 230"><rect x="${hy?20:110}" y="20" width="180" height="190" rx="16" fill="${cloud&&!hy?'#EAF2FF':'#fff'}" stroke="${cloud&&!hy?'#1565D8':'#041E42'}" stroke-width="2.5" stroke-dasharray="${cloud&&!hy?'0':'6 5'}"/><text x="${hy?110:200}" y="44" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" font-weight="700" fill="#667085">${dk===0?'YOUR DATA CENTRE':dk===1?'PRIVATE CLOUD':'YOUR DATA CENTRE'}</text><rect x="${hy?45:135}" y="60" width="130" height="50" rx="10" fill="#041E42"/><text x="${hy?110:200}" y="90" text-anchor="middle" font-family="Sora" font-weight="700" font-size="13" fill="#fff">Data Vault</text><rect x="${hy?45:135}" y="130" width="130" height="50" rx="10" fill="#12924f"/><text x="${hy?110:200}" y="160" text-anchor="middle" font-family="Sora" font-weight="700" font-size="13" fill="#fff">HSM 🔒</text>${hy?`<path d="M200 230 C 250 180 250 120 280 110" fill="none"/>`+[60,115,170].map(y=>`<rect x="270" y="${y}" width="110" height="38" rx="10" fill="#EAF2FF" stroke="#1565D8" stroke-width="2"/><text x="325" y="${y+24}" text-anchor="middle" font-family="Sora" font-size="12" font-weight="600" fill="#1565D8">Cloud app</text><line x1="270" y1="${y+19}" x2="175" y2="85" stroke="#69B6FF" stroke-width="2" stroke-dasharray="5 5"><animate attributeName="stroke-dashoffset" from="0" to="-20" dur="1s" repeatCount="indefinite"/></line>`).join(''):''}<line x1="${hy?110:200}" y1="110" x2="${hy?110:200}" y2="130" stroke="#2ECC71" stroke-width="3"/></svg>`;
+ $('#dpx').innerHTML=`<h3>${d[0]}</h3><p>${d[1]}</p><ul>${d[2].map(x=>`<li>${x}</li>`).join('')}</ul>`;re($('#dpv'));re($('#dpx'))};
+$('#dpt').onclick=e=>{const b=e.target.closest('button');if(b){dk=+b.dataset.k;ddp()}};ddp();
+
+/* readiness */
+const RQ=['Business databases hold reference keys, not Aadhaar numbers','Aadhaar numbers sit in a single logical vault','Vault data is encrypted','Encryption keys are stored in an HSM','The original number cannot be derived from the reference key','The vault has HA/DR at the same security level','Every vault access is logged and reviewable','De-tokenization is restricted by role and purpose'];
+const ans=Array(8).fill(null);
+$('#rq').innerHTML=RQ.map((q,i)=>`<div class="rqi"><span>${q}</span><span class="yn" data-i="${i}"><button data-v="1">Yes</button><button data-v="0">No</button></span></div>`).join('');
+$$('.yn').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;ans[+g.dataset.i]=+b.dataset.v;$$('button',g).forEach(x=>x.classList.toggle('on',x===b));drq()});
+function drq(){const a=ans.filter(x=>x!==null).length,y=ans.filter(x=>x===1).length,p=Math.round(y/8*100);$('#rs').textContent=p+'%';$('#ra').textContent=a+'/8';
+ $('#rv2').style.strokeDashoffset=439.8*(1-p/100);$('#rv2').style.stroke=p<50?'#E60012':p<88?'#FF8C1A':'#2ECC71';
+ const gaps=RQ.filter((_,i)=>ans[i]===0);$('#rh').textContent=a<8?'Keep going…':p===100?'Vault-ready on paper':p>=50?'Partly there':'Significant gaps';
+ $('#rp').textContent=a<8?'Answer all eight to see your gaps.':p===100?'Validate with an audit and keep logs under review.':'These items need work first:';
+ $('#rl').innerHTML=a<8?'':gaps.slice(0,4).map(g=>`<li>${g}</li>`).join('');
+ $('#rmail').href='mailto:support@xcellhost.cloud?subject='+encodeURIComponent('Aadhaar Data Vault readiness: '+p+'%')+'&body='+encodeURIComponent('Score: '+p+'%\nGaps:\n'+gaps.join('\n')+'\n\nCompany:\nContact:')}
+drq();
+
+/* industries */
+const IG=[['Banks','Account opening, e-KYC and loan files.'],['NBFCs & fintech','Digital lending and payments onboarding.'],['Insurance','Policy issuance and claims KYC.'],['Telecom','SIM activation and subscriber verification.'],['Securities & brokers','Demat and trading account KYC.'],['Healthcare','Patient registration and scheme enrolment.'],['Government & PSUs','Benefit delivery and citizen services.'],['HR & payroll','Employee onboarding and statutory records.']];
+let ik=0;$('#ig').innerHTML=IG.map((g,i)=>`<div class="card in3${i?'':' on'}" data-i="${i}"><b>${g[0]}</b><small>Typical user</small></div>`).join('');
+const dig=()=>{$$('.in3').forEach((c,i)=>c.classList.toggle('on',i===ik));$('#ind2').innerHTML=`<b>${IG[ik][0]}:</b> <span>${IG[ik][1]} Where Aadhaar numbers are stored for these processes, vault and reference-key requirements apply.</span>`;re($('#ind2'))};
+$('#ig').onclick=e=>{const c=e.target.closest('.in3');if(c){ik=+c.dataset.i;dig()}};dig();
+
+/* faq */
+const F=[['What is an Aadhaar Data Vault?','A secure, encrypted store that holds Aadhaar numbers and related data, mapped to reference keys. Business systems keep only the reference key, so the actual Aadhaar number lives in one controlled place.'],
+ ['Who has to implement one?','UIDAI’s circular of 25 July 2017 requires authentication and e-KYC user agencies (AUAs/KUAs) that store Aadhaar numbers to use a vault and reference keys. UIDAI’s November 2025 FAQs also cover how Sub-AUAs/Sub-KUAs may use their AUA’s/KUA’s vault and HSM.'],
+ ['Is an HSM mandatory?','UIDAI guidance requires the keys used to encrypt vault data to be stored in a hardware security module. The CryptoBind vault integrates with FIPS 140-3 certified HSMs.'],
+ ['Which encryption does it use?','AES-256 for data encryption and RSA 2048/4096 for key operations, per CryptoBind’s specifications.'],
+ ['How do our applications connect?','Through REST and SOAP APIs, which can integrate with ERPs, CRMs, loan systems and other business applications.'],
+ ['Can we run it on-premises?','Yes. It is a modular microservices platform that runs on-premises, in a private cloud or in a hybrid setup.'],
+ ['Who can see the real Aadhaar number?','Only users and applications that policy allows. De-tokenization goes through authentication, role-based access and policy checks, and every request is logged.'],
+ ['How does XcellHost help?','XcellHost demonstrates and supplies the vault, maps where Aadhaar sits in your systems, helps integrate apps with reference keys and can host private-cloud deployments in India. Partner terms are to be confirmed.']];
+$('#faqL').innerHTML=F.map(q=>`<div class="q faq-item"><button aria-expanded="false">${q[0]}<svg class="ic"><use href="#i-plus"/></svg></button><div class="a"><p>${q[1]}</p></div></div>`).join('');
+$$('.q button').forEach(b=>b.onclick=()=>{const q=b.parentNode,a=$('.a',q),o=q.classList.toggle('open');b.setAttribute('aria-expanded',o);a.style.maxHeight=o?a.scrollHeight+'px':0});
+const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:F.map(q=>({"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});document.head.appendChild(ld);
+
+/* reveal */
+const rev=el=>{el.classList.add('in');$$('[data-n]',el).forEach(count);$$('.kbar em',el).forEach(e=>e.style.width=e.dataset.w+'%')};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rev(e.target);io.unobserve(e.target)}}),{threshold:.05});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*60)+'ms';io.observe(el)});
+$$('.hst [data-n]').forEach(count);
+const vis=()=>$$('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)rev(el)});setTimeout(vis,1000);
+addEventListener('scroll', () => setTimeout(vis, 400), { passive: true });
+})();
+</script>
+</body>
+</html>

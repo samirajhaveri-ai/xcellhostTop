@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Bastion PAM: Privileged Access Management for Humans &amp; AI Agents | XcellHost</title>
+<meta name="description" content="Bastion PAM by Cymmetri through XcellHost: cloud-native privileged access management for human and non-human identities, AI agent governance, database proxy, Shamir break-glass and Docker deployment in hours.">
+<link rel="canonical" href="https://xcellhost.cloud/bastion-pam">
+<meta name="theme-color" content="#041E42">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+html,:root{color-scheme:light;--blue:#1565D8;--blue2:#1769FF;--sky:#69B6FF;--navy:#041E42;--deep:#03112A;--orange:#FF8C1A;--green:#2ECC71;--gd:#12924f;--red:#E60012;--purple:#7B3FE4;--ink:#1C2A3A;--mut:#667085;--soft:#F3F7FF;--tint:#EAF2FF;--line:#DCE7F8;--hd:'Sora',system-ui,sans-serif;--bd:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 var(--bd);color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,h4{font-family:var(--hd);line-height:1.14;margin:0;letter-spacing:-.02em;text-wrap:balance;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}.sec{padding:84px 0;position:relative}.soft{background:linear-gradient(180deg,#F3F7FF,#fff)}
+.ey{font:600 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+h2{font-size:clamp(27px,3.3vw,40px);font-weight:700;color:#0B1736}
+.acc{color:var(--blue);background:linear-gradient(transparent 88%,rgba(105,182,255,.35) 88%) no-repeat 0 0/0 100%;transition:background-size 1s .3s}.in .acc{background-size:100% 100%}
+.lead{color:var(--mut);font-size:16.5px;margin:12px 0 0;max-width:76ch}
+.note{font-size:12.5px;color:var(--mut)}
+.ic{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 14.5px var(--hd);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(21,101,216,.15)}.btn.b{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.o{background:var(--orange);border-color:var(--orange);color:#03112A;position:relative;overflow:hidden}.btn.o::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.2s ease-in-out infinite}
+.btn.g{background:transparent;border-color:rgba(156,200,255,.4);color:#fff}
+@keyframes shine{60%,100%{left:130%}}@keyframes pop{from{opacity:0;transform:scale(.95)}}@keyframes bob{50%{transform:translateY(-8px)}}@keyframes blink{50%{opacity:0}}@keyframes drift{to{background-position:260px 130px}}@keyframes dash{to{stroke-dashoffset:-24}}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.card{background:linear-gradient(145deg,#fff,#F3F7FF);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px rgba(4,30,66,.05)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.ann{background:linear-gradient(90deg,#1565D8,#1769FF);color:#fff;font-size:13.5px;text-align:center;padding:8px 16px}.ann .pill{display:inline-block;font:700 10.5px var(--mono);background:#fff;color:#1565D8;border-radius:99px;padding:2px 8px;margin:0 8px}.ann a{text-decoration:underline;font-weight:600}
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 2px 14px rgba(4,30,66,.06)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:62px}.logo{font:800 19px var(--hd);color:#0B1736}.logo .h{color:var(--red)}.logo{white-space:nowrap}.logo small{font:600 11px var(--mono);color:var(--mut);margin-left:8px}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.nav a{flex:none;padding:8px 10px;border-radius:8px;font-size:13.5px;color:#3A4863}.nav a.on,.nav a:hover{color:var(--blue);background:var(--tint)}
+.top .btn{min-height:38px;font-size:13px}#prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--blue);width:0}
+@media(max-width:1060px){.nav{display:none}.top .btn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:48px 0 70px;background:radial-gradient(900px 520px at 78% 45%,rgba(21,101,216,.28),transparent 65%),radial-gradient(700px 400px at 10% 0%,rgba(105,182,255,.12),transparent 60%),linear-gradient(170deg,#06204A,#041E42 55%,#03112A)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(127,168,232,.45) 1.4px,transparent 1.7px) 0 0/26px 26px;-webkit-mask:radial-gradient(ellipse 60% 60% at 60% 45%,#000 30%,transparent 75%);mask:radial-gradient(ellipse 60% 60% at 60% 45%,#000 30%,transparent 75%);opacity:.5;animation:drift 40s linear infinite;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.02fr;gap:40px;align-items:center;position:relative}
+.crumb{font:500 11px var(--mono);letter-spacing:.08em;color:#9FB8D8;text-transform:uppercase}.crumb b{color:var(--sky);font-weight:500}
+.kick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 12px}.kick .ai{font:700 11px var(--mono);letter-spacing:.1em;background:var(--red);color:#fff;border-radius:99px;padding:4px 10px}.kick span:last-child{font:600 13px var(--hd);color:#C7D9F5}
+.hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:800}.hero h1 em{font-style:normal;color:var(--sky)}
+.sub{color:#C7D9F5;font-size:17px;margin:16px 0 14px;max-width:56ch}
+.tw{font:600 17px var(--hd);color:var(--sky);min-height:26px;margin-bottom:16px}.tw span{border-right:2px solid var(--sky);padding-right:3px;animation:blink .8s steps(1) infinite}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:0 0 22px;padding:0;list-style:none}.chk li{display:flex;gap:8px;align-items:center;font-size:14.5px;color:#DCE7F8}
+.chk li::before{content:"";flex:none;width:17px;height:17px;border-radius:4px;background:#1565D8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.hst{display:flex;gap:30px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(156,200,255,.2);margin-bottom:22px}.hst b{display:block;font:800 30px var(--hd)}.hst small{font-size:12.5px;color:#9FB8D8}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.dashw{position:relative;margin-top:30px}
+.dash{background:#fff;color:var(--ink);border-radius:20px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45);border:6px solid #0C2244}
+.dh{display:flex;justify-content:space-between;align-items:center;font:600 12px var(--mono);color:var(--mut);padding:2px 4px 10px}.dh b{font:700 14px var(--hd);color:#0B1736}.dh i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 0 4px rgba(46,204,113,.2)}
+.kp4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kp4 div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.kp4 small{font:600 10px var(--mono);color:var(--mut);letter-spacing:.06em}.kp4 b{display:block;font:800 19px var(--hd);color:#0B1736}.kp4 b.g{color:var(--gd)}.kp4 b.r{color:var(--red)}
+.dg{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-top:8px}
+.chart{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.chart small{font:600 10px var(--mono);color:var(--mut)}.chart svg{width:100%;height:96px;display:block}
+.wol{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;align-content:start;min-height:130px}
+.wo{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-size:11.5px;animation:pop .35s both}.wo em{font:700 9.5px var(--mono);font-style:normal;border-radius:4px;padding:1px 5px;color:#fff;grid-row:span 2;align-self:center}.wo b{font:600 11.5px var(--hd)}.wo span{color:var(--mut);font-size:10.5px}
+.aib{margin-top:8px;display:flex;gap:8px;align-items:center;background:linear-gradient(90deg,#EFE8FF,#EAF2FF);border-radius:10px;padding:8px 10px;font-size:12.5px;color:#3d2a7a}.aib b{font:700 10px var(--mono);background:var(--purple);color:#fff;border-radius:5px;padding:2px 6px}
+.fl{position:absolute;z-index:2;display:flex;gap:8px;align-items:center;background:rgba(6,32,74,.94);border:1px solid rgba(105,182,255,.4);border-radius:12px;padding:8px 12px;font:600 12px var(--hd);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:bob 4s ease-in-out infinite}.fl small{display:block;font:500 10.5px var(--mono);color:#9FB8D8}.fl i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.fl.a{top:-38px;left:8px}.fl.c{top:-38px;right:8px;background:var(--orange);border-color:var(--orange);color:#03112A;animation-delay:-1s}.fl.c small{color:#4a2a00}.fl.b{bottom:-40px;right:30px;animation-delay:-2s}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.chk{grid-template-columns:1fr}.kp4{grid-template-columns:1fr 1fr}.dg{grid-template-columns:1fr}.fl.a,.fl.b{display:none}.ctas .btn{flex:1;justify-content:center}}
+
+.trust{background:#fff;border-bottom:1px solid var(--line);padding:16px 0}.trust .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center}.trust span{display:flex;gap:8px;align-items:center;font:600 13.5px var(--hd)}.trust .ic{color:var(--blue)}
+
+/* deliver / faq / cta */
+.dlv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.dc{padding:20px}.dc .n{font:800 28px var(--hd);color:var(--tint);-webkit-text-stroke:1.5px var(--blue);line-height:1}.dc h3{font-size:17px;margin:10px 0 6px}.dc p{margin:0;color:var(--mut);font-size:14px}
+@media(max-width:900px){.dlv{grid-template-columns:1fr 1fr}}@media(max-width:560px){.dlv{grid-template-columns:1fr}}
+.faq{max-width:920px;margin-top:22px}.q{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px;overflow:hidden}
+.q button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;background:none;border:0;padding:17px 20px;text-align:left;font:600 16px var(--hd)}.q button .ic{color:var(--blue);transition:.25s}.q.open button .ic{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .35s}.q .a p{margin:0;padding:0 20px 18px;color:var(--mut)}
+.cta{background:linear-gradient(135deg,#1565D8,#0B3FA8);color:#fff;border-radius:24px;padding:40px;margin-top:50px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.cta h2{color:#fff;font-size:clamp(26px,3.2vw,40px)}.cta p{color:#DCE7F8;margin:10px 0 0}.cta .bb{display:flex;flex-wrap:wrap;gap:8px}.cta .btn.g{border-color:rgba(255,255,255,.5)}
+@media(max-width:860px){.cta{grid-template-columns:1fr;padding:28px 20px}}
+.src{padding-left:22px;font-size:13px;color:var(--mut);margin:14px 0 0}.src a{text-decoration:underline;color:var(--ink)}
+footer{background:#041E42;color:#C7D9F5;padding:24px 0;font-size:13px;margin-top:60px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.mint{color:#2ECC71}
+/* hero gateway */
+.gw{background:rgba(3,17,42,.55);border:1px solid rgba(156,200,255,.25);border-radius:22px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.gwh{display:flex;justify-content:space-between;font:600 11px var(--mono);color:#9FB8D8;padding:2px 4px 8px;gap:8px}.gwh i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 0 4px rgba(46,204,113,.2)}
+#gc{width:100%;aspect-ratio:16/11;display:block;border-radius:14px;background:radial-gradient(circle at 50% 50%,#0A2A57,#03112A)}
+.gst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.gst div{background:#06204A;border:1px solid rgba(156,200,255,.2);border-radius:10px;padding:8px 10px}.gst small{font:600 10px var(--mono);color:#9FB8D8;letter-spacing:.06em}.gst b{display:block;font:800 18px var(--hd);color:#fff}.gst b.g{color:var(--green)}.gst b.r{color:#FF6B73}
+
+/* ratio */
+.rw2{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px;align-items:center}
+.dots{padding:20px}.dots .grid{display:grid;grid-template-columns:repeat(22,1fr);gap:5px}.dots .grid i{aspect-ratio:1;border-radius:50%;background:#DCE7F8;transition:background .25s,transform .25s}.dots .grid i.m{background:#7B3FE4}.dots .grid i.a{background:#1565D8}.dots .grid i.h{background:#E60012;transform:scale(1.35)}
+.dl{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mut)}.dl span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.dots input{width:100%;accent-color:#7B3FE4;margin-top:12px}.dots label{display:flex;justify-content:space-between;font:600 14px var(--hd);margin-top:10px}
+.st3{display:grid;gap:12px}.st3 div{padding:20px}.st3 b{font:800 44px var(--hd);color:var(--purple);line-height:1;display:block}.st3 div:nth-child(2) b{color:var(--blue)}.st3 div:nth-child(3) b{color:var(--red)}.st3 p{margin:6px 0 2px;font:600 15px var(--hd)}.st3 small{color:var(--mut);font-size:12.5px}
+@media(max-width:900px){.rw2{grid-template-columns:1fr}}
+
+/* converge */
+.cvt{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;margin-top:26px}.cvt button{border:0;background:none;border-radius:10px;padding:10px 18px;font:600 14px var(--hd)}.cvt button.on{background:var(--blue);color:#fff}
+.cvw{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:16px;align-items:center}
+.cvd{padding:22px}.cvd svg{width:100%;display:block}
+.cvx{padding:24px;animation:pop .35s both}.cvx small{font:600 11px var(--mono);letter-spacing:.12em}.cvx h3{font-size:24px;margin:6px 0 8px}.cvx p{color:var(--mut);margin:0 0 12px}.cvx .big{font:800 40px var(--hd);line-height:1}
+@media(max-width:900px){.cvw{grid-template-columns:1fr}}
+
+/* market */
+.mk{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}.mkc{padding:22px}.mkc b{font:800 46px var(--hd);line-height:1;display:block;color:var(--red)}.mkc:nth-child(2) b{color:#E07600}.mkc:nth-child(3) b{color:var(--purple)}.mkc:nth-child(4) b{color:var(--blue)}.mkc p{margin:8px 0 0;font:600 14.5px var(--hd)}
+.mkq{margin-top:14px;padding:18px 22px;border-left:4px solid var(--purple);font:600 16px var(--hd)}.mkq small{display:block;font:500 12.5px var(--bd);color:var(--mut);margin-top:6px}
+.cr2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.cr2 div{padding:20px}.cr2 h3{font-size:18px;margin-bottom:6px}.cr2 p{margin:0;color:var(--mut);font-size:14.5px}
+@media(max-width:900px){.mk{grid-template-columns:1fr 1fr}.cr2{grid-template-columns:1fr}}
+
+/* problems flip */
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.fc{perspective:900px;min-height:180px;cursor:pointer}.fc .in2{position:relative;min-height:180px;transition:transform .6s;transform-style:preserve-3d}.fc:hover .in2,.fc.f .in2{transform:rotateY(180deg)}
+.fc .fa,.fc .fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center}
+.fc .fa{background:linear-gradient(145deg,#fff,#F3F7FF);border:1px solid var(--line);border-top:4px solid var(--red)}.fc .fa small{font:800 28px var(--hd);color:#F5A3A7;line-height:1}.fc .fa h3{font-size:19px;margin-top:8px}.fc .fa span{font-size:12px;color:var(--mut);margin-top:10px}
+.fc .fb{background:linear-gradient(135deg,#041E42,#0B3FA8);color:#fff;transform:rotateY(180deg)}.fc .fb small{font:700 11px var(--mono);color:#FFB37A;letter-spacing:.1em}.fc .fb p{margin:8px 0 0;font-size:14.5px;color:#DCE7F8}.fc .fb b{margin-top:10px;font:600 12.5px var(--mono);color:#2ECC71}
+@media(max-width:900px){.pg{grid-template-columns:1fr 1fr}}@media(max-width:560px){.pg{grid-template-columns:1fr}}
+
+/* pillars */
+.plt{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}.plt button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 14px var(--hd)}.plt button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.plw{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;margin-top:16px;align-items:stretch}
+.pld{padding:26px;animation:pop .35s both}.pld small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--blue)}.pld h3{font-size:24px;margin:6px 0 14px}.pld ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}.pld li{display:flex;gap:10px;font-size:15.5px}.pld li .ic{color:var(--gd);margin-top:4px}
+.plv{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);border-radius:20px;padding:20px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.term{font:500 13px var(--mono);background:#020B1C;border:1px solid rgba(156,200,255,.2);border-radius:12px;padding:14px;min-height:190px;color:#C7D9F5;white-space:pre-wrap}.term .c{color:#2ECC71}.term .y{color:#FFB37A}.term .cur{display:inline-block;width:8px;height:15px;background:#2ECC71;vertical-align:-2px;animation:blink .8s steps(1) infinite}
+.hrs{margin-top:14px;background:linear-gradient(90deg,#12924f,#2ECC71);border-radius:14px;padding:14px 18px;color:#03112A}.hrs b{font:800 22px var(--hd);display:block}.hrs span{font-size:13.5px;font-weight:600}
+@media(max-width:900px){.plw{grid-template-columns:1fr}}
+
+/* compare */
+.cmpc{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:24px}.cmpc label{display:flex;gap:8px;align-items:center;font:600 14px var(--hd);cursor:pointer}.cmpc input{accent-color:#1565D8;width:18px;height:18px}
+.ctab{margin-top:14px;border:1px solid var(--line);border-radius:18px;overflow:auto;background:#fff}
+.ctab table{width:100%;border-collapse:collapse;min-width:820px}.ctab th{font:700 12px var(--mono);letter-spacing:.06em;text-align:left;padding:14px;background:#041E42;color:#fff}.ctab th.b{background:var(--gd)}
+.ctab td{padding:13px 14px;border-top:1px solid var(--line);font-size:14px;color:var(--mut);transition:.3s}.ctab td:first-child{font:600 14.5px var(--hd);color:var(--ink)}.ctab td.b{color:#0e5132;font-weight:600;background:rgba(46,204,113,.08)}
+.ctab tr:hover td{background:var(--tint)}.ctab tr:hover td.b{background:rgba(46,204,113,.18)}.ctab tr.dim{display:none}
+.ctab tr.frow td{animation:rowin .5s both}@keyframes rowin{from{opacity:0;transform:translateX(-10px)}}
+
+/* agent sim */
+.agw{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;margin-top:28px;align-items:start}
+.flow{display:grid;gap:8px}.fs{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;padding:12px 14px;transition:.35s;opacity:.55}.fs i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font:800 15px var(--hd);font-style:normal;background:var(--soft);color:var(--mut);transition:.35s}.fs span{font-size:14.5px}
+.fs.on{opacity:1;border-color:var(--blue);transform:translateX(6px)}.fs.on i{background:var(--blue);color:#fff}.fs.done{opacity:1}.fs.done i{background:#E6F7EE;color:var(--gd)}
+.sim{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);color:#fff;border-radius:22px;padding:20px}
+.sim .hd2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.sim .who{display:flex;gap:12px;align-items:center}.sim .av{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#7B3FE4,#1565D8);display:grid;place-items:center;font:800 16px var(--hd)}.sim .av.off{background:#3A4863}
+.sim .who b{font:700 16px var(--hd);display:block}.sim .who small{color:#9FB8D8;font-size:12.5px}
+.badge{font:700 11px var(--mono);border-radius:99px;padding:4px 10px;background:#12924f}.badge.sus{background:#E60012}
+.bud{margin-top:16px}.bud small{display:flex;justify-content:space-between;font:600 11px var(--mono);color:#9FB8D8;letter-spacing:.06em}.bud .bar{height:12px;border-radius:99px;background:rgba(156,200,255,.15);margin-top:6px;overflow:hidden}.bud .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2ECC71,#FF8C1A,#E60012);background-size:300% 100%;transition:width .4s}
+.sbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.sbtn .btn{min-height:40px;font-size:13px;flex:1;justify-content:center}.sbtn .btn.w{background:rgba(255,255,255,.06);border-color:rgba(156,200,255,.3);color:#fff}
+.calls{margin-top:14px;display:grid;gap:6px;font:500 12px var(--mono);max-height:230px;overflow:auto}
+.call{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:rgba(10,42,87,.8);border-radius:10px;padding:8px 10px;animation:pop .3s both}.call em{font-style:normal;font-weight:700;border-radius:5px;padding:2px 6px;font-size:10.5px}.call .ok{background:#12924f}.call .dlp{background:#FF8C1A;color:#03112A}.call .q{background:#E60012}.call span:last-child{color:#9FB8D8}
+.m3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.m3 div{padding:16px;text-align:center}.m3 b{font:800 32px var(--hd);color:var(--blue);display:block}.m3 small{color:var(--mut);font-size:12.5px}
+@media(max-width:900px){.agw{grid-template-columns:1fr}}
+
+/* sql proxy */
+.sqw{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:28px;align-items:start}
+.sqc{background:#020B1C;border-radius:18px;padding:16px;color:#C7D9F5;box-shadow:0 20px 50px rgba(4,30,66,.25)}
+.sqh{display:flex;justify-content:space-between;font:600 11px var(--mono);color:#9FB8D8;margin-bottom:10px;gap:8px;flex-wrap:wrap}.sqh select{background:#06204A;color:#fff;border:1px solid rgba(156,200,255,.3);border-radius:8px;padding:4px 8px;font:600 11px var(--mono)}
+.sqc textarea{width:100%;min-height:90px;background:#06204A;color:#fff;border:1px solid rgba(156,200,255,.25);border-radius:12px;padding:12px;font:500 14px var(--mono);resize:vertical}
+.qs2{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.qs2 button{border:1px solid rgba(156,200,255,.3);background:rgba(255,255,255,.05);color:#DCE7F8;border-radius:99px;padding:5px 11px;font:500 12px var(--mono)}
+.run{background:var(--green);color:#03112A;border:0;border-radius:10px;padding:10px 16px;font:700 14px var(--hd)}
+.sqr{margin-top:12px;font:500 13px var(--mono);min-height:80px}.sqr .v{border-radius:10px;padding:10px 12px;animation:pop .3s both}.sqr .al{background:rgba(46,204,113,.12);border:1px solid rgba(46,204,113,.4);color:#B7F0CF}.sqr .bl{background:rgba(230,0,18,.14);border:1px solid rgba(230,0,18,.5);color:#FFC2C6}.sqr .ap{background:rgba(255,140,26,.14);border:1px solid rgba(255,140,26,.5);color:#FFD9B0}
+.sqr table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px}.sqr td,.sqr th{padding:5px 8px;border-bottom:1px solid rgba(156,200,255,.15);text-align:left}
+.sqi{padding:22px}.sqi h3{font-size:20px;margin-bottom:10px}.sqi ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}.sqi li{display:flex;gap:10px;font-size:14.5px}.sqi li .ic{color:var(--gd);margin-top:4px}
+.dbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.dbs span{background:var(--tint);color:var(--blue);border-radius:8px;padding:5px 10px;font:600 13px var(--hd)}
+@media(max-width:900px){.sqw{grid-template-columns:1fr}}
+
+/* shamir */
+.shw{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px;align-items:center}
+.vault{position:relative;max-width:420px;margin:0 auto;width:100%;aspect-ratio:1}
+.vault svg{width:100%;height:100%}
+.kh{cursor:pointer}.kh circle{transition:.3s}.kh.on circle.o{fill:#12924f;stroke:#12924f}
+.shc{padding:24px}.shc small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--blue)}.shc h3{font-size:22px;margin:6px 0 8px}.shc p{color:var(--mut);margin:0 0 12px}
+.mn{display:flex;gap:10px;align-items:center;font:600 14px var(--hd);margin:10px 0}.mn button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;font:700 18px var(--hd)}.mn b{font:800 24px var(--hd);min-width:70px;text-align:center}
+.shs{font:700 15px var(--hd);padding:12px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);transition:.3s}.shs.ok{background:#E6F7EE;border-color:#B7E7CB;color:#0e5132}
+@media(max-width:900px){.shw{grid-template-columns:1fr}}
+
+/* migration */
+.mgt{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.mgt button{min-height:42px;padding:0 15px;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 14px var(--hd)}.mgt button.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.mgx{margin-top:12px;padding:16px 20px;display:flex;gap:14px;align-items:center;animation:pop .3s both}.mgx b{font:700 16px var(--hd)}.mgx span{color:var(--mut)}
+.wk{position:relative;height:10px;background:var(--line);border-radius:99px;margin:26px 0 30px}.wk i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--green));width:0;transition:width .6s}.wk span{position:absolute;top:16px;font:600 11px var(--mono);color:var(--mut);transform:translateX(-50%)}
+.phg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ph2{padding:18px;border-top:4px solid var(--line);transition:.35s;opacity:.6;cursor:pointer}.ph2.on{opacity:1;border-top-color:var(--green);box-shadow:0 14px 30px rgba(18,146,79,.12);transform:translateY(-6px)}.ph2.done{opacity:1;border-top-color:var(--blue)}
+.ph2 small{font:700 11px var(--mono);color:var(--gd)}.ph2 h3{font-size:18px;margin:4px 0 6px}.ph2 p{margin:0;color:var(--mut);font-size:14px}
+.fast{margin-top:16px;background:linear-gradient(90deg,#12924f,#2ECC71);color:#03112A;border-radius:16px;padding:18px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.fast b{font:800 34px var(--hd)}.fast span{font-weight:600}
+@media(max-width:900px){.phg{grid-template-columns:1fr 1fr}}@media(max-width:520px){.phg{grid-template-columns:1fr}.wk span{display:none}}
+
+/* 16 reasons */
+.rf{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.rf button{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font:600 13.5px var(--hd)}.rf button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.rg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.rc{padding:18px;border-top:3px solid var(--green);transition:.3s}.rc:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(21,101,216,.12)}.rc.hide{display:none}.rc small{font:700 10.5px var(--mono);color:var(--mut);letter-spacing:.08em}.rc h3{font-size:16px;margin:6px 0 4px}.rc p{margin:0;color:var(--mut);font-size:13.5px}
+@media(max-width:1000px){.rg{grid-template-columns:1fr 1fr}}@media(max-width:520px){.rg{grid-template-columns:1fr}}
+
+/* tco */
+.tw2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.ti{padding:22px}.sl{margin-bottom:16px}.sl label{display:flex;justify-content:space-between;font:600 14px var(--hd);margin-bottom:6px;gap:10px}.sl output{color:var(--blue);font-family:var(--mono);white-space:nowrap}.sl input{width:100%;accent-color:#1565D8}
+.to{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);color:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.to small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--sky)}.to .tot{font:800 clamp(34px,4.6vw,48px) var(--hd);color:var(--green);line-height:1}
+.to table{width:100%;border-collapse:collapse;font-size:14px}.to th{text-align:right;font:600 11px var(--mono);color:#9FB8D8;padding:6px 0}.to th:first-child{text-align:left}.to td{padding:9px 0;border-bottom:1px solid rgba(156,200,255,.18);color:#C7D9F5}.to td:not(:first-child){text-align:right;font:700 14px var(--hd);color:#fff}.to td.g{color:var(--green)!important}
+@media(max-width:900px){.tw2{grid-template-columns:1fr}}
+main :is(h1,h2,h3,h4){text-transform:capitalize}
+.nav a{white-space:nowrap}
+#top .xh-banner-ai-nowrap{flex-wrap:wrap!important}
+#top .xh-banner-ai-nowrap>.xh-banner-ai-label{max-width:100%;white-space:normal!important;overflow-wrap:anywhere}
+#top .xh-banner-ai-nowrap>.xh-banner-ai-links{max-width:100%;flex-wrap:wrap}
+</style>
+<link rel="stylesheet" href="/assets/styles/faq-layout.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 7 6-3 6 3-2-7"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></symbol>
+</defs></svg>
+
+<main data-customer-testimonials="off">
+<div class="ann">✓ <b>Bastion PAM via XcellHost</b> — free privileged-access risk review<span class="pill">FREE TECHNICAL DEEP-DIVE</span><a href="#cta">Book now →</a></div>
+<header class="top"><div class="wrap">
+<a class="logo" href="#top">Xcell<span class="h">Host</span><small>BASTION PAM</small></a>
+<nav class="nav" id="nav"><a href="#agentic">Agentic era</a><a href="#problems">Why legacy fails</a><a href="#platform">Platform</a><a href="#compare">Compare</a><a href="#agents">AI agent PAM</a><a href="#dbproxy">DB proxy</a><a href="#breakglass">Break-glass</a><a href="#migrate">Migration</a><a href="#tco">TCO</a><a href="#faq">FAQ</a></nav>
+<a class="btn b" href="#cta">Request a deep-dive</a>
+</div><div id="prog"></div></header>
+
+<section class="hero" id="top"><div class="wrap">
+<div>
+<div class="crumb">Home › Security › Identity › <b>Bastion PAM</b></div>
+<div class="kick"><span class="ai" style="background:#12924f">PRIVILEGED ACCESS MANAGEMENT</span><span>Bastion by Cymmetri · via XcellHost</span></div>
+<h1>Next-generation PAM for the <em>cloud-native enterprise.</em></h1>
+<p class="sub">Replace legacy PAM with modern architecture, AI intelligence and zero trust by design, for human and non-human identities alike.</p>
+<div class="tw">Every privileged session, <span id="tw"></span></div>
+<ul class="chk"><li>Agentless gateway, live in hours</li><li>AI agents governed as identities</li><li>Inline database query proxy</li><li>SSH, RDP, VNC, SFTP &amp; web</li><li>M-of-N Shamir break-glass</li><li>Built-in Migration Centre</li></ul>
+<div class="hst"><div><b data-n="80" data-s="%">0</b><small>breaches involve privileged credentials*</small></div><div><b data-n="67" data-s="%">0</b><small>PAM projects stall or fail*</small></div><div><b>Hours</b><small>to deploy, via Docker</small></div></div>
+<div class="ctas"><a class="btn o" href="#agents">See AI agent PAM in action <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn g" href="#compare">Compare with incumbents</a></div>
+<p style="font-size:12px;color:#9FB8D8;margin:14px 0 0">*Figures as cited in the Cymmetri Bastion client deck.</p>
+</div>
+<div class="dashw">
+<div class="fl a"><i></i><span>Session recorded<small>RDP · finance-db-02</small></span></div>
+<div class="fl c"><span>Agent over budget<small>HTTP 429 returned</small></span></div>
+<div class="fl b"><i></i><span>Credential rotated<small>vault · 0 humans saw it</small></span></div>
+<div class="gw">
+<div class="gwh"><span><i></i>BASTION GATEWAY · LIVE ACCESS (SIMULATION)</span><span id="gclk">00:00</span></div>
+<canvas id="gc" width="800" height="550"></canvas>
+<div class="gst"><div><small>SESSIONS BROKERED</small><b id="g1">0</b></div><div><small>ALLOWED</small><b class="g" id="g2">0</b></div><div><small>BLOCKED / HELD</small><b class="r" id="g3">0</b></div></div>
+</div>
+</div>
+</div></section>
+
+<div class="trust"><div class="wrap"><span><svg class="ic"><use href="#i-shield"/></svg>XcellHost: ISO 27001</span><span><svg class="ic"><use href="#i-check"/></svg>ISO 20000-1</span><span><svg class="ic"><use href="#i-award"/></svg>Microsoft Gold Partner</span><span><svg class="ic"><use href="#i-clock"/></svg>Since 1999</span><span><svg class="ic"><use href="#i-pin"/></svg>Cloud or on-premise</span><span><svg class="ic"><use href="#i-eye"/></svg>24×7 SOC</span></div></div>
+
+<section class="sec" id="agentic"><div class="wrap">
+<div class="rv"><div class="ey">Privileged access in the agentic AI era</div><h2>Every AI agent is a new <span class="acc">privileged account</span></h2>
+<p class="lead">It logs in, carries keys, calls tools and acts at machine speed, often with more access than the person who launched it. Drag the slider to see how one human compares with the identities around them.</p></div>
+<div class="rw2">
+<div class="card dots rv"><div class="grid" id="dg"></div><label>Machine &amp; AI identities per human <output id="ro" style="color:var(--purple);font-family:var(--mono)">109</output></label><input type="range" id="rr" min="1" max="109" value="109"><div class="dl"><span style="--c:#E60012">1 human</span><span style="--c:#7B3FE4">service accounts &amp; bots</span><span style="--c:#1565D8">AI agents</span></div></div>
+<div class="st3"><div class="card rv"><b data-n="109" data-s=":1">0</b><p>machine &amp; AI identities to human identities</p><small>2026 industry research</small></div><div class="card rv"><b data-n="76" data-s="%">0</b><p>of organisations report NHI growth tied to agentic AI</p><small>SANS, 2026</small></div><div class="card rv"><b data-n="17000" data-s="+">0</b><p>actions by one autonomous agent in a weekend intrusion</p><small>Major AI platform incident, July 2026</small></div></div>
+</div>
+</div></section>
+
+<section class="sec soft" id="converged"><div class="wrap">
+<div class="rv"><div class="ey">Where Bastion is different</div><h2>One platform where the market <span class="acc">needs two</span></h2>
+<p class="lead">Bastion PAM sits inside a converged platform that shares its directory, policy engine and audit trail with IGA, SSO/MFA and Conflux ITDR. Switch views.</p></div>
+<div class="cvt rv" id="cvt"><button class="on" data-k="0">Bastion · converged</button><button data-k="1">Market today · fragmented</button></div>
+<div class="cvw"><div class="card cvd"><svg viewBox="0 0 520 300" id="cvs"></svg></div><div class="card cvx" id="cvx"></div></div>
+</div></section>
+
+<section class="sec" id="market"><div class="wrap">
+<div class="rv"><div class="ey">Market context</div><h2>Why a new generation of PAM <span class="acc">is needed</span></h2></div>
+<div class="mk">
+<div class="card mkc rv"><b data-n="80" data-s="%">0</b><p>Breaches involve privileged credentials</p></div>
+<div class="card mkc rv"><b data-n="18" data-s=" mo">0</b><p>Average legacy PAM deployment time</p></div>
+<div class="card mkc rv"><b>$1.2M</b><p>Average annual PAM total cost of ownership</p></div>
+<div class="card mkc rv"><b data-n="67" data-s="%">0</b><p>PAM projects stall or fail</p></div>
+</div>
+<div class="card mkq rv">Machine and AI identities already outnumber human identities by between 80 and 109 to one. Organisations with no governance strategy for AI agent credentials face a systemic breach risk.<small>2026 industry research, as cited in the deck</small></div>
+<div class="cr2"><div class="card rv"><h3>Cloud complexity exploding</h3><p>Multi-cloud sprawl, ephemeral infrastructure and SaaS have made perimeter-based PAM obsolete. What you protect no longer sits still long enough to be vaulted.</p></div><div class="card rv"><h3>The non-human identity crisis</h3><p>AI agents, service accounts and bots are unmanaged privileged identities. Tools built for human administrators have no concept of governing them.</p></div></div>
+</div></section>
+
+<section class="sec soft" id="problems"><div class="wrap">
+<div class="rv"><div class="ey">Problem analysis</div><h2>Why legacy PAM is failing <span class="acc">the modern enterprise</span></h2>
+<p class="lead">Six structural gaps. Hover or tap a card to see how Bastion closes it.</p></div>
+<div class="pg" id="pg"></div>
+</div></section>
+
+<section class="sec" id="platform"><div class="wrap">
+<div class="rv"><div class="ey">Platform overview</div><h2>Built for how enterprises <span class="acc">actually operate today</span></h2>
+<p class="lead">Four pillars, one console. Pick a pillar.</p></div>
+<div class="plt rv" id="plt"></div>
+<div class="plw"><div class="card pld" id="pld"></div><div class="plv rv"><div class="term" id="term"></div><div class="hrs"><b>Hours, not months</b><span>Platform live via Docker in hours · typical migration 6–8 weeks · fastest observed 20 working days</span></div></div></div>
+</div></section>
+
+<section class="sec soft" id="compare"><div class="wrap">
+<div class="rv"><div class="ey">Competitive analysis</div><h2>How Bastion compares with <span class="acc">the incumbents</span></h2>
+<p class="lead">Nine capabilities, three unnamed incumbents, as set out in the Cymmetri deck.</p></div>
+<div class="cmpc rv"><label><input type="checkbox" id="onlyAI"> Show AI &amp; automation rows only</label></div>
+<div class="ctab rv"><table id="ct"></table></div>
+</div></section>
+
+<section class="sec" id="agents"><div class="wrap">
+<div class="rv"><div class="ey">AI agent PAM · a new category</div><h2>Every AI agent is <span class="acc">a privileged identity</span></h2>
+<p class="lead">Agents are registered as bot users with full profiles: LLM provider, allowed models, data classification, monthly budget and request quota. API keys stay in the vault, never in code. Try the simulator.</p></div>
+<div class="agw">
+<div class="flow" id="flow"></div>
+<div class="sim rv">
+<div class="hd2"><div class="who"><span class="av" id="sav">AI</span><span><b>support-copilot-01</b><small>Provider: LLM-A · data class: Confidential</small></span></div><span class="badge" id="sbadge">ACTIVE</span></div>
+<div class="bud"><small><span>MONTHLY BUDGET</span><span id="bt">₹0 / ₹20,000</span></small><div class="bar"><i id="bb"></i></div></div>
+<div class="bud"><small><span>REQUEST QUOTA</span><span id="qt">0 / 40</span></small><div class="bar"><i id="qb"></i></div></div>
+<div class="sbtn"><button class="btn o" id="ac1">Send LLM call</button><button class="btn w" id="ac2">Call with PII</button><button class="btn w" id="ac3">Burst ×10</button><button class="btn w" id="ac4">Suspend agent</button></div>
+<div class="calls" id="calls"></div>
+</div>
+</div>
+<div class="m3"><div class="card rv"><b data-n="100" data-s="%">0</b><small>of LLM calls audited</small></div><div class="card rv"><b data-n="4">0</b><small>data classifications</small></div><div class="card rv"><b data-n="4" data-s="+">0</b><small>LLM providers, plus open-source &amp; custom models</small></div></div>
+<p class="note" style="margin-top:10px">Simulator for illustration; amounts and quotas are sample values.</p>
+</div></section>
+
+<section class="sec soft" id="dbproxy"><div class="wrap">
+<div class="rv"><div class="ey">Database session proxy</div><h2>Six databases. Inline SQL. <span class="acc">Schema inspection.</span></h2>
+<p class="lead">Legacy tools route database access through jump servers. Bastion proxies each query inline from a web-based SQL console. Try a query (sample policy).</p></div>
+<div class="sqw">
+<div class="sqc rv"><div class="sqh"><span>BASTION SQL CONSOLE · user: priya.ops · MFA ✓</span><select id="db"><option>PostgreSQL · payments-prod</option><option>MySQL · crm-prod</option><option>Oracle · core-ledger</option><option>SQL Server · hr-db</option><option>MongoDB · events</option></select></div>
+<textarea id="sq" aria-label="SQL query">SELECT id, status, amount FROM payments WHERE created_at > now() - interval '1 day' LIMIT 3;</textarea>
+<div class="qs2" id="qs2"></div>
+<button class="run" id="run">▶ Run through proxy</button>
+<div class="sqr" id="sqr"></div></div>
+<div class="card sqi rv"><h3>What the proxy does</h3><ul><li><svg class="ic"><use href="#i-check"/></svg>Brokers access without exposing the database password</li><li><svg class="ic"><use href="#i-check"/></svg>Inspects every query inline against schema and policy</li><li><svg class="ic"><use href="#i-check"/></svg>Blocks or holds risky statements for approval</li><li><svg class="ic"><use href="#i-check"/></svg>Records the full session for audit</li></ul><div class="dbs"><span>MySQL</span><span>PostgreSQL</span><span>MongoDB</span><span>Oracle</span><span>SQL Server</span></div><p class="note" style="margin-top:10px">The deck lists six supported databases; five are named.</p></div>
+</div>
+</div></section>
+
+<section class="sec" id="breakglass"><div class="wrap">
+<div class="rv"><div class="ey">Break-glass · M-of-N</div><h2>Emergency access with <span class="acc">Shamir’s Secret Sharing</span></h2>
+<p class="lead">No single person can open the emergency vault. The key is split into N shares; any M of them rebuild it. Click key holders to approve.</p></div>
+<div class="shw">
+<div class="vault rv"><svg viewBox="0 0 400 400" id="vs"></svg></div>
+<div class="card shc rv"><small>CRYPTOGRAPHIC EMERGENCY ACCESS</small><h3>Unlock the root vault</h3><p>Incumbents rely on dual control, manual steps or a two-person unlock. Bastion splits the secret mathematically, so fewer than M shares reveal nothing.</p>
+<div class="mn">Shares needed (M) <button id="mm">−</button><b id="mv">3 of 5</b><button id="mp">+</button></div>
+<div class="shs" id="shs"></div><button class="btn" id="shr" style="margin-top:12px">Reset</button></div>
+</div>
+</div></section>
+
+<section class="sec soft" id="migrate"><div class="wrap">
+<div class="rv"><div class="ey">Migration path</div><h2>A built-in Migration Centre for a <span class="acc">seamless transition</span></h2>
+<p class="lead">Typical migration in 6–8 weeks. Pick your current PAM type, then click a phase.</p></div>
+<div class="mgt rv" id="mgt"></div><div class="card mgx" id="mgx"></div>
+<div class="wk rv"><i id="wki"></i><span style="left:12.5%">Weeks 1–2</span><span style="left:37.5%">Weeks 3–4</span><span style="left:62.5%">Weeks 5–6</span><span style="left:87.5%">Weeks 7–8</span></div>
+<div class="phg" id="phg"></div>
+<div class="fast rv"><b>20 working days</b><span>Fastest observed rip-and-replace from an incumbent PAM, at a regulated payments bank (per Cymmetri).</span></div>
+</div></section>
+
+<section class="sec" id="reasons"><div class="wrap">
+<div class="rv"><div class="ey">Summary</div><h2>Sixteen reasons <span class="acc">Bastion wins</span></h2></div>
+<div class="rf rv" id="rf"><button class="on" data-f="all">All 16</button><button data-f="a">Architecture</button><button data-f="s">Security</button><button data-f="i">AI</button><button data-f="o">Operations</button></div>
+<div class="rg" id="rg"></div>
+</div></section>
+
+<section class="sec soft" id="tco"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · total cost of ownership</div><h2>What could <span class="acc">60% lower TCO</span> mean for you?</h2>
+<p class="lead">Enter your current annual PAM costs. The reduction defaults to the deck’s 60% claim; set your own assumption.</p></div>
+<div class="tw2">
+<div class="card ti rv">
+<div class="sl"><label>Licences &amp; subscriptions / yr (₹ lakh) <output id="o1">₹60 L</output></label><input type="range" id="r1" min="5" max="1000" step="5" value="60"></div>
+<div class="sl"><label>PAM servers &amp; infrastructure / yr (₹ lakh) <output id="o2">₹25 L</output></label><input type="range" id="r2" min="0" max="500" step="5" value="25"></div>
+<div class="sl"><label>Professional services / yr (₹ lakh) <output id="o3">₹20 L</output></label><input type="range" id="r3" min="0" max="500" step="5" value="20"></div>
+<div class="sl"><label>Dedicated PAM admins <output id="o4">2</output></label><input type="range" id="r4" min="0" max="20" value="2"></div>
+<div class="sl"><label>Cost per admin / yr (₹ lakh) <output id="o5">₹18 L</output></label><input type="range" id="r5" min="5" max="60" value="18"></div>
+<div class="sl"><label>TCO reduction assumed <output id="o6">60%</output></label><input type="range" id="r6" min="10" max="70" value="60"></div>
+<p class="note">Illustrative estimate, not a quote. The 60% figure is Cymmetri’s claim; actual pricing comes from a scoped proposal.</p>
+</div>
+<div class="to rv"><small>ESTIMATED ANNUAL SAVING</small><div class="tot" id="tot">₹0</div>
+<table><tr><th></th><th>Today</th><th>With Bastion</th><th>Saving</th></tr><tr><td>Annual PAM TCO</td><td id="a1"></td><td id="b1"></td><td class="g" id="c1"></td></tr><tr><td>Over 3 years</td><td id="a2"></td><td id="b2"></td><td class="g" id="c2"></td></tr></table>
+<a class="btn o" href="#cta" style="align-self:flex-start">Get a scoped Bastion proposal</a></div>
+</div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+<div class="rv"><div class="ey">FAQ</div><h2>Bastion PAM, <span class="acc">answered</span></h2></div>
+<div class="faq" id="faqL"></div>
+<div class="cta rv" id="cta"><div><h2>Let’s build the future of PAM together.</h2><p>Bastion isn’t an incremental improvement; it’s PAM rebuilt with modern infrastructure, AI and cloud-native principles. Request a technical deep-dive through XcellHost.</p></div>
+<div class="bb"><a class="btn o" href="mailto:support@xcellhost.cloud?subject=Bastion%20PAM%20technical%20deep-dive">Request a deep-dive</a><a class="btn g" href="tel:+912267111555"><svg class="ic"><use href="#i-phone"/></svg>+91-22-67111555</a><a class="btn g" href="https://wa.me/918657032540" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a></div></div>
+<h3 style="font-size:17px;margin-top:40px">Source</h3>
+<ol class="src"><li>Cymmetri (Kathreftis AI Pvt. Ltd.), “Bastion PAM — Client Deck”, strategic overview 2026. Product capabilities, competitive comparison, statistics and migration figures on this page are taken from that deck, which cites 2026 industry research, the SANS Institute and July 2026 incident disclosures.</li></ol>
+</div></section>
+<footer><div class="wrap"><span>© 1999–2026 XcellHost Cloud Services Pvt. Ltd. · Mumbai</span><span>Bastion and Cymmetri are trademarks of Kathreftis AI Pvt. Ltd. Other names are trademarks of their respective owners.</span></div></footer>
+</main>
+
+<script>
+(function(){
+const $=(s,c)=>(c||document).querySelector(s),$$=(s,c)=>[...(c||document).querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const INRs=n=>n>=1e7?'₹'+(n/1e7).toFixed(2)+' Cr':n>=1e5?'₹'+(n/1e5).toFixed(1)+' L':'₹'+Math.round(n).toLocaleString('en-IN');
+const count=el=>{const to=+el.dataset.n,s=el.dataset.s||'',t0=performance.now();const f=t=>{const k=RM?1:Math.min(1,(t-t0)/1300),v=to*(1-Math.pow(1-k,3));el.textContent=Math.round(v).toLocaleString('en-IN')+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const re=el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''};
+
+/* typed */
+const TW=['brokered.','recorded.','approved.','rotated.','audited.'];let ti=0,tc=0,td=1;
+(function tick(){if(RM){$('#tw').textContent=TW[0];return}const w=TW[ti];tc+=td;$('#tw').textContent=w.slice(0,tc);let d=td>0?70:30;if(tc===w.length){td=-1;d=1400}else if(tc===0){td=1;ti=(ti+1)%TW.length;d=300}setTimeout(tick,d)})();
+
+/* hero gateway canvas */
+const gc=$('#gc'),gx=gc.getContext('2d'),W=800,H=550;
+const SRC=[['Admin','#E60012'],['DevOps','#E60012'],['Service acct','#7B3FE4'],['CI/CD bot','#7B3FE4'],['AI agent','#1565D8'],['AI agent','#1565D8']].map((s,i)=>({n:s[0],c:s[1],x:90,y:60+i*86}));
+const DST=['PostgreSQL','Oracle','SSH · Linux','RDP · Windows','LLM API','SaaS console'].map((n,i)=>({n,x:710,y:60+i*86}));
+const GX=400,GY=275;let pk=[],cnt=[0,0,0],t00=Date.now();
+function spawn(){const s=SRC[Math.random()*6|0],d=DST[Math.random()*6|0];const bad=Math.random()<.18;pk.push({s,d,t:0,bad,c:s.c})}
+function rr(x,y,w,h,r){gx.beginPath();gx.roundRect(x,y,w,h,r)}
+function gdraw(){gx.clearRect(0,0,W,H);
+ [...SRC,...DST].forEach(p=>{gx.strokeStyle='rgba(105,182,255,.15)';gx.lineWidth=1.5;gx.beginPath();gx.moveTo(p.x,p.y);gx.lineTo(GX,GY);gx.stroke()});
+ const pul=(Math.sin(Date.now()/400)+1)/2;
+ gx.fillStyle=`rgba(46,204,113,${.12+pul*.12})`;gx.beginPath();gx.arc(GX,GY,82+pul*8,0,7);gx.fill();
+ gx.fillStyle='#06204A';gx.strokeStyle='#2ECC71';gx.lineWidth=3;rr(GX-70,GY-60,140,120,22);gx.fill();gx.stroke();
+ gx.fillStyle='#2ECC71';gx.font='800 20px Sora,sans-serif';gx.textAlign='center';gx.fillText('BASTION',GX,GY-6);gx.fillStyle='#9FB8D8';gx.font='600 11px "IBM Plex Mono",monospace';gx.fillText('VAULT · POLICY · AUDIT',GX,GY+16);gx.fillText('agentless gateway',GX,GY+34);
+ pk.forEach(p=>{if(!RM)p.t+=.012;let x,y;if(p.t<.5){const k=p.t/.5;x=p.s.x+(GX-p.s.x)*k;y=p.s.y+(GY-p.s.y)*k}else if(p.bad){x=GX;y=GY;if(!p.st){p.st=1;cnt[0]++;cnt[2]++}}else{if(!p.st){p.st=1;cnt[0]++;cnt[1]++}const k=(p.t-.5)/.5;x=GX+(p.d.x-GX)*k;y=GY+(p.d.y-GY)*k}
+  if(p.bad&&p.t>=.5){gx.strokeStyle='#E60012';gx.lineWidth=3;gx.beginPath();gx.arc(GX,GY,70+(p.t-.5)*80,0,7);gx.globalAlpha=Math.max(0,1-(p.t-.5)*2);gx.stroke();gx.globalAlpha=1}else{gx.fillStyle=p.t>=.5?'#2ECC71':p.c;gx.beginPath();gx.arc(x,y,5,0,7);gx.fill()}});
+ pk=pk.filter(p=>p.t<1);
+ SRC.forEach(s=>{gx.fillStyle='#06204A';gx.strokeStyle=s.c;gx.lineWidth=2;rr(s.x-70,s.y-18,140,36,10);gx.fill();gx.stroke();gx.fillStyle='#fff';gx.font='600 13px Sora,sans-serif';gx.textAlign='center';gx.fillText(s.n,s.x,s.y+5)});
+ DST.forEach(d=>{gx.fillStyle='#06204A';gx.strokeStyle='rgba(105,182,255,.6)';gx.lineWidth=2;rr(d.x-74,d.y-18,148,36,10);gx.fill();gx.stroke();gx.fillStyle='#DCE7F8';gx.font='600 12px "IBM Plex Mono",monospace';gx.textAlign='center';gx.fillText(d.n,d.x,d.y+4)});
+ gx.fillStyle='#9FB8D8';gx.font='600 11px "IBM Plex Mono",monospace';gx.textAlign='left';gx.fillText('HUMAN + NON-HUMAN',20,25);gx.textAlign='right';gx.fillText('TARGETS',780,25);
+ $('#g1').textContent=cnt[0].toLocaleString('en-IN');$('#g2').textContent=cnt[1].toLocaleString('en-IN');$('#g3').textContent=cnt[2].toLocaleString('en-IN');
+ requestAnimationFrame(gdraw)}
+gdraw();if(!RM)setInterval(spawn,260);else for(let i=0;i<6;i++)spawn();
+setInterval(()=>{const s=(Date.now()-t00)/1000|0;$('#gclk').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
+
+/* identity ratio dots */
+$('#dg').innerHTML=Array.from({length:110},()=>'<i></i>').join('');
+const dr=()=>{const v=+$('#rr').value;$('#ro').textContent=v;$$('#dg i').forEach((d,i)=>{d.className=i===0?'h':i<=v?(i%3===0?'a':'m'):''})};$('#rr').oninput=dr;dr();
+let dAuto=!RM&&setTimeout(function an(){let v=1;const iv=setInterval(()=>{v+=3;$('#rr').value=Math.min(109,v);dr();if(v>=109)clearInterval(iv)},40)},800);
+
+/* converged diagram */
+const CV=[['BASTION · CONVERGED','One control plane, one policy model','Admins, service accounts, workloads and AI agents all governed by one product, one console and one audit trail, shared with IGA, SSO/MFA and Conflux ITDR.','#12924f','One platform'],
+ ['MARKET TODAY','Two products, two consoles, two audit trails','The largest PAM vendors changed hands or bought their way into machine identity within twelve months, including a $25bn acquisition. Consolidation over innovation.','#E60012','Two consoles']];
+let ck=0;
+function dcv(){$$('#cvt button').forEach(b=>b.classList.toggle('on',+b.dataset.k===ck));const c=CV[ck];
+ const ids=['Admins','Service accts','Workloads','AI agents'];let s=ids.map((n,i)=>`<rect x="${20+i*125}" y="20" width="110" height="34" rx="8" fill="#fff" stroke="#DCE7F8" stroke-width="2"/><text x="${75+i*125}" y="42" text-anchor="middle" font-family="Sora" font-size="12" font-weight="600" fill="#1C2A3A">${n}</text>`).join('');
+ if(ck===0){s+=ids.map((_,i)=>`<path d="M${75+i*125} 54 L260 120" stroke="#2ECC71" stroke-width="2.5" stroke-dasharray="6 6" fill="none"><animate attributeName="stroke-dashoffset" from="0" to="-24" dur="1s" repeatCount="indefinite"/></path>`).join('')+`<rect x="110" y="120" width="300" height="56" rx="14" fill="#E6F7EE" stroke="#12924f" stroke-width="3"/><text x="260" y="146" text-anchor="middle" font-family="Sora" font-weight="800" font-size="16" fill="#0e5132">One control plane</text><text x="260" y="164" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#12924f">one policy model</text><path d="M260 176 V214" stroke="#12924f" stroke-width="3"/><rect x="130" y="214" width="260" height="50" rx="12" fill="#12924f"/><text x="260" y="244" text-anchor="middle" font-family="Sora" font-weight="700" font-size="14" fill="#fff">One console · one audit trail</text><text x="260" y="290" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#667085">PAM + IGA + SSO/MFA + Conflux ITDR</text>`}
+ else{s+=[0,1].map(i=>`<path d="M${75+i*125} 54 L135 120" stroke="#9FB8D8" stroke-width="2" fill="none"/>`).join('')+[2,3].map(i=>`<path d="M${75+i*125} 54 L385 120" stroke="#9FB8D8" stroke-width="2" fill="none"/>`).join('')+`<rect x="40" y="120" width="190" height="56" rx="14" fill="#fff" stroke="#DCE7F8" stroke-width="3"/><text x="135" y="153" text-anchor="middle" font-family="Sora" font-weight="700" font-size="14" fill="#1C2A3A">PAM product</text><rect x="290" y="120" width="190" height="56" rx="14" fill="#fff" stroke="#DCE7F8" stroke-width="3"/><text x="385" y="146" text-anchor="middle" font-family="Sora" font-weight="700" font-size="13" fill="#1C2A3A">Machine identity</text><text x="385" y="164" text-anchor="middle" font-family="Sora" font-weight="700" font-size="13" fill="#1C2A3A">product</text><path d="M135 176V214M385 176V214" stroke="#E60012" stroke-width="3"/><rect x="40" y="214" width="190" height="50" rx="12" fill="#FDE7E8" stroke="#E60012" stroke-width="2"/><text x="135" y="244" text-anchor="middle" font-family="Sora" font-weight="700" font-size="13" fill="#B4232A">Console 1 · Audit trail 1</text><rect x="290" y="214" width="190" height="50" rx="12" fill="#FDE7E8" stroke="#E60012" stroke-width="2"/><text x="385" y="244" text-anchor="middle" font-family="Sora" font-weight="700" font-size="13" fill="#B4232A">Console 2 · Audit trail 2</text><text x="260" y="196" text-anchor="middle" font-family="Sora" font-size="22" fill="#E60012">≠</text>`}
+ $('#cvs').innerHTML=s;$('#cvx').innerHTML=`<small style="color:${c[3]}">${c[0]}</small><h3>${c[1]}</h3><p>${c[2]}</p><div class="big" style="color:${c[3]}">${c[4]}</div>${ck===0?'<p style="margin-top:10px">Twenty days: rip-and-replace from an incumbent PAM at a regulated bank.</p>':''}`;re($('#cvx'))}
+$('#cvt').onclick=e=>{const b=e.target.closest('button');if(b){ck=+b.dataset.k;dcv()}};dcv();
+
+/* problems */
+const PB=[['Monolithic architecture','Built for on-premise Windows. Bolt-on cloud support creates fragile, inconsistent coverage across hybrid environments.','Containerised microservices, stateless API'],['Spiralling TCO','Per-endpoint licensing, mandatory professional services and dedicated admins. Cost balloons 3–5× beyond the estimate.','60% lower TCO, no server estate'],['No database proxy','Database access goes through jump servers and session managers. No inline query proxy, no web SQL console.','Inline proxy for six databases'],['Discovery blind spots','Manual asset onboarding. Shadow IT, cloud sprawl and ephemeral infrastructure go unmanaged.','8 scanner types, AI-assisted onboarding'],['The AI agent blind spot','No concept of an AI agent as a privileged identity. LLM API keys sprawl unaudited; prompt injection goes undetected.','Agent registry, LLM proxy, DLP'],['SaaS lock-in vs complexity','SaaS deploys fast but removes self-hosting control. Self-hosted needs seven or more servers and multi-sprint upgrades.','Docker, cloud or on-premise, in hours']];
+$('#pg').innerHTML=PB.map((p,i)=>`<div class="fc rv"><div class="in2"><div class="fa"><small>0${i+1}</small><h3>${p[0]}</h3><span>Hover to see the gap →</span></div><div class="fb"><small>THE GAP</small><p>${p[1]}</p><b>Bastion: ${p[2]}</b></div></div></div>`).join('');$$('.fc').forEach(c=>c.onclick=()=>c.classList.toggle('f'));
+
+/* pillars */
+const PL=[['Cloud-native & legacy systems',['Containerised microservices','Stateless API layer','Zero agents required','Deploy via Docker in hours','Cloud or on-premise'],[['$ ','docker compose up -d bastion'],['✓ ','gateway ...... running'],['✓ ','vault ........ running'],['✓ ','policy-engine  running'],['✓ ','api (stateless) x3 replicas'],['→ ','console ready: https://pam.local']]],
+ ['Multi-platform access',['MySQL, PostgreSQL, MongoDB, Oracle, SQL Server','SSH, RDP, VNC, SFTP','Containerised browser isolation','Single unified console'],[['$ ','bastion connect ssh web-01'],['✓ ','MFA approved · session recording on'],['$ ','bastion connect rdp finance-ws'],['✓ ','isolated browser session started'],['$ ','bastion sql payments-prod'],['✓ ','inline query proxy attached']]],
+ ['AI-powered intelligence',['Discovery and onboarding AI','Behavioural anomaly detection','Policy recommendations','AI agent PAM'],[['$ ','bastion discover --all'],['✓ ','142 assets found · 37 unmanaged'],['! ','6 LLM API keys found in repos'],['→ ','recommendation: rotate & vault'],['! ','anomaly: admin login 03:12 from new ASN'],['→ ','auto-response: session held']]],
+ ['Zero-trust design',['Containerised browser isolation','Protocol-layer content inspection','M-of-N break-glass, Shamir’s Secret Sharing','Security structural, not bolt-on'],[['$ ','bastion upload report.exe'],['✗ ','blocked: magic-byte = PE executable'],['$ ','bastion breakglass root-vault'],['… ','awaiting 3 of 5 shares'],['✓ ','3/5 shares · secret reconstructed'],['→ ','emergency session (time-boxed 30m)']]]];
+let pk2=0,tt=[];$('#plt').innerHTML=PL.map((p,i)=>`<button class="${i?'':'on'}" data-i="${i}">${p[0]}</button>`).join('');
+function dpl(){$$('#plt button').forEach(b=>b.classList.toggle('on',+b.dataset.i===pk2));const p=PL[pk2];$('#pld').innerHTML=`<small>PILLAR 0${pk2+1}</small><h3>${p[0]}</h3><ul>${p[1].map(x=>`<li><svg class="ic"><use href="#i-check"/></svg>${x}</li>`).join('')}</ul>`;re($('#pld'));
+ tt.forEach(clearTimeout);tt=[];$('#term').innerHTML='';p[2].forEach((l,i)=>tt.push(setTimeout(()=>{const c=l[0].includes('✗')||l[0].includes('!')?'y':'c';$('#term').innerHTML=$('#term').innerHTML.replace('<span class="cur"></span>','')+`<span class="${c}">${l[0]}</span>${l[1]}\n<span class="cur"></span>`},RM?0:i*500)))}
+$('#plt').onclick=e=>{const b=e.target.closest('button');if(b){pk2=+b.dataset.i;dpl()}};dpl();
+
+/* compare */
+const CT=[['Architecture','SaaS plus on-prem connectors','Hybrid','SaaS only','Cloud-native hybrid: cloud or on-premise',0],['Deployment speed','Months, seven or more servers','One to three months','SaaS only','Hours, via Docker',0],['Agent requirement','Connectors required','Optional agents','Optional agents','Fully agentless',0],['Database session proxy','Six databases via session manager','Session monitoring only','None','Six databases, inline query proxy',0],['Behavioural analytics','Identity analytics','Basic','Emerging','20 rules with auto-response',1],['Automated discovery','Cloud and network','Limited','Basic','8 scanner types, AI-assisted',1],['AI agent governance','Agent identity via acquired machine-identity portfolio','Agent security, shipped late 2026','Via acquired access product','Agent registry, LLM proxy, per-agent budget caps, DLP on every call',1],['Policy AI recommendations','None','None','None','9 recommendation types',1],['Break-glass','Dual control','Manual','Two-person unlock','M-of-N, Shamir’s Secret Sharing',0]];
+const dct=()=>{const o=$('#onlyAI').checked;$('#ct').innerHTML=`<tr><th>CAPABILITY</th><th>INCUMBENT A</th><th>INCUMBENT B</th><th>INCUMBENT C</th><th class="b">BASTION</th></tr>`+CT.map((r,i)=>`<tr class="frow${o&&!r[5]?' dim':''}" style="--d:${i}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="b">✓ ${r[4]}</td></tr>`).join('');$$('#ct tr.frow td').forEach(td=>td.style.animationDelay=(+td.parentNode.style.getPropertyValue('--d')*60)+'ms')};
+$('#onlyAI').onchange=dct;dct();
+
+/* agent flow + sim */
+const FL=['Register the agent: name, LLM provider, models allowed, data classification','Admin assigns a monthly budget and a request quota','LLM API key ingested and stored encrypted in the vault','Bastion issues an agent token pair: access and refresh','Agent authenticates to the LLM proxy with its Bastion token','Every call audited: model, tokens, cost, latency, DLP result'];
+$('#flow').innerHTML=FL.map((f,i)=>`<div class="card fs"><i>${i+1}</i><span>${f}</span></div>`).join('');
+let fi=0;const sf=()=>{$$('.fs').forEach((s,j)=>{s.classList.toggle('on',j===fi);s.classList.toggle('done',j<fi)});fi=(fi+1)%7};sf();if(!RM)setInterval(sf,1300);
+const BUD=20000,QUO=40;let spent=0,reqs=0,sus=false;
+const log=(tag,cls,txt,meta)=>{const d=document.createElement('div');d.className='call';d.innerHTML=`<em class="${cls}">${tag}</em><span>${txt}</span><span>${meta}</span>`;$('#calls').prepend(d);while($('#calls').children.length>12)$('#calls').lastChild.remove()};
+const upd=()=>{$('#bt').textContent=`₹${Math.round(spent).toLocaleString('en-IN')} / ₹${BUD.toLocaleString('en-IN')}`;$('#qt').textContent=`${reqs} / ${QUO}`;$('#bb').style.width=Math.min(100,spent/BUD*100)+'%';$('#bb').style.backgroundPosition=(spent/BUD*100)+'% 0';$('#qb').style.width=Math.min(100,reqs/QUO*100)+'%';$('#qb').style.backgroundPosition=(reqs/QUO*100)+'% 0'};
+function call(pii){if(sus){log('401','q','Agent suspended · token rejected','0 ms');return}
+ if(reqs>=QUO||spent>=BUD){log('429','q',reqs>=QUO?'Request quota exceeded':'Monthly budget exceeded','HTTP 429');return}
+ const tok=800+Math.random()*2400|0,cost=tok*.6,lat=300+Math.random()*900|0;reqs++;
+ if(pii){log('DLP','dlp','PII detected in prompt · redacted before model',`${tok} tok · ${lat} ms`);spent+=cost*.5}else{spent+=cost;log('200','ok','model: llm-a-pro · audited',`${tok} tok · ₹${Math.round(cost)} · ${lat} ms`)}upd()}
+$('#ac1').onclick=()=>call(false);$('#ac2').onclick=()=>call(true);$('#ac3').onclick=()=>{for(let i=0;i<10;i++)setTimeout(()=>call(i%4===3),RM?0:i*120)};
+$('#ac4').onclick=()=>{sus=!sus;$('#sbadge').textContent=sus?'SUSPENDED':'ACTIVE';$('#sbadge').classList.toggle('sus',sus);$('#sav').classList.toggle('off',sus);$('#ac4').textContent=sus?'Reactivate agent':'Suspend agent';log(sus?'OFF':'ON',sus?'q':'ok',sus?'Agent suspended · all LLM access stopped instantly':'Agent reactivated by admin','lifecycle')};
+upd();log('ON','ok','Agent registered · key vaulted · token issued','lifecycle');
+
+/* SQL proxy */
+const QS=[['Safe read',"SELECT id, status, amount FROM payments WHERE created_at > now() - interval '1 day' LIMIT 3;"],['DROP table','DROP TABLE payments;'],['DELETE all','DELETE FROM customers;'],['UPDATE with WHERE',"UPDATE orders SET status='refunded' WHERE id=48213;"],['Read secrets','SELECT * FROM user_credentials;']];
+$('#qs2').innerHTML=QS.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join('');$$('#qs2 button').forEach(b=>b.onclick=()=>{$('#sq').value=QS[+b.dataset.i][1];runq()});
+function runq(){const q=$('#sq').value.trim(),u=q.toUpperCase();let h;
+ if(/\b(DROP|TRUNCATE|ALTER)\b/.test(u))h=`<div class="v bl">✗ BLOCKED · DDL statement on production schema<br>Policy: “No schema changes on prod outside change window”. Session flagged for review.</div>`;
+ else if(/\bDELETE\b/.test(u)&&!/\bWHERE\b/.test(u))h=`<div class="v bl">✗ BLOCKED · DELETE without WHERE clause would affect every row.</div>`;
+ else if(/USER_CREDENTIALS|PASSWORD|SECRET/.test(u))h=`<div class="v bl">✗ BLOCKED · query touches a table classified “Restricted”.</div>`;
+ else if(/\b(UPDATE|INSERT|DELETE)\b/.test(u))h=`<div class="v ap">⏸ HELD FOR APPROVAL · write on production<br>Request sent to approver (DB owner). Query will run once approved.</div>`;
+ else if(/\bSELECT\b/.test(u))h=`<div class="v al">✓ ALLOWED · read-only · 3 rows · 14 ms · recorded</div><table><tr><th>id</th><th>status</th><th>amount</th></tr><tr><td>48211</td><td>settled</td><td>₹12,400</td></tr><tr><td>48212</td><td>pending</td><td>₹3,150</td></tr><tr><td>48213</td><td>settled</td><td>₹88,000</td></tr></table>`;
+ else h=`<div class="v ap">? Unrecognised statement · held for review.</div>`;
+ $('#sqr').innerHTML=h}
+$('#run').onclick=runq;runq();
+
+/* Shamir */
+let M=3;const N=5,ok=new Set();const KH=['CISO','IT head','DBA lead','SOC lead','CFO'];
+function dsh(){const open=ok.size>=M;let s=`<circle cx="200" cy="200" r="150" fill="none" stroke="#DCE7F8" stroke-width="2" stroke-dasharray="6 8"><animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="40s" repeatCount="indefinite"/></circle>`;
+ KH.forEach((k,i)=>{const a=-Math.PI/2+i*2*Math.PI/N,x=200+150*Math.cos(a),y=200+150*Math.sin(a);const on=ok.has(i);s+=`<line x1="${x}" y1="${y}" x2="200" y2="200" stroke="${on?'#12924f':'#DCE7F8'}" stroke-width="${on?3:2}" ${on?'stroke-dasharray="6 6"':''}>${on?'<animate attributeName="stroke-dashoffset" from="0" to="-24" dur="1s" repeatCount="indefinite"/>':''}</line><g class="kh${on?' on':''}" data-i="${i}"><circle class="o" cx="${x}" cy="${y}" r="30" fill="#fff" stroke="#B7C3DA" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Sora" font-weight="700" font-size="16" fill="${on?'#fff':'#1565D8'}">🔑</text><text x="${x}" y="${y+48}" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" font-weight="600" fill="#1C2A3A">${k}</text></g>`});
+ s+=`<circle cx="200" cy="200" r="58" fill="${open?'#12924f':'#041E42'}"/><text x="200" y="196" text-anchor="middle" font-size="30">${open?'🔓':'🔒'}</text><text x="200" y="224" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" font-weight="700" fill="#fff">${ok.size}/${M} shares</text>`;
+ $('#vs').innerHTML=s;$$('.kh').forEach(g=>g.onclick=()=>{const i=+g.dataset.i;ok.has(i)?ok.delete(i):ok.add(i);dsh()});
+ $('#mv').textContent=`${M} of ${N}`;$('#shs').className='shs'+(open?' ok':'');$('#shs').textContent=open?`✓ Secret reconstructed from ${ok.size} shares · emergency session opened (time-boxed, recorded)`:`🔒 ${ok.size} of ${M} shares · ${M-ok.size} more approval${M-ok.size>1?'s':''} needed. Fewer than ${M} shares reveal nothing.`}
+$('#mm').onclick=()=>{M=Math.max(2,M-1);dsh()};$('#mp').onclick=()=>{M=Math.min(5,M+1);dsh()};$('#shr').onclick=()=>{ok.clear();dsh()};dsh();
+
+/* migration */
+const MG=[['Vault-based incumbents','Safe-to-credential-group mapping, account import, vault-to-vault tooling.'],['Session-managed incumbents','Managed account import, session policy mapping, approval workflow conversion.'],['Secret-store incumbents','Folder-to-group migration, secret import with metadata preserved, template conversion.']];
+let mk=0;$('#mgt').innerHTML=MG.map((m,i)=>`<button class="${i?'':'on'}" data-i="${i}">${m[0]}</button>`).join('');
+const dmg=()=>{$$('#mgt button').forEach(b=>b.classList.toggle('on',+b.dataset.i===mk));$('#mgx').innerHTML=`<b>Migration Centre importer</b><span>${MG[mk][1]}</span>`;re($('#mgx'))};$('#mgt').onclick=e=>{const b=e.target.closest('button');if(b){mk=+b.dataset.i;dmg()}};dmg();
+const PH=[['WEEKS 1–2','Deploy and discover','Docker deployment. Run discovery scans. Map the existing asset inventory against what discovery finds.'],['WEEKS 3–4','Import and vault','Migrate credentials through the Migration Centre. Configure credential groups and rotation policies.'],['WEEKS 5–6','Policies and access','Configure approval workflows, MFA policies and access rules. Set up identity provider integration.'],['WEEKS 7–8','Cutover and monitor','Phased user migration. Enable analytics and session recording. Decommission legacy components.']];
+let pi=0,pt;$('#phg').innerHTML=PH.map((p,i)=>`<div class="card ph2" data-i="${i}"><small>${p[0]}</small><h3>${p[1]}</h3><p>${p[2]}</p></div>`).join('');
+const dph=i=>{pi=i;$$('.ph2').forEach((c,j)=>{c.classList.toggle('on',j===i);c.classList.toggle('done',j<i)});$('#wki').style.width=((i+1)*25)+'%'};
+$('#phg').onclick=e=>{const c=e.target.closest('.ph2');if(c){clearInterval(pt);dph(+c.dataset.i)}};dph(0);if(!RM)pt=setInterval(()=>dph((pi+1)%4),2600);
+
+/* 16 reasons */
+const RS=[['a','Cloud-native hybrid','Containers, not VMs. Stateless API. Horizontal scale.'],['a','Database proxy','Six databases. Inline SQL. Schema inspection.'],['i','AI intelligence','Discovery AI, policy AI, behavioural analytics.'],['o','Auto-discovery','Eight scanner types. Auto-onboarding. Drift alerts.'],['s','Zero-trust browser','Containerised isolation. No endpoint exposure.'],['o','Access reviews','Built-in campaigns. Multi-entitlement. No separate IGA needed.'],['a','Agentless','Gateway architecture. Zero endpoint footprint.'],['s','Shamir break-glass','M-of-N cryptographic emergency access.'],['s','Content inspection','Magic-byte DLP. Block by file type. Protocol layer.'],['s','Twenty threat rules','Behavioural and auth analytics. Auto-response.'],['o','Migration Centre','Importers for every major legacy PAM architecture.'],['o','60% lower TCO','No agents, no server estate, no professional-services lock-in.'],['i','AI agent PAM','Agents governed as privileged identities, with registry and lifecycle.'],['i','LLM proxy and DLP','Every AI call routed through Bastion. Regex and model-based inspection.'],['a','Credential groups','Hierarchical org. Four permission levels. Checkout policies.'],['i','AI agent discovery','Find unmanaged LLM API keys across the estate automatically.']];
+const RL={a:'ARCHITECTURE',s:'SECURITY',i:'AI',o:'OPERATIONS'};
+$('#rg').innerHTML=RS.map((r,i)=>`<div class="card rc rv" data-c="${r[0]}"><small>${String(i+1).padStart(2,'0')} · ${RL[r[0]]}</small><h3>${r[1]}</h3><p>${r[2]}</p></div>`).join('');
+$('#rf').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#rf button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;$$('.rc').forEach(c=>{c.classList.toggle('hide',f!=='all'&&c.dataset.c!==f);c.classList.add('in')})};
+
+/* TCO */
+function tco(){const L=+$('#r1').value*1e5,I=+$('#r2').value*1e5,P=+$('#r3').value*1e5,n=+$('#r4').value,c=+$('#r5').value*1e5,r=+$('#r6').value/100;
+ $('#o1').textContent='₹'+$('#r1').value+' L';$('#o2').textContent='₹'+$('#r2').value+' L';$('#o3').textContent='₹'+$('#r3').value+' L';$('#o4').textContent=n;$('#o5').textContent='₹'+$('#r5').value+' L';$('#o6').textContent=Math.round(r*100)+'%';
+ const t=L+I+P+n*c,b=t*(1-r);$('#a1').textContent=INRs(t);$('#b1').textContent=INRs(b);$('#c1').textContent=INRs(t-b);$('#a2').textContent=INRs(t*3);$('#b2').textContent=INRs(b*3);$('#c2').textContent=INRs((t-b)*3);$('#tot').textContent=INRs(t-b)}
+['#r1','#r2','#r3','#r4','#r5','#r6'].forEach(i=>$(i).oninput=tco);tco();
+
+/* faq */
+const F=[['What is Bastion PAM?','A cloud-native privileged access management platform from Cymmetri that governs human and non-human identities (admins, service accounts, workloads and AI agents) through an agentless gateway with vault, policy engine, session recording and analytics.'],
+ ['How fast can it be deployed?','The platform runs via Docker and can be live in hours. A typical migration from an existing PAM takes 6–8 weeks; Cymmetri reports a fastest observed migration of 20 working days at a regulated payments bank.'],
+ ['Does it need agents on servers?','No. Bastion uses a gateway architecture and is fully agentless, so there is no endpoint footprint to install or upgrade.'],
+ ['How does it govern AI agents?','Agents are registered as bot users with a profile (LLM provider, allowed models, data classification, budget and quota). Their API keys stay in the vault; agents use Bastion tokens, calls go through the LLM proxy with DLP, and suspending an agent stops all its LLM access instantly.'],
+ ['Which systems can it protect?','SSH, RDP, VNC and SFTP sessions, web consoles through containerised browser isolation, and databases including MySQL, PostgreSQL, MongoDB, Oracle and SQL Server through an inline query proxy.'],
+ ['What is Shamir break-glass?','Emergency access where the secret is split into N shares and any M of them are needed to rebuild it, so no single person can open the emergency vault alone.'],
+ ['Can we migrate from our current PAM?','Yes. The built-in Migration Centre has importers for vault-based, session-managed and secret-store incumbents, preserving credential groups, policies and metadata.'],
+ ['How does XcellHost fit in?','XcellHost quotes, deploys and supports Bastion, can host it on XcellHost cloud in India or help you run it on-premise, and can feed its alerts into our 24×7 SOC. Partner terms are to be confirmed.']];
+$('#faqL').innerHTML=F.map(q=>`<div class="q faq-item"><button aria-expanded="false">${q[0]}<svg class="ic"><use href="#i-plus"/></svg></button><div class="a"><p>${q[1]}</p></div></div>`).join('');
+$$('.q button').forEach(b=>b.onclick=()=>{const q=b.parentNode,a=$('.a',q),o=q.classList.toggle('open');b.setAttribute('aria-expanded',o);a.style.maxHeight=o?a.scrollHeight+'px':0});
+const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:F.map(q=>({"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});document.head.appendChild(ld);
+
+/* reveal + nav */
+const rev=el=>{el.classList.add('in');$$('[data-n]',el).forEach(count)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rev(e.target);io.unobserve(e.target)}}),{threshold:.05});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*60)+'ms';io.observe(el)});
+$$('.hst [data-n]').forEach(count);
+const vis=()=>$$('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)rev(el)});setTimeout(vis,1000);
+const nl=$$('#nav a'),ns=nl.map(a=>$(a.getAttribute('href')));
+addEventListener('scroll', () => {
+  const frame = window.frameElement;
+  const top = frame ? Math.max(0, -frame.getBoundingClientRect().top) : scrollY;
+  const viewport = frame ? window.parent.innerHeight : innerHeight;
+  let active = -1;
+  ns.forEach((section, index) => { if (section && section.offsetTop <= top + 110) active = index; });
+  nl.forEach((link, index) => link.classList.toggle('on', index === active));
+  const content = document.querySelector('main');
+  $('#prog').style.width = Math.min(100, top / Math.max(1, content.scrollHeight - viewport) * 100) + '%';
+  setTimeout(vis, 400);
+}, { passive: true });
+})();
+</script>
+</body>
+</html>

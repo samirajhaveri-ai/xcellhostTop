@@ -2810,7 +2810,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "pill": null,
                 "desc": "Send, sign and manage documents with signing workflows and audit trails."
               },
-              
+              {
+                "title": "Aadhaar Data Vault",
+                "href": "/aadhaar-data-vault",
+                "pill": null,
+                "desc": "Aadhaar tokenization with HSM-backed encryption and audit controls."
+              }
             ]
           }
         ]
@@ -3118,6 +3123,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "href": "/privileged-access-management",
                 "pill": "Free trial",
                 "desc": null
+              },
+              {
+                "title": "Bastion PAM",
+                "href": "/bastion-pam",
+                "pill": null,
+                "desc": "Cloud-native privileged access management for people, workloads and AI agents."
               },
               {
                 "title": "Privileged Identity Management",
@@ -5076,6 +5087,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "href": "/smart-manufacturing",
                 "pill": null,
                 "desc": "Industry 5.0, IIoT, digital twins and predictive maintenance"
+              },
+              {
+                "title": "XcellIIoT",
+                "href": "/xcelliiot",
+                "pill": null,
+                "desc": "Real-time industrial energy monitoring, utility dashboards and alerts."
               },
               {
                 "title": "Government Cloud",

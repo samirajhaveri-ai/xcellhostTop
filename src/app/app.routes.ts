@@ -542,6 +542,18 @@ export const routes: Routes = [
   { path: 'microsoft-365-licencing-guide', redirectTo: 'microsoft-365-licensing-guide', pathMatch: 'full' },
 
   { path: 'smart-manufacturing', title: 'Industry 5.0 & Smart Manufacturing | XcellHost', loadComponent: () => import('./pages/smart-manufacturing.page').then(m => m.SmartManufacturingPage) },
+  {
+    path: 'xcelliiot',
+    title: 'XcellIIoT Energy Management System (ISO 50001) | XcellHost',
+    data: {
+      suppliedPageSlug: 'xcelliiot',
+      pageTitle: 'XcellIIoT Energy Management System (ISO 50001) | XcellHost',
+      searchTitle: 'XcellIIoT',
+      searchDescription: 'Explore real-time industrial energy monitoring, ISO 50001 energy management, anomaly detection, dashboards, alarms and reports with XcellIIoT.',
+      completeSuppliedContent: true,
+    },
+    loadComponent: () => import('./pages/supplied-content.page').then(m => m.SuppliedContentPage),
+  },
   { path: 'industry-5-smart-manufacturing', redirectTo: 'smart-manufacturing', pathMatch: 'full' },
   { path: 'vendor-partners/ibm-multicloud', title: 'IBM Multicloud Products and Services | XcellHost', loadComponent: () => import('./pages/ibm-multicloud-services.page').then(m => m.IbmMulticloudServicesPage) },
   { path: 'ibm-multicloud-services', redirectTo: 'vendor-partners/ibm-multicloud', pathMatch: 'full' },
@@ -1815,6 +1827,18 @@ export const routes: Routes = [
   { path: 'clm-solutions', redirectTo: 'certificate-mgmt-solutions', pathMatch: 'full' },
   { path: 'zoho-sign', loadComponent: () => import('./pages/zoho-sign.page').then((m) => m.ZohoSignPage) },
   {
+    path: 'aadhaar-data-vault',
+    title: 'Aadhaar Data Vault: UIDAI-Compliant Tokenization with HSM | XcellHost',
+    data: {
+      suppliedPageSlug: 'aadhaar-data-vault',
+      pageTitle: 'Aadhaar Data Vault: UIDAI-Compliant Tokenization with HSM | XcellHost',
+      searchTitle: 'Aadhaar Data Vault',
+      searchDescription: 'Explore Aadhaar Data Vault by CryptoBind through XcellHost, with Aadhaar tokenization, HSM-backed encryption, access controls and audit trails.',
+      completeSuppliedContent: true,
+    },
+    loadComponent: () => import('./pages/supplied-content.page').then(m => m.SuppliedContentPage),
+  },
+  {
     path: 'accops-digital-workspace',
     loadComponent: () => import('./pages/accops-digital-workspace.page').then((m) => m.AccopsDigitalWorkspacePage),
   },
@@ -1885,6 +1909,18 @@ export const routes: Routes = [
   },
   { path: '404', title: '404 - Page Not Found | XcellHost', loadComponent: () => import('./pages/not-found.page').then((m) => m.NotFoundPage) },
 
+  {
+    path: 'bastion-pam',
+    title: 'Bastion PAM: Privileged Access Management for Humans & AI Agents | XcellHost',
+    data: {
+      suppliedPageSlug: 'bastion-pam',
+      pageTitle: 'Bastion PAM: Privileged Access Management for Humans & AI Agents | XcellHost',
+      searchTitle: 'Bastion PAM',
+      searchDescription: 'Explore Bastion PAM by Cymmetri through XcellHost, with cloud-native privileged access management for people, workloads and AI agents.',
+      completeSuppliedContent: true,
+    },
+    loadComponent: () => import('./pages/supplied-content.page').then(m => m.SuppliedContentPage),
+  },
   ...(['multi-factor-authentication', 'identity-and-access-management', 'privileged-access-management', 'privileged-identity-management', 'identity-governance-and-administration', 'iam-assessment', 'active-directory-assessment', 'security-hardware-token', 'digital-authenticity-verification'] as const).map(source => ({
     path: source,
     data: { source },
