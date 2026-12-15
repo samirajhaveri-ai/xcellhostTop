@@ -3229,7 +3229,12 @@ export const MEGA_MENU: MenuTop[] = [
               },
               { "title": "FaceOff Privacy in a Box", "pill": null, "desc": "On-premise privacy, consent and compliance workflows", "href": "/faceoff-privacy-in-a-box" },
               { "title": "FaceOff Security in a Box", "pill": null, "desc": "On-premise deepfake and synthetic fraud defence", "href": "/faceoff-security-in-a-box" },
-              
+              {
+                "title": "AI Cyberattack Defence",
+                "href": "/ai-cyberattack-defence",
+                "pill": null,
+                "desc": "API security, SOC monitoring and incident response for AI-driven threats."
+              }
             ]
           }
         ]
@@ -4408,6 +4413,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "pill": "In focus",
                 "desc": null
               },
+              {
+                "title": "Microsoft Perception",
+                "href": "/microsoft-perception",
+                "pill": null,
+                "desc": "24×7 managed Microsoft Sentinel SIEM and SOAR from XcellHost’s Mumbai SOC."
+              }
             ]
           }
         ]
@@ -5558,6 +5569,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "pill": null,
                 "desc": "Build reliable, tested and governed data pipelines with observability and data contracts.",
                 "href": "/dataops"
+              },
+              {
+                "title": "Smart Infrastructure & ELV",
+                "pill": null,
+                "desc": "Integrated low-voltage systems for building security, networking and automation.",
+                "href": "/smart-infrastructure-elv"
               }
             ]
           }

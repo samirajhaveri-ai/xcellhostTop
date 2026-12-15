@@ -27,7 +27,7 @@ export class ServiceDefaultSectionsComponent {
   readonly training = input(false);
   readonly platform = input(false);
   readonly closingOnly = input(false);
-  readonly consultationOnly = input(false);
+  readonly consultationDescription = input('');
   private readonly products = inject(ProductPageService);
   private readonly overlay = inject(OverlayService);
   private readonly topics = inject(CallbackTopicService);

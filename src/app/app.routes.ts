@@ -485,6 +485,18 @@ export const routes: Routes = [
   { path: 'smime-certificates', title: 'S/MIME Certificates | XcellHost', loadComponent: () => import('./pages/smime-certificates.page').then(m => m.SmimeCertificatesPage) },
   { path: 'ip-address-mgmt-ipam', title: 'IP Address Management (IPAM) | XcellHost', loadComponent: () => import('./pages/ip-address-mgmt-ipam.page').then(m => m.IpAddressMgmtIpamPage) },
   { path: 'data-security-posture-mgmt', title: 'Data Security Posture Management | XcellHost', loadComponent: () => import('./pages/data-security-posture-mgmt.page').then(m => m.DataSecurityPostureMgmtPage) },
+  {
+    path: 'ai-cyberattack-defence',
+    title: 'Defending Against AI-Generated Cyberattacks (ARTEX) | XcellHost',
+    data: {
+      suppliedPageSlug: 'ai-cyberattack-defence',
+      pageTitle: 'Defending Against AI-Generated Cyberattacks (ARTEX) | XcellHost',
+      searchTitle: 'AI Cyberattack Defence',
+      searchDescription: 'Explore defensive controls for AI-driven cyber threats, including API security, SOC monitoring and incident response.',
+      completeSuppliedContent: true,
+    },
+    loadComponent: () => import('./pages/supplied-content.page').then(m => m.SuppliedContentPage),
+  },
   { path: 'akamai-cloud', title: 'Akamai Cloud | XcellHost', loadComponent: () => import('./pages/akamai-cloud.page').then(m => m.AkamaiCloudPage) },
   { path: 'commvault-overview', title: 'Commvault Overview | XcellHost', loadComponent: () => import('./pages/commvault-overview.page').then(m => m.CommvaultOverviewPage) },
   { path: 'smb-digital-transformation', title: 'SMB Digital Transformation | XcellHost', loadComponent: () => import('./pages/smb-digital-transformation.page').then(m => m.SmbDigitalTransformationPage) },
@@ -542,6 +554,18 @@ export const routes: Routes = [
   { path: 'microsoft-365-licencing-guide', redirectTo: 'microsoft-365-licensing-guide', pathMatch: 'full' },
 
   { path: 'smart-manufacturing', title: 'Industry 5.0 & Smart Manufacturing | XcellHost', loadComponent: () => import('./pages/smart-manufacturing.page').then(m => m.SmartManufacturingPage) },
+  {
+    path: 'smart-infrastructure-elv',
+    title: 'Smart Infrastructure & ELV Systems: 110+ Integrated Solutions | XcellHost',
+    data: {
+      suppliedPageSlug: 'smart-infrastructure-elv',
+      pageTitle: 'Smart Infrastructure & ELV Systems: 110+ Integrated Solutions | XcellHost',
+      searchTitle: 'Smart Infrastructure & ELV',
+      searchDescription: 'Explore integrated low-voltage systems for building security, networking, AV, parking, fire and life safety, and building automation.',
+      completeSuppliedContent: true,
+    },
+    loadComponent: () => import('./pages/supplied-content.page').then(m => m.SuppliedContentPage),
+  },
   {
     path: 'xcelliiot',
     title: 'XcellIIoT Energy Management System (ISO 50001) | XcellHost',
@@ -796,6 +820,18 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/hosting-tools-imported.page').then(m => m.HostingToolsImportedPage),
   })),
   { path: 'managed-microsoft-sentinel', title: 'Managed Microsoft Sentinel | XcellHost', loadComponent: () => import('./pages/managed-microsoft-sentinel.page').then(m => m.ManagedMicrosoftSentinelPage) },
+  {
+    path: 'microsoft-perception',
+    title: 'Microsoft Perception: 24×7 Managed Sentinel SIEM & SOAR from Mumbai | XcellHost',
+    data: {
+      suppliedPageSlug: 'microsoft-perception',
+      pageTitle: 'Microsoft Perception: 24×7 Managed Sentinel SIEM & SOAR from Mumbai | XcellHost',
+      searchTitle: 'Microsoft Perception',
+      searchDescription: 'Explore XcellHost’s managed Microsoft Sentinel service, including 24×7 SOC monitoring, threat hunting and incident response.',
+      completeSuppliedContent: true,
+    },
+    loadComponent: () => import('./pages/supplied-content.page').then(m => m.SuppliedContentPage),
+  },
   { path: 'under-construction/managed-microsoft-sentinel', redirectTo: '/managed-microsoft-sentinel', pathMatch: 'full' },
 
   { path: 'dedicated-ai-servers', title: 'Dedicated AI Servers | XcellHost', loadComponent: () => import('./pages/dedicated-ai-servers.page').then(m => m.DedicatedAiServersPage) },
@@ -1292,10 +1328,24 @@ export const routes: Routes = [
       searchTitle: 'Agentic Trust Framework (ATF)',
       searchDescription: 'Govern AI agents with the Agentic Trust Framework: 5 core elements and 4 maturity levels built on Zero Trust. XcellHost helps Indian businesses assess, implement and monitor ATF controls.',
       completeSuppliedContent: true,
-      showClosingSection: true,
+      closingConsultation: 'Book a free readiness review to assess your AI agents and plan governance controls.',
     },
     loadComponent: () => import('./pages/supplied-content.page').then((m) => m.SuppliedContentPage),
   },
+  {
+    path: 'quantum-risk-assessment-india',
+    title: 'Quantum Risk Assessment India (QRA-S) | XcellHost',
+    data: {
+      suppliedPageSlug: 'quantum-risk-assessment-india',
+      pageTitle: 'Quantum Risk Assessment India (QRA-S) | XcellHost',
+      searchTitle: 'Quantum Risk Assessment India',
+      searchDescription: 'Explore cryptographic discovery, QRA-S scoring, and prioritisation for quantum-resilient migration.',
+      completeSuppliedContent: true,
+      closingConsultation: 'Book a free QRA-S readiness workshop to set your institution profile, score three systems, and see what a full assessment would add.',
+    },
+    loadComponent: () => import('./pages/supplied-content.page').then(m => m.SuppliedContentPage),
+  },
+  { path: 'quantum-risk-assessment', redirectTo: 'quantum-risk-assessment-india', pathMatch: 'full' },
   {
     path: 'managed-mysql',
     data: { databaseSlug: 'managed-mysql', title: 'Managed MySQL' },

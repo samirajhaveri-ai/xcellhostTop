@@ -34,13 +34,6 @@ h2{font-size:clamp(27px,3.3vw,40px);font-weight:700;color:#0B1736}
 .card{background:linear-gradient(145deg,#fff,#F3F7FF);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px rgba(4,30,66,.05)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
-.ann{background:linear-gradient(90deg,#1565D8,#1769FF);color:#fff;font-size:13.5px;text-align:center;padding:8px 16px}.ann .pill{display:inline-block;font:700 10.5px var(--mono);background:#fff;color:#1565D8;border-radius:99px;padding:2px 8px;margin:0 8px}.ann a{text-decoration:underline;font-weight:600}
-.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 2px 14px rgba(4,30,66,.06)}
-.top .wrap{display:flex;align-items:center;gap:16px;min-height:62px}.logo{font:800 19px var(--hd);color:#0B1736}.logo .h{color:var(--red)}.logo{white-space:nowrap}.logo small{font:600 11px var(--mono);color:var(--mut);margin-left:8px}
-.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.nav a{flex:none;padding:8px 10px;border-radius:8px;font-size:13.5px;color:#3A4863}.nav a.on,.nav a:hover{color:var(--blue);background:var(--tint)}
-.top .btn{min-height:38px;font-size:13px}#prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--blue);width:0}
-@media(max-width:1060px){.nav{display:none}.top .btn{margin-left:auto}}
-
 /* hero */
 .hero{position:relative;overflow:hidden;color:#fff;padding:48px 0 70px;background:radial-gradient(900px 520px at 78% 45%,rgba(21,101,216,.28),transparent 65%),radial-gradient(700px 400px at 10% 0%,rgba(105,182,255,.12),transparent 60%),linear-gradient(170deg,#06204A,#041E42 55%,#03112A)}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(127,168,232,.45) 1.4px,transparent 1.7px) 0 0/26px 26px;-webkit-mask:radial-gradient(ellipse 60% 60% at 60% 45%,#000 30%,transparent 75%);mask:radial-gradient(ellipse 60% 60% at 60% 45%,#000 30%,transparent 75%);opacity:.5;animation:drift 40s linear infinite;pointer-events:none}
@@ -80,7 +73,6 @@ h2{font-size:clamp(27px,3.3vw,40px);font-weight:700;color:#0B1736}
 .cta h2{color:#fff;font-size:clamp(26px,3.2vw,40px)}.cta p{color:#DCE7F8;margin:10px 0 0}.cta .bb{display:flex;flex-wrap:wrap;gap:8px}.cta .btn.g{border-color:rgba(255,255,255,.5)}
 @media(max-width:860px){.cta{grid-template-columns:1fr;padding:28px 20px}}
 .src{padding-left:22px;font-size:13px;color:var(--mut);margin:14px 0 0}.src a{text-decoration:underline;color:var(--ink)}
-footer{background:#041E42;color:#C7D9F5;padding:24px 0;font-size:13px;margin-top:60px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 .mint{color:#2ECC71}
 /* hero gateway */
@@ -196,7 +188,6 @@ footer{background:#041E42;color:#C7D9F5;padding:24px 0;font-size:13px;margin-top
 .to table{width:100%;border-collapse:collapse;font-size:14px}.to th{text-align:right;font:600 11px var(--mono);color:#9FB8D8;padding:6px 0}.to th:first-child{text-align:left}.to td{padding:9px 0;border-bottom:1px solid rgba(156,200,255,.18);color:#C7D9F5}.to td:not(:first-child){text-align:right;font:700 14px var(--hd);color:#fff}.to td.g{color:var(--green)!important}
 @media(max-width:900px){.tw2{grid-template-columns:1fr}}
 main :is(h1,h2,h3,h4){text-transform:capitalize}
-.nav a{white-space:nowrap}
 #top .xh-banner-ai-nowrap{flex-wrap:wrap!important}
 #top .xh-banner-ai-nowrap>.xh-banner-ai-label{max-width:100%;white-space:normal!important;overflow-wrap:anywhere}
 #top .xh-banner-ai-nowrap>.xh-banner-ai-links{max-width:100%;flex-wrap:wrap}
@@ -219,13 +210,6 @@ main :is(h1,h2,h3,h4){text-transform:capitalize}
 </defs></svg>
 
 <main data-customer-testimonials="off">
-<div class="ann">✓ <b>Bastion PAM via XcellHost</b> — free privileged-access risk review<span class="pill">FREE TECHNICAL DEEP-DIVE</span><a href="#cta">Book now →</a></div>
-<header class="top"><div class="wrap">
-<a class="logo" href="#top">Xcell<span class="h">Host</span><small>BASTION PAM</small></a>
-<nav class="nav" id="nav"><a href="#agentic">Agentic era</a><a href="#problems">Why legacy fails</a><a href="#platform">Platform</a><a href="#compare">Compare</a><a href="#agents">AI agent PAM</a><a href="#dbproxy">DB proxy</a><a href="#breakglass">Break-glass</a><a href="#migrate">Migration</a><a href="#tco">TCO</a><a href="#faq">FAQ</a></nav>
-<a class="btn b" href="#cta">Request a deep-dive</a>
-</div><div id="prog"></div></header>
-
 <section class="hero" id="top"><div class="wrap">
 <div>
 <div class="crumb">Home › Security › Identity › <b>Bastion PAM</b></div>
@@ -382,8 +366,8 @@ main :is(h1,h2,h3,h4){text-transform:capitalize}
 <div class="bb"><a class="btn o" href="mailto:support@xcellhost.cloud?subject=Bastion%20PAM%20technical%20deep-dive">Request a deep-dive</a><a class="btn g" href="tel:+912267111555"><svg class="ic"><use href="#i-phone"/></svg>+91-22-67111555</a><a class="btn g" href="https://wa.me/918657032540" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a></div></div>
 <h3 style="font-size:17px;margin-top:40px">Source</h3>
 <ol class="src"><li>Cymmetri (Kathreftis AI Pvt. Ltd.), “Bastion PAM — Client Deck”, strategic overview 2026. Product capabilities, competitive comparison, statistics and migration figures on this page are taken from that deck, which cites 2026 industry research, the SANS Institute and July 2026 incident disclosures.</li></ol>
+<p class="note">Bastion and Cymmetri are trademarks of Kathreftis AI Pvt. Ltd. Other names are trademarks of their respective owners.</p>
 </div></section>
-<footer><div class="wrap"><span>© 1999–2026 XcellHost Cloud Services Pvt. Ltd. · Mumbai</span><span>Bastion and Cymmetri are trademarks of Kathreftis AI Pvt. Ltd. Other names are trademarks of their respective owners.</span></div></footer>
 </main>
 
 <script>
@@ -528,24 +512,13 @@ $('#faqL').innerHTML=F.map(q=>`<div class="q faq-item"><button aria-expanded="fa
 $$('.q button').forEach(b=>b.onclick=()=>{const q=b.parentNode,a=$('.a',q),o=q.classList.toggle('open');b.setAttribute('aria-expanded',o);a.style.maxHeight=o?a.scrollHeight+'px':0});
 const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:F.map(q=>({"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});document.head.appendChild(ld);
 
-/* reveal + nav */
+/* reveal */
 const rev=el=>{el.classList.add('in');$$('[data-n]',el).forEach(count)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rev(e.target);io.unobserve(e.target)}}),{threshold:.05});
 $$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*60)+'ms';io.observe(el)});
 $$('.hst [data-n]').forEach(count);
 const vis=()=>$$('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)rev(el)});setTimeout(vis,1000);
-const nl=$$('#nav a'),ns=nl.map(a=>$(a.getAttribute('href')));
-addEventListener('scroll', () => {
-  const frame = window.frameElement;
-  const top = frame ? Math.max(0, -frame.getBoundingClientRect().top) : scrollY;
-  const viewport = frame ? window.parent.innerHeight : innerHeight;
-  let active = -1;
-  ns.forEach((section, index) => { if (section && section.offsetTop <= top + 110) active = index; });
-  nl.forEach((link, index) => link.classList.toggle('on', index === active));
-  const content = document.querySelector('main');
-  $('#prog').style.width = Math.min(100, top / Math.max(1, content.scrollHeight - viewport) * 100) + '%';
-  setTimeout(vis, 400);
-}, { passive: true });
+addEventListener('scroll', () => setTimeout(vis, 400), { passive: true });
 })();
 </script>
 </body>

@@ -53,17 +53,17 @@ interface ImportedPageWindow extends Window {
     ></iframe>
     @if (!completeSuppliedContent) {
       <xh-insights-section [pageSlug]="slug" />
-    } @else if (showClosingSection) {
+    } @else if (closingConsultation) {
       <div class="closing-insights">
         <a class="btn btn-ghost" routerLink="/insights">Browse Insights <span aria-hidden="true">&rarr;</span></a>
       </div>
     }
-    @if (!completeSuppliedContent || showClosingSection) {
+    @if (!completeSuppliedContent || closingConsultation) {
       <xh-service-default-sections
         [name]="pageName"
         [pageSlug]="slug"
         [closingOnly]="true"
-        [consultationOnly]="showClosingSection"
+        [consultationDescription]="closingConsultation"
       />
     }
   `,
@@ -88,7 +88,7 @@ export class SuppliedContentPage implements AfterViewInit, OnDestroy {
 
   readonly slug = String(this.route.snapshot.data['suppliedPageSlug'] || '');
   readonly completeSuppliedContent = this.route.snapshot.data['completeSuppliedContent'] === true;
-  readonly showClosingSection = this.route.snapshot.data['showClosingSection'] === true;
+  readonly closingConsultation: string = this.route.snapshot.data['closingConsultation'] ?? '';
   readonly pageName = String(this.route.snapshot.data['searchTitle'] || this.route.snapshot.data['pageTitle'] || 'XcellHost');
   readonly contentTitle = String(this.route.snapshot.data['pageTitle'] || 'XcellHost');
   readonly contentUrl: SafeResourceUrl = this.sanitizer.bypassSecurityTrustResourceUrl(

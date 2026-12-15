@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Microsoft Perception: 24×7 Managed Sentinel SIEM &amp; SOAR from Mumbai | XcellHost</title>
+<meta name="description" content="Microsoft Perception by XcellHost: we design, deploys, tunes and runs Microsoft Sentinel 24×7 from its Mumbai SOC, in your Azure tenant in India. MITRE-mapped detections, SOAR playbooks, CERT-In 6-hour and DPDP support. Plans from ₹49,999/month.">
+<link rel="canonical" href="https://xcellhost.cloud/microsoft-perception">
+<meta name="theme-color" content="#041E42">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+html,:root{color-scheme:light;--blue:#1565D8;--blue2:#1769FF;--sky:#69B6FF;--navy:#041E42;--deep:#03112A;--orange:#FF8C1A;--green:#2ECC71;--gd:#12924f;--red:#E60012;--purple:#7B3FE4;--ink:#1C2A3A;--mut:#667085;--soft:#F3F7FF;--tint:#EAF2FF;--line:#DCE7F8;--hd:'Sora',system-ui,sans-serif;--bd:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 var(--bd);color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,h4{font-family:var(--hd);line-height:1.14;margin:0;letter-spacing:-.02em;text-wrap:balance;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}.sec{padding:84px 0;position:relative}.soft{background:linear-gradient(180deg,#F3F7FF,#fff)}
+.ey{font:600 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+h2{font-size:clamp(27px,3.3vw,40px);font-weight:700;color:#0B1736}
+.acc{color:var(--blue);background:linear-gradient(transparent 88%,rgba(105,182,255,.35) 88%) no-repeat 0 0/0 100%;transition:background-size 1s .3s}.in .acc{background-size:100% 100%}
+.lead{color:var(--mut);font-size:16.5px;margin:12px 0 0;max-width:76ch}
+.note{font-size:12.5px;color:var(--mut)}
+.ic{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 14.5px var(--hd);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(21,101,216,.15)}.btn.b{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.o{background:var(--orange);border-color:var(--orange);color:#03112A;position:relative;overflow:hidden}.btn.o::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.2s ease-in-out infinite}
+.btn.g{background:transparent;border-color:rgba(156,200,255,.4);color:#fff}
+@keyframes shine{60%,100%{left:130%}}@keyframes pop{from{opacity:0;transform:scale(.95)}}@keyframes bob{50%{transform:translateY(-8px)}}@keyframes blink{50%{opacity:0}}@keyframes drift{to{background-position:260px 130px}}@keyframes dash{to{stroke-dashoffset:-24}}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.card{background:linear-gradient(145deg,#fff,#F3F7FF);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px rgba(4,30,66,.05)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:48px 0 70px;background:radial-gradient(900px 520px at 78% 45%,rgba(21,101,216,.28),transparent 65%),radial-gradient(700px 400px at 10% 0%,rgba(105,182,255,.12),transparent 60%),linear-gradient(170deg,#06204A,#041E42 55%,#03112A)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(127,168,232,.45) 1.4px,transparent 1.7px) 0 0/26px 26px;-webkit-mask:radial-gradient(ellipse 60% 60% at 60% 45%,#000 30%,transparent 75%);mask:radial-gradient(ellipse 60% 60% at 60% 45%,#000 30%,transparent 75%);opacity:.5;animation:drift 40s linear infinite;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.02fr;gap:40px;align-items:center;position:relative}
+.crumb{font:500 11px var(--mono);letter-spacing:.08em;color:#9FB8D8;text-transform:uppercase}.crumb b{color:var(--sky);font-weight:500}
+.kick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 12px}.kick .ai{font:700 11px var(--mono);letter-spacing:.1em;background:var(--red);color:#fff;border-radius:99px;padding:4px 10px}.kick span:last-child{font:600 13px var(--hd);color:#C7D9F5}
+.hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:800}.hero h1 em{font-style:normal;color:var(--sky)}
+.sub{color:#C7D9F5;font-size:17px;margin:16px 0 14px;max-width:56ch}
+.tw{font:600 17px var(--hd);color:var(--sky);min-height:26px;margin-bottom:16px}.tw span{border-right:2px solid var(--sky);padding-right:3px;animation:blink .8s steps(1) infinite}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:0 0 22px;padding:0;list-style:none}.chk li{display:flex;gap:8px;align-items:center;font-size:14.5px;color:#DCE7F8}
+.chk li::before{content:"";flex:none;width:17px;height:17px;border-radius:4px;background:#1565D8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.hst{display:flex;gap:30px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(156,200,255,.2);margin-bottom:22px}.hst b{display:block;font:800 30px var(--hd)}.hst small{font-size:12.5px;color:#9FB8D8}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.dashw{position:relative;margin-top:30px}
+.dash{background:#fff;color:var(--ink);border-radius:20px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45);border:6px solid #0C2244}
+.dh{display:flex;justify-content:space-between;align-items:center;font:600 12px var(--mono);color:var(--mut);padding:2px 4px 10px}.dh b{font:700 14px var(--hd);color:#0B1736}.dh i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 0 4px rgba(46,204,113,.2)}
+.kp4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kp4 div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.kp4 small{font:600 10px var(--mono);color:var(--mut);letter-spacing:.06em}.kp4 b{display:block;font:800 19px var(--hd);color:#0B1736}.kp4 b.g{color:var(--gd)}.kp4 b.r{color:var(--red)}
+.dg{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-top:8px}
+.chart{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.chart small{font:600 10px var(--mono);color:var(--mut)}.chart svg{width:100%;height:96px;display:block}
+.wol{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;align-content:start;min-height:130px}
+.wo{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-size:11.5px;animation:pop .35s both}.wo em{font:700 9.5px var(--mono);font-style:normal;border-radius:4px;padding:1px 5px;color:#fff;grid-row:span 2;align-self:center}.wo b{font:600 11.5px var(--hd)}.wo span{color:var(--mut);font-size:10.5px}
+.aib{margin-top:8px;display:flex;gap:8px;align-items:center;background:linear-gradient(90deg,#EFE8FF,#EAF2FF);border-radius:10px;padding:8px 10px;font-size:12.5px;color:#3d2a7a}.aib b{font:700 10px var(--mono);background:var(--purple);color:#fff;border-radius:5px;padding:2px 6px}
+.fl{position:absolute;z-index:2;display:flex;gap:8px;align-items:center;background:rgba(6,32,74,.94);border:1px solid rgba(105,182,255,.4);border-radius:12px;padding:8px 12px;font:600 12px var(--hd);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:bob 4s ease-in-out infinite}.fl small{display:block;font:500 10.5px var(--mono);color:#9FB8D8}.fl i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.fl.a{top:-38px;left:8px}.fl.c{top:-38px;right:8px;background:var(--orange);border-color:var(--orange);color:#03112A;animation-delay:-1s}.fl.c small{color:#4a2a00}.fl.b{bottom:-40px;right:30px;animation-delay:-2s}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.chk{grid-template-columns:1fr}.kp4{grid-template-columns:1fr 1fr}.dg{grid-template-columns:1fr}.fl.a,.fl.b{display:none}.ctas .btn{flex:1;justify-content:center}}
+
+.trust{background:#fff;border-bottom:1px solid var(--line);padding:16px 0}.trust .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center}.trust span{display:flex;gap:8px;align-items:center;font:600 13.5px var(--hd)}.trust .ic{color:var(--blue)}
+
+/* deliver / faq / cta */
+.dlv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.dc{padding:20px}.dc .n{font:800 28px var(--hd);color:var(--tint);-webkit-text-stroke:1.5px var(--blue);line-height:1}.dc h3{font-size:17px;margin:10px 0 6px}.dc p{margin:0;color:var(--mut);font-size:14px}
+@media(max-width:900px){.dlv{grid-template-columns:1fr 1fr}}@media(max-width:560px){.dlv{grid-template-columns:1fr}}
+.faq{max-width:920px;margin-top:22px}.q{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px;overflow:hidden}
+.q button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;background:none;border:0;padding:17px 20px;text-align:left;font:600 16px var(--hd)}.q button .ic{color:var(--blue);transition:.25s}.q.open button .ic{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .35s}.q .a p{margin:0;padding:0 20px 18px;color:var(--mut)}
+.cta{background:linear-gradient(135deg,#1565D8,#0B3FA8);color:#fff;border-radius:24px;padding:40px;margin-top:50px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.cta h2{color:#fff;font-size:clamp(26px,3.2vw,40px)}.cta p{color:#DCE7F8;margin:10px 0 0}.cta .bb{display:flex;flex-wrap:wrap;gap:8px}.cta .btn.g{border-color:rgba(255,255,255,.5)}
+@media(max-width:860px){.cta{grid-template-columns:1fr;padding:28px 20px}}
+.src{padding-left:22px;font-size:13px;color:var(--mut);margin:14px 0 0}.src a{text-decoration:underline;color:var(--ink)}
+/* hero console */
+.soc{background:rgba(3,17,42,.6);border:1px solid rgba(156,200,255,.25);border-radius:22px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.soch{display:flex;justify-content:space-between;font:600 11px var(--mono);color:#9FB8D8;padding:2px 4px 10px;gap:8px}.soch i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 0 4px rgba(46,204,113,.2)}
+.sk4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sk4 div{background:#06204A;border:1px solid rgba(156,200,255,.2);border-radius:10px;padding:8px 10px}.sk4 small{font:600 9.5px var(--mono);color:#9FB8D8;letter-spacing:.05em}.sk4 b{display:block;font:800 18px var(--hd);color:#fff}.sk4 b.g{color:var(--green)}.sk4 b.o{color:#FFB37A}
+.sg2{display:grid;grid-template-columns:1.1fr .9fr;gap:8px;margin-top:8px}
+.mitre{background:#06204A;border:1px solid rgba(156,200,255,.2);border-radius:12px;padding:8px}.mitre small{font:600 9.5px var(--mono);color:#9FB8D8;letter-spacing:.05em}
+.mg{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:6px}.mg i{aspect-ratio:1;border-radius:3px;background:rgba(105,182,255,.12);transition:background .4s}.mg i.l1{background:rgba(105,182,255,.4)}.mg i.l2{background:#1565D8}.mg i.hit{background:#FF8C1A;box-shadow:0 0 8px #FF8C1A}
+.mgl{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:4px;font:600 7.5px var(--mono);color:#9FB8D8;text-align:center}
+.feed{background:#06204A;border:1px solid rgba(156,200,255,.2);border-radius:12px;padding:8px;display:grid;gap:5px;align-content:start;min-height:180px}
+.fi{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;background:rgba(3,17,42,.8);border-radius:8px;padding:6px 8px;font-size:11px;color:#DCE7F8;animation:pop .35s both}.fi em{font:700 9px var(--mono);font-style:normal;border-radius:4px;padding:1px 5px;grid-row:span 2;align-self:center}.fi span{color:#9FB8D8;font:500 10px var(--mono)}
+@media(max-width:600px){.sk4{grid-template-columns:1fr 1fr}.sg2{grid-template-columns:1fr}}
+
+/* simulator */
+.smt{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}.smt button{min-height:44px;padding:0 15px;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 14px var(--hd)}.smt button.on{background:var(--red);border-color:var(--red);color:#fff}
+.smw{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:16px;align-items:start}
+.kc{padding:20px}.kc .play{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.kc h3{font-size:19px}
+.tl{position:relative;padding-left:30px}.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ts{position:relative;margin-bottom:12px;opacity:.3;transition:.4s}.ts.on{opacity:1}.ts::before{content:"";position:absolute;left:-25px;top:4px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--line);transition:.4s}
+.ts.on::before{border-color:var(--c);background:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 20%,transparent)}
+.ts small{font:700 11px var(--mono);color:var(--c)}.ts b{display:block;font:600 14.5px var(--hd);margin:2px 0}.ts p{margin:0;color:var(--mut);font-size:13.5px}
+.ts code{font:500 12px var(--mono);background:var(--soft);border-radius:6px;padding:2px 6px;color:#1565D8}
+.smr{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);color:#fff;border-radius:20px;padding:22px}
+.smr small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--sky)}.clock{font:800 46px var(--mono);margin:8px 0;color:#fff}.clock.ok{color:var(--green)}
+.tgt{height:10px;border-radius:99px;background:rgba(156,200,255,.15);overflow:hidden;margin:6px 0 14px}.tgt i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2ECC71,#FF8C1A);border-radius:99px;transition:width .4s}
+.sm4{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sm4 div{background:rgba(10,42,87,.8);border-radius:10px;padding:10px}.sm4 small{font-size:10px}.sm4 b{display:block;font:700 13.5px var(--hd);margin-top:2px}
+@media(max-width:900px){.smw{grid-template-columns:1fr}}
+
+/* loop */
+.loop6{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:28px}
+.l6{padding:18px 14px;transition:.35s;text-align:left}.l6 i{font:800 26px var(--hd);font-style:normal;color:var(--tint);-webkit-text-stroke:1.5px var(--blue);display:block;line-height:1}.l6 h3{font-size:16px;margin:8px 0 6px}.l6 p{margin:0;color:var(--mut);font-size:13px}
+.l6.on{border-color:var(--blue);transform:translateY(-8px);box-shadow:0 16px 34px rgba(21,101,216,.14);background:#fff}.l6.on i{color:var(--blue);-webkit-text-stroke:0}
+.lbar{height:4px;background:var(--line);border-radius:99px;margin-top:16px;overflow:hidden}.lbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .6s}
+@media(max-width:1000px){.loop6{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.loop6{grid-template-columns:1fr 1fr}}
+
+/* connectors */
+.cnw{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:28px;align-items:center}
+.orb{position:relative;max-width:520px;margin:0 auto;width:100%;aspect-ratio:1}
+.orb .hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,#041E42,#1565D8);color:#fff;display:grid;place-items:center;text-align:center;box-shadow:0 0 0 12px rgba(21,101,216,.1),0 0 0 26px rgba(21,101,216,.05);animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 0 18px rgba(21,101,216,.12),0 0 0 36px rgba(21,101,216,.05)}}
+.hub b{font:800 16px var(--hd);display:block}.hub small{font:600 10px var(--mono);color:#C7D9F5}
+.orb svg{position:absolute;inset:0;width:100%;height:100%}
+.cn{position:absolute;transform:translate(-50%,-50%);width:100px;padding:8px 6px;text-align:center;font:600 11.5px var(--hd);line-height:1.2;cursor:pointer;transition:.3s;border-radius:12px}
+.cn.on{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 8px 20px rgba(21,101,216,.25)}
+.cnp{padding:22px}.cnp small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--blue)}.cnp h3{font-size:22px;margin:6px 0 4px}.cnp .big{font:800 44px var(--hd);color:var(--blue);line-height:1;margin:10px 0}.cnp p{color:var(--mut);margin:0 0 10px;font-size:14px}
+.cnp .bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.cnp .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#12924f,#1565D8);transition:width .5s}
+.cnp .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+@media(max-width:900px){.cnw{grid-template-columns:1fr}.cn{width:84px;font-size:10.5px}}
+
+/* KQL */
+.kq{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;margin-top:28px;align-items:start}
+.kql{display:grid;gap:8px}.kql button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font:600 14.5px var(--hd);transition:.25s}.kql button small{display:block;font:500 12.5px var(--bd);color:var(--mut)}.kql button.on{border-color:var(--blue);background:var(--tint);box-shadow:0 0 0 3px rgba(21,101,216,.1)}
+.ide{background:#020B1C;border-radius:18px;padding:16px;color:#DCE7F8;box-shadow:0 20px 50px rgba(4,30,66,.25)}
+.ide .bar2{display:flex;gap:6px;margin-bottom:10px}.ide .bar2 i{width:10px;height:10px;border-radius:50%;background:#E60012}.ide .bar2 i:nth-child(2){background:#FF8C1A}.ide .bar2 i:nth-child(3){background:#2ECC71}.ide .bar2 span{margin-left:auto;font:600 11px var(--mono);color:#9FB8D8}
+.code{font:500 13px/1.6 var(--mono);white-space:pre-wrap;min-height:180px}.code .k{color:#69B6FF}.code .s{color:#FFB37A}.code .c{color:#5A7AA8}.code .cur{display:inline-block;width:8px;height:15px;background:#2ECC71;vertical-align:-2px;animation:blink .8s steps(1) infinite}
+.rs{margin-top:12px;font:500 12px var(--mono)}.rs table{width:100%;border-collapse:collapse}.rs th{text-align:left;color:#9FB8D8;font-weight:600;padding:5px 6px;border-bottom:1px solid rgba(156,200,255,.2)}.rs td{padding:5px 6px;border-bottom:1px solid rgba(156,200,255,.1);animation:pop .3s both}.rs .hl{color:#FF6B73;font-weight:600}
+@media(max-width:900px){.kq{grid-template-columns:1fr}}
+
+/* RACI */
+.rcw{margin-top:28px;overflow:auto;border:1px solid var(--line);border-radius:18px;background:#fff}
+.rc{width:100%;border-collapse:collapse;min-width:640px}.rc th{font:700 12px var(--mono);letter-spacing:.06em;padding:14px;background:#041E42;color:#fff;cursor:pointer;transition:.25s}.rc th:first-child{text-align:left;cursor:default}.rc th.on{background:var(--blue)}
+.rc td{padding:12px 14px;border-top:1px solid var(--line);text-align:center;font-size:14px;transition:.25s}.rc td:first-child{text-align:left;font:600 14.5px var(--hd)}
+.rc td .p{display:inline-grid;place-items:center;min-width:34px;height:28px;border-radius:8px;font:700 12px var(--mono)}.p.R{background:#1565D8;color:#fff}.p.A{background:#7B3FE4;color:#fff}.p.C{background:#FFF1E3;color:#B25E00}.p.I{background:var(--soft);color:var(--mut)}
+.rc td.dim{opacity:.25}.rc tr:hover td{background:var(--tint)}
+.rcl{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mut)}.rcl span{display:flex;gap:6px;align-items:center}
+
+/* India compliance */
+.inw{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.inc{padding:22px;text-align:center;position:relative;overflow:hidden}.inc .ring{width:150px;height:150px;margin:0 auto 10px;position:relative}.inc svg{width:150px;height:150px;transform:rotate(-90deg)}.inc circle{fill:none;stroke-width:12}.inc .t{stroke:var(--line)}.inc .v{stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)}
+.inc .ring div{position:absolute;inset:0;display:grid;place-items:center}.inc .ring b{font:800 38px var(--hd);display:block;line-height:1}.inc .ring small{font:600 11px var(--mono);color:var(--mut)}.inc h3{font-size:17px;margin-bottom:4px}.inc p{margin:0;color:var(--mut);font-size:13.5px}
+.regs{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+.map{padding:18px}.map svg{width:100%;display:block}.rgb{cursor:pointer}.rgb circle.d{transition:.3s}.rgb.on circle.d{fill:#E60012}
+.rgx{padding:22px;animation:pop .3s both}.rgx small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--blue)}.rgx h3{font-size:22px;margin:6px 0 6px}.rgx p{color:var(--mut);margin:0}
+.fw{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.fw span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font:500 13.5px var(--bd)}
+@media(max-width:900px){.inw{grid-template-columns:1fr}.regs{grid-template-columns:1fr}}
+
+/* countdown */
+.cd{margin-top:14px;background:linear-gradient(135deg,#1565D8,#0B3FA8);color:#fff;border-radius:20px;padding:24px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.cd h3{font-size:22px}.cd p{margin:6px 0 0;color:#DCE7F8}.cdn{display:flex;gap:8px}.cdn div{background:rgba(3,17,42,.4);border-radius:12px;padding:10px 14px;text-align:center;min-width:72px}.cdn b{font:800 30px var(--mono);display:block}.cdn small{font:600 10px var(--mono);letter-spacing:.08em;color:#C7D9F5}
+@media(max-width:760px){.cd{grid-template-columns:1fr}}
+
+/* plans */
+.trm{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;margin-top:26px}.trm button{border:0;background:none;border-radius:10px;padding:10px 16px;font:600 14px var(--hd)}.trm button.on{background:var(--blue);color:#fff}.trm button small{font:700 10px var(--mono);color:var(--gd);margin-left:6px}.trm button.on small{color:#B7F0CF}
+.plg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.pc{padding:24px;position:relative;cursor:pointer;transition:.3s}.pc:hover{transform:translateY(-5px)}.pc.on{border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,101,216,.14),0 18px 36px rgba(21,101,216,.14)}
+.pc .rec{position:absolute;top:-11px;left:24px;font:700 10.5px var(--mono);background:var(--orange);color:#03112A;border-radius:99px;padding:4px 10px}
+.pc small{font:700 11px var(--mono);letter-spacing:.12em;color:var(--blue)}.pc .pr{font:800 34px var(--hd);margin:8px 0 2px}.pc .pr span{font:500 14px var(--bd);color:var(--mut)}.pc .was{font:500 13px var(--mono);color:var(--mut);text-decoration:line-through;min-height:18px}
+.pc ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:7px}.pc li{display:flex;gap:8px;font-size:14px}.pc li .ic{color:var(--gd);margin-top:4px}
+.est{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.eci{padding:22px}.sl{margin-bottom:16px}.sl label{display:flex;justify-content:space-between;font:600 14px var(--hd);margin-bottom:6px;gap:10px}.sl output{color:var(--blue);font-family:var(--mono);white-space:nowrap}.sl input{width:100%;accent-color:#1565D8}
+.ad{display:grid;gap:8px}.ad label{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;cursor:pointer;background:#fff;transition:.2s}.ad label:has(input:checked){border-color:var(--blue);background:var(--tint)}.ad input{accent-color:#1565D8;width:18px;height:18px}.ad b{font:600 13px var(--mono);color:var(--blue)}
+.eco{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);color:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.eco small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--sky)}.eco .tot{font:800 clamp(32px,4.4vw,44px) var(--hd);color:var(--green);line-height:1}
+.eco table{width:100%;border-collapse:collapse;font-size:14px}.eco td{padding:9px 0;border-bottom:1px solid rgba(156,200,255,.18);color:#C7D9F5}.eco td:last-child{text-align:right;font:700 14px var(--hd);color:#fff}.eco td.g{color:var(--green)!important}
+@media(max-width:900px){.plg,.est{grid-template-columns:1fr}}
+
+/* compare */
+.cmp{margin-top:28px;border:1px solid var(--line);border-radius:18px;overflow:auto;background:#fff}
+.cmp table{width:100%;border-collapse:collapse;min-width:760px}.cmp th{font:700 12px var(--mono);letter-spacing:.06em;text-align:left;padding:14px;background:#041E42;color:#fff}.cmp th.x{background:var(--blue)}
+.cmp td{padding:13px 14px;border-top:1px solid var(--line);font-size:14px;color:var(--mut);vertical-align:top}.cmp td:first-child{font:600 14.5px var(--hd);color:var(--ink)}.cmp td.x{color:#0B3FA8;font-weight:600;background:rgba(21,101,216,.05)}
+.cmp tr{opacity:0;transform:translateX(-10px);transition:.5s}.cmp.in tr{opacity:1;transform:none}
+
+/* ===== added interactivity ===== */
+.fi{cursor:pointer;transition:outline-color .2s}.fi:hover{outline:1px solid #69B6FF}.mg i{cursor:pointer}
+.pz-hint{font:600 11px var(--mono);color:#9FB8D8;margin:10px 4px 0;display:flex;gap:8px;align-items:center}.pz-hint i{width:7px;height:7px;border-radius:50%;background:#FF8C1A;animation:pzp 1.4s infinite}
+@keyframes pzp{50%{opacity:.25}}
+.pz-tip{position:fixed;z-index:210;background:#03112A;color:#fff;font:500 12px var(--mono);padding:7px 10px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .15s;border:1px solid rgba(156,200,255,.3);max-width:220px}
+.pz-ov{position:fixed;inset:0;background:rgba(3,17,42,.5);z-index:199;opacity:0;pointer-events:none;transition:.3s}.pz-ov.open{opacity:1;pointer-events:auto}
+.pz-dr{position:fixed;top:0;right:0;height:100%;width:min(430px,100%);background:#fff;z-index:200;box-shadow:-20px 0 60px rgba(4,30,66,.3);transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}.pz-dr.open{transform:none}
+.pz-dh{background:linear-gradient(135deg,#041E42,#1565D8);color:#fff;padding:22px 20px;position:relative}.pz-dh small{font:600 11px var(--mono);letter-spacing:.1em;color:#C7D9F5}.pz-dh h3{font-size:20px;margin:6px 40px 4px 0}.pz-dh span{font:500 12px var(--mono);color:#C7D9F5}
+.pz-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:10px;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:20px;cursor:pointer}
+.pz-db{padding:18px 20px;overflow:auto;flex:1}.pz-db h4{font:700 12px var(--mono);letter-spacing:.08em;color:var(--blue);margin:14px 0 8px}
+.pz-kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pz-kv div{background:var(--soft);border-radius:10px;padding:8px 10px}.pz-kv small{font:600 10px var(--mono);color:var(--mut)}.pz-kv b{display:block;font:600 13.5px var(--hd)}
+.pz-steps{display:grid;gap:8px}.pz-st{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;opacity:.5;transition:.35s}.pz-st.done{opacity:1;border-color:#12924f;background:#EFFBF4}.pz-st i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;flex:none}.pz-st.done i{background:#12924f;border-color:#12924f;color:#fff}
+.pz-res{margin-top:14px;border-radius:12px;padding:12px 14px;background:#EFFBF4;color:#0B6B39;font:600 14px var(--hd);animation:pop .3s both}
+/* triage game */
+.pz-tg{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;margin-top:26px;align-items:start}
+.pz-al{padding:22px}.pz-al.shake{animation:pzsh .4s}@keyframes pzsh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.pz-ah{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.pz-ah em{font:700 10.5px var(--mono);font-style:normal;color:#fff;border-radius:6px;padding:3px 8px}.pz-ah small{font:600 11px var(--mono);color:var(--mut)}
+.pz-al h3{font-size:19px;margin:10px 0 0}
+.pz-al pre{font:500 12.5px/1.65 var(--mono);background:#020B1C;color:#DCE7F8;border-radius:12px;padding:14px;white-space:pre-wrap;margin:12px 0}
+.pz-bt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pz-bt button{min-height:52px;border-radius:12px;border:2px solid;font:600 14.5px var(--hd);background:#fff;cursor:pointer;transition:.2s}.pz-bt button:disabled{opacity:.4;cursor:default}
+.pz-tp{border-color:#E60012!important;color:#E60012}.pz-tp:not(:disabled):hover{background:#E60012;color:#fff}.pz-fp{border-color:#12924f!important;color:#12924f}.pz-fp:not(:disabled):hover{background:#12924f;color:#fff}
+.pz-fb{margin-top:12px;border-radius:12px;padding:12px 14px;font-size:14px;animation:pop .3s both}.pz-fb.ok{background:#EFFBF4;color:#0B6B39}.pz-fb.no{background:#FFF0F0;color:#A3000D}.pz-fb b{display:block;font-family:var(--hd)}
+.pz-sc{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);color:#fff;border-radius:20px;padding:22px}.pz-sc small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--sky)}.pz-sc .big{font:800 54px var(--hd);line-height:1;margin:8px 0}.pz-sc p{color:#C7D9F5;font-size:14px;margin:8px 0 0}
+.pz-dots{display:flex;gap:6px;margin-top:12px}.pz-dots i{flex:1;height:8px;border-radius:99px;background:rgba(156,200,255,.2);transition:.3s}.pz-dots i.ok{background:#2ECC71}.pz-dots i.no{background:#E60012}.pz-dots i.cur{background:#69B6FF}
+@media(max-width:900px){.pz-tg{grid-template-columns:1fr}}@media(max-width:480px){.pz-bt{grid-template-columns:1fr}}
+/* onboarding scrubber */
+.pz-ob{margin-top:26px;padding:24px}.pz-obt{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.pz-obt b{font:700 15px var(--hd)}
+.pz-ob input[type=range]{width:100%;accent-color:#1565D8;height:24px}
+.pz-wk{display:grid;grid-template-columns:repeat(7,1fr);font:600 11px var(--mono);color:var(--mut)}.pz-wk span:nth-child(n+2){text-align:center}.pz-wk span:last-child{text-align:right}.pz-wk span.on{color:var(--blue)}
+.pz-obg{display:grid;grid-template-columns:150px 1fr;gap:26px;margin-top:22px;align-items:center}
+.pz-rg{width:150px;height:150px;position:relative}.pz-rg svg{width:150px;height:150px;transform:rotate(-90deg)}.pz-rg circle{fill:none;stroke-width:12}.pz-rg div{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.pz-rg b{font:800 34px var(--hd);display:block;line-height:1}.pz-rg small{font:600 10px var(--mono);color:var(--mut)}
+.pz-ph{animation:pop .3s both}.pz-ph small{font:700 11px var(--mono);letter-spacing:.12em;color:var(--orange)}.pz-ph h3{font-size:22px;margin:4px 0 10px}
+.pz-ck{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pz-ck span{display:flex;gap:8px;align-items:flex-start;font-size:14px;background:var(--soft);border-radius:10px;padding:9px 11px}.pz-ck span::before{content:"✓";color:#fff;background:#12924f;border-radius:50%;width:18px;height:18px;display:grid;place-items:center;font-size:11px;flex:none;margin-top:1px}
+@media(max-width:700px){.pz-obg{grid-template-columns:1fr;justify-items:center}.pz-ck{grid-template-columns:1fr}}
+/* noise funnel */
+.pz-sw{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;margin-top:24px}.pz-sw button{border:0;background:none;border-radius:10px;padding:10px 16px;font:600 14px var(--hd);cursor:pointer}.pz-sw button.on{background:var(--blue);color:#fff}
+.pz-nf{display:grid;gap:12px;margin-top:18px}.pz-row{display:grid;grid-template-columns:200px 1fr 120px;gap:14px;align-items:center}.pz-row>span{font:600 14.5px var(--hd)}.pz-row>b{font:800 20px var(--hd);text-align:right}
+.pz-bar{height:36px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}.pz-bar i{display:block;height:100%;border-radius:9px;transition:width .9s cubic-bezier(.2,.7,.2,1),background .5s}
+@media(max-width:700px){.pz-row{grid-template-columns:1fr auto}.pz-bar{grid-column:1/-1;grid-row:2}}
+/* readiness */
+.pz-rd{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:26px;align-items:start}
+.pz-qs{display:grid;gap:10px}.pz-qq{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 16px}.pz-qq p{margin:0;font:600 14.5px var(--hd)}.pz-qq p small{display:block;font:400 12.5px var(--bd);color:var(--mut);margin-top:2px}
+.pz-yn{display:flex;background:var(--soft);border-radius:10px;padding:3px;flex:none}.pz-yn button{border:0;background:none;border-radius:8px;padding:8px 14px;font:600 13px var(--hd);cursor:pointer;color:var(--mut)}.pz-yn button.y{background:#12924f;color:#fff}.pz-yn button.n{background:#E60012;color:#fff}
+.pz-gz{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);color:#fff;border-radius:20px;padding:22px;position:sticky;top:90px}.pz-gz small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--sky)}
+.pz-gz svg{width:100%;max-width:260px;display:block;margin:10px auto 0}.pz-gz .lv{text-align:center;font:800 20px var(--hd);margin-top:-8px}
+.pz-gp{display:grid;gap:6px;margin:14px 0}.pz-gp div{background:rgba(10,42,87,.8);border-radius:10px;padding:8px 10px;font-size:13px;color:#DCE7F8;animation:pop .3s both}.pz-gp div b{color:#FFB37A}
+@media(max-width:900px){.pz-rd{grid-template-columns:1fr}.pz-gz{position:static}}
+/* SOC cost */
+.pz-cc{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+.pz-cv{padding:22px}.pz-pl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.pz-pl button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font:600 13.5px var(--hd);cursor:pointer}.pz-pl button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.pz-co{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);color:#fff;border-radius:20px;padding:24px}.pz-co small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--sky)}
+.pz-cb{display:grid;gap:14px;margin:16px 0}.pz-cb label{display:flex;justify-content:space-between;font-size:14px;color:#C7D9F5;margin-bottom:6px}.pz-cb label b{color:#fff;font-family:var(--hd)}
+.pz-cb .tr{height:26px;background:rgba(156,200,255,.12);border-radius:8px;overflow:hidden}.pz-cb .tr i{display:block;height:100%;border-radius:8px;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.pz-sv{font:800 clamp(30px,4vw,42px) var(--hd);color:var(--green);line-height:1}.pz-co p{color:#C7D9F5;font-size:13.5px;margin:6px 0 0}
+.pz-c3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.pz-c3 div{background:rgba(10,42,87,.8);border-radius:10px;padding:10px}.pz-c3 small{font-size:10px}.pz-c3 b{display:block;font:700 16px var(--hd);margin-top:2px}
+@media(max-width:900px){.pz-cc{grid-template-columns:1fr}}
+main :is(h1,h2,h3,h4){text-transform:capitalize}
+#top .xh-banner-ai-nowrap{flex-wrap:wrap!important}
+#top .xh-banner-ai-nowrap>.xh-banner-ai-label{max-width:100%;white-space:normal!important;overflow-wrap:anywhere}
+#top .xh-banner-ai-nowrap>.xh-banner-ai-links{max-width:100%;flex-wrap:wrap}
+.pz-ov,.pz-dr{top:var(--incident-drawer-top,0);bottom:auto;height:var(--incident-drawer-height,100%)}
+</style>
+<link rel="stylesheet" href="/assets/styles/faq-layout.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 7 6-3 6 3-2-7"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/></symbol>
+</defs></svg>
+
+<div class="pz-ov" id="pzov"></div><aside class="pz-dr" id="pzdr" aria-hidden="true"><div class="pz-dh"><button class="pz-x" id="pzx" aria-label="Close">×</button><small id="pzds"></small><h3 id="pzdt"></h3><span id="pzdm"></span></div><div class="pz-db" id="pzdb"></div></aside><div class="pz-tip" id="pztip"></div>
+<main data-customer-testimonials="off">
+<section class="hero" id="top" data-product="Microsoft Perception"><div class="wrap">
+<div>
+<div class="crumb">Home › Microsoft Security › <b>Microsoft Perception</b></div>
+<div class="kick"><span class="ai">24×7 SOC · MUMBAI</span><span>Outsourced Sentinel SIEM &amp; SOAR management</span></div>
+<h1>Microsoft Perception: <em>Sentinel, run 24×7 for you.</em></h1>
+<p class="sub">Microsoft Perception is XcellHost’s managed Microsoft Sentinel service. We design, deploy, tune and operate Sentinel in your own Azure tenant, in Azure India regions, with L1–L3 analysts watching 24×7 from our Mumbai SOC.</p>
+<div class="tw">Every alert <span id="tw"></span></div>
+<ul class="chk"><li>MITRE ATT&amp;CK-mapped detections</li><li>SOAR playbooks for containment</li><li>CERT-In 6-hour &amp; DPDP support</li><li>Data-lake tiering for cost control</li><li>12+ connector families</li><li>Go-live in about 6 weeks</li></ul>
+<div class="hst"><div><b>24×7</b><small>SOC in India</small></div><div><b data-n="12" data-s="+">0</b><small>source families</small></div><div><b>&lt;30 m</b><small>containment target</small></div><div><b data-n="6">0</b><small>weeks to go-live</small></div></div>
+<div class="ctas"><a class="btn o" href="#simulator">Run the attack simulator <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn g" href="#plans">See plans from ₹49,999</a></div>
+</div>
+<div class="dashw">
+<div class="fl a"><i></i><span>Session revoked<small>playbook · pre-approved</small></span></div>
+<div class="fl c"><span>Incident contained<small>18 min · target &lt;30</small></span></div>
+<div class="fl b"><i></i><span>CERT-In draft ready<small>evidence attached</small></span></div>
+<div class="soc">
+<div class="soch"><span><i></i>XCELLHOST SOC · SENTINEL CONSOLE (SAMPLE)</span><span id="sclk">00:00:00</span></div>
+<div class="sk4"><div><small>EVENTS / SEC</small><b id="h1">0</b></div><div><small>ALERTS TODAY</small><b class="o" id="h2">0</b></div><div><small>INCIDENTS</small><b id="h3">0</b></div><div><small>CONTAINED</small><b class="g" id="h4">0</b></div></div>
+<div class="sg2"><div class="mitre"><small>MITRE ATT&amp;CK COVERAGE · LIVE HITS</small><div class="mg" id="mg"></div><div class="mgl"><span>REC</span><span>RES</span><span>IA</span><span>EX</span><span>PER</span><span>PE</span><span>DE</span><span>CA</span><span>DIS</span><span>LM</span><span>COL</span><span>IMP</span></div></div><div class="feed" id="feed"></div></div>
+<div class="pz-hint"><i></i>Click any alert to open the incident · hover the grid for MITRE tactics</div>
+</div>
+</div>
+</div></section>
+
+<div class="trust"><div class="wrap"><span><svg class="ic"><use href="#i-shield"/></svg>ISO 27001 · 27017 · 27018</span><span><svg class="ic"><use href="#i-check"/></svg>ISO 20000-1</span><span><svg class="ic"><use href="#i-award"/></svg>SOC 2 Type I &amp; II</span><span><svg class="ic"><use href="#i-award"/></svg>MeitY empanelled</span><span><svg class="ic"><use href="#i-clock"/></svg>Since 1999</span><span><svg class="ic"><use href="#i-pin"/></svg>Azure India regions</span></div></div>
+
+<section class="sec" id="simulator"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · attack simulator</div><h2>Watch an attack get <span class="acc">detected and contained</span></h2>
+<p class="lead">Pick a scenario and press play. Each step shows what Sentinel sees, what our SOC does and how long it takes. Figures are illustrative, not client results.</p></div>
+<div class="smt rv" id="smt"></div>
+<div class="smw">
+<div class="card kc rv"><div class="play"><h3 id="smh"></h3><button class="btn o" id="smp">▶ Play attack</button></div><div class="tl" id="tl"></div></div>
+<div class="smr rv"><small>TIME TO CONTAIN</small><div class="clock" id="clk">00:00</div><div class="tgt"><i id="tgt"></i></div><div class="sm4" id="sm4"></div></div>
+</div>
+</div></section>
+
+<section class="sec soft" id="triage"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · be the analyst</div><h2>Real threat or <span class="acc">false alarm?</span></h2>
+<p class="lead">Six alerts like the ones our SOC sees every day. Make the call, then see how an L2 analyst would read it. Sample alerts, not client data.</p></div>
+<div class="pz-tg"><div class="card pz-al rv" id="pzal"></div><div class="pz-sc rv" id="pzsc"></div></div>
+</div></section>
+<section class="sec" id="how"><div class="wrap">
+<div class="rv"><div class="ey">How it works</div><h2>Six stages, <span class="acc">run continuously</span></h2>
+<p class="lead">From data in to the monthly report, the loop never stops.</p></div>
+<div class="loop6" id="loop6"></div><div class="lbar"><i id="lb"></i></div>
+</div></section>
+
+<section class="sec soft" id="onboard"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · six-week onboarding</div><h2>From kickoff to <span class="acc">24×7 go-live</span></h2>
+<p class="lead">Drag the timeline, or press play, to see what happens each week.</p></div>
+<div class="card pz-ob rv"><div class="pz-obt"><b id="pzobw">Week 0</b><button class="btn" id="pzobp">▶ Play timeline</button></div>
+<input type="range" id="pzobr" min="0" max="6" step="1" value="0" aria-label="Onboarding week"><div class="pz-wk" id="pzwk"></div>
+<div class="pz-obg"><div class="pz-rg"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" stroke="var(--line)"/><circle id="pzobc" cx="75" cy="75" r="62" stroke="#1565D8" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="389.6" style="transition:stroke-dashoffset .6s"/></svg><div><span><b id="pzobpct">0%</b><small>TO GO-LIVE</small></span></div></div><div id="pzph"></div></div>
+</div></div></section>
+<section class="sec" id="connectors"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · data connectors</div><h2>Twelve source families, <span class="acc">one workspace</span></h2>
+<p class="lead">Click sources to connect them and see a rough daily ingestion estimate and the plan it points to. Illustrative sizing; final scope follows a two-week volume baseline.</p></div>
+<div class="cnw"><div class="orb rv" id="orb"></div><div class="card cnp rv" id="cnp"></div></div>
+</div></section>
+
+<section class="sec soft" id="noise"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · alert noise</div><h2>Fewer alerts, <span class="acc">faster answers</span></h2>
+<p class="lead">Switch between an untuned Sentinel workspace and one tuned weekly by our SOC. Illustrative figures for a mid-size firm, not a guarantee.</p></div>
+<div class="pz-sw rv" id="pzsw"><button class="on" data-m="0">Untuned DIY</button><button data-m="1">Microsoft Perception</button></div>
+<div class="pz-nf rv" id="pznf"></div>
+</div></section>
+<section class="sec" id="hunts"><div class="wrap">
+<div class="rv"><div class="ey">Threat hunting</div><h2>Hunts that become <span class="acc">tomorrow’s rules</span></h2>
+<p class="lead">Monthly hunts (weekly on Enterprise) in KQL. Pick one to see the query run against sample data.</p></div>
+<div class="kq"><div class="kql rv" id="kql"></div><div class="ide rv"><div class="bar2"><i></i><i></i><i></i><span>Sentinel · Logs · KQL</span></div><div class="code" id="code"></div><div class="rs" id="rs"></div></div></div>
+</div></section>
+
+<section class="sec soft" id="raci"><div class="wrap">
+<div class="rv"><div class="ey">Responsibility matrix</div><h2>Clear on <span class="acc">who does what</span></h2>
+<p class="lead">Agreed in writing at onboarding. Click a column to focus on one party.</p></div>
+<div class="rcw rv"><table class="rc" id="rc"></table></div>
+<div class="rcl rv"><span><i class="p R" style="min-width:24px;height:20px;display:inline-grid;place-items:center;border-radius:6px;font:700 11px var(--mono)">R</i>Responsible</span><span><i class="p A" style="min-width:24px;height:20px;display:inline-grid;place-items:center;border-radius:6px;font:700 11px var(--mono)">A</i>Accountable</span><span><i class="p C" style="min-width:24px;height:20px;display:inline-grid;place-items:center;border-radius:6px;font:700 11px var(--mono)">C</i>Consulted</span><span><i class="p I" style="min-width:24px;height:20px;display:inline-grid;place-items:center;border-radius:6px;font:700 11px var(--mono)">I</i>Informed</span></div>
+</div></section>
+
+<section class="sec" id="india"><div class="wrap">
+<div class="rv"><div class="ey">Built for India</div><h2>CERT-In, DPDP and data residency, <span class="acc">handled</span></h2>
+<p class="lead">The clocks Indian regulators run on, and where your data stays. Guidance only; confirm obligations with your legal and compliance advisers.</p></div>
+<div class="inw">
+<div class="card inc rv"><div class="ring"><svg viewBox="0 0 150 150"><circle class="t" cx="75" cy="75" r="62"/><circle class="v" cx="75" cy="75" r="62" stroke="#E60012" stroke-dasharray="389.6" stroke-dashoffset="389.6" data-f=".06"/></svg><div><span><b>6 h</b><small>CERT-IN</small></span></div></div><h3>CERT-In incident report</h3><p>Within 6 hours of noticing an incident. We draft it with evidence.</p></div>
+<div class="card inc rv"><div class="ring"><svg viewBox="0 0 150 150"><circle class="t" cx="75" cy="75" r="62"/><circle class="v" cx="75" cy="75" r="62" stroke="#7B3FE4" stroke-dasharray="389.6" stroke-dashoffset="389.6" data-f=".25"/></svg><div><span><b>72 h</b><small>DPDP</small></span></div></div><h3>DPDP detailed Board report</h3><p>Within 72 hours, after intimation without delay.</p></div>
+<div class="card inc rv"><div class="ring"><svg viewBox="0 0 150 150"><circle class="t" cx="75" cy="75" r="62"/><circle class="v" cx="75" cy="75" r="62" stroke="#12924f" stroke-dasharray="389.6" stroke-dashoffset="389.6" data-f=".99"/></svg><div><span><b>180 d</b><small>RETENTION</small></span></div></div><h3>ICT log retention</h3><p>Rolling 180 days, within India.</p></div>
+</div>
+<div class="regs"><div class="card map rv"><svg viewBox="0 0 300 330" id="map"></svg></div><div class="card rgx" id="rgx"></div></div>
+<div class="cd rv"><div><h3>Sentinel moves to the Defender portal</h3><p>Sentinel in the Azure portal retires on 31 March 2027 (extended from July 2026). We plan and run the move, in onboarding or as an add-on.</p></div><div class="cdn" id="cdn"></div></div>
+</div></section>
+
+<section class="sec soft" id="readiness"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · 60-second check</div><h2>How ready is your <span class="acc">security operation?</span></h2>
+<p class="lead">Answer six questions. Your score and gaps update as you go.</p></div>
+<div class="pz-rd"><div class="pz-qs" id="pzqs"></div><div class="pz-gz rv" id="pzgz"></div></div>
+</div></section>
+<section class="sec" id="plans"><div class="wrap">
+<div class="rv"><div class="ey">Plans &amp; estimator</div><h2>Priced by volume and coverage, <span class="acc">in INR</span></h2>
+<p class="lead">Indicative management fees, excluding 18% GST. Azure consumption is billed separately at actuals via CSP in INR. Final scope is confirmed after a two-week volume baseline.</p></div>
+<div class="trm rv" id="trm"><button class="on" data-t="0">1 year</button><button data-t="1">2 years <small>−8%/yr</small></button><button data-t="2">3 years <small>−12%/yr</small></button></div>
+<div class="plg" id="plg"></div>
+<div class="est">
+<div class="card eci rv">
+<div class="sl"><label>Extra ingestion above plan (GB/day) <output id="ov">0</output></label><input type="range" id="ex" min="0" max="200" value="0"></div>
+<p class="note" style="margin:-6px 0 14px">Extra volume: ₹1,999 per GB/day per month.</p>
+<div class="ad" id="ad"></div>
+</div>
+<div class="eco rv"><small>YOUR ESTIMATE · EXCL. AZURE CONSUMPTION</small><div class="tot" id="tot">₹0</div><span style="color:#C7D9F5;font-size:13px" id="tsub">per month incl. GST</span>
+<table id="et"></table>
+<a class="btn o" id="emq" href="#cta" style="align-self:flex-start">Request this quote</a></div>
+</div>
+</div></section>
+
+<section class="sec soft" id="soccost"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · build vs buy</div><h2>In-house 24×7 SOC vs <span class="acc">Microsoft Perception</span></h2>
+<p class="lead">One analyst seat watched around the clock needs about five people once shifts, leave and attrition are covered. Adjust the assumptions to match your costs. Azure consumption applies either way and is excluded.</p></div>
+<div class="pz-cc"><div class="card pz-cv rv">
+<p style="margin:0 0 8px;font:600 14px var(--hd)">Compare against plan</p><div class="pz-pl" id="pzpl"></div>
+<div class="sl"><label>Analyst seats on shift, 24×7 <output id="pzo1">1</output></label><input type="range" id="pzr1" min="1" max="3" value="1"></div>
+<div class="sl"><label>Average analyst cost (₹ lakh / year) <output id="pzo2">10</output></label><input type="range" id="pzr2" min="5" max="25" value="10"></div>
+<div class="sl"><label>SOC manager (₹ lakh / year) <output id="pzo3">25</output></label><input type="range" id="pzr3" min="0" max="50" value="25"></div>
+<div class="sl"><label>SIEM/SOAR tools, TI feeds &amp; training (₹ lakh / year) <output id="pzo4">12</output></label><input type="range" id="pzr4" min="0" max="40" value="12"></div>
+<div class="sl"><label>Hiring &amp; attrition overhead (% of salaries) <output id="pzo5">15%</output></label><input type="range" id="pzr5" min="0" max="40" value="15"></div>
+</div><div class="pz-co rv" id="pzco"></div></div>
+</div></section>
+<section class="sec" id="compare"><div class="wrap">
+<div class="rv"><div class="ey">Your options</div><h2>DIY Sentinel, on-prem SIEM, <span class="acc">or managed</span></h2></div>
+<div class="cmp rv" id="cmp"></div>
+</div></section>
+
+<section class="sec soft" id="faq"><div class="wrap">
+<div class="rv"><div class="ey">FAQ</div><h2>Microsoft Perception, <span class="acc">answered</span></h2></div>
+<div class="faq" id="faqL"></div>
+<div class="cta rv" id="cta"><div><h2>Let our SOC watch at 3 a.m.</h2><p>Book a free consultation. We’ll review your sources, estimate ingestion and map the six-week path to a 24×7 Sentinel SOC.</p></div>
+<div class="bb"><a class="btn o" href="mailto:support@xcellhost.cloud?subject=Microsoft%20Perception%20consultation">Book a consultation</a><a class="btn g" href="tel:+912267111555"><svg class="ic"><use href="#i-phone"/></svg>+91-22-67111555</a><a class="btn g" href="https://wa.me/918657032540" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a></div></div>
+<p class="note">Microsoft, Azure, Microsoft Sentinel and Defender are trademarks of Microsoft Corporation.</p>
+</div></section>
+</main>
+
+<script>
+(function(){
+const $=(s,c)=>(c||document).querySelector(s),$$=(s,c)=>[...(c||document).querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const INR=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const count=el=>{const to=+el.dataset.n,s=el.dataset.s||'',t0=performance.now();const f=t=>{const k=RM?1:Math.min(1,(t-t0)/1300),v=to*(1-Math.pow(1-k,3));el.textContent=Math.round(v)+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const re=el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''};
+const tm=()=>new Date().toTimeString().slice(0,8);
+
+/* typed */
+const TW=['triaged.','investigated.','contained.','reported.','tuned.'];let ti=0,tc=0,td=1;
+(function tick(){if(RM){$('#tw').textContent=TW[0];return}const w=TW[ti];tc+=td;$('#tw').textContent=w.slice(0,tc);let d=td>0?70:30;if(tc===w.length){td=-1;d=1400}else if(tc===0){td=1;ti=(ti+1)%TW.length;d=300}setTimeout(tick,d)})();
+
+/* hero console */
+$('#mg').innerHTML=Array.from({length:72},(_,i)=>`<i class="${Math.random()<.55?'l2':Math.random()<.6?'l1':''}"></i>`).join('');
+const FE=[['HIGH','#E60012','Impossible travel · user@corp','Entra ID · T1078'],['MED','#FF8C1A','Inbox forwarding rule created','M365 · T1114'],['HIGH','#E60012','4625 brute force · RDP-GW','Windows · T1110'],['LOW','#1565D8','New AWS access key used','AWS · T1552'],['MED','#FF8C1A','Mass file download · SharePoint','M365 · T1530'],['HIGH','#E60012','Ransomware behaviour blocked','Defender XDR · T1486']];
+let ev=1240,al=36,inc=4,ct=3,fi=0;
+function hero(){ev=1100+Math.random()*400|0;$('#h1').textContent=ev.toLocaleString('en-IN');
+ if(Math.random()<.5){al++;const c=$$('#mg i');const x=c[Math.random()*72|0];x.classList.add('hit');setTimeout(()=>x.classList.remove('hit'),1200)}
+ if(Math.random()<.25){const f=FE[fi++%FE.length];const d=document.createElement('div');d.className='fi';d.innerHTML=`<em style="background:${f[1]};color:#fff">${f[0]}</em><b>${f[2]}</b><span>${f[3]} · ${tm()}</span>`;$('#feed').prepend(d);while($('#feed').children.length>4)$('#feed').lastChild.remove();if(f[0]==='HIGH'){inc++;setTimeout(()=>{ct++;$('#h4').textContent=ct},2500)}}
+ $('#h2').textContent=al;$('#h3').textContent=inc;$('#h4').textContent=ct}
+for(let i=0;i<3;i++){fi=i;const f=FE[i];const d=document.createElement('div');d.className='fi';d.innerHTML=`<em style="background:${f[1]};color:#fff">${f[0]}</em><b>${f[2]}</b><span>${f[3]} · ${tm()}</span>`;$('#feed').prepend(d)}fi=3;
+hero();if(!RM)setInterval(hero,700);
+const t0=Date.now();setInterval(()=>{const s=(Date.now()-t0)/1000|0;$('#sclk').textContent=[s/3600,s/60%60,s%60].map(v=>String(v|0).padStart(2,'0')).join(':')},1000);
+
+/* attack simulator */
+const SC=[['BEC / phishing','Finance user clicks a lure; attacker signs in from abroad and sets a forwarding rule.',[['00:00','#E60012','Phish delivered','Credential lure lands in a finance mailbox.'],['03:10','#FF8C1A','Detect','Impossible-travel sign-in + new inbox rule. UEBA raises risk. <code>T1078 · T1114</code>'],['05:30','#1565D8','Investigate','Analyst groups alerts into one incident; checks entity timeline.'],['08:00','#7B3FE4','Respond','Playbook: revoke sessions, reset password, remove rule (pre-approved).'],['12:40','#12924f','Contained','Mailbox clean; CERT-In draft prepared with evidence.']],12.7,['Entra ID, M365','Revoke sessions','Medium','Yes, if confirmed']],
+ ['Ransomware','A server shows mass file encryption behaviour after a malicious script runs.',[['00:00','#E60012','Execution','Script spawns from an Office macro on a file server.'],['01:20','#FF8C1A','Detect','Defender XDR + Fusion correlate encryption behaviour. <code>T1486</code>'],['03:00','#1565D8','Investigate','Incident shows host, user and lateral attempts.'],['04:10','#7B3FE4','Respond','Playbook isolates the host and disables the account.'],['18:20','#12924f','Contained','Spread stopped; restore planned from backup.']],18.3,['Defender XDR, Windows','Isolate host','High','Yes']],
+ ['Insider data theft','A departing employee bulk-downloads files and uploads to personal storage.',[['00:00','#E60012','Activity','Unusual volume of SharePoint downloads after hours.'],['06:00','#FF8C1A','Detect','UEBA flags deviation from the user’s baseline. <code>T1530</code>'],['10:00','#1565D8','Investigate','Analyst confirms upload to a personal cloud domain.'],['14:00','#7B3FE4','Respond','Analyst-approved: disable user, notify HR and owner.'],['22:30','#12924f','Contained','Access removed; evidence preserved for HR.']],22.5,['M365, endpoints','Disable user','Medium','Depends on data']],
+ ['RDP / VPN brute force','Thousands of failed logins hit the VPN gateway, then one succeeds.',[['00:00','#E60012','Attack','Burst of 4625 failures from a botnet range.'],['02:00','#FF8C1A','Detect','KQL rule: failures followed by a success. <code>T1110</code>'],['03:30','#1565D8','Investigate','Source IPs enriched with threat intelligence.'],['05:00','#7B3FE4','Respond','Playbook blocks IPs on the firewall and forces MFA reset.'],['09:10','#12924f','Contained','Account secured; rule tuned for the gateway.']],9.2,['Firewall (CEF), Windows','Block IP','High','If access gained']],
+ ['AWS key leak','An access key committed to a public repo is used to spin up instances.',[['00:00','#E60012','Leak','Key exposed in a public code repository.'],['04:00','#FF8C1A','Detect','CloudTrail: key used from a new country; GuardDuty finding. <code>T1552</code>'],['07:00','#1565D8','Investigate','Analyst lists resources created by the key.'],['09:00','#7B3FE4','Respond','Key disabled; instances stopped with owner approval.'],['15:00','#12924f','Contained','Key rotated; billing anomaly reviewed.']],15,['AWS CloudTrail, GuardDuty','Disable key','High','Assess']]];
+let sk=0,st=[];$('#smt').innerHTML=SC.map((s,i)=>`<button class="${i?'':'on'}" data-i="${i}">${s[0]}</button>`).join('');
+function dsm(play){st.forEach(clearTimeout);st=[];$$('#smt button').forEach(b=>b.classList.toggle('on',+b.dataset.i===sk));const s=SC[sk];$('#smh').textContent=s[1];
+ $('#tl').innerHTML=s[2].map(x=>`<div class="ts" style="--c:${x[1]}"><small>T+${x[0]}</small><b>${x[2]}</b><p>${x[3]}</p></div>`).join('');
+ $('#sm4').innerHTML=[['SOURCES',s[4][0]],['KEY ACTION',s[4][1]],['SEVERITY',s[4][2]],['CERT-IN REPORT',s[4][3]]].map(k=>`<div><small>${k[0]}</small><b>${k[1]}</b></div>`).join('');
+ $('#clk').textContent='00:00';$('#clk').classList.remove('ok');$('#tgt').style.width='0';
+ if(!play){$$('.ts').forEach(x=>x.classList.add('on'));const m=s[3];$('#clk').textContent=String(m|0).padStart(2,'0')+':'+String(Math.round(m%1*60)).padStart(2,'0');$('#clk').classList.add('ok');$('#tgt').style.width=(m/30*100)+'%';return}
+ const sp=RM?1:500;s[2].forEach((x,i)=>{const [mm,ss]=x[0].split(':').map(Number);const mins=mm+ss/60;st.push(setTimeout(()=>{$$('.ts')[i].classList.add('on');$('#clk').textContent=x[0];$('#tgt').style.width=(mins/30*100)+'%';if(i===s[2].length-1)$('#clk').classList.add('ok')},i*sp*2))})}
+$('#smt').onclick=e=>{const b=e.target.closest('button');if(b){sk=+b.dataset.i;dsm(true)}};$('#smp').onclick=()=>dsm(true);dsm(false);
+let simStarted=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!simStarted){simStarted=true;dsm(true)}},{threshold:.4}).observe($('#tl'));
+
+/* loop */
+const LP=[['Collect','Connect sources to one workspace; tier tables between analytics and data lake.'],['Detect','KQL rules, Microsoft threat intelligence, UEBA and Fusion, mapped to MITRE ATT&CK.'],['Investigate','Group alerts into incidents and analyse entities.'],['Respond','Playbooks and automation; pre-approved actions run, others need an analyst.'],['Hunt','Weekly or monthly hunts that can become new rules.'],['Report','Monthly report and quarterly review: incidents, response times, MITRE coverage, false positives, cost.']];
+$('#loop6').innerHTML=LP.map((l,i)=>`<div class="card l6"><i>0${i+1}</i><h3>${l[0]}</h3><p>${l[1]}</p></div>`).join('');
+let li=0;const stl=()=>{$$('.l6').forEach((c,j)=>c.classList.toggle('on',j===li));$('#lb').style.width=((li+1)/6*100)+'%';li=(li+1)%6};stl();if(!RM)setInterval(stl,1500);
+
+/* connectors */
+const CN=[['Microsoft 365',2.0],['Entra ID',1.5],['Defender XDR',4],['Azure',3],['AWS',3],['Google Cloud',2],['Firewalls (CEF/Syslog)',12],['Windows servers',6],['Linux servers',3],['Endpoints',5],['Tally & ERP servers',1],['OT / IoT gateways',2],['Threat intel (STIX/TAXII)',.3]];
+const on=new Set([0,1,2,6]);
+const R=42;$('#orb').innerHTML=`<svg viewBox="0 0 100 100" id="osv"></svg><div class="hub"><span><b>Sentinel</b><small>ONE WORKSPACE<br>AZURE INDIA</small></span></div>`+CN.map((c,i)=>{const a=-Math.PI/2+i*2*Math.PI/CN.length;return `<div class="card cn" data-i="${i}" style="left:${50+R*Math.cos(a)}%;top:${50+R*Math.sin(a)}%">${c[0]}</div>`}).join('');
+function dcn(){$$('.cn').forEach((c,i)=>c.classList.toggle('on',on.has(i)));
+ $('#osv').innerHTML=CN.map((c,i)=>{if(!on.has(i))return'';const a=-Math.PI/2+i*2*Math.PI/CN.length,x=50+R*Math.cos(a),y=50+R*Math.sin(a);return `<line x1="${x}" y1="${y}" x2="50" y2="50" stroke="#69B6FF" stroke-width=".5" stroke-dasharray="1.5 1.5">${RM?'':'<animate attributeName="stroke-dashoffset" from="3" to="0" dur=".6s" repeatCount="indefinite"/>'}</line>`}).join('');
+ const gb=[...on].reduce((a,i)=>a+CN[i][1],0);const plan=gb<=10?'Essentials':gb<=50?'Professional':'Enterprise';
+ $('#cnp').innerHTML=`<small>${on.size} OF ${CN.length} SOURCES CONNECTED</small><h3>Estimated ingestion</h3><div class="big">${gb.toFixed(1)} <span style="font-size:18px;color:var(--mut)">GB/day</span></div><div class="bar"><i style="width:${Math.min(100,gb/60*100)}%"></i></div><p style="margin-top:12px">Points to the <b>${plan}</b> plan${gb>50?' with extra volume':''}. Data-lake tiering keeps long-term logs cheap.</p><div class="row"><button class="btn" id="cAll">Connect all</button><button class="btn" id="cNone">Clear</button><a class="btn b" href="#plans">See plans</a></div><p class="note" style="margin-top:10px">Per-source figures are rough examples for a mid-size firm, not measurements.</p>`;
+ $('#cAll').onclick=()=>{CN.forEach((_,i)=>on.add(i));dcn()};$('#cNone').onclick=()=>{on.clear();dcn()}}
+$('#orb').onclick=e=>{const c=e.target.closest('.cn');if(!c)return;const i=+c.dataset.i;on.has(i)?on.delete(i):on.add(i);dcn()};dcn();
+
+/* KQL hunts */
+const KQ=[['Impossible travel','Same user, two countries, too little time',`<span class="c">// Sign-ins from two countries within 2 hours</span>
+SigninLogs
+| <span class="k">where</span> ResultType == <span class="s">"0"</span>
+| <span class="k">summarize</span> Countries = <span class="k">make_set</span>(Location), First = <span class="k">min</span>(TimeGenerated), Last = <span class="k">max</span>(TimeGenerated) <span class="k">by</span> UserPrincipalName
+| <span class="k">where</span> <span class="k">array_length</span>(Countries) > 1 <span class="k">and</span> Last - First < 2h`,['User','Countries','Gap'],[['a.sharma@corp.in','IN, NL','47 min',1],['ops-svc@corp.in','IN, SG','1 h 32 m',1],['r.mehta@corp.in','IN','—',0]]],
+ ['Suspicious inbox rule','Forwarding to external domains',`<span class="c">// New inbox rules forwarding or deleting mail</span>
+OfficeActivity
+| <span class="k">where</span> Operation <span class="k">in</span> (<span class="s">"New-InboxRule"</span>, <span class="s">"Set-InboxRule"</span>)
+| <span class="k">where</span> Parameters <span class="k">has_any</span> (<span class="s">"ForwardTo"</span>, <span class="s">"RedirectTo"</span>, <span class="s">"DeleteMessage"</span>)
+| <span class="k">project</span> TimeGenerated, UserId, ClientIP, Parameters`,['User','Rule','Target'],[['accounts@corp.in','ForwardTo','mail-x@proton.me',1],['hr@corp.in','DeleteMessage','“invoice”',1],['it@corp.in','MoveToFolder','Archive',0]]],
+ ['4625 brute force','Many failures, then a success',`<span class="c">// 20+ failed logons followed by a success</span>
+SecurityEvent
+| <span class="k">where</span> EventID <span class="k">in</span> (4625, 4624)
+| <span class="k">summarize</span> Failed = <span class="k">countif</span>(EventID == 4625), Success = <span class="k">countif</span>(EventID == 4624) <span class="k">by</span> Account, IpAddress, <span class="k">bin</span>(TimeGenerated, 15m)
+| <span class="k">where</span> Failed > 20 <span class="k">and</span> Success > 0`,['Account','Source IP','Failed'],[['administrator','185.220.x.x','1,842',1],['backup_svc','45.155.x.x','311',1],['tally_user','10.0.4.12','23',0]]]];
+let kk=0,kt=[];$('#kql').innerHTML=KQ.map((q,i)=>`<button class="${i?'':'on'}" data-i="${i}">${q[0]}<small>${q[1]}</small></button>`).join('');
+function dkq(){kt.forEach(clearTimeout);kt=[];$$('#kql button').forEach(b=>b.classList.toggle('on',+b.dataset.i===kk));const q=KQ[kk];const lines=q[2].split('\n');$('#code').innerHTML='';$('#rs').innerHTML='';
+ lines.forEach((l,i)=>kt.push(setTimeout(()=>{$('#code').innerHTML=lines.slice(0,i+1).join('\n')+'<span class="cur"></span>'},RM?0:i*260)));
+ kt.push(setTimeout(()=>{$('#rs').innerHTML=`<table><tr>${q[3].map(h=>`<th>${h}</th>`).join('')}</tr>${q[4].filter(r=>r[3]).map((r,i)=>`<tr><td class="hl" style="animation-delay:${i*120}ms">${r[0]}</td><td style="animation-delay:${i*120}ms">${r[1]}</td><td style="animation-delay:${i*120}ms">${r[2]}</td></tr>`).join('')}</table><p style="margin:8px 0 0;color:#2ECC71">✓ ${q[4].filter(r=>r[3]).length} results · sample data · hunt can be promoted to a scheduled rule</p>`},RM?0:lines.length*260+400))}
+$('#kql').onclick=e=>{const b=e.target.closest('button');if(b){kk=+b.dataset.i;dkq()}};
+let kqS=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!kqS){kqS=true;dkq()}},{threshold:.3}).observe($('#code'));
+
+/* RACI */
+const RA=[['Connectors & onboarding','R','C','I'],['Use-case library & tuning','R','C','I'],['24×7 monitoring & triage','R','I','I'],['Monthly report & quarterly review','R','I','—'],['Workspace & Azure subscription','C','A','I'],['Containment playbook approvals','R','A','—'],['CERT-In / DPDP notifications','C','A','—'],['Asset & user changes','I','A','—'],['Platform availability & built-in content','I','I','R']];
+let rk=-1;function drc(){$('#rc').innerHTML=`<tr><th>ACTIVITY</th>${['XCELLHOST','CUSTOMER','MICROSOFT'].map((h,i)=>`<th class="${rk===i?'on':''}" data-i="${i}">${h}</th>`).join('')}</tr>`+RA.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map((v,i)=>`<td class="${rk>=0&&rk!==i?'dim':''}">${v==='—'?'<span class="note">—</span>':`<span class="p ${v}">${v}</span>`}</td>`).join('')}</tr>`).join('');
+ $$('#rc th[data-i]').forEach(th=>th.onclick=()=>{rk=rk===+th.dataset.i?-1:+th.dataset.i;drc()})}drc();
+
+/* India map regions */
+const RG=[['West India','Mumbai',118,170,'Closest to our Mumbai SOC; common default for western businesses.'],['Central India','Pune',135,190,'Paired region for many Indian deployments.'],['South India','Chennai',190,262,'Option for southern operations and DR designs.']];
+let gk=0;function dmap(){$('#map').innerHTML=`<path d="M120 20 L170 25 L200 55 L235 75 L270 95 L262 120 L230 125 L215 150 L200 200 L190 250 L170 300 L150 310 L135 280 L120 230 L105 195 L80 185 L60 170 L70 140 L50 120 L75 100 L95 80 L110 55Z" fill="#EAF2FF" stroke="#9CC8FF" stroke-width="2"/>`+RG.map((r,i)=>`<g class="rgb${i===gk?' on':''}" data-i="${i}"><circle cx="${r[2]}" cy="${r[3]}" r="${i===gk?18:12}" fill="rgba(230,0,18,.15)">${RM?'':`<animate attributeName="r" values="12;22;12" dur="2s" repeatCount="indefinite" begin="${i*.6}s"/>`}</circle><circle class="d" cx="${r[2]}" cy="${r[3]}" r="7" fill="#1565D8" stroke="#fff" stroke-width="2"/><text x="${r[2]+(i===2?-14:14)}" y="${r[3]+(i===1?14:-8)}" text-anchor="${i===2?'end':'start'}" font-family="Sora" font-weight="700" font-size="12" fill="#0B1736">${r[1]}</text></g>`).join('')+`<text x="10" y="322" font-family="IBM Plex Mono" font-size="10" fill="#667085">Schematic, not to scale</text>`;
+ $$('.rgb').forEach(g=>g.onclick=()=>{gk=+g.dataset.i;dmap()});const r=RG[gk];$('#rgx').innerHTML=`<small>DATA RESIDENCY · AZURE REGION</small><h3>${r[0]} (${r[1]})</h3><p>${r[4]} Sentinel runs in your own tenant; logs stay in India.</p><div class="fw"><span>CERT-In directions (Apr 2022)</span><span>DPDP Act 2023 &amp; Rules 2025</span><span>RBI cyber-security framework</span><span>SEBI CSCRF</span><span>IRDAI guidelines</span></div>`;re($('#rgx'))}
+dmap();
+/* countdown */
+function cdn(){const end=new Date('2027-03-31T23:59:59+05:30'),d=Math.max(0,end-new Date());const D=d/864e5|0,H=d/36e5%24|0,M=d/6e4%60|0,S=d/1e3%60|0;$('#cdn').innerHTML=[[D,'DAYS'],[H,'HRS'],[M,'MIN'],[S,'SEC']].map(x=>`<div><b>${String(x[0]).padStart(2,'0')}</b><small>${x[1]}</small></div>`).join('')}cdn();setInterval(cdn,1000);
+
+/* plans + estimator */
+const PL=[['Essentials',49999,['24×7 SOC in India','MITRE-mapped detections','SOAR containment playbooks','Monthly report'],0],['Professional',124999,['Up to 50 GB/day','24×7 SOC','150 use cases','Monthly threat hunting','Monthly report & quarterly review'],1],['Enterprise',299999,['24×7 SOC','Custom use-case library','Weekly threat hunting','Monthly report & quarterly review'],0]];
+const DISC=[0,.08,.12];let tk=0,pk=1;
+const AD=[['Extended retention design',24999,0],['CERT-In incident reporting retainer',14999,1],['Defender-portal migration',49999,0],['SIEM migration from Splunk / QRadar',199999,0]];const adOn=new Set();
+$('#ad').innerHTML=AD.map((a,i)=>`<label><input type="checkbox" data-i="${i}"><span>${a[0]}</span><b>${INR(a[1])}${a[2]?'/mo':''}</b></label>`).join('');
+$$('#ad input').forEach(c=>c.onchange=()=>{c.checked?adOn.add(+c.dataset.i):adOn.delete(+c.dataset.i);est()});
+function dpl(){$$('#trm button').forEach(b=>b.classList.toggle('on',+b.dataset.t===tk));
+ $('#plg').innerHTML=PL.map((p,i)=>{const pr=p[1]*(1-DISC[tk]);return `<div class="card pc${i===pk?' on':''}" data-i="${i}">${p[3]?'<span class="rec">RECOMMENDED</span>':''}<small>${p[0].toUpperCase()}</small><div class="pr">${INR(pr)}<span> / month</span></div><div class="was">${tk?INR(p[1]):''}</div><ul>${p[2].map(x=>`<li><svg class="ic"><use href="#i-check"/></svg>${x}</li>`).join('')}</ul></div>`}).join('');
+ $$('.pc').forEach(c=>c.onclick=()=>{pk=+c.dataset.i;dpl()});est()}
+$('#trm').onclick=e=>{const b=e.target.closest('button');if(b){tk=+b.dataset.t;dpl()}};
+$('#ex').oninput=()=>{$('#ov').textContent=$('#ex').value;est()};
+function est(){const p=PL[pk],mgmt=p[1]*(1-DISC[tk]),ex=+$('#ex').value*1999,ret=[...adOn].filter(i=>AD[i][2]).reduce((a,i)=>a+AD[i][1],0),one=[...adOn].filter(i=>!AD[i][2]).reduce((a,i)=>a+AD[i][1],0);
+ const mo=mgmt+ex+ret,gst=mo*.18,yrs=tk+1;
+ $('#tot').textContent=INR(mo+gst);$('#tsub').textContent=`per month incl. 18% GST · ${p[0]} · ${yrs}-year term`;
+ $('#et').innerHTML=`<tr><td>Management fee${tk?` (−${DISC[tk]*100}%)`:''}</td><td>${INR(mgmt)}</td></tr>${ex?`<tr><td>Extra volume (${$('#ex').value} GB/day)</td><td>${INR(ex)}</td></tr>`:''}${ret?`<tr><td>CERT-In retainer</td><td>${INR(ret)}</td></tr>`:''}<tr><td>Monthly before GST</td><td>${INR(mo)}</td></tr><tr><td>GST 18%</td><td>${INR(gst)}</td></tr>${tk?`<tr><td>Term saving vs 1-year</td><td class="g">${INR(p[1]*DISC[tk]*12*yrs)} over ${yrs} yrs</td></tr>`:''}${one?`<tr><td>One-time add-ons (excl. GST)</td><td>${INR(one)}</td></tr>`:''}<tr><td>Azure consumption</td><td>At actuals</td></tr>`;
+ $('#emq').href='mailto:support@xcellhost.cloud?subject='+encodeURIComponent('Microsoft Perception quote: '+p[0])+'&body='+encodeURIComponent(`Plan: ${p[0]}\nTerm: ${yrs} year(s)\nExtra GB/day: ${$('#ex').value}\nAdd-ons: ${[...adOn].map(i=>AD[i][0]).join(', ')||'None'}\nEstimate: ${INR(mo)}/month + GST\n\nCompany:\nContact:`)}
+dpl();
+
+/* compare */
+const CM=[['Time to first detections','Weeks to months, alongside the day job','Months: hardware, licences, build','Go-live 24×7 in about 6 weeks'],['Upfront cost','None, consumption-based','Hardware + perpetual licences','Onboarding fee + monthly management'],['Scaling with data','Elastic in Azure','Buy more storage and EPS licences','Elastic, with data-lake tiering designed in'],['People watching at 3 a.m.','Your team, if anyone','Your team, if anyone','24×7 SOC analysts in Mumbai'],['Detection content','Content hub, untuned','Vendor rules, ageing','MITRE-mapped library, tuned weekly'],['Automated response','Possible, if you build playbooks','Usually a separate SOAR product','Playbooks built, tested and run for you'],['CERT-In 6-hour reporting','You draft it','You draft it','We draft it with evidence'],['Data residency','Your choice of Azure region','Your data centre','Azure India regions by default'],['Defender-portal move (by 31 Mar 2027)','Your project','Not applicable','Included in onboarding or as an add-on']];
+$('#cmp').innerHTML=`<table><tr><th></th><th>DIY SENTINEL</th><th>ON-PREM SIEM</th><th class="x">MICROSOFT PERCEPTION</th></tr>${CM.map((r,i)=>`<tr style="transition-delay:${i*70}ms"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="x">✓ ${r[3]}</td></tr>`).join('')}</table>`;
+
+/* faq */
+const F=[['What exactly does XcellHost do?','We design the workspace, connect your sources, build and tune detections, run 24×7 monitoring and response from our Mumbai SOC, hunt for threats and report monthly with a quarterly review.'],
+ ['Isn’t Sentinel in the Azure portal being retired?','Sentinel in the Azure portal retires on 31 March 2027 (extended from July 2026) and continues in the Defender portal. We plan the move during onboarding or as an add-on.'],
+ ['What is the Sentinel data lake?','A low-cost long-term storage tier you can still query with KQL and notebooks. We design which tables go to analytics and which to the lake to control cost.'],
+ ['How is it billed?','Azure consumption is billed at actuals via CSP in INR, plus our separate monthly management fee. Plans start at ₹49,999/month, excluding 18% GST.'],
+ ['We have Microsoft 365 E5. Does that help?','M365 E5, A5 and G5 customers may be eligible for a Sentinel data grant. We check your eligibility during the assessment.'],
+ ['Can you migrate us from Splunk, QRadar or ArcSight?','Yes. We run both in parallel, then switch over. It is a fixed-price add-on.'],
+ ['Where is our data, and who owns it?','In your own Azure tenant, in an Indian region. You own the workspace; XcellHost works through revocable delegated access.'],
+ ['Will you take actions without asking?','Only for pre-approved cases such as revoking sessions or isolating a host. Everything else needs analyst review and your approval as agreed.'],
+ ['What if we leave?','We hand over documentation, runbooks, open incidents and knowledge transfer, then remove access on the agreed date.'],
+ ['How long does onboarding take?','About six weeks: assess, connect, baseline, tune, then go live 24×7. Scope is confirmed after a two-week volume baseline.']];
+$('#faqL').innerHTML=F.map(q=>`<div class="q faq-item"><button aria-expanded="false">${q[0]}<svg class="ic"><use href="#i-plus"/></svg></button><div class="a"><p>${q[1]}</p></div></div>`).join('');
+$$('.q button').forEach(b=>b.onclick=()=>{const q=b.parentNode,a=$('.a',q),o=q.classList.toggle('open');b.setAttribute('aria-expanded',o);a.style.maxHeight=o?a.scrollHeight+'px':0});
+const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:F.map(q=>({"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});document.head.appendChild(ld);
+
+/* ===== hero: incident drawer + MITRE tooltips ===== */
+const TAC=['Reconnaissance','Resource development','Initial access','Execution','Persistence','Privilege escalation','Defense evasion','Credential access','Discovery','Lateral movement','Collection','Impact'];
+const tip=$('#pztip');
+$('#mg').addEventListener('mousemove',e=>{const c=e.target.closest('#mg i');if(!c){tip.style.opacity=0;return}const i=$$('#mg i').indexOf(c),col=i%12;const cov=$$('#mg i').filter((x,j)=>j%12===col&&!x.className.match(/^$/)&&x.className!=='').length;tip.innerHTML=`<b>${TAC[col]}</b><br>${cov} of 6 technique groups covered${c.classList.contains('hit')?'<br><span style="color:#FFB37A">● live detection</span>':''}`;tip.style.left=Math.min(innerWidth-230,e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';tip.style.opacity=1});
+$('#mg').addEventListener('mouseleave',()=>tip.style.opacity=0);
+const DET=[
+ {ent:['a.sharma@corp.in','Mumbai → Amsterdam','New device · Chrome/Win','Risk: High'],why:'Two successful sign-ins 38 minutes apart from locations 6,300 km apart, on a device never seen before.',steps:['Revoke all sessions','Force password reset + MFA re-register','Block sign-in from new country (30 days)','Notify user and manager'],t:'11 min'},
+ {ent:['accounts@corp.in','Rule: ForwardTo external','Client IP 185.x.x.x','Risk: Medium'],why:'A new inbox rule forwards every invoice email to an outside address: a classic step in business email compromise.',steps:['Remove the forwarding rule','Revoke sessions','Search for mail already forwarded','Raise CERT-In draft if data left'],t:'14 min'},
+ {ent:['RDP-GW-01','185.220.x.x (TOR exit)','1,842 failures / 15 min','Risk: High'],why:'A brute-force burst against the RDP gateway from a known TOR exit, followed by one successful logon.',steps:['Block source IPs on firewall','Disable the targeted account','Check what the session did','Tune rule threshold for this gateway'],t:'9 min'},
+ {ent:['AKIA…7Q2 (CI user)','Used from new country','GuardDuty: UnauthorizedAccess','Risk: Medium'],why:'A CI pipeline key is suddenly used from a country it never connects from, outside build hours.',steps:['Disable the access key','List resources it created','Stop unapproved instances (owner OK)','Rotate key in the pipeline'],t:'16 min'},
+ {ent:['r.mehta@corp.in','4,200 files in 20 min','SharePoint: Finance','Risk: Medium'],why:'Download volume is 40× this user’s normal baseline, after hours, a week after their resignation was logged.',steps:['Analyst review with HR (approval needed)','Suspend the account','Preserve audit logs as evidence','Notify data owner'],t:'22 min'},
+ {ent:['FS-02 (file server)','Process: unknown.exe','Mass file rename .lock','Risk: High'],why:'Defender XDR saw rapid encryption-like file renames. Fusion linked it to a macro launched minutes earlier.',steps:['Isolate host (pre-approved)','Disable the user account','Block the file hash tenant-wide','Plan restore from backup'],t:'18 min'}];
+function fitIncidentDrawer(){
+ const frame = window.frameElement;
+ if (!frame) return;
+ const rect = frame.getBoundingClientRect();
+ const top = Math.max(0, rect.top);
+ const height = Math.max(0, Math.min(window.parent.innerHeight, rect.bottom) - top);
+ document.documentElement.style.setProperty('--incident-drawer-top', (top - rect.top) + 'px');
+ document.documentElement.style.setProperty('--incident-drawer-height', height + 'px');
+}
+function openDr(k){fitIncidentDrawer();const f=FE[k],d=DET[k];$('#pzds').textContent=f[0]+' SEVERITY · '+f[3];$('#pzdt').textContent=f[2];$('#pzdm').textContent='Opened '+tm()+' · assigned to L2 analyst';
+ $('#pzdb').innerHTML=`<h4>ENTITIES</h4><div class="pz-kv">${d.ent.map((e,i)=>`<div><small>${['ACCOUNT / ASSET','CONTEXT','SIGNAL','RISK'][i]}</small><b>${e}</b></div>`).join('')}</div><h4>WHY IT FIRED</h4><p style="margin:0;color:var(--mut);font-size:14px">${d.why}</p><h4>PLAYBOOK</h4><div class="pz-steps">${d.steps.map(s=>`<div class="pz-st"><i>✓</i>${s}</div>`).join('')}</div><div id="pzdx" style="margin-top:14px"><button class="btn o" id="pzrun">Approve &amp; run playbook</button></div><p class="note" style="margin-top:12px">Sample incident for demonstration.</p>`;
+ $('#pzrun').onclick=()=>{$('#pzrun').disabled=true;$('#pzrun').textContent='Running…';$$('.pz-st').forEach((s,i)=>setTimeout(()=>{s.classList.add('done');if(i===d.steps.length-1){$('#pzdx').innerHTML=`<div class="pz-res">✓ Contained in ${d.t} · logged to the monthly report</div>`;ct++;$('#h4').textContent=ct}},RM?0:(i+1)*550))};
+ $('#pzdr').classList.add('open');$('#pzov').classList.add('open');$('#pzdr').setAttribute('aria-hidden','false')}
+const closeDr=()=>{$('#pzdr').classList.remove('open');$('#pzov').classList.remove('open');$('#pzdr').setAttribute('aria-hidden','true')};
+$('#pzx').onclick=closeDr;$('#pzov').onclick=closeDr;addEventListener('keydown',e=>{if(e.key==='Escape')closeDr()});
+$('#feed').addEventListener('click',e=>{const f=e.target.closest('.fi');if(!f)return;const k=FE.findIndex(x=>x[2]===$('b',f).textContent);if(k>=0)openDr(k)});
+
+/* ===== triage game ===== */
+const TG=[
+ ['HIGH','#E60012','Entra ID','Impossible travel, then a new inbox rule',`user: a.sharma@corp.in
+10:02  sign-in  Mumbai, IN   known laptop
+10:40  sign-in  Amsterdam, NL  NEW device
+10:43  New-InboxRule  ForwardTo: pay-x@proton.me`,1,'Real threat. Two countries in 38 minutes is bad enough, but a forwarding rule to a personal mailbox right after is classic business email compromise. Revoke sessions and remove the rule.'],
+ ['MED','#FF8C1A','Entra ID','Sign-ins from two Indian cities, 3 hours apart',`user: v.iyer@corp.in
+09:10  sign-in  Mumbai, IN     corp laptop
+12:15  sign-in  Bengaluru, IN  same laptop
+egress IP: 103.x.x.x = company VPN concentrator`,0,'False alarm. Same managed device, and the "second city" is the company VPN exit point. We would add the VPN range as a known location so this never fires again.'],
+ ['MED','#FF8C1A','Windows','25 failed logons, then success, internal IP',`account: tally_user   source: 10.0.4.12 (accounts PC)
+Mon 09:30  4625 × 25  (bad password)
+Mon 09:31  4624 success
+note: password changed Friday 18:00`,0,'False alarm. An internal accounts PC kept retrying the old saved password after Friday’s change, then the user typed the new one. Worth a quick note to IT, not an incident.'],
+ ['HIGH','#E60012','Defender XDR','Word document launches encoded PowerShell',`parent: WINWORD.EXE  (Invoice_Dec.docm)
+child:  powershell.exe -nop -w hidden -enc SQBFAFgA…
+net:    GET hxxps://paste-site/raw/8f2k → 185.x.x.x`,1,'Real threat. A macro spawning hidden, encoded PowerShell that downloads from a paste site is a textbook first stage. Isolate the host and block the hash.'],
+ ['LOW','#1565D8','Microsoft 365','4,200 files downloaded at 02:00',`account: backup_svc
+02:00-02:18  FileDownloaded × 4,200  SharePoint/Finance
+baseline: 3,900–4,500 files nightly, same window, 180 days`,0,'False alarm. This is the nightly backup job, matching six months of baseline. Our tuning would suppress it for this account and time window.'],
+ ['HIGH','#E60012','AWS CloudTrail','Root console login, then a new access key',`identity: root   MFA: false
+03:12  ConsoleLogin  source: 45.x.x.x (new country)
+03:14  CreateAccessKey
+03:15  RunInstances × 12  (g5.12xlarge)`,1,'Real threat. Root login without MFA from a new country, a new key and GPU instances two minutes later is account takeover for crypto-mining. Disable the key and stop the instances.']];
+let tgi=0,tgs=0,tgr=[];
+function dtg(){if(tgi>=TG.length){const p=Math.round(tgs/TG.length*100);$('#pzal').innerHTML=`<div class="pz-ah"><small>RESULT</small></div><h3>${p>=80?'Sharp instincts.':p>=50?'Good start.':'Tricky, right?'} You scored ${tgs}/${TG.length}.</h3><p style="color:var(--mut)">Half these alerts were noise. In an untuned workspace that ratio is often far worse, which is why tuning matters as much as detection. Our analysts triage every alert like this, 24×7.</p><div class="pz-bt"><button class="pz-fp" id="pzre">↺ Play again</button><a class="btn o" href="#cta" style="justify-content:center">Talk to our SOC</a></div>`;$('#pzre').onclick=()=>{tgi=0;tgs=0;tgr=[];dtg()};dsc();return}
+ const a=TG[tgi];$('#pzal').innerHTML=`<div class="pz-ah"><span><em style="background:${a[1]}">${a[0]}</em> <small>${a[2]}</small></span><small>ALERT ${tgi+1} OF ${TG.length}</small></div><h3>${a[3]}</h3><pre>${a[4]}</pre><div class="pz-bt"><button class="pz-tp" data-v="1">⚠ Real threat · escalate</button><button class="pz-fp" data-v="0">✓ False alarm · close</button></div><div id="pzfb"></div>`;
+ $$('#pzal .pz-bt button').forEach(b=>b.onclick=()=>{const v=+b.dataset.v,ok=v===a[5];$$('#pzal .pz-bt button').forEach(x=>x.disabled=true);if(ok)tgs++;else{re($('#pzal'));$('#pzal').classList.remove('shake');void $('#pzal').offsetWidth;$('#pzal').classList.add('shake')}tgr.push(ok);
+  $('#pzfb').innerHTML=`<div class="pz-fb ${ok?'ok':'no'}"><b>${ok?'Correct.':'Not quite.'}</b>${a[6]}</div><button class="btn b" id="pznx" style="margin-top:12px">${tgi===TG.length-1?'See my score':'Next alert'} →</button>`;$('#pznx').onclick=()=>{tgi++;dtg()};dsc()});dsc()}
+function dsc(){$('#pzsc').innerHTML=`<small>YOUR SCORE</small><div class="big">${tgs}<span style="font-size:24px;color:#9FB8D8"> / ${TG.length}</span></div><div class="pz-dots">${TG.map((_,i)=>`<i class="${i<tgr.length?(tgr[i]?'ok':'no'):i===tgi?'cur':''}"></i>`).join('')}</div><p>Mumbai SOC analysts make this call on every alert, then tune the rule so the noise doesn’t come back.</p>`}
+dtg();
+
+/* ===== onboarding scrubber ===== */
+const OB=[['Kickoff & assessment',['Scope sources and use cases','Check E5/A5/G5 data grant','Agree responsibility matrix','Delegated access set up']],
+ ['Workspace & first connectors',['Workspace in Azure India','Entra ID & Microsoft 365 connected','Defender XDR connected','Retention baseline set']],
+ ['Remaining sources',['Firewalls via CEF/Syslog','Windows & Linux servers','AWS / Google Cloud','Tally/ERP & OT gateways']],
+ ['Volume baseline & tiering',['Two-week ingestion baseline','Tables split: analytics vs data lake','Cost forecast confirmed','Plan sized to real volume']],
+ ['Use cases & playbooks',['MITRE-mapped rule library enabled','UPI / Tally / GST use cases','SOAR playbooks built','Pre-approved actions signed off']],
+ ['Tuning & parallel run',['False positives tuned down','SOC shadows your team','Escalation paths tested','CERT-In report template ready']],
+ ['Go-live 24×7',['Mumbai SOC takes over 24×7','Monthly hunting scheduled','First monthly report booked','Defender-portal move planned']]];
+$('#pzwk').innerHTML=OB.map((_,i)=>`<span>WK ${i}</span>`).join('');
+let obt=null;
+function dob(){const w=+$('#pzobr').value,o=OB[w];$('#pzobw').textContent=w===6?'Week 6 · Live':'Week '+w;$$('#pzwk span').forEach((s,i)=>s.classList.toggle('on',i<=w));
+ const p=Math.round(w/6*100);$('#pzobpct').textContent=p+'%';$('#pzobc').style.strokeDashoffset=389.6*(1-w/6);$('#pzobc').setAttribute('stroke',w===6?'#12924f':'#1565D8');
+ $('#pzph').innerHTML=`<div class="pz-ph"><small>WEEK ${w}</small><h3>${o[0]}</h3><div class="pz-ck">${o[1].map(x=>`<span>${x}</span>`).join('')}</div></div>`}
+$('#pzobr').oninput=()=>{clearInterval(obt);obt=null;$('#pzobp').textContent='▶ Play timeline';dob()};
+$('#pzobp').onclick=()=>{if(obt){clearInterval(obt);obt=null;$('#pzobp').textContent='▶ Play timeline';return}if(+$('#pzobr').value===6)$('#pzobr').value=0;dob();$('#pzobp').textContent='❚❚ Pause';obt=setInterval(()=>{const r=$('#pzobr');if(+r.value>=6){clearInterval(obt);obt=null;$('#pzobp').textContent='↺ Replay';return}r.value=+r.value+1;dob()},RM?300:1600)};
+dob();
+
+/* ===== alert noise funnel ===== */
+const NZ=[['Alerts raised / day',2400,310,v=>v.toLocaleString('en-IN')],['False positives / day',2150,120,v=>v.toLocaleString('en-IN')],['Analyst hours on triage / day',80,10,v=>v+' h'],['Mean time to contain',240,28,v=>v>=60?(v/60)+' h':v+' min']];
+let nm=0;function dnz(){$$('#pzsw button').forEach(b=>b.classList.toggle('on',+b.dataset.m===nm));
+ $('#pznf').innerHTML=NZ.map(r=>{const v=nm?r[2]:r[1];return `<div class="pz-row"><span>${r[0]}</span><div class="pz-bar"><i style="width:0;background:${nm?'linear-gradient(90deg,#12924f,#2ECC71)':'linear-gradient(90deg,#E60012,#FF8C1A)'}" data-w="${Math.max(3,v/r[1]*100)}"></i></div><b style="color:${nm?'#12924f':'#E60012'}">${r[3](v)}</b></div>`}).join('')+`<p class="note" style="margin:4px 0 0">${nm?'Weekly tuning, suppression of known-good patterns and automated enrichment cut the noise before it reaches an analyst.':'Out-of-the-box rules fire on everything, so real incidents wait in the queue behind the noise.'}</p>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#pznf .pz-bar i').forEach(i=>i.style.width=i.dataset.w+'%')))}
+$('#pzsw').onclick=e=>{const b=e.target.closest('button');if(b){nm=+b.dataset.m;dnz()}};
+let nzS=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!nzS){nzS=true;dnz();if(!RM)setTimeout(()=>{nm=1;dnz()},2200)}},{threshold:.3}).observe($('#pznf'));
+
+/* ===== readiness check ===== */
+const RQ=[['Is someone watching security alerts at 3 a.m.?','Nights, weekends and holidays included','24×7 monitoring from the Mumbai SOC'],
+ ['Can you file a CERT-In report within 6 hours?','With evidence, not just a phone call','CERT-In draft prepared with evidence'],
+ ['Are 180 days of ICT logs kept in India?','Rolling, searchable, tamper-evident','Azure India retention with data-lake tiering'],
+ ['Do you have tested response playbooks?','Disable user, isolate host, block IP','Pre-built, tested SOAR playbooks'],
+ ['Do you hunt for threats proactively?','Not only waiting for alerts','Monthly hunts (weekly on Enterprise)'],
+ ['Are your detections mapped to MITRE ATT&CK?','And tuned for false positives','MITRE-mapped library, tuned weekly']];
+const ra=RQ.map(()=>null);
+$('#pzqs').innerHTML=RQ.map((q,i)=>`<div class="card pz-qq rv"><p>${q[0]}<small>${q[1]}</small></p><div class="pz-yn" data-i="${i}"><button data-v="1">Yes</button><button data-v="0">No</button></div></div>`).join('');
+$('#pzqs').onclick=e=>{const b=e.target.closest('.pz-yn button');if(!b)return;const g=b.parentNode,i=+g.dataset.i;ra[i]=+b.dataset.v;$$('button',g).forEach(x=>x.className=x===b?(ra[i]?'y':'n'):'');dgz()};
+function dgz(){const ans=ra.filter(v=>v!==null).length,yes=ra.filter(v=>v===1).length,sc=Math.round(yes/RQ.length*100);const ang=Math.PI*(1-sc/100),x=130+100*Math.cos(ang),y=130-100*Math.sin(ang);
+ const lv=!ans?'Answer to see your score':sc>=84?'Strong posture':sc>=50?'Partially covered':'Significant gaps';const col=sc>=84?'#2ECC71':sc>=50?'#FF8C1A':'#E60012';
+ const gaps=RQ.filter((_,i)=>ra[i]===0);
+ $('#pzgz').innerHTML=`<small>SECURITY OPERATIONS READINESS</small><svg viewBox="0 0 260 150"><path d="M30 130 A100 100 0 0 1 230 130" fill="none" stroke="rgba(156,200,255,.15)" stroke-width="18" stroke-linecap="round"/><path d="M30 130 A100 100 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${col}" stroke-width="18" stroke-linecap="round" ${sc?'':'opacity="0"'}/><text x="130" y="122" text-anchor="middle" font-family="Sora" font-weight="800" font-size="38" fill="#fff">${ans?sc:'–'}${ans?'%':''}</text></svg><div class="lv" style="color:${ans?col:'#9FB8D8'}">${lv}</div><p style="text-align:center;color:#9FB8D8;font-size:12.5px;margin:4px 0 0">${ans} of ${RQ.length} answered</p>
+ ${gaps.length?`<div class="pz-gp">${gaps.map(g=>`<div><b>Gap:</b> ${g[0].replace('?','')} → ${g[2]}</div>`).join('')}</div>`:'<div class="pz-gp"></div>'}
+ <a class="btn o" style="width:100%;justify-content:center" href="mailto:support@xcellhost.cloud?subject=${encodeURIComponent('Microsoft Perception readiness check: '+(ans?sc+'%':'not completed'))}&body=${encodeURIComponent('My answers:\n'+RQ.map((q,i)=>`- ${q[0]} ${ra[i]===null?'—':ra[i]?'Yes':'No'}`).join('\n')+'\n\nCompany:\nContact:')}">Get a free gap review</a>`}
+dgz();
+
+/* ===== in-house SOC cost ===== */
+const L=n=>n>=100?'₹'+(n/100).toFixed(2)+' Cr':'₹'+n.toFixed(1)+' L';
+let cpk=1;$('#pzpl').innerHTML=PL.map((p,i)=>`<button class="${i===cpk?'on':''}" data-i="${i}">${p[0]}</button>`).join('');
+$('#pzpl').onclick=e=>{const b=e.target.closest('button');if(!b)return;cpk=+b.dataset.i;$$('#pzpl button').forEach(x=>x.classList.toggle('on',x===b));dcc()};
+function dcc(){const v=i=>+$('#pzr'+i).value;$('#pzo1').textContent=v(1);$('#pzo2').textContent=v(2);$('#pzo3').textContent=v(3);$('#pzo4').textContent=v(4);$('#pzo5').textContent=v(5)+'%';
+ const ppl=v(1)*5,sal=ppl*v(2),inh=sal+v(3)+v(4)+sal*v(5)/100,per=PL[cpk][1]*12/1e5,sv=inh-per,mx=Math.max(inh,per);
+ $('#pzco').innerHTML=`<small>ANNUAL COST · EXCL. GST &amp; AZURE</small><div class="pz-cb"><div><label>In-house 24×7 SOC<b>${L(inh)}</b></label><div class="tr"><i style="width:0;background:linear-gradient(90deg,#E60012,#FF8C1A)" data-w="${inh/mx*100}"></i></div></div><div><label>Microsoft Perception · ${PL[cpk][0]}<b>${L(per)}</b></label><div class="tr"><i style="width:0;background:linear-gradient(90deg,#12924f,#2ECC71)" data-w="${per/mx*100}"></i></div></div></div>
+ <small>${sv>=0?'ESTIMATED ANNUAL SAVING':'IN-HOUSE IS CHEAPER BY'}</small><div class="pz-sv" style="${sv<0?'color:#FFB37A':''}">${L(Math.abs(sv))}</div><p>${sv>=0?`About ${Math.round(sv/inh*100)}% less than building it yourself.`:'At these assumptions an in-house team costs less; scope and coverage still differ.'}</p>
+ <div class="pz-c3"><div><small>HIRES AVOIDED</small><b>${ppl+(v(3)?1:0)}</b></div><div><small>TIME TO 24×7</small><b>~6 wks</b></div><div><small>3-YR DIFFERENCE</small><b>${L(Math.abs(sv)*3)}</b></div></div>
+ <p style="margin-top:12px;font-size:12px;color:#9FB8D8">Assumes 5 people per 24×7 seat. Your actual costs will vary; adjust the sliders.</p>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#pzco .tr i').forEach(i=>i.style.width=i.dataset.w+'%')))}
+[1,2,3,4,5].forEach(i=>$('#pzr'+i).addEventListener('input',dcc));dcc();
+
+/* reveal */
+const rev=el=>{el.classList.add('in');$$('[data-n]',el).forEach(count);$$('.inc .v',el).forEach(c=>c.style.strokeDashoffset=389.6*(1-+c.dataset.f));if(el.id==='cmp')el.classList.add('in')};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rev(e.target);io.unobserve(e.target)}}),{threshold:.05});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*60)+'ms';io.observe(el)});
+$$('.hst [data-n]').forEach(count);
+const vis=()=>$$('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)rev(el)});setTimeout(vis,1000);
+addEventListener('scroll', () => {
+  if ($('#pzdr').classList.contains('open')) fitIncidentDrawer();
+  setTimeout(vis, 400);
+}, { passive: true });
+})();
+</script>
+</body>
+</html>

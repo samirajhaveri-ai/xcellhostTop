@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Quantum Risk Assessment India (QRA-S) | XcellHost</title>
+<meta name="description" content="Run the Quantum Risk Assessment Framework (NITI Aayog &amp; DSCI, December 2026) across your estate with XcellHost: cryptographic discovery, QRA-S scoring, Priority Categories, board reporting and quantum-resilient remediation.">
+<link rel="canonical" href="https://xcellhost.cloud/quantum-risk-assessment-india/">
+<meta name="theme-color" content="#041E42">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+html,:root{color-scheme:light;--blue:#1565D8;--blue2:#1769FF;--sky:#69B6FF;--navy:#041E42;--deep:#03112A;--orange:#FF8C1A;--green:#2ECC71;--gd:#12924f;--red:#E60012;--purple:#7B3FE4;--ink:#1C2A3A;--mut:#667085;--soft:#F3F7FF;--tint:#EAF2FF;--line:#DCE7F8;--hd:'Sora',system-ui,sans-serif;--bd:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 var(--bd);color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,h4{font-family:var(--hd);line-height:1.14;margin:0;letter-spacing:-.02em;text-wrap:balance;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}.sec{padding:84px 0;position:relative}.soft{background:linear-gradient(180deg,#F3F7FF,#fff)}
+.ey{font:600 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+h2{font-size:clamp(27px,3.3vw,40px);font-weight:700;color:#0B1736}
+.acc{color:var(--blue);background:linear-gradient(transparent 88%,rgba(105,182,255,.35) 88%) no-repeat 0 0/0 100%;transition:background-size 1s .3s}.in .acc{background-size:100% 100%}
+.lead{color:var(--mut);font-size:16.5px;margin:12px 0 0;max-width:76ch}
+.note{font-size:12.5px;color:var(--mut)}
+.ic{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 14.5px var(--hd);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(21,101,216,.15)}.btn.b{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.o{background:var(--orange);border-color:var(--orange);color:#03112A;position:relative;overflow:hidden}.btn.o::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.2s ease-in-out infinite}
+.btn.g{background:transparent;border-color:rgba(156,200,255,.4);color:#fff}
+@keyframes shine{60%,100%{left:130%}}@keyframes pop{from{opacity:0;transform:scale(.95)}}@keyframes bob{50%{transform:translateY(-8px)}}@keyframes blink{50%{opacity:0}}@keyframes drift{to{background-position:260px 130px}}@keyframes dash{to{stroke-dashoffset:-24}}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.card{background:linear-gradient(145deg,#fff,#F3F7FF);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px rgba(4,30,66,.05)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:48px 0 70px;background:radial-gradient(900px 520px at 78% 45%,rgba(21,101,216,.28),transparent 65%),radial-gradient(700px 400px at 10% 0%,rgba(105,182,255,.12),transparent 60%),linear-gradient(170deg,#06204A,#041E42 55%,#03112A)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(127,168,232,.45) 1.4px,transparent 1.7px) 0 0/26px 26px;-webkit-mask:radial-gradient(ellipse 60% 60% at 60% 45%,#000 30%,transparent 75%);mask:radial-gradient(ellipse 60% 60% at 60% 45%,#000 30%,transparent 75%);opacity:.5;animation:drift 40s linear infinite;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.02fr;gap:40px;align-items:center;position:relative}
+.crumb{font:500 11px var(--mono);letter-spacing:.08em;color:#9FB8D8;text-transform:uppercase}.crumb b{color:var(--sky);font-weight:500}
+.kick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 12px}.kick .ai{font:700 11px var(--mono);letter-spacing:.1em;background:var(--red);color:#fff;border-radius:99px;padding:4px 10px}.kick span:last-child{font:600 13px var(--hd);color:#C7D9F5}
+.hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:800}.hero h1 em{font-style:normal;color:var(--sky)}
+.sub{color:#C7D9F5;font-size:17px;margin:16px 0 14px;max-width:56ch}
+.tw{font:600 17px var(--hd);color:var(--sky);min-height:26px;margin-bottom:16px}.tw span{border-right:2px solid var(--sky);padding-right:3px;animation:blink .8s steps(1) infinite}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:0 0 22px;padding:0;list-style:none}.chk li{display:flex;gap:8px;align-items:center;font-size:14.5px;color:#DCE7F8}
+.chk li::before{content:"";flex:none;width:17px;height:17px;border-radius:4px;background:#1565D8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.hst{display:flex;gap:30px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(156,200,255,.2);margin-bottom:22px}.hst b{display:block;font:800 30px var(--hd)}.hst small{font-size:12.5px;color:#9FB8D8}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.dashw{position:relative;margin-top:30px}
+.dash{background:#fff;color:var(--ink);border-radius:20px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45);border:6px solid #0C2244}
+.dh{display:flex;justify-content:space-between;align-items:center;font:600 12px var(--mono);color:var(--mut);padding:2px 4px 10px}.dh b{font:700 14px var(--hd);color:#0B1736}.dh i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 0 4px rgba(46,204,113,.2)}
+.kp4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kp4 div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.kp4 small{font:600 10px var(--mono);color:var(--mut);letter-spacing:.06em}.kp4 b{display:block;font:800 19px var(--hd);color:#0B1736}.kp4 b.g{color:var(--gd)}.kp4 b.r{color:var(--red)}
+.dg{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-top:8px}
+.chart{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.chart small{font:600 10px var(--mono);color:var(--mut)}.chart svg{width:100%;height:96px;display:block}
+.wol{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;align-content:start;min-height:130px}
+.wo{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-size:11.5px;animation:pop .35s both}.wo em{font:700 9.5px var(--mono);font-style:normal;border-radius:4px;padding:1px 5px;color:#fff;grid-row:span 2;align-self:center}.wo b{font:600 11.5px var(--hd)}.wo span{color:var(--mut);font-size:10.5px}
+.aib{margin-top:8px;display:flex;gap:8px;align-items:center;background:linear-gradient(90deg,#EFE8FF,#EAF2FF);border-radius:10px;padding:8px 10px;font-size:12.5px;color:#3d2a7a}.aib b{font:700 10px var(--mono);background:var(--purple);color:#fff;border-radius:5px;padding:2px 6px}
+.fl{position:absolute;z-index:2;display:flex;gap:8px;align-items:center;background:rgba(6,32,74,.94);border:1px solid rgba(105,182,255,.4);border-radius:12px;padding:8px 12px;font:600 12px var(--hd);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:bob 4s ease-in-out infinite}.fl small{display:block;font:500 10.5px var(--mono);color:#9FB8D8}.fl i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.fl.a{top:-38px;left:8px}.fl.c{top:-38px;right:8px;background:var(--orange);border-color:var(--orange);color:#03112A;animation-delay:-1s}.fl.c small{color:#4a2a00}.fl.b{bottom:-40px;right:30px;animation-delay:-2s}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.chk{grid-template-columns:1fr}.kp4{grid-template-columns:1fr 1fr}.dg{grid-template-columns:1fr}.fl.a,.fl.b{display:none}.ctas .btn{flex:1;justify-content:center}}
+
+.trust{background:#fff;border-bottom:1px solid var(--line);padding:16px 0}.trust .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center}.trust span{display:flex;gap:8px;align-items:center;font:600 13.5px var(--hd)}.trust .ic{color:var(--blue)}
+
+/* deliver / faq / cta */
+.dlv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.dc{padding:20px}.dc .n{font:800 28px var(--hd);color:var(--tint);-webkit-text-stroke:1.5px var(--blue);line-height:1}.dc h3{font-size:17px;margin:10px 0 6px}.dc p{margin:0;color:var(--mut);font-size:14px}
+@media(max-width:900px){.dlv{grid-template-columns:1fr 1fr}}@media(max-width:560px){.dlv{grid-template-columns:1fr}}
+.faq{max-width:920px;margin-top:22px}.q{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px;overflow:hidden}
+.q button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;background:none;border:0;padding:17px 20px;text-align:left;font:600 16px var(--hd)}.q button .ic{color:var(--blue);transition:.25s}.q.open button .ic{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .35s}.q .a p{margin:0;padding:0 20px 18px;color:var(--mut)}
+.src{padding-left:22px;font-size:13px;color:var(--mut);margin:14px 0 0}.src a{text-decoration:underline;color:var(--ink)}
+
+.logo{white-space:nowrap;margin-right:18px}
+.sl{margin-bottom:14px}.sl label{display:flex;justify-content:space-between;font:600 14px var(--hd);margin-bottom:6px;gap:10px}.sl output{color:var(--blue);font-family:var(--mono);white-space:nowrap}.sl input{width:100%;accent-color:#1565D8}
+/* hero */
+.q-hc{background:rgba(3,17,42,.6);border:1px solid rgba(156,200,255,.25);border-radius:22px;padding:16px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.q-hh{display:flex;justify-content:space-between;font:600 11px var(--mono);color:#9FB8D8;padding:0 4px 10px;gap:8px}.q-hh i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-right:6px;box-shadow:0 0 0 4px rgba(255,140,26,.2)}
+.q-cl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.q-cl div{background:#06204A;border:1px solid rgba(156,200,255,.2);border-radius:12px;padding:10px 12px}.q-cl small{font:600 9.5px var(--mono);color:#9FB8D8;letter-spacing:.05em}.q-cl b{display:block;font:800 22px var(--mono);color:#fff;margin-top:2px}.q-cl span{font:500 10.5px var(--mono);color:#9FB8D8}
+.q-sort{position:relative;height:250px;margin-top:8px;background:#06204A;border:1px solid rgba(156,200,255,.2);border-radius:12px;overflow:hidden}
+.q-sort canvas{position:absolute;inset:0;width:100%;height:100%}
+.q-bins{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px}
+.q-bins div{border-radius:9px;padding:6px 8px;text-align:center;font:700 10px var(--mono);color:#fff;background:rgba(3,17,42,.85);border-top:3px solid}.q-bins b{display:block;font:800 18px var(--hd)}
+.q-src{position:absolute;top:8px;left:10px;font:600 9.5px var(--mono);color:#9FB8D8}
+/* threat explainers */
+.q-th{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}.q-th button{min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 14px var(--hd);cursor:pointer}.q-th button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.q-tw{display:grid;grid-template-columns:1fr 1.1fr;gap:22px;margin-top:16px;align-items:center}
+.q-tx{padding:24px;animation:pop .35s both}.q-tx small{font:700 11px var(--mono);letter-spacing:.12em;color:var(--red)}.q-tx h3{font-size:22px;margin:6px 0 8px}.q-tx p{color:var(--mut);margin:0 0 10px}.q-tx .ov{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.q-tl{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);border-radius:20px;padding:20px;color:#fff}
+.q-tl svg{width:100%;display:block}
+/* loop */
+.q-lp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px;position:relative}
+.q-ls{padding:20px;transition:.35s}.q-ls small{font:700 11px var(--mono);letter-spacing:.1em;color:var(--mut)}.q-ls h3{font-size:17px;margin:6px 0}.q-ls p{margin:0;color:var(--mut);font-size:13.5px}
+.q-ls i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--tint);color:var(--blue);font:800 14px var(--hd);font-style:normal;margin-bottom:8px;transition:.35s}
+.q-ls.on{border-color:var(--blue);transform:translateY(-6px);box-shadow:0 16px 34px rgba(21,101,216,.14)}.q-ls.on i{background:var(--blue);color:#fff}
+.q-lpb{height:4px;background:var(--line);border-radius:99px;margin-top:14px;overflow:hidden}.q-lpb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .6s}
+@media(max-width:900px){.q-lp{grid-template-columns:1fr 1fr}}@media(max-width:480px){.q-lp{grid-template-columns:1fr}}
+/* 18 params */
+.q-pg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.q-gp{padding:20px}.q-gp>small{font:700 11px var(--mono);letter-spacing:.12em}.q-gp h3{font-size:20px;margin:4px 0 4px}.q-gp>p{color:var(--mut);font-size:13.5px;margin:0 0 12px}
+.q-word{display:flex;gap:4px;margin-bottom:12px}.q-word span{flex:1;text-align:center;font:800 22px var(--hd);border-radius:8px;padding:6px 0;cursor:pointer;transition:.25s;border:1px solid var(--line);background:#fff}
+.q-word span.on{color:#fff}
+.q-pd{min-height:112px;background:var(--soft);border-radius:12px;padding:12px 14px;animation:pop .3s both}.q-pd b{font:700 14.5px var(--hd);display:block;margin-bottom:4px}.q-pd p{margin:0;font-size:13.5px;color:var(--mut)}.q-pd em{font:600 11px var(--mono);font-style:normal;color:var(--blue)}
+@media(max-width:1000px){.q-pg{grid-template-columns:1fr}}
+/* profile */
+.q-pw{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;margin-top:26px;align-items:start}
+.q-at{display:grid;gap:8px}.q-at label{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:#fff;cursor:pointer;transition:.2s}.q-at label:has(input:checked){border-color:var(--blue);background:var(--tint)}
+.q-at input{appearance:none;width:42px;height:24px;border-radius:99px;background:#CBD5E1;position:relative;cursor:pointer;transition:.25s;margin:0}.q-at input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 1px 3px rgba(0,0,0,.2)}.q-at input:checked{background:var(--blue)}.q-at input:checked::after{left:21px}
+.q-at b{font:600 14.5px var(--hd);display:block}.q-at small{color:var(--mut);font-size:12.5px}
+.q-ps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.q-ps button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:600 13px var(--hd);cursor:pointer}.q-ps button:hover{border-color:var(--blue)}
+.q-wt{padding:20px}.q-wt h4{font:700 12px var(--mono);letter-spacing:.1em;margin:12px 0 8px;display:flex;justify-content:space-between}.q-wt h4:first-child{margin-top:0}
+.q-wr{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;font-size:13.5px;margin-bottom:6px}.q-wr .tr{height:16px;background:var(--soft);border-radius:6px;overflow:hidden}.q-wr .tr i{display:block;height:100%;border-radius:6px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.q-wr b{font:700 13px var(--mono);text-align:right}.q-wr b small{font-weight:600;font-size:10.5px;margin-left:4px}
+@media(max-width:900px){.q-pw{grid-template-columns:1fr}.q-wr{grid-template-columns:110px 1fr 64px}}
+/* calculator */
+.q-cw{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:22px;align-items:start}
+.q-tabs{display:flex;gap:6px;flex-wrap:wrap}.q-tabs button{flex:1;min-width:120px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;font:700 14px var(--hd);cursor:pointer;transition:.2s;text-align:left}.q-tabs button small{display:block;font:600 11px var(--mono);color:var(--mut)}.q-tabs button b{float:right;font-family:var(--mono)}
+.q-tabs button.on{color:#fff}.q-tabs button.on small{color:rgba(255,255,255,.8)}
+.q-pr{padding:18px 20px;margin-top:10px}
+.q-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.q-row:last-child{border:0}
+.q-row label{font:600 14px var(--hd)}.q-row label small{font:600 11px var(--mono);color:var(--mut);margin-right:6px}.q-row .bd{font:600 11px var(--mono);text-align:right}
+.q-row input[type=range]{grid-column:1/2;width:100%;accent-color:#1565D8}
+.q-gr{display:flex;gap:3px}.q-gr button{width:30px;height:26px;border-radius:7px;border:1px solid var(--line);background:#fff;font:700 11px var(--mono);cursor:pointer;color:var(--mut)}.q-gr button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.q-ef{grid-column:1/-1;font:500 11.5px var(--mono);color:#B25E00;min-height:0}
+.q-ex{padding:18px 20px;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}.q-ex label{font:600 13.5px var(--hd);display:block;margin-bottom:6px}.q-ex select{width:100%;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:500 14px var(--bd);background:#fff}
+.q-ex .ck{display:flex;gap:8px;align-items:center;font-size:13.5px;cursor:pointer}.q-ex .ck input{accent-color:#1565D8;width:17px;height:17px}
+.q-rs{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);color:#fff;border-radius:20px;padding:22px;position:sticky;top:86px}
+.q-rs>small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--sky)}
+.q-gz{position:relative;margin:8px auto 0;max-width:280px}.q-gz svg{width:100%;display:block}
+.q-ct{text-align:center;margin-top:-6px}.q-ct b{display:inline-block;font:800 15px var(--hd);border-radius:99px;padding:6px 14px;transition:.3s}.q-ct p{margin:6px 0 0;font-size:13px;color:#C7D9F5}
+.q-fs{display:grid;gap:8px;margin:14px 0}.q-fs div{display:grid;grid-template-columns:96px 1fr 44px;gap:8px;align-items:center;font-size:12.5px;color:#C7D9F5}.q-fs .tr{height:10px;background:rgba(156,200,255,.15);border-radius:99px;overflow:hidden}.q-fs .tr i{display:block;height:100%;border-radius:99px;transition:width .5s}.q-fs b{font:700 13px var(--mono);color:#fff;text-align:right}
+.q-ind{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.q-ind span{font:700 10.5px var(--mono);border-radius:6px;padding:4px 8px;background:rgba(156,200,255,.12);color:#5A7AA8;transition:.3s}.q-ind span.on{background:#FF8C1A;color:#03112A}
+.q-log{font-size:12.5px;color:#DCE7F8;display:grid;gap:5px}.q-log div{background:rgba(10,42,87,.8);border-radius:8px;padding:7px 9px;animation:pop .3s both}.q-log div b{color:#FFB37A}
+.q-cp{margin-top:10px;font:600 11.5px var(--mono);color:#9FB8D8}.q-cp i{display:block;height:6px;border-radius:99px;background:rgba(156,200,255,.15);margin-top:5px;overflow:hidden}.q-cp i em{display:block;height:100%;transition:width .4s}
+@media(max-width:1000px){.q-cw{grid-template-columns:1fr}.q-rs{position:static}.q-ex{grid-template-columns:1fr}}
+/* categories */
+.q-cg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.q-ck{padding:20px;border-top:5px solid}.q-ck small{font:700 11px var(--mono);letter-spacing:.1em}.q-ck h3{font-size:18px;margin:4px 0 2px}.q-ck .rg{font:800 26px var(--hd);margin:6px 0}.q-ck p{margin:0;color:var(--mut);font-size:13.5px}
+.q-bar{margin-top:16px;height:16px;border-radius:99px;display:grid;grid-template-columns:19fr 25fr 33fr 22fr;overflow:hidden}.q-bar i:nth-child(1){background:#94A3B8}.q-bar i:nth-child(2){background:#1565D8}.q-bar i:nth-child(3){background:#FF8C1A}.q-bar i:nth-child(4){background:#E60012}
+.q-bl{display:grid;grid-template-columns:19fr 25fr 33fr 22fr;font:600 11px var(--mono);color:var(--mut);margin-top:6px}
+@media(max-width:900px){.q-cg{grid-template-columns:1fr 1fr}}
+/* examples */
+.q-xw{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:26px;align-items:start}
+.q-xc{padding:16px}.q-xc svg{width:100%;display:block}.q-xc circle.pt{cursor:pointer;transition:r .25s}
+.q-xd{padding:22px;animation:pop .3s both}.q-xd small{font:700 11px var(--mono);letter-spacing:.12em;color:var(--blue)}.q-xd h3{font-size:20px;margin:6px 0 12px}
+.q-x3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.q-x3 div{background:var(--soft);border-radius:10px;padding:10px}.q-x3 small{font:600 10px var(--mono);color:var(--mut);letter-spacing:0}.q-x3 b{display:block;font:800 20px var(--hd)}
+.q-xs{display:flex;align-items:center;gap:12px;margin-top:12px}.q-xs b{font:800 40px var(--hd)}.q-xs span{font:700 13px var(--hd);border-radius:99px;padding:5px 12px;color:#fff}
+.q-xl{display:grid;gap:6px;margin-top:14px}.q-xl button{all:unset;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:8px;font-size:13.5px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:#fff}.q-xl button.on{border-color:var(--blue);background:var(--tint)}.q-xl button b{font:700 13px var(--mono)}
+@media(max-width:900px){.q-xw{grid-template-columns:1fr}}
+/* timeline */
+.q-tlw{margin-top:26px;padding:26px}.q-yr{position:relative;height:120px;margin:10px 10px 0}
+.q-yr .ax{position:absolute;left:0;right:0;top:86px;height:4px;background:var(--line);border-radius:99px}.q-yr .fill{position:absolute;left:0;top:86px;height:4px;background:linear-gradient(90deg,var(--blue),var(--orange),var(--red));border-radius:99px;width:0;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.q-mk{position:absolute;transform:translateX(-50%);text-align:center;width:170px;top:77px}.q-mk i{display:block;width:18px;height:18px;border-radius:50%;margin:0 auto 8px;border:4px solid #fff;box-shadow:0 0 0 2px currentColor;background:currentColor}.q-mk b{font:800 18px var(--hd);display:block;color:var(--ink)}.q-mk small{font-size:12px;color:var(--mut);display:block;line-height:1.3}
+.q-mk.up{top:auto;bottom:calc(100% - 95px);display:flex;flex-direction:column-reverse}.q-mk.up i{margin:8px auto 0}
+@media(max-width:700px){.q-mk{width:96px}.q-mk small{font-size:10.5px}}
+/* challenges */
+.q-chg{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:26px}
+.q-ch{padding:14px;cursor:pointer;transition:.3s;min-height:120px;display:flex;flex-direction:column;justify-content:space-between}.q-ch small{font:800 20px var(--hd);color:var(--tint);-webkit-text-stroke:1.2px var(--blue)}.q-ch b{font:600 13.5px var(--hd);line-height:1.3}
+.q-ch:hover,.q-ch.on{border-color:var(--blue);transform:translateY(-4px)}.q-ch.on{background:var(--navy);color:#fff}.q-ch.on small{color:var(--blue);-webkit-text-stroke:0}
+.q-chd{margin-top:14px;padding:20px;animation:pop .3s both}.q-chd h3{font-size:19px;margin-bottom:6px}.q-chd p{margin:0;color:var(--mut)}
+@media(max-width:1100px){.q-chg{grid-template-columns:repeat(4,1fr)}}@media(max-width:600px){.q-chg{grid-template-columns:1fr 1fr}}
+/* services */
+.q-sv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.q-svc{padding:22px;position:relative;overflow:hidden}.q-svc small{font:700 11px var(--mono);letter-spacing:.12em;color:var(--orange)}.q-svc h3{font-size:19px;margin:6px 0 6px}.q-svc p{color:var(--mut);font-size:14px;margin:0 0 12px}
+.q-svc ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}.q-svc li{display:flex;gap:8px;font-size:14px}.q-svc li .ic{color:var(--gd);margin-top:4px;flex:none}
+.q-svc .out{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font:600 12.5px var(--mono);color:var(--blue)}
+@media(max-width:900px){.q-sv{grid-template-columns:1fr}}
+main :is(h1,h2,h3,h4){text-transform:capitalize}
+#top .xh-banner-ai-nowrap{flex-wrap:wrap!important}
+#top .xh-banner-ai-nowrap>.xh-banner-ai-label{max-width:100%;white-space:normal!important;overflow-wrap:anywhere}
+#top .xh-banner-ai-nowrap>.xh-banner-ai-links{max-width:100%;flex-wrap:wrap}
+</style>
+<link rel="stylesheet" href="/assets/styles/faq-layout.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 7 6-3 6 3-2-7"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/></symbol>
+</defs></svg>
+
+<main data-customer-testimonials="off">
+<section class="hero" id="top" data-product="Quantum Risk Assessment India"><div class="wrap">
+<div>
+<div class="crumb">Home › Security › <b>Quantum Risk Assessment</b></div>
+<div class="kick"><span class="ai">QRA-S · DEC 2026 FRAMEWORK</span><span>For banks, NBFCs, insurers and market intermediaries</span></div>
+<h1>Know which systems to make <em>quantum-safe first.</em></h1>
+<p class="sub">India’s Quantum Risk Assessment Framework asks every financial institution to rank its systems by quantum risk and justify the order. XcellHost discovers your cryptography, runs the 18-parameter QRA-S on every application and turns the result into a board-ready remediation plan.</p>
+<div class="tw">Threats to plan for: <span id="tw"></span></div>
+<ul class="chk"><li>Cryptographic discovery, not guesswork</li><li>All 18 REVEAL · CHANGE · DAMAGE parameters</li><li>Profile-based weights by rule</li><li>Gates, overrides &amp; boundary rule applied</li><li>Planning year 2029, tested at 2033</li><li>Vendor &amp; ecosystem dependency register</li></ul>
+<div class="hst"><div><b data-n="18">0</b><small>parameters</small></div><div><b data-n="4">0</b><small>priority categories</small></div><div><b data-n="2029">0</b><small>CII planning year</small></div><div><b data-n="2033">0</b><small>enterprise-wide</small></div></div>
+<div class="ctas"><a class="btn o" href="#calculator">Try the QRA-S calculator <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn g" href="#services">How XcellHost helps</a></div>
+</div>
+<div class="dashw">
+<div class="fl a"><i></i><span>HNDL indicator set<small>Route 92 · Endurance 88</small></span></div>
+<div class="fl c"><span>Category I · 80.5<small>start this quarter</small></span></div>
+<div class="fl b"><i></i><span>Quick win found<small>ADC supports hybrid key exchange</small></span></div>
+<div class="q-hc">
+<div class="q-hh"><span><i></i>QUANTUM READINESS CLOCK</span><span id="qnow"></span></div>
+<div class="q-cl"><div><small>TO 2029 · CRITICAL INFO INFRA</small><b id="cd1">—</b><span>days to quantum resiliency target</span></div><div><small>TO 2033 · ENTERPRISE-WIDE</small><b id="cd2">—</b><span>days to quantum-resilient adoption</span></div></div>
+<div class="q-sort"><span class="q-src">SAMPLE ESTATE · APPLICATIONS BEING SCORED</span><canvas id="qcv"></canvas>
+<div class="q-bins"><div style="border-color:#E60012">CAT I<b id="b1">0</b></div><div style="border-color:#FF8C1A">CAT II<b id="b2">0</b></div><div style="border-color:#1565D8">CAT III<b id="b3">0</b></div><div style="border-color:#94A3B8">CAT IV<b id="b4">0</b></div></div></div>
+</div>
+</div>
+</div></section>
+
+<div class="trust"><div class="wrap"><span><svg class="ic"><use href="#i-shield"/></svg>ISO 27001 · 27017 · 27018</span><span><svg class="ic"><use href="#i-check"/></svg>ISO 20000-1</span><span><svg class="ic"><use href="#i-award"/></svg>SOC 2 Type I &amp; II</span><span><svg class="ic"><use href="#i-award"/></svg>MeitY empanelled</span><span><svg class="ic"><use href="#i-clock"/></svg>Since 1999</span><span><svg class="ic"><use href="#i-pin"/></svg>Mumbai, India</span></div></div>
+
+<section class="sec" id="threat"><div class="wrap">
+<div class="rv"><div class="ey">The threat</div><h2>The attack can start <span class="acc">before the quantum computer exists</span></h2>
+<p class="lead">Public-key cryptography protects how citizens sign, pay and prove identity. The framework tracks four ways quantum risk shows up. Pick one to see how it plays out.</p></div>
+<div class="q-th rv" id="qth"></div>
+<div class="q-tw"><div class="card q-tx" id="qtx"></div><div class="q-tl rv"><svg viewBox="0 0 520 230" id="qtsv"></svg></div></div>
+</div></section>
+
+<section class="sec soft" id="framework"><div class="wrap">
+<div class="rv"><div class="ey">The framework</div><h2>Assess, prioritise, remediate, <span class="acc">repeat</span></h2>
+<p class="lead">QRA-S, the Simple Assessment, is applied to every assessment unit. QRA-C, the Comprehensive Assessment for Category I and II systems, will be issued separately. Both sit inside a closed loop.</p></div>
+<div class="q-lp" id="qlp"></div><div class="q-lpb"><i id="qlpb"></i></div>
+<div class="q-pg" id="qpg"></div>
+</div></section>
+
+<section class="sec" id="profile"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · institution profile</div><h2>Your profile sets the weights, <span class="acc">by rule</span></h2>
+<p class="lead">Answer seven yes/no attributes. Each “yes” adds points to named parameters, then each factor is rescaled to 100, exactly as in Table 6 of the framework. Two assessors with the same profile always get the same weights.</p></div>
+<div class="q-pw"><div class="rv"><div class="q-ps" id="qps"></div><div class="q-at" id="qat"></div></div><div class="card q-wt rv" id="qwt"></div></div>
+</div></section>
+
+<section class="sec soft" id="calculator"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · QRA-S calculator</div><h2>Score one application, <span class="acc">end to end</span></h2>
+<p class="lead">Set the 18 parameters (1–100) with an evidence grade, then see the factor scores, the Quantum Risk Score, indicators, gates and overrides applied in the framework’s order. Weights come from the profile above. Illustrative tool; an assessment of record needs evidence.</p></div>
+<div class="q-ps rv" id="qpre" style="margin-top:22px"></div>
+<div class="q-cw"><div class="rv"><div class="q-tabs" id="qtabs"></div><div class="card q-pr" id="qpr"></div>
+<div class="card q-ex">
+<div><label for="qpur">Purpose of public-key cryptography</label><select id="qpur"><option value="c">Confidentiality (key establishment, encryption)</option><option value="s">Signatures / certificates</option><option value="b" selected>Both</option></select></div>
+<div><label for="qz">Planning year (Z)</label><select id="qz"><option>2029</option><option>2033</option></select></div>
+<div class="sl" style="margin:0"><label>Years to remediate <output id="qro">3</output></label><input type="range" id="qrem" min="1" max="10" value="3"></div>
+<div class="sl" style="margin:0"><label>Endurance: years data stays sensitive <output id="qeo">10</output></label><input type="range" id="qend" min="0" max="30" value="10"></div>
+<label class="ck"><input type="checkbox" id="qst"> Shared trust service (CA, HSM estate, IdP, KMS)</label>
+<label class="ck"><input type="checkbox" id="qmi"> Market infrastructure core function</label>
+</div></div>
+<div class="q-rs" id="qrs"></div></div>
+</div></section>
+
+<section class="sec" id="categories"><div class="wrap">
+<div class="rv"><div class="ey">Priority categories</div><h2>What each category <span class="acc">asks you to do</span></h2>
+<p class="lead">Thresholds are provisional and will be calibrated in pilot assessments.</p></div>
+<div class="q-cg" id="qcg"></div>
+<div class="rv"><div class="q-bar"><i></i><i></i><i></i><i></i></div><div class="q-bl"><span>1</span><span>20.0</span><span>45.0</span><span>78.0 → 100</span></div></div>
+</div></section>
+
+<section class="sec soft" id="examples"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · worked examples</div><h2>Eight systems, <span class="acc">scored by the framework</span></h2>
+<p class="lead">The framework’s worked examples, all at planning year 2029. Click a point or a row: position shows Exposure vs Severity, size shows Remediation difficulty.</p></div>
+<div class="q-xw"><div class="card q-xc rv"><svg viewBox="0 0 520 400" id="qxsv"></svg></div><div class="rv"><div class="card q-xd" id="qxd"></div><div class="q-xl" id="qxl"></div></div></div>
+</div></section>
+
+<section class="sec" id="timeline"><div class="wrap">
+<div class="rv"><div class="ey">National timeline</div><h2>Two horizons, <span class="acc">one planning year</span></h2>
+<p class="lead">The financial sector’s payment, settlement and market systems are, or support, Critical Information Infrastructure, so 2029 is the sector default. Every assessment is also run at 2033 and changes are reported to the board.</p></div>
+<div class="card q-tlw rv"><div class="q-yr" id="qyr"><div class="ax"></div><div class="fill" id="qyf"></div></div></div>
+</div></section>
+
+<section class="sec soft" id="challenges"><div class="wrap">
+<div class="rv"><div class="ey">Challenges the framework flags</div><h2>Why this is <span class="acc">harder than swapping algorithms</span></h2>
+<p class="lead">Fourteen challenges from the framework. Click any to read more.</p></div>
+<div class="q-chg" id="qchg"></div><div class="card q-chd" id="qchd"></div>
+</div></section>
+
+<section class="sec" id="services"><div class="wrap">
+<div class="rv"><div class="ey">How XcellHost helps</div><h2>From inventory to <span class="acc">board-approved plan</span></h2>
+<p class="lead">Product-neutral, evidence-led, and run from our Mumbai security team.</p></div>
+<div class="q-sv" id="qsv"></div>
+</div></section>
+
+<section class="sec soft" id="faq"><div class="wrap">
+<div class="rv"><div class="ey">FAQ</div><h2>Quantum risk assessment, <span class="acc">answered</span></h2></div>
+<div class="faq" id="faqL"></div>
+</div></section>
+</main>
+
+<script>
+(function(){
+const $=(s,c)=>(c||document).querySelector(s),$$=(s,c)=>[...(c||document).querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const count=el=>{const to=+el.dataset.n,t0=performance.now();const f=t=>{const k=RM?1:Math.min(1,(t-t0)/1300);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const CC={I:'#E60012',II:'#FF8C1A',III:'#1565D8',IV:'#94A3B8'};
+const catOf=s=>s>=78?'I':s>=45?'II':s>=20?'III':'IV';const RANK={IV:0,III:1,II:2,I:3},CATS=['IV','III','II','I'];
+const hi=(a,b)=>RANK[a]>=RANK[b]?a:b;
+
+/* typed */
+const TW=['harvest now, decrypt later.','trust now, forge later.','deploy now, exploit later.'];let ti=0,tc=0,td=1;
+(function tick(){if(RM){$('#tw').textContent=TW[0];return}const w=TW[ti];tc+=td;$('#tw').textContent=w.slice(0,tc);let d=td>0?60:25;if(tc===w.length){td=-1;d=1500}else if(tc===0){td=1;ti=(ti+1)%TW.length;d=300}setTimeout(tick,d)})();
+
+/* hero clock */
+function clk(){const n=new Date();$('#qnow').textContent=n.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+ const d=y=>Math.max(0,Math.ceil((new Date(y,11,31)-n)/864e5)).toLocaleString('en-IN');$('#cd1').textContent=d(2029);$('#cd2').textContent=d(2033)}clk();setInterval(clk,60000);
+
+/* hero sorter canvas */
+const cv=$('#qcv'),cx=cv.getContext('2d');let W=0,H=0,dots=[],bins={I:0,II:0,III:0,IV:0};
+function rs(){const r=cv.getBoundingClientRect(),dp=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dp;cv.height=H*dp;cx.setTransform(dp,0,0,dp,0,0)}rs();addEventListener('resize',rs);
+function spawn(){const s=Math.random();const c=s<.14?'I':s<.38?'II':s<.72?'III':'IV';const bi=CATS.length-1-RANK[c];dots.push({x:20+Math.random()*(W-40),y:24,vx:0,vy:0,c,tx:(bi+.5)*W/4,ty:H-62,t:0,sc:'scan'})}
+function step(){cx.clearRect(0,0,W,H);cx.strokeStyle='rgba(105,182,255,.18)';cx.setLineDash([3,4]);cx.beginPath();cx.moveTo(0,H*0.42);cx.lineTo(W,H*0.42);cx.stroke();cx.setLineDash([]);
+ cx.fillStyle='rgba(159,184,216,.8)';cx.font='600 9px IBM Plex Mono, monospace';cx.fillText('QRA-S SCORING',W-92,H*0.42-6);
+ dots.forEach(d=>{d.t++;if(d.y<H*0.42){d.y+=1.2;d.x+=Math.sin((d.t+d.x)/18)*.4}else{d.x+=(d.tx-d.x)*.06;d.y+=(d.ty-d.y)*.06}
+  const col=d.y<H*0.42?'#69B6FF':CC[d.c];cx.beginPath();cx.arc(d.x,d.y,d.y<H*0.42?3:4,0,7);cx.fillStyle=col;cx.shadowColor=col;cx.shadowBlur=d.y<H*0.42?0:8;cx.fill();cx.shadowBlur=0;
+  if(!d.done&&Math.abs(d.y-d.ty)<4){d.done=1;bins[d.c]++;$('#b'+(['I','II','III','IV'].indexOf(d.c)+1)).textContent=bins[d.c]}});
+ dots=dots.filter(d=>!d.done);requestAnimationFrame(step)}
+if(RM){bins={I:14,II:24,III:34,IV:28};['I','II','III','IV'].forEach((c,i)=>$('#b'+(i+1)).textContent=bins[c])}else{setInterval(()=>{if(W)spawn()},260);step()}
+
+/* threats */
+const TH=[['HNDL','Harvest now, decrypt later','Traffic recorded today on a public or partner path can be decrypted once a capable quantum computer exists. Anything that must stay secret beyond that date is already exposed.','Indicator set when Route and Endurance are both high and the cryptography provides confidentiality. With Data and customers at 80+, the minimum category is II.','rec'],
+ ['TNFL','Trust now, forge later','Signatures and certificates trusted today could be forged later, so long-lived signed instructions, contracts and demat records lose their legal force.','Indicator set when Enforceability and Endurance are both high and the cryptography is used for signatures or certificates. Minimum category II.','sig'],
+ ['FLEET','Deploy now, exploit later','Cards, ATMs, POS terminals and HSMs deployed today carry cryptography in hardware that a software release cannot change. Their refresh cycle sets the floor on how fast you can move.','Indicator set when Hardware and key material is scored high. Minimum category II; the reissuance cycle becomes the floor of the remediation schedule.','hw'],
+ ['ECOSYSTEM','Someone else holds the timeline','UPI, RTGS, SWIFT, exchanges and depositories set specifications no single institution controls. Your fix waits on theirs.','Indicator set when Control of the fix is scored high because an ecosystem body governs the specification. Recorded so the dependency is visible to the board.','eco']];
+let tk=0;$('#qth').innerHTML=TH.map((t,i)=>`<button class="${i?'':'on'}" data-i="${i}">${t[0]} · ${t[1]}</button>`).join('');
+function dth(){$$('#qth button').forEach(b=>b.classList.toggle('on',+b.dataset.i===tk));const t=TH[tk];
+ $('#qtx').innerHTML=`<small>${t[0]} INDICATOR</small><h3>${t[1]}</h3><p>${t[2]}</p><div class="ov"><b>In QRA-S:</b> ${t[3]}</div>`;const x=$('#qtx');x.style.animation='none';x.offsetHeight;x.style.animation='';
+ const A=RM?'':'';const sv=$('#qtsv');const mono='font-family="IBM Plex Mono" font-size="11" fill="#9FB8D8"';
+ const base=`<line x1="30" y1="170" x2="490" y2="170" stroke="rgba(156,200,255,.3)" stroke-width="2"/><text x="30" y="195" ${mono}>TODAY</text><text x="380" y="195" ${mono}>QUANTUM-CAPABLE</text><line x1="400" y1="40" x2="400" y2="170" stroke="#E60012" stroke-dasharray="4 4"/>`;
+ const an=(a,v,d,b)=>RM?'':`<animate attributeName="${a}" values="${v}" dur="${d}s" begin="${b||0}s" repeatCount="indefinite"/>`;
+ let g='';
+ if(t[4]==='rec')g=`<rect x="40" y="70" width="90" height="44" rx="10" fill="#1565D8"/><text x="85" y="97" text-anchor="middle" font-family="Sora" font-weight="700" font-size="13" fill="#fff">Bank</text><rect x="250" y="70" width="90" height="44" rx="10" fill="#12924f"/><text x="295" y="97" text-anchor="middle" font-family="Sora" font-weight="700" font-size="13" fill="#fff">Customer</text>
+ <circle r="7" fill="#FFB37A" cy="92">${an('cx','130;250','1.6')}</circle><path d="M190 92 L190 140" stroke="#E60012" stroke-dasharray="3 3"/><rect x="160" y="140" width="64" height="26" rx="6" fill="#E60012"/><text x="192" y="157" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="10" fill="#fff">RECORD</text>
+ <rect x="430" y="70" width="60" height="44" rx="10" fill="#7B3FE4"/><text x="460" y="97" text-anchor="middle" font-size="18">🔓</text><circle r="6" fill="#E60012" cy="153">${an('cx','224;430','2.4','.4')}</circle><text x="30" y="30" font-family="Sora" font-weight="700" font-size="14" fill="#fff">Ciphertext copied today, opened later</text>`;
+ if(t[4]==='sig')g=`<rect x="40" y="60" width="120" height="70" rx="10" fill="#fff"/><text x="100" y="85" text-anchor="middle" font-family="Sora" font-weight="700" font-size="12" fill="#041E42">Demat instruction</text><text x="100" y="110" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#12924f">✓ signed 2026</text>
+ <rect x="350" y="60" width="130" height="70" rx="10" fill="#fff"/><text x="415" y="85" text-anchor="middle" font-family="Sora" font-weight="700" font-size="12" fill="#041E42">Forged copy</text><text x="415" y="110" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#E60012">✓ “valid” signature</text>
+ <path d="M160 95 C 240 40, 270 150, 350 95" fill="none" stroke="#FF8C1A" stroke-width="2" stroke-dasharray="6 5">${an('stroke-dashoffset','22;0','1')}</path><text x="30" y="30" font-family="Sora" font-weight="700" font-size="14" fill="#fff">Signatures trusted today, forgeable later</text>`;
+ if(t[4]==='hw')g=[0,1,2,3,4].map(i=>`<rect x="${40+i*60}" y="80" width="46" height="62" rx="8" fill="#06204A" stroke="#69B6FF"/><rect x="${48+i*60}" y="90" width="30" height="18" rx="3" fill="#1565D8"/><text x="${63+i*60}" y="130" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#9FB8D8">${['ATM','POS','CARD','HSM','ATM'][i]}</text>`).join('')+`<rect x="40" y="152" height="6" rx="3" fill="#FF8C1A" width="0">${an('width','0;360','3')}</rect><text x="30" y="30" font-family="Sora" font-weight="700" font-size="14" fill="#fff">Fixed cryptography in the field</text><text x="30" y="60" ${mono}>refresh cycle sets the floor ↓</text>`;
+ if(t[4]==='eco')g=`<circle cx="260" cy="100" r="40" fill="#E60012"/><text x="260" y="105" text-anchor="middle" font-family="Sora" font-weight="800" font-size="13" fill="#fff">Ecosystem</text>`+['UPI','RTGS','SWIFT','Exchange','Depository'].map((n,i)=>{const a=i/5*Math.PI*2-1.57,x=260+130*Math.cos(a)*1.3,y=100+55*Math.sin(a)*1.1;return `<line x1="260" y1="100" x2="${x}" y2="${y}" stroke="#69B6FF" stroke-dasharray="3 3">${an('stroke-dashoffset','12;0','.8')}</line><rect x="${x-40}" y="${y-13}" width="80" height="26" rx="7" fill="#06204A" stroke="#69B6FF"/><text x="${x}" y="${y+4}" text-anchor="middle" font-family="IBM Plex Mono" font-size="10.5" fill="#fff">${n}</text>`}).join('')+`<text x="30" y="30" font-family="Sora" font-weight="700" font-size="14" fill="#fff">Your fix waits on theirs</text>`;
+ sv.innerHTML=(t[4]==='eco'?'':base)+g}
+$('#qth').onclick=e=>{const b=e.target.closest('button');if(b){tk=+b.dataset.i;dth()}};dth();
+
+/* closed loop */
+const LP=[['Assessment','Identify & discover','Inventory of assessment units, the purposes of public-key cryptography in each and their dependencies, with graded evidence.'],['Assessment','Quantify & prioritise','The Quantum Risk Score and Priority Categories, with gates, indicators and override rules.'],['Management','Mitigate & remediate','Remediation in category order, supported by vendor readiness stages and contract clauses.'],['Management','Govern & monitor','The assessment record, recalibration, governance roles and board reporting; each recalibration restarts the loop.']];
+$('#qlp').innerHTML=LP.map((l,i)=>`<div class="card q-ls rv"><i>${i+1}</i><small>${l[0].toUpperCase()}</small><h3>${l[1]}</h3><p>${l[2]}</p></div>`).join('');
+let li=0;const stl=()=>{$$('.q-ls').forEach((c,j)=>c.classList.toggle('on',j===li));$('#qlpb').style.width=((li+1)/4*100)+'%';li=(li+1)%4};stl();if(!RM)setInterval(stl,1700);
+
+/* parameters */
+const P={E:{n:'Exposure',w:'REVEAL',q:'What would a quantum attack reveal?',c:'#E60012',std:[20,20,15,10,20,15],p:[['E1','Route','Which network path the protected traffic and data travel, and so who can record the ciphertext today.'],['E2','Endurance','How many years the data or signatures stay sensitive, set by retention rules and the nature of the information.'],['E3','Value','How attractive the application is to an adversary whose quantum capability is scarce.'],['E4','Existing exposure','How long the material has already been available for recording. Remediation cannot remove this.'],['E5','Application of cryptography','What public-key crypto is used for: session setup, authentication, encryption at rest, signatures, certificates.'],['E6','Lead time','Whether current year + remediation time + endurance extends beyond the planning year.']]},
+ M:{n:'Remediation',w:'CHANGE',q:'What would have to change?',c:'#1565D8',std:[20,15,20,15,15,15],p:[['M1','Control of the fix','Who must change the cryptography: you, a vendor, a cloud provider, or an ecosystem body such as NPCI.'],['M2','Hardware & key material','Whether keys live in hardware a software release can’t change: HSMs, cards, ATMs, terminals, tokens.'],['M3','Agility','How easily algorithms, key sizes and protocols can change: configuration, release, or redevelopment.'],['M4','Network of dependents','How many other applications rely on this one for identity, keys, certificates or trust.'],['M5','Governance of change','Elapsed time a change needs, given integrations, release windows and recertification.'],['M6','External readiness','The vendor’s stage of quantum-resilient support and your contractual leverage over the date.']]},
+ S:{n:'Severity',w:'DAMAGE',q:'What would the damage be?',c:'#7B3FE4',std:[20,20,20,15,10,15],p:[['S1','Data & customers','Share of customers whose data the application handles, and how sensitive it is.'],['S2','Amount at risk','Value moving through or controlled by the application, and the loss from forged instructions.'],['S3','Market & systemic role','Whether failure would cascade beyond the institution, or the application is market infrastructure.'],['S4','Accountability','Regulatory and legal obligations engaged: incident reporting, DPDP notification, licence conditions.'],['S5','Going concern','Whether the business could continue if the application were withdrawn from service.'],['S6','Enforceability','Whether it produces signatures needed for legal or financial rights: payments, contracts, filings.']]}};
+const FK=['E','M','S'];
+$('#qpg').innerHTML=FK.map(f=>{const g=P[f];return `<div class="card q-gp rv" data-f="${f}"><small style="color:${g.c}">${g.n.toUpperCase()} · 6 PARAMETERS</small><h3>${g.q}</h3><p>Hover or tap a letter.</p><div class="q-word">${g.w.split('').map((l,i)=>`<span data-i="${i}" ${i?'':'class="on" '}style="${i?'':`background:${g.c};border-color:${g.c}`}">${l}</span>`).join('')}</div><div class="q-pd"></div></div>`}).join('');
+function dpd(card,i){const f=card.dataset.f,g=P[f],p=g.p[i];$$('.q-word span',card).forEach((s,j)=>{s.classList.toggle('on',j===i);s.style.background=j===i?g.c:'';s.style.borderColor=j===i?g.c:''});const d=$('.q-pd',card);d.style.animation='none';d.offsetHeight;d.style.animation='';d.innerHTML=`<em>${p[0]} · standard weight ${g.std[i]}%</em><b>${p[1]}</b><p>${p[2]}</p>`}
+$$('.q-gp').forEach(c=>{dpd(c,0);$('.q-word',c).addEventListener('mouseover',e=>{const s=e.target.closest('span');if(s)dpd(c,+s.dataset.i)});$('.q-word',c).addEventListener('click',e=>{const s=e.target.closest('span');if(s)dpd(c,+s.dataset.i)})});
+
+/* profile weights */
+const AT=[['dig','Digital-first','Over 70% of customer interactions online or mobile',[['E',0,5],['S',4,5]]],['long','Long-life','Many records retained beyond seven years',[['E',1,5],['E',3,5]]],['sys','Systemic','D-SIB, market infrastructure, payment system operator or CII',[['M',3,5],['S',2,5]]],['ven','Vendor-heavy','Over 60% of application systems vendor-supplied',[['M',0,5],['M',5,5]]],['hw','Hardware','Cards, ATMs, terminals or a substantial HSM estate',[['M',1,10]]],['sig','Signature','Core transactions depend on digital signatures',[['E',4,5],['S',5,5]]],['sm','Small','Under 10 lakh customers, or cooperative / small finance / payments bank',[['M',0,5],['M',5,5]]]];
+const prof=new Set(['dig','sys','ven']);
+const PRE=[['Large private bank',['dig','sys','ven']],['Life insurer',['long','ven','sig']],['Depository / MII',['long','sys','sig']],['Cooperative bank',['ven','sm']],['Card issuer & ATM operator',['dig','hw','ven']],['Sector default',[]]];
+$('#qps').innerHTML=PRE.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
+$('#qat').innerHTML=AT.map(a=>`<label><input type="checkbox" data-k="${a[0]}" ${prof.has(a[0])?'checked':''}><span><b>${a[1]}</b><small>${a[2]}</small></span></label>`).join('');
+let WTS={};
+function weights(){const out={};FK.forEach(f=>{const raw=P[f].std.slice();AT.forEach(a=>{if(prof.has(a[0]))a[3].forEach(([g,i,pt])=>{if(g===f)raw[i]+=pt})});const sum=raw.reduce((a,b)=>a+b,0);const ex=raw.map(v=>v*100/sum);const fl=ex.map(Math.floor);let left=100-fl.reduce((a,b)=>a+b,0);const ord=ex.map((v,i)=>[v-Math.floor(v),i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]);for(let k=0;k<left;k++)fl[ord[k][1]]++;out[f]=fl});return out}
+function dwt(){WTS=weights();$('#qwt').innerHTML=FK.map(f=>`<h4 style="color:${P[f].c}"><span>${P[f].n.toUpperCase()} · ${P[f].w}</span><span style="color:var(--mut)">Σ ${WTS[f].reduce((a,b)=>a+b,0)}</span></h4>`+P[f].p.map((p,i)=>{const w=WTS[f][i],d=w-P[f].std[i];return `<div class="q-wr"><span>${p[0]} ${p[1]}</span><div class="tr"><i style="width:${w/30*100}%;background:${P[f].c}"></i></div><b>${w}%<small style="color:${d>0?'#12924f':d<0?'#E60012':'#94A3B8'}">${d>0?'+'+d:d<0?d:'±0'}</small></b></div>`}).join('')).join('')+`<p class="note" style="margin:10px 0 0">Change vs sector default shown in green/red. Profile: ${[...prof].map(k=>AT.find(a=>a[0]===k)[1]).join(', ')||'none (sector default)'}.</p>`;calc()}
+$('#qat').onchange=e=>{const c=e.target;c.checked?prof.add(c.dataset.k):prof.delete(c.dataset.k);dwt()};
+$('#qps').onclick=e=>{const b=e.target.closest('button');if(!b)return;prof.clear();PRE[+b.dataset.i][1].forEach(k=>prof.add(k));$$('#qat input').forEach(c=>c.checked=prof.has(c.dataset.k));dwt()};
+
+/* calculator */
+const V={E:[88,85,80,70,85,80],M:[70,40,65,55,65,70],S:[85,80,70,80,85,80]};
+const G={E:Array(6).fill('A'),M:Array(6).fill('A'),S:Array(6).fill('A')};
+const BAND=v=>v<=20?['Low','#12924f']:v<=40?['Low–moderate','#1565D8']:v<=60?['Moderate','#B25E00']:v<=80?['Moderate–high','#FF8C1A']:['High','#E60012'];
+const eff=(f,i)=>{const g=G[f][i],v=V[f][i];return g==='U'?100:g==='C'?Math.min(100,v+20):v};
+let tab='E';
+function dtabs(fs){$('#qtabs').innerHTML=FK.map(f=>`<button class="${f===tab?'on':''}" data-f="${f}" style="${f===tab?`background:${P[f].c};border-color:${P[f].c}`:''}"><small>${P[f].w}</small>${P[f].n}<b>${fs?fs[f].toFixed(1):''}</b></button>`).join('')}
+function dpr(){const g=P[tab];$('#qpr').innerHTML=g.p.map((p,i)=>`<div class="q-row"><label for="r${tab}${i}"><small>${p[0]}</small>${p[1]} <span style="font:600 11px var(--mono);color:var(--mut)">· w ${WTS[tab][i]}%</span></label><span class="bd" id="bd${tab}${i}"></span><input type="range" id="r${tab}${i}" min="1" max="100" value="${V[tab][i]}" data-i="${i}" aria-label="${p[1]} score"><div class="q-gr" data-i="${i}">${['A','B','C','U'].map(x=>`<button class="${G[tab][i]===x?'on':''}" data-g="${x}" title="${{A:'Verified',B:'Attested',C:'Estimated (+20)',U:'Unknown (scored 100)'}[x]}">${x==='U'?'?':x}</button>`).join('')}</div><div class="q-ef" id="ef${tab}${i}"></div></div>`).join('');rowUpd()}
+function rowUpd(){P[tab].p.forEach((p,i)=>{const v=V[tab][i],e=eff(tab,i),b=BAND(e);$('#bd'+tab+i).innerHTML=`<span style="color:${b[1]}">${e} · ${b[0]}</span>`;$('#ef'+tab+i).textContent=G[tab][i]==='C'?`Estimated: ${v} raised by 20 → ${e}`:G[tab][i]==='U'?'Unknown: scored 100 until evidence is supplied':''})}
+$('#qpr').addEventListener('input',e=>{const r=e.target.closest('input[type=range]');if(!r)return;V[tab][+r.dataset.i]=+r.value;rowUpd();calc()});
+$('#qpr').addEventListener('click',e=>{const b=e.target.closest('.q-gr button');if(!b)return;const i=+b.parentNode.dataset.i;G[tab][i]=b.dataset.g;$$('button',b.parentNode).forEach(x=>x.classList.toggle('on',x===b));rowUpd();calc()});
+$('#qtabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.f;dpr();calc()}};
+['qpur','qz','qrem','qend','qst','qmi'].forEach(id=>$('#'+id).addEventListener('input',()=>{$('#qro').textContent=$('#qrem').value;$('#qeo').textContent=$('#qend').value;calc()}));
+['qst','qmi'].forEach(id=>$('#'+id).addEventListener('change',calc));
+const CPS=[['Retail mobile banking',{E:[90,85,80,75,85,80],M:[60,40,70,55,70,70],S:[85,85,75,80,85,80]},'b',3,10,0,0],['Internet-facing ADC (quick win)',{E:[95,80,75,75,85,80],M:[20,25,15,20,20,20],S:[80,80,80,75,80,80]},'c',1,10,0,0],['Card & ATM estate',{E:[75,70,75,70,80,80],M:[70,100,85,80,80,90],S:[75,80,70,75,70,70]},'b',6,5,0,0],['Root certificate authority',{E:[40,90,85,40,90,85],M:[40,90,60,95,75,60],S:[70,70,85,80,80,90]},'s',4,15,1,0],['Internal MIS report',{E:[15,20,25,15,30,15],M:[20,20,20,15,20,20],S:[10,10,5,5,5,5]},'c',1,1,0,0]];
+$('#qpre').innerHTML='<span class="note" style="align-self:center;margin-right:4px">Load an illustrative system:</span>'+CPS.map((c,i)=>`<button data-i="${i}">${c[0]}</button>`).join('');
+$('#qpre').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=CPS[+b.dataset.i];FK.forEach(f=>{V[f]=c[1][f].slice();G[f]=Array(6).fill('A')});$('#qpur').value=c[2];$('#qrem').value=c[3];$('#qend').value=c[4];$('#qst').checked=!!c[5];$('#qmi').checked=!!c[6];$('#qro').textContent=c[3];$('#qeo').textContent=c[4];dpr();calc()};
+let lastS=0,raf=0;
+function calc(){if(!WTS.E)return;const fs={};FK.forEach(f=>{fs[f]=P[f].p.reduce((a,_,i)=>a+WTS[f][i]*eff(f,i),0)/100});dtabs(fs);
+ const qrs=Math.round(Math.pow(fs.E,.4)*Math.pow(fs.M,.2)*Math.pow(fs.S,.4)*10)/10;const log=[];let cat;
+ const e=(f,i)=>eff(f,i),pur=$('#qpur').value,Z=+$('#qz').value,rem=+$('#qrem').value,end=+$('#qend').value,yr=new Date().getFullYear();
+ const ind={HNDL:e('E',0)>=80&&e('E',1)>=80&&pur!=='s',TNFL:e('S',5)>=80&&e('E',1)>=80&&pur!=='c',FLEET:e('M',1)>=80,ECOSYSTEM:e('M',0)>=80};
+ const st=$('#qst').checked,mi=$('#qmi').checked,special=st||mi||ind.FLEET;
+ const comp=Math.round(FK.reduce((a,f)=>a+G[f].filter(g=>g==='A'||g==='B').length,0)/18*100);
+ if(e('E',4)<=20&&!(special&&G.E[4]!=='A')){cat='IV';log.push(['Application gate','Application of cryptography ≤ 20 (symmetric/hash only). Category IV; reassess annually.'])}
+ else{if(e('E',4)<=20)log.push(['Application gate','Not applied: special system without Grade A evidence for E5, so assessed in full.']);
+  cat=catOf(qrs);log.push(['Score',`QRS ${qrs.toFixed(1)} → Category ${cat}`]);let ov=false;
+  const O=[[ind.HNDL&&e('S',0)>=80,'II','Harvest exposure (HNDL + Data & customers ≥ 80)'],[ind.TNFL,'II','Forgery exposure (TNFL)'],[ind.FLEET,'II','Field hardware (Fleet); refresh cycle is the schedule floor'],[st||e('M',3)>=80,'II','Shared trust service / Network of dependents ≥ 80; QRA-C once issued'],[mi,'I','Market infrastructure core function']];
+  O.forEach(o=>{if(o[0]){ov=true;const n=hi(cat,o[1]);if(n!==cat)log.push(['Override',`${o[2]} → minimum Category ${o[1]}`]);else log.push(['Override checked',`${o[2]}: already at ${cat}`]);cat=n}});
+  const anyInd=Object.values(ind).some(Boolean);[[78,'I'],[45,'II'],[20,'III']].forEach(([t,c])=>{if(qrs>=t-2&&qrs<t){log.push(['Boundary rule',`Within 2 points of ${t.toFixed(1)}${anyInd?' with an indicator set → raised to Category '+c:'; flagged, no indicator so unchanged'}`]);if(anyInd)cat=hi(cat,c)}});
+  if(!ov){if(yr+rem+end<Z){cat='IV';log.push(['Timing gate',`${yr} + ${rem} + ${end} = ${yr+rem+end} < ${Z}: protected material stops mattering first. Latest start: ${Z-rem-end}.`])}else log.push(['Timing gate',`${yr} + ${rem} + ${end} = ${yr+rem+end} ≥ ${Z}: not applied.`])}else log.push(['Timing gate','Not applied: an override covers this system.']);
+  if(fs.E>=75&&fs.S>=75&&fs.M<=40)log.push(['Quick win','Exposure & Severity ≥ 75, Remediation ≤ 40: fix first, category unchanged.'])}
+ const z2=Z===2029?2033:2029;const latest=Z-rem-end;
+ const A={E:[-90,90]};const ang=-Math.PI+Math.PI*Math.min(100,qrs)/100;
+ const arc=(a0,a1,c)=>{const p=a=>[140+105*Math.cos(Math.PI+Math.PI*a/100),140+105*Math.sin(Math.PI+Math.PI*a/100)];const [x0,y0]=p(a0),[x1,y1]=p(a1);return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A105 105 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="${c}" stroke-width="16"/>`};
+ const nx=140+92*Math.cos(ang),ny=140+92*Math.sin(ang);
+ $('#qrs').innerHTML=`<small>QUANTUM RISK SCORE · E<sup>0.4</sup> × M<sup>0.2</sup> × S<sup>0.4</sup></small><div class="q-gz"><svg viewBox="0 0 280 160">${arc(0,19.8,'#94A3B8')}${arc(20.2,44.8,'#1565D8')}${arc(45.2,77.8,'#FF8C1A')}${arc(78.2,100,'#E60012')}<line x1="140" y1="140" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="140" cy="140" r="8" fill="#fff"/><text x="140" y="118" text-anchor="middle" font-family="Sora" font-weight="800" font-size="34" fill="#fff" id="qsn">${qrs.toFixed(1)}</text></svg></div>
+ <div class="q-ct"><b style="background:${CC[cat]};color:${cat==='II'?'#03112A':'#fff'}">Category ${cat} · ${{I:'Immediate action',II:'Planned action',III:'Lifecycle remediation',IV:'Monitoring'}[cat]}</b><p>${{I:'Start a quantum resiliency programme this quarter; engage vendors and ecosystem bodies.',II:'Build quantum resilience in the next annual plan; monitor vendor roadmaps.',III:'Apply your crypto-agility standard at the next scheduled upgrade; reassess annually.',IV:'Record; reassess annually or on any change.'}[cat]}</p></div>
+ <div class="q-fs">${FK.map(f=>`<div><span>${P[f].n}</span><div class="tr"><i style="width:${fs[f]}%;background:${P[f].c==='#7B3FE4'?'#A78BFA':P[f].c==='#1565D8'?'#69B6FF':'#FF6B73'}"></i></div><b>${fs[f].toFixed(1)}</b></div>`).join('')}</div>
+ <div class="q-ind">${Object.keys(ind).map(k=>`<span class="${ind[k]?'on':''}">${k}</span>`).join('')}</div>
+ <div class="q-log">${log.map(l=>`<div><b>${l[0]}:</b> ${l[1]}</div>`).join('')}<div><b>Latest year to begin remediation:</b> ${latest} (Z ${Z} − ${rem} − ${end})${latest<=yr?' · <span style="color:#FF6B73">already passed</span>':''}</div></div>
+ <div class="q-cp">EVIDENCE COMPLETENESS ${comp}%${comp<70?' · PROVISIONAL (below 70%)':''}<i><em style="width:${comp}%;background:${comp<70?'#FF8C1A':'#2ECC71'}"></em></i></div>
+ <a class="btn o" style="width:100%;justify-content:center;margin-top:14px" href="mailto:support@xcellhost.cloud?subject=${encodeURIComponent('QRA-S result: Category '+cat+' ('+qrs.toFixed(1)+')')}&body=${encodeURIComponent(`Factor scores: Exposure ${fs.E.toFixed(1)}, Remediation ${fs.M.toFixed(1)}, Severity ${fs.S.toFixed(1)}\nQuantum Risk Score: ${qrs.toFixed(1)}\nCategory: ${cat}\nProfile: ${[...prof].join(', ')||'default'}\nPlanning year: ${Z}\n\nPlease help us run QRA-S across our estate.\n\nInstitution:\nContact:`)}">Run this across our estate</a>`}
+dwt();dpr();calc();
+
+/* categories */
+const CG=[['I','Immediate action','78.0–100','Highly exposed and severe in consequence. Start a programme this quarter and open formal engagement with vendors and ecosystem bodies.'],['II','Planned action','45.0–77.9','Materially exposed or severe. Build quantum resilience in the next annual plan; monitor vendor roadmaps.'],['III','Lifecycle remediation','20.0–44.9','Exposure or consequence is bounded. Apply the crypto-agility standard at the next upgrade; reassess annually.'],['IV','Monitoring','Below 20.0','Negligible exposure or consequence. Record and reassess. If placed here by the timing gate, start by the recorded year.']];
+$('#qcg').innerHTML=CG.map(c=>`<div class="card q-ck rv" style="border-top-color:${CC[c[0]]}"><small style="color:${CC[c[0]]}">CATEGORY ${c[0]}</small><h3>${c[1]}</h3><div class="rg">${c[2]}</div><p>${c[3]}</p></div>`).join('');
+
+/* worked examples */
+const EX=[['4.1','Retail internet & mobile banking',81.9,65.1,82.1,78.3,'HNDL','I'],['4.2','Depository participant & e-delivery instructions',86.3,75.2,77.6,80.5,'HNDL, TNFL','I'],['4.3','Life insurance policy administration',82.5,62.8,68.1,72.3,'HNDL, TNFL','II'],['4.4','Cooperative bank on hosted core banking',85.8,74.2,73.7,78.4,'HNDL','I (boundary rule)'],['4.5','ATM, POS & card estate',74.4,85.5,73.3,76.0,'Fleet','I (boundary rule)'],['4.6','Internet-facing app delivery controllers',78.6,19.4,79.4,59.7,'HNDL','II · quick win'],['4.7','Partner API gateway',80.5,67.3,70.1,73.5,'None','II'],['4.8','Internal management information system',18.9,19.6,7.3,13.0,'None','IV (timing gate)']];
+let xk=0;const X=v=>50+v*4.4,Y=v=>360-v*3.3;
+function dex(){const c0=x=>CC[x[7].split(' ')[0]];
+ $('#qxsv').innerHTML=`<rect x="50" y="30" width="440" height="330" fill="#F8FAFF"/><rect x="${X(75)}" y="30" width="${X(100)-X(75)}" height="${Y(75)-30}" fill="rgba(230,0,18,.06)"/><text x="${X(76)}" y="46" font-family="IBM Plex Mono" font-size="10" fill="#E60012">HIGH E + S</text>`+
+ [0,25,50,75,100].map(v=>`<line x1="${X(v)}" y1="30" x2="${X(v)}" y2="360" stroke="#DCE7F8"/><line x1="50" y1="${Y(v)}" x2="490" y2="${Y(v)}" stroke="#DCE7F8"/><text x="${X(v)}" y="378" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#667085">${v}</text><text x="42" y="${Y(v)+4}" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#667085">${v}</text>`).join('')+
+ `<text x="270" y="396" text-anchor="middle" font-family="Sora" font-weight="600" font-size="12" fill="#1C2A3A">Exposure →</text><text x="14" y="195" transform="rotate(-90 14 195)" text-anchor="middle" font-family="Sora" font-weight="600" font-size="12" fill="#1C2A3A">Severity →</text>`+
+ EX.map((x,i)=>`<g><circle class="pt" data-i="${i}" cx="${X(x[2])}" cy="${Y(x[4])}" r="${(i===xk?6:4)+x[3]/10}" fill="${c0(x)}" fill-opacity="${i===xk?.95:.7}" stroke="${i===xk?'#041E42':'#fff'}" stroke-width="${i===xk?3:2}">${RM?'':`<animate attributeName="r" from="0" to="${(i===xk?6:4)+x[3]/10}" dur=".6s" begin="${i*.08}s" fill="freeze"/>`}</circle><text x="${X(x[2])}" y="${Y(x[4])+4}" text-anchor="middle" font-family="IBM Plex Mono" font-weight="700" font-size="9.5" fill="#fff" pointer-events="none">${x[0]}</text></g>`).join('');
+ const x=EX[xk];$('#qxd').innerHTML=`<small>EXAMPLE ${x[0]}</small><h3>${x[1]}</h3><div class="q-x3"><div><small>EXPOSURE</small><b>${x[2]}</b></div><div><small>REMEDIATION</small><b>${x[3]}</b></div><div><small>SEVERITY</small><b>${x[4]}</b></div></div><div class="q-xs"><b>${x[5].toFixed(1)}</b><span style="background:${c0(x)}">Category ${x[7]}</span></div><p class="note" style="margin:8px 0 0">Indicators: ${x[6]}. Planning year 2029.</p>`;
+ $('#qxl').innerHTML=EX.map((e,i)=>`<button class="${i===xk?'on':''}" data-i="${i}"><span>${e[0]} · ${e[1]}</span><b style="color:${c0(e)}">${e[5].toFixed(1)}</b></button>`).join('')}
+$('#qxsv').addEventListener('click',e=>{const c=e.target.closest('circle.pt');if(c){xk=+c.dataset.i;dex()}});$('#qxl').onclick=e=>{const b=e.target.closest('button');if(b){xk=+b.dataset.i;dex()}};dex();
+
+/* timeline */
+const yr0=2026,yr1=2034,px=y=>(y-yr0)/(yr1-yr0)*100;const YM=[[2026,'Dec 2026','Framework published; QRA-S applies now','#1565D8',0],[2027.3,'Pilots','Pilot assessments calibrate thresholds & weights (dates TBC)','#69B6FF',1],[2029,'2029','CII quantum resiliency · sector planning year','#E60012',0],[2033,'2033','Enterprise-wide quantum-resilient adoption','#FF8C1A',1]];
+$('#qyr').insertAdjacentHTML('beforeend',YM.map(m=>`<div class="q-mk${m[4]?' up':''}" style="left:${Math.min(94,Math.max(6,px(m[0])))}%;color:${m[3]}"><i></i><b>${m[1]}</b><small>${m[2]}</small></div>`).join(''));
+$('#qyr').style.height='180px';
+new IntersectionObserver(es=>{if(es[0].isIntersecting){const n=new Date(),f=(n.getFullYear()+n.getMonth()/12-yr0)/(yr1-yr0)*100;$('#qyf').style.width=Math.max(4,f)+'%'}},{threshold:.4}).observe($('#qyr'));
+
+/* challenges */
+const CH=[['Multiplying crypto dependencies','Organisations discover several times more cryptographic dependencies than they first estimate, and those dependencies keep changing.'],['Interdependency trap','Even with a secure core database, data replicated across environments, APIs, caches, vendors and third parties is hard to assure.'],['Latency & performance','Post-quantum signatures are larger. Benchmarking PQC-enabled transactions is complex, and devices, networks and switches all feel the load.'],['Real-time payments','QR soundboxes have tiny RAM, switch links use ultra-small payloads, and settlements verify every signature in milliseconds.'],['End-to-end PQC','Every node in a tightly coupled transaction chain must stay within its latency budget; latency accumulates across the chain.'],['Hybrid mode complexity','Running classical and post-quantum stacks in parallel burdens networks and systems and complicates rollback.'],['Validation lag','Algorithm standards are published, but product and module validation is slower and costlier, and few validated quantum-resilient modules exist yet.'],['Shrinking crypto shelf life','Cryptographic useful life, not physical wear, now sets shelf life, while loans and sovereign bonds are signed with decades of validity.'],['Crypto agility in the organisation','Algorithms are often hardcoded in legacy apps, devices may not update, and agility is capped by the slowest vendor’s release cycle.'],['Interdependent transactions','A payment touches many parties; one party’s agility is limited by every other party’s.'],['Middle boxes','Legacy firewalls, load balancers and inspection proxies may silently drop larger hybrid handshakes, forcing a fallback to classical encryption.'],['HSM performance','HSMs are optimised for RSA and ECC; post-quantum and hybrid workloads may degrade them, meaning retrofit or replacement.'],['Cost burden','Discovery, hardware refresh, vendor upgrades and parallel running all cost money, especially for smaller institutions.'],['Consumer experience','Larger keys and handshakes must not slow down the apps, cards and payments customers use every day.']];
+let ck=0;$('#qchg').innerHTML=CH.map((c,i)=>`<div class="card q-ch rv${i?'':' on'}" data-i="${i}" tabindex="0" role="button"><small>${String(i+1).padStart(2,'0')}</small><b>${c[0]}</b></div>`).join('');
+function dch(){$$('.q-ch').forEach(c=>c.classList.toggle('on',+c.dataset.i===ck));const d=$('#qchd');d.style.animation='none';d.offsetHeight;d.style.animation='';d.innerHTML=`<h3>${String(ck+1).padStart(2,'0')} · ${CH[ck][0]}</h3><p>${CH[ck][1]}</p>`}
+$('#qchg').addEventListener('click',e=>{const c=e.target.closest('.q-ch');if(c){ck=+c.dataset.i;dch()}});$('#qchg').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.q-ch');if(c){ck=+c.dataset.i;dch()}}});dch();
+
+/* services */
+const SV=[['STEP 1','Discover & inventory','Self-assessment understates risk. We find the cryptography your inventory misses.',['Assessment-unit inventory: apps, shared crypto services, perimeter layers','Certificate, key, protocol and HSM discovery','Vendor and ecosystem dependency map','Evidence graded A/B/C for every answer'],'Output: cryptographic inventory + dependency register'],
+ ['STEP 2','Score with QRA-S','The 18-parameter assessment, run consistently on every unit.',['Institution profile and weights set by rule','Factor scores and Quantum Risk Score','Gates, indicators, overrides, boundary rule','Runs at 2029 and 2033; changes flagged'],'Output: prioritised register + board report'],
+ ['STEP 3','Remediate & govern','Turn the order into delivery, starting with quick wins.',['Hybrid key exchange on internet-facing ADCs and load balancers','Vendor readiness tracking and contract clauses','Crypto-agility standard for upgrades','Recalibration when vendors, scope or timelines change'],'Output: remediation roadmap + recalibrated record']];
+$('#qsv').innerHTML=SV.map(s=>`<div class="card q-svc rv"><small>${s[0]}</small><h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[3].map(l=>`<li><svg class="ic"><use href="#i-check"/></svg>${l}</li>`).join('')}</ul><div class="out">${s[4]}</div></div>`).join('');
+
+/* faq */
+const F=[['What is the Quantum Risk Assessment Framework?','Published by NITI Aayog with DSCI in December 2026, it gives Indian financial institutions a method to decide in what order to make systems quantum-resilient, and how to justify that order.'],
+ ['What is the difference between QRA-S and QRA-C?','QRA-S, the Simple Assessment, is an 18-parameter questionnaire for every assessment unit that gives a Quantum Risk Score and Priority Category. QRA-C, the Comprehensive Assessment for Category I and II systems, shared trust services and market infrastructure, will be issued separately.'],
+ ['How is the Quantum Risk Score calculated?','Each factor (Exposure, Remediation, Severity) is a weighted average of six parameters. The score is the weighted geometric mean E^0.4 × M^0.2 × S^0.4, on a 1–100 scale.'],
+ ['Is 2029 a compliance deadline?','No. The planning year is a planning assumption, set by reference to the national timeline: quantum resiliency across Critical Information Infrastructure by 2029 and enterprise-wide adoption by 2033. Completion dates for regulated entities are for the sector regulator.'],
+ ['What happens to answers we cannot evidence?','Unknown answers are scored 100 until evidence is supplied; estimates without evidence are raised by 20. An assessment below 70% completeness (Grade A or B) is reported to the board as provisional.'],
+ ['Does XcellHost recommend a particular PQC product?','No. Like the framework, our assessment uses published methods and is product-neutral. Remediation options are chosen on evidence.'],
+ ['Is this page or XcellHost endorsed by NITI Aayog?','No. XcellHost is an independent provider helping institutions apply the published framework. Always refer to the official document and your regulator’s directions.'],
+ ['How long does a first assessment take?','It depends on the number of assessment units and the evidence available. We scope it in the free workshop after setting your institution profile.']];
+$('#faqL').innerHTML=F.map(q=>`<div class="q faq-item"><button aria-expanded="false">${q[0]}<svg class="ic"><use href="#i-plus"/></svg></button><div class="a"><p>${q[1]}</p></div></div>`).join('');
+$$('.q button').forEach(b=>b.onclick=()=>{const q=b.parentNode,a=$('.a',q),o=q.classList.toggle('open');b.setAttribute('aria-expanded',o);a.style.maxHeight=o?a.scrollHeight+'px':0});
+const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:F.map(q=>({"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});document.head.appendChild(ld);
+
+/* reveal */
+const rev=el=>{el.classList.add('in');$$('[data-n]',el).forEach(count)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rev(e.target);io.unobserve(e.target)}}),{threshold:.05});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*60)+'ms';io.observe(el)});
+$$('.hst [data-n]').forEach(count);
+const vis=()=>$$('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)rev(el)});setTimeout(vis,1000);
+addEventListener('scroll', () => setTimeout(vis, 400), { passive: true });
+})();
+</script>
+</body>
+</html>
