@@ -5118,6 +5118,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "desc": null
               },
               {
+                "title": "LegalTech Cloud",
+                "href": "/legaltech",
+                "pill": null,
+                "desc": "Secure cloud desktops, document management and private AI for legal teams."
+              },
+              {
                 "title": "Pharmaceutical Cloud",
                 "href": "/pharmaceutical-cloud",
                 "pill": null,

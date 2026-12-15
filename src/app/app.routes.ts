@@ -555,6 +555,18 @@ export const routes: Routes = [
 
   { path: 'smart-manufacturing', title: 'Industry 5.0 & Smart Manufacturing | XcellHost', loadComponent: () => import('./pages/smart-manufacturing.page').then(m => m.SmartManufacturingPage) },
   {
+    path: 'legaltech',
+    title: 'LegalTech Cloud for Indian Law Firms & Legal Teams | XcellHost',
+    data: {
+      suppliedPageSlug: 'legaltech',
+      pageTitle: 'LegalTech Cloud for Indian Law Firms & Legal Teams | XcellHost',
+      searchTitle: 'LegalTech Cloud',
+      searchDescription: 'Explore cloud desktops, matter-centric document management, private AI contract review, backup and recovery for legal teams.',
+      completeSuppliedContent: true,
+    },
+    loadComponent: () => import('./pages/supplied-content.page').then(m => m.SuppliedContentPage),
+  },
+  {
     path: 'smart-infrastructure-elv',
     title: 'Smart Infrastructure & ELV Systems: 110+ Integrated Solutions | XcellHost',
     data: {
