@@ -150,7 +150,7 @@ export class CompanyPage {
 
   readonly managementTeam = COMPANY_TEAM.managementTeam;
 
-  readonly advisoryTeam = COMPANY_TEAM.advisoryTeam;
+  readonly advisoryTeam = COMPANY_TEAM.advisoryTeam.filter(member => member.name.trim() !== 'Upendra Joshi');
 
   readonly salesTeam = COMPANY_TEAM.salesTeam.filter(member => member.name !== 'Rahul Sanghavi');
 
