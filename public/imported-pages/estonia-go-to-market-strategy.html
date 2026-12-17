@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex">
+<title>Estonia Go-to-Market Strategy | XcellHost (Internal)</title>
+<meta name="theme-color" content="#041E42">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+html,:root{color-scheme:light;--blue:#1565D8;--blue2:#1769FF;--sky:#69B6FF;--navy:#041E42;--deep:#03112A;--orange:#FF8C1A;--green:#2ECC71;--gd:#12924f;--red:#E60012;--purple:#7B3FE4;--ink:#1C2A3A;--mut:#667085;--soft:#F3F7FF;--tint:#EAF2FF;--line:#DCE7F8;--hd:'Sora',system-ui,sans-serif;--bd:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 var(--bd);color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,h4{font-family:var(--hd);line-height:1.14;margin:0;letter-spacing:-.02em;text-wrap:balance;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}.sec{padding:84px 0;position:relative}.soft{background:linear-gradient(180deg,#F3F7FF,#fff)}
+.ey{font:600 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+h2{font-size:clamp(27px,3.3vw,40px);font-weight:700;color:#0B1736}
+.acc{color:var(--blue);background:linear-gradient(transparent 88%,rgba(105,182,255,.35) 88%) no-repeat 0 0/0 100%;transition:background-size 1s .3s}.in .acc{background-size:100% 100%}
+.lead{color:var(--mut);font-size:16.5px;margin:12px 0 0;max-width:76ch}
+.note{font-size:12.5px;color:var(--mut)}
+.ic{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 14.5px var(--hd);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(21,101,216,.15)}.btn.b{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.o{background:var(--orange);border-color:var(--orange);color:#03112A;position:relative;overflow:hidden}.btn.o::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.2s ease-in-out infinite}
+.btn.g{background:transparent;border-color:rgba(156,200,255,.4);color:#fff}
+@keyframes shine{60%,100%{left:130%}}@keyframes pop{from{opacity:0;transform:scale(.95)}}@keyframes bob{50%{transform:translateY(-8px)}}@keyframes blink{50%{opacity:0}}@keyframes drift{to{background-position:260px 130px}}@keyframes dash{to{stroke-dashoffset:-24}}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.card{background:linear-gradient(145deg,#fff,#F3F7FF);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px rgba(4,30,66,.05)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:48px 0 70px;background:radial-gradient(900px 520px at 78% 45%,rgba(21,101,216,.28),transparent 65%),radial-gradient(700px 400px at 10% 0%,rgba(105,182,255,.12),transparent 60%),linear-gradient(170deg,#06204A,#041E42 55%,#03112A)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(127,168,232,.45) 1.4px,transparent 1.7px) 0 0/26px 26px;-webkit-mask:radial-gradient(ellipse 60% 60% at 60% 45%,#000 30%,transparent 75%);mask:radial-gradient(ellipse 60% 60% at 60% 45%,#000 30%,transparent 75%);opacity:.5;animation:drift 40s linear infinite;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.02fr;gap:40px;align-items:center;position:relative}
+.crumb{font:500 11px var(--mono);letter-spacing:.08em;color:#9FB8D8;text-transform:uppercase}.crumb b{color:var(--sky);font-weight:500}
+.kick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 12px}.kick .ai{font:700 11px var(--mono);letter-spacing:.1em;background:var(--red);color:#fff;border-radius:99px;padding:4px 10px}.kick span:last-child{font:600 13px var(--hd);color:#C7D9F5}
+.hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:800}.hero h1 em{font-style:normal;color:var(--sky)}
+.sub{color:#C7D9F5;font-size:17px;margin:16px 0 14px;max-width:56ch}
+.tw{font:600 17px var(--hd);color:var(--sky);min-height:26px;margin-bottom:16px}.tw span{border-right:2px solid var(--sky);padding-right:3px;animation:blink .8s steps(1) infinite}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:0 0 22px;padding:0;list-style:none}.chk li{display:flex;gap:8px;align-items:center;font-size:14.5px;color:#DCE7F8}
+.chk li::before{content:"";flex:none;width:17px;height:17px;border-radius:4px;background:#1565D8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.hst{display:flex;gap:30px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(156,200,255,.2);margin-bottom:22px}.hst b{display:block;font:800 30px var(--hd)}.hst small{font-size:12.5px;color:#9FB8D8}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.dashw{position:relative;margin-top:30px}
+.dash{background:#fff;color:var(--ink);border-radius:20px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45);border:6px solid #0C2244}
+.dh{display:flex;justify-content:space-between;align-items:center;font:600 12px var(--mono);color:var(--mut);padding:2px 4px 10px}.dh b{font:700 14px var(--hd);color:#0B1736}.dh i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 0 4px rgba(46,204,113,.2)}
+.kp4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kp4 div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.kp4 small{font:600 10px var(--mono);color:var(--mut);letter-spacing:.06em}.kp4 b{display:block;font:800 19px var(--hd);color:#0B1736}.kp4 b.g{color:var(--gd)}.kp4 b.r{color:var(--red)}
+.dg{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-top:8px}
+.chart{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.chart small{font:600 10px var(--mono);color:var(--mut)}.chart svg{width:100%;height:96px;display:block}
+.wol{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;align-content:start;min-height:130px}
+.wo{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-size:11.5px;animation:pop .35s both}.wo em{font:700 9.5px var(--mono);font-style:normal;border-radius:4px;padding:1px 5px;color:#fff;grid-row:span 2;align-self:center}.wo b{font:600 11.5px var(--hd)}.wo span{color:var(--mut);font-size:10.5px}
+.aib{margin-top:8px;display:flex;gap:8px;align-items:center;background:linear-gradient(90deg,#EFE8FF,#EAF2FF);border-radius:10px;padding:8px 10px;font-size:12.5px;color:#3d2a7a}.aib b{font:700 10px var(--mono);background:var(--purple);color:#fff;border-radius:5px;padding:2px 6px}
+.fl{position:absolute;z-index:2;display:flex;gap:8px;align-items:center;background:rgba(6,32,74,.94);border:1px solid rgba(105,182,255,.4);border-radius:12px;padding:8px 12px;font:600 12px var(--hd);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:bob 4s ease-in-out infinite}.fl small{display:block;font:500 10.5px var(--mono);color:#9FB8D8}.fl i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.fl.a{top:-38px;left:8px}.fl.c{top:-38px;right:8px;background:var(--orange);border-color:var(--orange);color:#03112A;animation-delay:-1s}.fl.c small{color:#4a2a00}.fl.b{bottom:-40px;right:30px;animation-delay:-2s}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.chk{grid-template-columns:1fr}.kp4{grid-template-columns:1fr 1fr}.dg{grid-template-columns:1fr}.fl.a,.fl.b{display:none}.ctas .btn{flex:1;justify-content:center}}
+
+.trust{background:#fff;border-bottom:1px solid var(--line);padding:16px 0}.trust .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center}.trust span{display:flex;gap:8px;align-items:center;font:600 13.5px var(--hd)}.trust .ic{color:var(--blue)}
+
+/* deliver / faq / cta */
+.dlv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.dc{padding:20px}.dc .n{font:800 28px var(--hd);color:var(--tint);-webkit-text-stroke:1.5px var(--blue);line-height:1}.dc h3{font-size:17px;margin:10px 0 6px}.dc p{margin:0;color:var(--mut);font-size:14px}
+@media(max-width:900px){.dlv{grid-template-columns:1fr 1fr}}@media(max-width:560px){.dlv{grid-template-columns:1fr}}
+.faq{max-width:920px;margin-top:22px}.q{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px;overflow:hidden}
+.q button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;background:none;border:0;padding:17px 20px;text-align:left;font:600 16px var(--hd)}.q button .ic{color:var(--blue);transition:.25s}.q.open button .ic{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .35s}.q .a p{margin:0;padding:0 20px 18px;color:var(--mut)}
+.cta{background:linear-gradient(135deg,#1565D8,#0B3FA8);color:#fff;border-radius:24px;padding:40px;margin-top:50px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.cta h2{color:#fff;font-size:clamp(26px,3.2vw,40px)}.cta p{color:#DCE7F8;margin:10px 0 0}.cta .bb{display:flex;flex-wrap:wrap;gap:8px}.cta .btn.g{border-color:rgba(255,255,255,.5)}
+@media(max-width:860px){.cta{grid-template-columns:1fr;padding:28px 20px}}
+.src{padding-left:22px;font-size:13px;color:var(--mut);margin:14px 0 0}.src a{text-decoration:underline;color:var(--ink)}
+.sl{margin-bottom:14px}.sl label{display:flex;justify-content:space-between;font:600 14px var(--hd);margin-bottom:6px;gap:10px}.sl output{color:var(--blue);font-family:var(--mono);white-space:nowrap}.sl input{width:100%;accent-color:#1565D8}
+.gic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.g-cs{display:flex;gap:6px;flex-wrap:wrap}.g-cs a{font:600 12.5px var(--hd);padding:7px 12px;border-radius:99px;border:1px solid rgba(156,200,255,.3);color:#C7D9F5;text-decoration:none;transition:.2s}.g-cs a.on{background:#FF8C1A;border-color:#FF8C1A;color:#03112A}.g-cs a:hover{border-color:#fff;color:#fff}
+.g-int{display:inline-flex;align-items:center;gap:6px;font:700 10.5px var(--mono);letter-spacing:.1em;background:rgba(230,0,18,.18);color:#FF8A93;border:1px solid rgba(230,0,18,.4);border-radius:99px;padding:4px 10px}
+/* hero route */
+.g-rt{background:rgba(3,17,42,.65);border:1px solid rgba(156,200,255,.25);border-radius:22px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.g-rt svg{width:100%;display:block;border-radius:14px;background:#06204A}
+.g-rh{display:flex;justify-content:space-between;font:600 11px var(--mono);color:#9FB8D8;margin-bottom:8px;gap:8px}.g-rh i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FF8C1A;margin-right:6px;box-shadow:0 0 0 4px rgba(255,140,26,.2)}
+.g-k4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.g-k4 div{background:#06204A;border:1px solid rgba(156,200,255,.2);border-radius:10px;padding:8px 10px}.g-k4 small{font:600 9px var(--mono);color:#9FB8D8;letter-spacing:.04em}.g-k4 b{display:block;font:800 16px var(--mono);color:#fff}
+@media(max-width:600px){.g-k4{grid-template-columns:1fr 1fr}}
+/* snapshot */
+.g-sn{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.g-st{padding:18px}.g-st small{font:700 10.5px var(--mono);letter-spacing:.1em;color:var(--mut)}.g-st b{display:block;font:800 30px var(--hd);margin:6px 0 2px;color:var(--ink)}.g-st span{font-size:12.5px;color:var(--mut)}
+.g-st .bar{height:6px;background:var(--soft);border-radius:99px;margin-top:10px;overflow:hidden}.g-st .bar i{display:block;height:100%;width:0;border-radius:99px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:900px){.g-sn{grid-template-columns:1fr 1fr}}
+/* thesis */
+.g-th{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.g-tc{padding:22px;position:relative;overflow:hidden;transition:.3s}.g-tc:hover{transform:translateY(-6px)}.g-tc i{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;color:#fff;margin-bottom:12px}.g-tc i .gic{width:26px;height:26px}.g-tc h3{font-size:17px}.g-tc p{margin:6px 0 0;color:var(--mut);font-size:13.5px}
+.g-tc em{position:absolute;right:14px;top:10px;font:800 40px var(--hd);font-style:normal;color:var(--tint)}
+@media(max-width:1000px){.g-th{grid-template-columns:1fr 1fr}}@media(max-width:520px){.g-th{grid-template-columns:1fr}}
+/* regulatory */
+.g-rg{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px;align-items:start}
+.g-tl{padding:22px}.g-ev{display:grid;grid-template-columns:90px 1fr;gap:12px;padding-bottom:16px;position:relative}.g-ev::before{content:"";position:absolute;left:109px;top:8px;bottom:-2px;width:2px;background:var(--line)}.g-ev:last-child::before{display:none}
+.g-ev small{font:700 12px var(--mono);color:var(--mut);text-align:right;padding-top:2px}.g-ev div{padding-left:26px;position:relative;opacity:0;transform:translateX(-8px);transition:.5s}.g-ev div::before{content:"";position:absolute;left:1px;top:4px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--c)}
+.g-tl.in .g-ev div{opacity:1;transform:none}.g-ev b{display:block;font:600 14.5px var(--hd)}.g-ev span{color:var(--mut);font-size:13.5px}
+.g-tag{display:inline-block;font:700 10px var(--mono);border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:2px}
+.g-im{padding:22px}.g-im h4{font:700 12px var(--mono);letter-spacing:.1em;color:var(--blue);margin:0 0 10px}
+.g-ir{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14px;cursor:pointer}.g-ir:first-of-type{border:0}.g-ir i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--tint);color:var(--blue);transition:.3s}.g-ir b{font:600 14.5px var(--hd);display:block}.g-ir span{color:var(--mut);font-size:13.5px}
+.g-ir p{grid-column:2;margin:0;max-height:0;overflow:hidden;transition:max-height .4s;font-size:13.5px;color:#0B3FA8}.g-ir.open p{max-height:120px}.g-ir.open i{background:var(--blue);color:#fff}
+@media(max-width:900px){.g-rg{grid-template-columns:1fr}}
+/* segments bubble */
+.g-sg{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;margin-top:26px;align-items:start}
+.g-bc{padding:14px}.g-bc svg{width:100%;display:block}.g-bc circle.b{cursor:pointer;transition:stroke-width .2s}
+.g-sd{padding:22px;animation:pop .3s both}.g-sd small{font:700 11px var(--mono);letter-spacing:.12em}.g-sd h3{font-size:22px;margin:6px 0 8px}.g-sd p{color:var(--mut);margin:0 0 10px}
+.g-s3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.g-s3 div{background:var(--soft);border-radius:10px;padding:10px}.g-s3 small{font:600 10px var(--mono);color:var(--mut);letter-spacing:0}.g-s3 b{display:block;font:800 18px var(--hd)}
+.g-sd .lead2{display:flex;flex-wrap:wrap;gap:6px}.g-sd .lead2 span{border-radius:99px;padding:6px 11px;font:600 12.5px var(--hd);background:var(--tint);color:var(--blue)}
+@media(max-width:900px){.g-sg{grid-template-columns:1fr}}
+/* offering fit */
+.g-of{margin-top:26px;border:1px solid var(--line);border-radius:18px;overflow:auto;background:#fff}
+.g-of table{width:100%;border-collapse:collapse;min-width:720px}.g-of th{font:700 11.5px var(--mono);letter-spacing:.05em;padding:12px;background:#041E42;color:#fff;text-align:center}.g-of th:first-child{text-align:left}
+.g-of td{padding:11px 12px;border-top:1px solid var(--line);text-align:center;font-size:14px}.g-of td:first-child{text-align:left;font:600 14px var(--hd)}
+.g-dot{display:inline-block;width:22px;height:22px;border-radius:50%;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.g-of.in .g-dot{transform:scale(1)}
+.g-of tr:hover td{background:var(--soft)}
+.g-ofl{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mut)}.g-ofl span{display:flex;gap:6px;align-items:center}.g-ofl i{width:14px;height:14px;border-radius:50%}
+/* competition */
+.g-cp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.g-cc{padding:18px}.g-cc small{font:700 10.5px var(--mono);letter-spacing:.1em}.g-cc h3{font-size:16.5px;margin:6px 0}.g-cc p{margin:0 0 8px;color:var(--mut);font-size:13.5px}.g-cc .who{font-size:13px;color:var(--ink)}.g-cc .who b{font-family:var(--hd)}
+.g-cc .rel{margin-top:10px;font:700 11px var(--mono);border-radius:6px;padding:4px 8px;display:inline-block}
+@media(max-width:1000px){.g-cp{grid-template-columns:1fr 1fr}}@media(max-width:520px){.g-cp{grid-template-columns:1fr}}
+/* entry model */
+.g-em{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.g-en{padding:22px;cursor:pointer;transition:.3s;position:relative}.g-en:hover{transform:translateY(-4px)}.g-en.on{border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,101,216,.14),0 18px 36px rgba(21,101,216,.14)}
+.g-en .rec{position:absolute;top:-11px;left:22px;font:700 10.5px var(--mono);background:var(--orange);color:#03112A;border-radius:99px;padding:4px 10px}
+.g-en small{font:700 11px var(--mono);letter-spacing:.12em;color:var(--blue)}.g-en h3{font-size:19px;margin:6px 0}.g-en p{color:var(--mut);font-size:13.5px;margin:0 0 12px}
+.g-sc{display:grid;gap:6px}.g-sc div{display:grid;grid-template-columns:110px 1fr 26px;gap:8px;align-items:center;font-size:12.5px}.g-sc .tr{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.g-sc .tr i{display:block;height:100%;border-radius:99px;transition:width .8s}.g-sc b{font:700 12px var(--mono);text-align:right}
+@media(max-width:900px){.g-em{grid-template-columns:1fr}}
+/* roadmap */
+.g-rm{margin-top:26px;padding:24px}.g-rmh{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.g-ph{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px;position:relative}
+.g-pc{border-radius:16px;padding:16px;background:var(--soft);border:2px solid transparent;cursor:pointer;transition:.35s}.g-pc small{font:700 11px var(--mono);letter-spacing:.1em}.g-pc h3{font-size:17px;margin:4px 0 2px}.g-pc .mo{font:600 12px var(--mono);color:var(--mut)}
+.g-pc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}.g-pc li{display:flex;gap:8px;font-size:13px;opacity:.35;transition:.4s}.g-pc li::before{content:"○";color:var(--mut)}
+.g-pc.on{background:#fff;box-shadow:0 14px 30px rgba(4,30,66,.1)}.g-pc.on li,.g-pc.dn li{opacity:1}.g-pc.dn li::before,.g-pc.on li.ok::before{content:"✓";color:var(--gd)}
+.g-pb{height:6px;background:var(--line);border-radius:99px;margin-top:16px;overflow:hidden}.g-pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--orange),var(--green));transition:width .6s}
+@media(max-width:900px){.g-ph{grid-template-columns:1fr 1fr}}@media(max-width:520px){.g-ph{grid-template-columns:1fr}}
+/* revenue model */
+.g-rv{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px;align-items:start}
+.g-ri{padding:22px}.g-scn{display:inline-flex;background:var(--soft);border-radius:12px;padding:4px;margin-bottom:14px}.g-scn button{border:0;background:none;border-radius:9px;padding:9px 14px;font:600 13.5px var(--hd);cursor:pointer}.g-scn button.on{background:var(--blue);color:#fff}
+.g-rr{display:grid;grid-template-columns:1fr 92px 92px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px}.g-rr:first-of-type{border:0;font:700 11px var(--mono);color:var(--mut)}
+.g-rr input{width:100%;min-height:34px;border:1px solid var(--line);border-radius:8px;padding:0 8px;font:600 13px var(--mono);text-align:right}
+.g-ro{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);color:#fff;border-radius:20px;padding:22px}.g-ro>small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--sky)}
+.g-big{font:800 clamp(30px,4vw,42px) var(--hd);color:var(--green);line-height:1;margin:8px 0 2px}
+.g-yr{display:flex;align-items:flex-end;gap:14px;height:170px;margin:16px 0 6px}.g-yr div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}.g-yr i{width:100%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#2ECC71,#12924f);height:0;transition:height .9s cubic-bezier(.2,.7,.2,1)}.g-yr b{font:700 13px var(--mono);margin-bottom:6px}.g-yr span{font:600 11px var(--mono);color:#9FB8D8;margin-top:6px}
+.g-m3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g-m3 div{background:rgba(10,42,87,.8);border-radius:10px;padding:10px}.g-m3 small{font:600 9.5px var(--mono);color:#9FB8D8}.g-m3 b{display:block;font:800 17px var(--hd)}
+.g-ro p{color:#C7D9F5;font-size:12.5px;margin:10px 0 0}
+@media(max-width:900px){.g-rv{grid-template-columns:1fr}}
+/* risks */
+.g-rk{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px;align-items:start}
+.g-hm{padding:16px}.g-hm svg{width:100%;display:block}.g-hm g.rk{cursor:pointer}
+.g-rx{padding:22px;animation:pop .3s both}.g-rx small{font:700 11px var(--mono);letter-spacing:.12em}.g-rx h3{font-size:20px;margin:6px 0 8px}.g-rx p{color:var(--mut);margin:0}.g-rx .mit{margin-top:12px;background:#EFFBF4;border-radius:12px;padding:12px 14px;font-size:14px;color:#0B4F2A}.g-rx .mit b{display:block;font:700 11px var(--mono);letter-spacing:.08em;color:#12924f;margin-bottom:4px}
+@media(max-width:900px){.g-rk{grid-template-columns:1fr}}
+/* KPIs */
+.g-kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.g-kc{padding:18px;text-align:center}.g-kc .ring{width:110px;height:110px;margin:0 auto 8px;position:relative}.g-kc svg{width:110px;height:110px;transform:rotate(-90deg)}.g-kc circle{fill:none;stroke-width:10}.g-kc .t{stroke:var(--line)}.g-kc .v{stroke-linecap:round;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)}
+.g-kc .ring div{position:absolute;inset:0;display:grid;place-items:center;font:800 20px var(--hd)}.g-kc b{font:700 14px var(--hd);display:block}.g-kc span{font-size:12.5px;color:var(--mut)}
+@media(max-width:900px){.g-kp{grid-template-columns:1fr 1fr}}
+/* decisions */
+.g-dc{display:grid;gap:10px;margin-top:22px}.g-di{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 16px}.g-di .n{width:36px;height:36px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 15px var(--hd)}.g-di b{font:700 15px var(--hd);display:block}.g-di span{font-size:13.5px;color:var(--mut)}
+.g-di label{display:flex;gap:8px;align-items:center;font:600 13px var(--hd);cursor:pointer;white-space:nowrap}.g-di input{width:18px;height:18px;accent-color:#12924f}.g-di.ok{border-color:#BFE6CF;background:#F6FDF9}
+.g-src{margin-top:22px;font-size:13px;color:var(--mut)}.g-src li{margin-bottom:5px}.g-src a{color:var(--blue)}
+main :is(h1,h2,h3,h4){text-transform:capitalize}
+.hero .planning-notice{margin:12px 0;color:#C7D9F5;font-size:13px}
+.planning-notice a{text-decoration:underline}
+.g-cs{flex-wrap:nowrap;overflow-x:auto}
+.g-cs a{flex:none;white-space:nowrap}
+#top .xh-banner-ai-nowrap{flex-wrap:wrap!important}
+#top .xh-banner-ai-nowrap>.xh-banner-ai-label{max-width:100%;white-space:normal!important;overflow-wrap:anywhere}
+#top .xh-banner-ai-nowrap>.xh-banner-ai-links{max-width:100%;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="x-law" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+<symbol id="x-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></symbol>
+<symbol id="x-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/></symbol>
+<symbol id="x-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="x-up" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+<symbol id="x-gem" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/></symbol>
+<symbol id="x-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="x-code" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></symbol>
+<symbol id="x-hand" viewBox="0 0 24 24"><path d="M7 11l4-4 3 2 3-3 4 4-7 7-3-2-2 2-5-5z"/></symbol>
+<symbol id="x-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4 4 0 0 1 7 0"/></symbol>
+<symbol id="x-bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></symbol>
+</defs></svg>
+
+<main data-customer-testimonials="off">
+<section class="hero" id="top" data-product="Estonia Go-to-Market Strategy"><div class="wrap">
+<div>
+<div class="crumb">XcellHost › International expansion › <b>Estonia</b></div>
+<p class="planning-notice">🔒 <b>Internal — XcellHost leadership &amp; partners only.</b> Planning draft; figures to be validated before decisions. <a href="#decisions">Decisions needed →</a></p>
+<div class="kick"><span class="g-int">INTERNAL GTM STRATEGY</span><span id="hsub"></span></div>
+<h1 id="hh1"></h1>
+<p class="sub" id="hp"></p>
+<div class="tw">Lead with <span id="tw"></span></div>
+<div class="g-cs" style="margin:16px 0 4px"><a href="/botswana-go-to-market-strategy" target="_top" data-c="BW">🇧🇼 Botswana</a><a href="/namibia-go-to-market-strategy" target="_top" data-c="NA">🇳🇦 Namibia</a><a href="/georgia-go-to-market-strategy" target="_top" data-c="GE">🇬🇪 Georgia</a><a href="/estonia-go-to-market-strategy" target="_top" data-c="EE">🇪🇪 Estonia</a></div>
+<div class="hst" id="hst"></div>
+<div class="ctas"><a class="btn o" href="#revenue">Model the revenue <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn g" href="#roadmap">See the 18-month plan</a></div>
+</div>
+<div class="dashw">
+<div class="fl a"><i></i><span id="fla"></span></div>
+<div class="fl c"><span id="flc"></span></div>
+<div class="g-rt"><div class="g-rh"><span><i></i>MUMBAI → <span id="rcap"></span></span><span id="rclk"></span></div>
+<svg viewBox="0 0 520 300" id="rsv"></svg>
+<div class="g-k4" id="rk4"></div></div>
+</div>
+</div></section>
+
+<section class="sec" id="snapshot"><div class="wrap">
+<div class="rv"><div class="ey">Market snapshot</div><h2>Estonia <span class="acc">at a glance</span></h2><p class="lead" id="snl"></p></div>
+<div class="g-sn" id="gsn"></div>
+<div class="rv" style="margin-top:34px"><div class="ey">Why this market</div><h2 style="font-size:clamp(24px,3vw,32px)">The investment thesis</h2></div>
+<div class="g-th" id="gth"></div>
+</div></section>
+
+<section class="sec soft" id="regulation"><div class="wrap">
+<div class="rv"><div class="ey">Regulatory landscape</div><h2>Rules that <span class="acc">create demand</span></h2><p class="lead">Click an implication to see what it means for our offer. Summary only; confirm with local counsel.</p></div>
+<div class="g-rg"><div class="card g-tl rv" id="gtl"></div><div class="card g-im rv" id="gim"></div></div>
+</div></section>
+
+<section class="sec" id="segments"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · target segments</div><h2>Where to play <span class="acc">first</span></h2><p class="lead">Bubble size is estimated wallet; position is attractiveness vs ease of entry. Click a bubble. Scores are internal planning judgements.</p></div>
+<div class="g-sg"><div class="card g-bc rv"><svg viewBox="0 0 520 380" id="gbc"></svg></div><div class="card g-sd" id="gsd"></div></div>
+</div></section>
+
+<section class="sec soft" id="offer"><div class="wrap">
+<div class="rv"><div class="ey">Offer fit</div><h2>Which XcellHost products <span class="acc">lead, follow or wait</span></h2></div>
+<div class="g-of rv" id="gof"></div>
+<div class="g-ofl rv"><span><i style="background:#12924f"></i>Lead offer</span><span><i style="background:#1565D8"></i>Strong fit</span><span><i style="background:#9CC8FF"></i>Cross-sell later</span><span><i style="background:#E5E7EB"></i>Not now</span></div>
+<div class="rv" style="margin-top:34px"><div class="ey">Competitive landscape</div><h2 style="font-size:clamp(24px,3vw,32px)">Who we meet, <span class="acc">who we partner</span></h2><p class="lead">Named players are examples to validate during market research, not an assessment of them.</p></div>
+<div class="g-cp" id="gcp"></div>
+</div></section>
+
+<section class="sec" id="entry"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · entry model</div><h2>How we <span class="acc">enter</span></h2><p class="lead">Three options scored on speed, cost, control and risk. Click to compare.</p></div>
+<div class="g-em" id="gem"></div>
+</div></section>
+
+<section class="sec soft" id="roadmap"><div class="wrap">
+<div class="rv"><div class="ey">18-month roadmap</div><h2>Validate, land, expand, <span class="acc">scale</span></h2></div>
+<div class="card g-rm rv"><div class="g-rmh"><b style="font:700 15px var(--hd)" id="grmt">Phase 0</b><button class="btn" id="grmp">▶ Play roadmap</button></div><div class="g-ph" id="gph"></div><div class="g-pb"><i id="gpb"></i></div></div>
+</div></section>
+
+<section class="sec" id="revenue"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · revenue model</div><h2>Three-year revenue, <span class="acc">by segment</span></h2><p class="lead">Edit customers and average monthly revenue per customer (USD). All defaults are planning assumptions, not forecasts.</p></div>
+<div class="g-rv"><div class="card g-ri rv"><div class="g-scn" id="gscn"><button data-s="0.6">Conservative</button><button class="on" data-s="1">Base</button><button data-s="1.5">Aggressive</button></div><div id="grr"></div>
+<div class="sl" style="margin-top:14px"><label>FX: local currency per USD (approx.) <output id="gfxo"></output></label><input type="range" id="gfx" step="0.05"></div></div>
+<div class="g-ro rv" id="gro"></div></div>
+</div></section>
+
+<section class="sec soft" id="risks"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · risks</div><h2>What could go wrong, <span class="acc">and the plan</span></h2><p class="lead">Likelihood vs impact. Click a risk.</p></div>
+<div class="g-rk"><div class="card g-hm rv"><svg viewBox="0 0 440 340" id="ghm"></svg></div><div class="card g-rx" id="grx"></div></div>
+<div class="rv" style="margin-top:34px"><div class="ey">Success measures</div><h2 style="font-size:clamp(24px,3vw,32px)">18-month KPI targets</h2></div>
+<div class="g-kp" id="gkp"></div>
+</div></section>
+
+<section class="sec" id="decisions"><div class="wrap">
+<div class="rv"><div class="ey">Decisions needed</div><h2>What leadership <span class="acc">needs to approve</span></h2><p class="lead">Tick as decided; progress stays on this page only.</p></div>
+<div class="g-dc" id="gdc"></div>
+<div class="cta rv" id="cta"><div><h2>Next step: a 30-day validation sprint.</h2><p>Partner interviews, 10 customer discovery calls and legal review, then a go / no-go back to leadership.</p></div><div class="bb"><a class="btn o" id="gmail" href="#">Share feedback by email</a></div></div>
+<div class="rv"><h3 style="font-size:17px;margin-top:36px">Sources</h3><ol class="g-src" id="gsrc"></ol></div>
+<p class="note">Market figures from public sources (see list); scores, revenue and KPIs are internal assumptions.</p>
+</div></section>
+</main>
+
+<script>
+const D={"code": "EE", "name": "Estonia", "capital": "Tallinn", "ll": [24.75, 59.44], "tz": 2, "cur": "EUR (Euro)", "fx": [0.88, 0.78, 0.98], "win": [0, 100, -8, 68], "near": [["Helsinki", 24.94, 60.17, -58], ["Stockholm", 18.07, 59.33, -62], ["Frankfurt", 8.68, 50.11]], "sub": "Baltics · EU & eurozone · Digital-first state", "h1": "Estonia: <em>our EU front door, built for digital.</em>", "intro": "Estonia gives XcellHost a low-cost, fully digital EU base. NIS2 now applies through its amended Cybersecurity Act, tens of thousands of e-resident companies need cloud, email and security, and startups expect fast, remote-first suppliers. We propose a lean Tallinn entity via e-Residency, partners for local delivery, and Estonia as a hub for the Nordics and Baltics.", "tw": ["NIS2 compliance & managed SOC.", "cloud for e-resident companies.", "Microsoft 365 & Azure.", "DevOps for startups."], "fla": "NIS2 in force since 1 Jan 2026<small>Cybersecurity Act · RIA supervises</small>", "flc": "Recommended: lean EU hub + partners<small>Tallinn entity via e-Residency</small>", "hst": [["1.37M", "population"], [2.6, "2026 growth (OECD proj.)", 1, "", "%"], ["44K+", "e-resident companies"], ["2026", "NIS2 in force"]], "snl": "A small, highly digital EU and eurozone economy recovering after three years of decline. Forecasts for 2026 range from about 1.6% to 3.6%; we plan on the cautious end.", "snap": [["GDP Q1 2026", 10.2, 1, "€", "B", "one quarter, current prices", 45], ["REAL GROWTH 2026", 1.6, 1, "", "%", "EU Commission; OECD 2.6%", 30, "#12924f"], ["E-RESIDENT COMPANIES", 44, 0, "", "K+", "founded since 2014", 88, "#1565D8"], ["STARTUPS", 1500, 0, "~", "", "active, 43% linked to e-residents", 60, "#7B3FE4"]], "thesis": [["x-law", "#1565D8", "NIS2 now in force", "Cybersecurity Act amendments apply from 1 January 2026; many firms are unsure whether they are in scope and need help."], ["x-people", "#12924f", "A global SMB base", "E-residents have founded 44,000+ Estonian companies, mostly remote, cloud-first and in need of IT, email and security."], ["x-code", "#7B3FE4", "Startup & tech density", "About 1,500 startups and strong tech talent; fast buyers of cloud, DevOps and SOC services."], ["x-hand", "#FF8C1A", "Easy EU entry", "Company formation and administration are fully online, so an EU entity costs little and can be run from Mumbai."]], "laws": [["2018", "#94A3B8", "GDPR (EU)", "IN FORCE", "EU-wide data protection; Estonian Data Protection Inspectorate supervises."], ["2018", "#1565D8", "Cybersecurity Act", "BASE LAW", "National framework for essential services and the public sector."], ["10 Dec 2025", "#7B3FE4", "NIS2 amendments adopted", "ADOPTED", "Riigikogu passes amendments rather than a new statute; all Annex I and II sectors plus research institutions."], ["1 Jan 2026", "#12924f", "NIS2 in force", "IN FORCE", "Entities must self-register with the Information System Authority (RIA) and apply risk-management measures."], ["2026", "#FF8C1A", "EU CRA & CSA alignment", "NEXT", "Cyber Resilience Act and EU Cybersecurity Act incorporated nationally at the minimum level."]], "impl": [["x-law", "\"Am I in scope?\"", "Many firms still cannot tell if NIS2 applies.", "Lead with a fixed-price NIS2 scope & gap assessment, then sell the controls."], ["x-shield", "Risk management & reporting", "Entities need monitoring and incident reporting.", "Microsoft Perception managed SOC with EU-time-zone coverage and NIS2 incident playbooks."], ["x-people", "Management accountability", "Boards are personally accountable.", "Offer board briefings and quarterly NIS2 posture reports."], ["x-cloud", "GDPR & EU data location", "Customers expect EU-hosted data.", "Deliver on Azure/AWS EU regions or an EU data-centre partner; never imply India hosting by default."]], "seg": [["E-resident companies", 72, 80, 6, "#12924f", "Remote, cloud-first SMBs run by founders worldwide. Reach them via the e-Residency Marketplace and service providers.", ["M365", "Cloud backup", "Cyber readiness"]], ["NIS2 mid-market", 85, 55, 8, "#1565D8", "Manufacturers, logistics, energy, digital providers and others newly in scope, needing assessments and controls.", ["NIS2 assessment", "Managed SOC", "Backup & DR"]], ["Startups & scale-ups", 70, 70, 6, "#7B3FE4", "Product companies needing DevOps, cloud cost control and SOC 2 / ISO-ready security.", ["Cloud & DevOps", "Managed SOC", "VAPT"]], ["Fintech & financial", 82, 40, 8, "#E60012", "Payment, lending and crypto-adjacent firms under EU and Finantsinspektsioon expectations.", ["Managed SOC", "Compliance", "DR"]], ["IT service providers", 60, 75, 7, "#FF8C1A", "Local MSPs and accountants serving e-residents; ideal white-label and channel partners.", ["White-label SOC", "Backup", "M365 CSP"]]], "offers": [["Cloud hosting & private cloud", [2, 2, 3, 2, 2]], ["Backup & disaster recovery", [3, 3, 2, 3, 3]], ["Managed SOC (Microsoft Perception)", [1, 3, 3, 3, 3]], ["Microsoft 365 & Azure (CSP)", [3, 2, 2, 1, 3]], ["Data-protection compliance services", [2, 3, 2, 3, 1]], ["VAPT & cyber readiness", [2, 3, 3, 3, 2]], ["Tally / ERP on cloud", [0, 0, 0, 0, 0]], ["AI & GPU (Physical AI)", [0, 1, 2, 1, 0]]], "comp": [["PARTNER", "#12924f", "Local MSPs & e-Residency providers", "Serve thousands of e-resident and local firms; need security and cloud depth.", "e-Residency Marketplace providers, local MSPs", "White-label partner"], ["COMPETE", "#E60012", "Nordic & Baltic IT providers", "Established regional integrators and security firms.", "Regional integrators and MSSPs", "Differentiate on price & 24×7 SOC"], ["CO-SELL", "#1565D8", "Hyperscalers", "EU regions in Stockholm, Frankfurt and beyond serve Estonian customers.", "Microsoft Azure, AWS, Google Cloud", "Co-sell via CSP"], ["PARTNER", "#FF8C1A", "Audit & legal firms", "Advise on NIS2 scope and GDPR and need technical delivery.", "Big Four & Tallinn law firms", "Referral partner"]], "entry": [["Lean EU hub + partners", "Tallinn company via e-Residency, 1–2 local hires, EU-region hosting, channel partners.", [8, 8, 8, 8], "Cheap EU entity, credible presence, partners for reach.", true], ["Partner-only", "Resell through local MSPs; deliver from Mumbai.", [8, 9, 5, 7], "Fastest and cheapest; weaker for NIS2 trust.", false], ["Acquire a Baltic MSP", "Buy a small Estonian/Baltic MSP.", [6, 2, 8, 4], "Instant base; capital and integration risk.", false]], "phases": [["Validate", "Months 0–1", ["GDPR, NIS2 & tax review", "Form Tallinn company via e-Residency", "10 discovery calls (NIS2, startups)", "Go / no-go to board"]], ["Land", "Months 2–6", ["EU-region hosting design", "Fixed-price NIS2 scope assessment", "Sign 2 MSP/e-Residency partners", "First 5 reference customers"]], ["Expand", "Months 7–12", ["Managed SOC for NIS2 entities", "White-label SOC for MSPs", "Startup DevOps bundle", "First local hire"]], ["Scale", "Months 13–18", ["Extend to Latvia, Lithuania, Finland", "EU partner network of 8+", "ISO/NIS2 audit support", "Evaluate EU SOC presence"]]], "rev": [["E-resident companies", [20, 60, 120], 150], ["NIS2 mid-market", [3, 8, 15], 3500], ["Startups & scale-ups", [4, 10, 20], 1200], ["Fintech & financial", [1, 3, 5], 4500], ["IT service providers", [1, 3, 6], 2500]], "risks": [["Slow economic recovery", 3, 3, "Growth forecasts for 2026 range widely after three years of decline.", "Lead with mandatory NIS2 work and cost-saving cloud.", "CFO"], ["EU data-location expectations", 4, 4, "Customers expect EU hosting and EU-based support.", "Host in EU regions; disclose Mumbai support access; sign EU SCCs.", "Legal & Compliance"], ["Strong regional competitors", 4, 3, "Nordic and Baltic security firms are established.", "White-label through MSPs; win on 24×7 value.", "Head of International Sales"], ["Small domestic market", 4, 2, "About 1.37M people.", "Treat Estonia as the hub for the Baltics and Nordics.", "Head of International Sales"], ["NIS2 scope confusion", 3, 2, "Firms unsure if they are covered may delay buying.", "Free scope checker and webinars with partners.", "Head of International Sales"], ["EUR cost base", 2, 2, "Local salaries in EUR.", "Keep delivery in Mumbai; hire only sales locally.", "CFO"]], "kpi": [["1", "EU entity live", "1", "#1565D8", "Tallinn company formed"], ["40", "Customers", "0.5", "#12924f", "e-resident, NIS2, startups"], ["$0.6M", "Exit ARR", "0.4", "#FF8C1A", "by month 18"], ["3", "Partners", "0.6", "#7B3FE4", "MSP / e-Residency providers"]], "dec": [["Approve 30-day validation sprint", "Budget for legal, NIS2 and tax review."], ["Form Tallinn entity via e-Residency", "Lean EU hub; confirm director and banking."], ["EU hosting model", "Azure/AWS EU regions vs EU data-centre partner."], ["Pricing in EUR", "EUR price list for the EU market."], ["Baltic/Nordic scope", "Plan Estonia as the hub for neighbouring markets?"]], "src": [["OECD Economic Outlook 2026, Estonia", "https://www.oecd.org/en/publications/oecd-economic-outlook-volume-2026-issue-2_7d1b78b8-en/full-report/estonia_79e4da25.html"], ["European Commission, Economic forecast for Estonia (May 2026)", "https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages-including-country-reports/estonia/economic-forecast-estonia_en"], ["Statistics Estonia, Q1 2026 GDP", "https://www.stat.ee/en/news/economy-grew-fourth-quarter-row-gdp-24-q1"], ["NIS2 status in Estonia (nisd2.eu)", "https://nisd2.eu/en/wiki/timelines-and-status/nis2-status-estonia"], ["Grant Thornton Estonia, Cybersecurity Act in force", "https://www.grantthornton.ee/en/insights1/the-cybersecurity-act-is-in-force-but-the-market-is-still-looking-for-answers/"], ["RIA, ministry perspective on 2026", "https://www.ria.ee/en/ministrys-perspective-developments-and-next-steps"], ["e-Residency dashboard", "https://www.e-resident.gov.ee/et/dashboard/"], ["e-Residency, half of Estonian startups involve e-residents", "https://www.e-resident.gov.ee/en/blog/posts/half-of-estonian-startups-involve-e-residents"]]};
+(function(){
+const $=(s,c)=>(c||document).querySelector(s),$$=(s,c)=>[...(c||document).querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ic=id=>`<svg class="gic"><use href="#${id}"/></svg>`;const re=el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''};
+const USD=n=>'$'+(n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(0)+'K':Math.round(n));
+const count=el=>{const to=+el.dataset.n,dp=+(el.dataset.d||0),s=el.dataset.s||'',p=el.dataset.p||'',t0=performance.now();const f=t=>{const k=RM?1:Math.min(1,(t-t0)/1400);el.textContent=p+(to*(1-Math.pow(1-k,3))).toFixed(dp)+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+$$('.g-cs a').forEach(a=>a.classList.toggle('on',a.dataset.c===D.code));
+$('#hsub').textContent=D.sub;$('#hh1').innerHTML=D.h1;$('#hp').textContent=D.intro;$('#rcap').textContent=D.capital.toUpperCase();$('#fla').innerHTML=D.fla;$('#flc').innerHTML=D.flc;$('#snl').textContent=D.snl;
+$('#hst').innerHTML=D.hst.map(h=>`<div><b ${h.length>2?`data-n="${h[0]}" data-d="${h[2]}" data-p="${h[3]||''}" data-s="${h[4]||''}"`:''}>${h.length>2?'0':h[0]}</b><small>${h[1]}</small></div>`).join('');$$('#hst [data-n]').forEach(count);
+
+/* typed */
+let ti=0,tc=0,td=1;(function tick(){if(RM){$('#tw').textContent=D.tw[0];return}const w=D.tw[ti];tc+=td;$('#tw').textContent=w.slice(0,tc);let d=td>0?60:25;if(tc===w.length){td=-1;d=1400}else if(tc===0){td=1;ti=(ti+1)%D.tw.length;d=300}setTimeout(tick,d)})();
+
+/* route map: equirectangular window lon 0..100, lat -40..50 */
+const W=D.win||[5,100,-40,50];const P=(lo,la)=>[(lo-W[0])/(W[1]-W[0])*520,(W[3]-la)/(W[3]-W[2])*300];
+const hav=(a,b)=>{const R=6371,r=x=>x*Math.PI/180;const dl=r(b[1]-a[1]),dn=r(b[0]-a[0]);const h=Math.sin(dl/2)**2+Math.cos(r(a[1]))*Math.cos(r(b[1]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const MUM=[72.88,19.08],C=D.ll;const [x1,y1]=P(...MUM),[x2,y2]=P(...C);const mx=(x1+x2)/2,my=Math.min(y1,y2)-70;
+const dist=Math.round(hav(MUM,C)/10)*10;
+let dots='';for(let lo=W[0]+1;lo<W[1];lo+=3.2)for(let la=W[2]+2;la<W[3];la+=3.2){const [x,y]=P(lo,la);dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.1" fill="rgba(105,182,255,.18)"/>`}
+const hubs=[['Mumbai',...MUM,'#FF8C1A'],[D.capital,...C,'#2ECC71'],...D.near.map(n=>[n[0],n[1],n[2],'#69B6FF',n[3]])];
+$('#rsv').innerHTML=`${dots}<line x1="0" y1="${P(0,0)[1]}" x2="520" y2="${P(0,0)[1]}" stroke="rgba(156,200,255,.15)" stroke-dasharray="4 6"/><text x="6" y="${P(0,0)[1]-4}" font-family="IBM Plex Mono" font-size="8" fill="#5A7AA8">EQUATOR</text>
+<path id="rp" d="M${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}" fill="none" stroke="#FF8C1A" stroke-width="2" stroke-dasharray="6 6">${RM?'':'<animate attributeName="stroke-dashoffset" values="24;0" dur="1s" repeatCount="indefinite"/>'}</path>
+${D.near.map(n=>{const [a,b]=P(n[1],n[2]);return `<path d="M${x2} ${y2} L${a} ${b}" stroke="#69B6FF" stroke-opacity=".5" stroke-dasharray="3 4"/>`}).join('')}
+<g>${RM?'':`<animateMotion dur="4s" repeatCount="indefinite" rotate="auto"><mpath href="#rp"/></animateMotion>`}<path d="M-8 -3 L8 0 L-8 3 L-5 0Z" fill="#fff"/></g>
+${hubs.map((h,i)=>{const [x,y]=P(h[1],h[2]);return `<circle cx="${x}" cy="${y}" r="${i<2?14:9}" fill="${h[3]}" fill-opacity=".2">${RM?'':`<animate attributeName="r" values="${i<2?'8;18;8':'6;11;6'}" dur="2.4s" begin="${i*.4}s" repeatCount="indefinite"/>`}</circle><circle cx="${x}" cy="${y}" r="${i<2?5:3.5}" fill="${h[3]}"/><text x="${x+(h[4]||8)}" y="${y+(i===0?-8:14)}" font-family="${i<2?'Sora':'IBM Plex Mono'}" font-weight="700" font-size="${i<2?12:9}" fill="#fff">${h[0]}</text>`}).join('')}
+<text x="${mx}" y="${my+20}" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#FFB37A">${dist.toLocaleString('en-IN')} km</text>`;
+const tz=D.tz;const diff=5.5-tz;
+$('#rk4').innerHTML=[['DISTANCE',dist.toLocaleString('en-IN')+' km'],['TIME ZONE','UTC+'+tz],['BEHIND IST',diff+' h'],['CURRENCY',D.cur.split(' ')[0]]].map(k=>`<div><small>${k[0]}</small><b>${k[1]}</b></div>`).join('');
+const clk=()=>{const n=new Date(),u=n.getTime()+n.getTimezoneOffset()*6e4;const loc=new Date(u+tz*36e5),ist=new Date(u+5.5*36e5);const f=d=>d.toTimeString().slice(0,5);$('#rclk').textContent=`${D.capital} ${f(loc)} · Mumbai ${f(ist)}`};clk();setInterval(clk,30000);
+
+/* snapshot */
+$('#gsn').innerHTML=D.snap.map(s=>`<div class="card g-st rv"><small>${s[0]}</small><b data-n="${s[1]}" data-d="${s[2]}" data-p="${s[3]||''}" data-s="${s[4]||''}">0</b><span>${s[5]}</span><div class="bar"><i style="background:${s[7]||'#1565D8'}" data-w="${s[6]}"></i></div></div>`).join('');
+$('#gth').innerHTML=D.thesis.map((t,i)=>`<div class="card g-tc rv"><em>0${i+1}</em><i style="background:${t[1]}">${ic(t[0])}</i><h3>${t[2]}</h3><p>${t[3]}</p></div>`).join('');
+
+/* regulation */
+$('#gtl').innerHTML=`<h4 style="font:700 12px var(--mono);letter-spacing:.1em;color:var(--blue);margin:0 0 14px">KEY LAWS &amp; MILESTONES</h4>`+D.laws.map((l,i)=>`<div class="g-ev"><small>${l[0]}</small><div style="--c:${l[1]};transition-delay:${i*150}ms"><b>${l[2]}<span class="g-tag" style="background:${l[1]}22;color:${l[1]}">${l[3]}</span></b><span>${l[4]}</span></div></div>`).join('');
+$('#gim').innerHTML=`<h4>WHAT IT MEANS FOR XCELLHOST</h4>`+D.impl.map((m,i)=>`<div class="g-ir${i?'':' open'}"><i>${ic(m[0])}</i><div><b>${m[1]}</b><span>${m[2]}</span></div><p>→ ${m[3]}</p></div>`).join('');
+$('#gim').addEventListener('click',e=>{const r=e.target.closest('.g-ir');if(r)r.classList.toggle('open')});
+
+/* segments bubble */
+const SG=D.seg;let sk=0;const BX=v=>60+v*4.3,BY=v=>330-v*3;
+function dseg(){$('#gbc').innerHTML=`<rect x="60" y="30" width="430" height="300" fill="#F8FAFF"/><rect x="${BX(50)}" y="30" width="${BX(100)-BX(50)}" height="${BY(50)-30}" fill="rgba(46,204,113,.08)"/><text x="${BX(52)}" y="46" font-family="IBM Plex Mono" font-size="10" fill="#12924f">ATTACK FIRST</text><text x="66" y="46" font-family="IBM Plex Mono" font-size="10" fill="#667085">STRATEGIC BET</text><text x="${BX(52)}" y="322" font-family="IBM Plex Mono" font-size="10" fill="#667085">QUICK WINS</text>
+ ${[0,25,50,75,100].map(v=>`<line x1="${BX(v)}" y1="30" x2="${BX(v)}" y2="330" stroke="#E5ECF7"/><line x1="60" y1="${BY(v)}" x2="490" y2="${BY(v)}" stroke="#E5ECF7"/>`).join('')}
+ <text x="275" y="360" text-anchor="middle" font-family="Sora" font-weight="600" font-size="12" fill="#1C2A3A">Ease of entry →</text><text x="20" y="180" transform="rotate(-90 20 180)" text-anchor="middle" font-family="Sora" font-weight="600" font-size="12" fill="#1C2A3A">Attractiveness →</text>
+ ${SG.map((s,i)=>`<g><circle class="b" data-i="${i}" cx="${BX(s[2])}" cy="${BY(s[1])}" r="0" fill="${s[4]}" fill-opacity="${i===sk?.9:.55}" stroke="${i===sk?'#041E42':'#fff'}" stroke-width="${i===sk?3:2}">${RM?`<set attributeName="r" to="${10+s[3]*1.8}"/>`:`<animate attributeName="r" from="0" to="${10+s[3]*1.8}" dur=".7s" begin="${i*.1}s" fill="freeze"/>`}</circle><text x="${BX(s[2])}" y="${BY(s[1])+4}" text-anchor="middle" font-family="Sora" font-weight="700" font-size="10" fill="#fff" pointer-events="none">${s[0].split(' ')[0]}</text></g>`).join('')}`;
+ const s=SG[sk];const d=$('#gsd');re(d);d.innerHTML=`<small style="color:${s[4]}">SEGMENT ${sk+1} OF ${SG.length}</small><h3>${s[0]}</h3><p>${s[5]}</p><div class="g-s3"><div><small>ATTRACTIVENESS</small><b>${s[1]}</b></div><div><small>EASE</small><b>${s[2]}</b></div><div><small>WALLET</small><b>${'●'.repeat(Math.round(s[3]/2))}</b></div></div><p style="margin-bottom:8px"><b style="font-family:var(--hd)">Lead with:</b></p><div class="lead2">${s[6].map(x=>`<span>${x}</span>`).join('')}</div>`}
+$('#gbc').addEventListener('click',e=>{const c=e.target.closest('circle.b');if(c){sk=+c.dataset.i;dseg()}});
+let sgS=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!sgS){sgS=true;dseg()}},{threshold:.3}).observe($('#gbc'));dseg();
+
+/* offer fit */
+const OC=['#E5E7EB','#9CC8FF','#1565D8','#12924f'];
+$('#gof').innerHTML=`<table><tr><th>XCELLHOST OFFERING</th>${SG.map(s=>`<th>${s[0].toUpperCase()}</th>`).join('')}</tr>${D.offers.map((o,r)=>`<tr><td>${o[0]}</td>${o[1].map((v,c)=>`<td><span class="g-dot" style="background:${OC[v]};transition-delay:${(r*SG.length+c)*30}ms" title="${['Not now','Cross-sell later','Strong fit','Lead offer'][v]}"></span></td>`).join('')}</tr>`).join('')}</table>`;
+$('#gcp').innerHTML=D.comp.map(c=>`<div class="card g-cc rv"><small style="color:${c[1]}">${c[0]}</small><h3>${c[2]}</h3><p>${c[3]}</p><div class="who"><b>Examples:</b> ${c[4]}</div><span class="rel" style="background:${c[1]}1f;color:${c[1]}">${c[5]}</span></div>`).join('');
+
+/* entry model */
+const EM=D.entry;let ek=EM.findIndex(e=>e[4]);const SCL=['Speed to revenue','Low capex','Control','Low risk'];
+function dem(){$('#gem').innerHTML=EM.map((e,i)=>`<div class="card g-en rv in${i===ek?' on':''}" data-i="${i}">${e[4]?'<span class="rec">RECOMMENDED</span>':''}<small>OPTION ${String.fromCharCode(65+i)}</small><h3>${e[0]}</h3><p>${e[1]}</p><div class="g-sc">${e[2].map((v,j)=>`<div><span>${SCL[j]}</span><div class="tr"><i style="width:${i===ek?v*10:0}%;background:${i===ek?'#1565D8':'#9CC8FF'}" data-w="${v*10}"></i></div><b>${v}</b></div>`).join('')}</div><p style="margin:12px 0 0;font-size:13px"><b style="font-family:var(--hd)">Total:</b> ${e[2].reduce((a,b)=>a+b,0)}/40 · ${e[3]}</p></div>`).join('');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#gem .g-en:not(.on) .tr i').forEach(i=>i.style.width=i.dataset.w+'%')))}
+$('#gem').addEventListener('click',e=>{const c=e.target.closest('.g-en');if(c){ek=+c.dataset.i;dem()}});dem();
+
+/* roadmap */
+const PH=D.phases;const PC=['#69B6FF','#1565D8','#FF8C1A','#12924f'];let pk=0,pt=null;
+$('#gph').innerHTML=PH.map((p,i)=>`<div class="g-pc" data-i="${i}" style="border-color:transparent"><small style="color:${PC[i]}">PHASE ${i}</small><h3>${p[0]}</h3><div class="mo">${p[1]}</div><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+function dph(){$$('.g-pc').forEach((c,i)=>{c.classList.toggle('on',i===pk);c.classList.toggle('dn',i<pk);c.style.borderColor=i===pk?PC[i]:'transparent'});$('#gpb').style.width=((pk+1)/PH.length*100)+'%';$('#grmt').textContent=`Phase ${pk} · ${PH[pk][0]} · ${PH[pk][1]}`;
+ $$('.g-pc.on li').forEach((l,j)=>{l.classList.remove('ok');setTimeout(()=>l.classList.add('ok'),RM?0:300+j*350)})}
+$('#gph').addEventListener('click',e=>{const c=e.target.closest('.g-pc');if(c){clearInterval(pt);pt=null;$('#grmp').textContent='▶ Play roadmap';pk=+c.dataset.i;dph()}});
+$('#grmp').onclick=()=>{if(pt){clearInterval(pt);pt=null;$('#grmp').textContent='▶ Play roadmap';return}pk=0;dph();$('#grmp').textContent='❚❚ Pause';pt=setInterval(()=>{if(pk>=PH.length-1){clearInterval(pt);pt=null;$('#grmp').textContent='↺ Replay';return}pk++;dph()},RM?400:2600)};dph();
+let rmS=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!rmS&&!RM){rmS=true;$('#grmp').click()}},{threshold:.4}).observe($('#gph'));
+
+/* revenue model */
+const RV=D.rev.map(r=>({n:r[0],c:r[1].slice(),a:r[2]}));let scn=1;
+$('#gfx').min=D.fx[1];$('#gfx').max=D.fx[2];$('#gfx').value=D.fx[0];
+$('#grr').innerHTML=`<div class="g-rr"><span>SEGMENT</span><span style="text-align:right">CUSTOMERS Y3</span><span style="text-align:right">USD / MONTH</span></div>`+RV.map((r,i)=>`<div class="g-rr"><span>${r.n}</span><input type="number" min="0" data-i="${i}" data-k="c" value="${r.c[2]}" aria-label="${r.n} customers"><input type="number" min="0" step="50" data-i="${i}" data-k="a" value="${r.a}" aria-label="${r.n} monthly revenue"></div>`).join('');
+$('#grr').addEventListener('input',e=>{const t=e.target;if(!t.dataset.k)return;const r=RV[+t.dataset.i];if(t.dataset.k==='a')r.a=+t.value||0;else{const y3=+t.value||0;r.c=[Math.round(y3*.25),Math.round(y3*.6),y3]}drev()});
+$('#gscn').onclick=e=>{const b=e.target.closest('button');if(!b)return;scn=+b.dataset.s;$$('#gscn button').forEach(x=>x.classList.toggle('on',x===b));drev()};
+$('#gfx').addEventListener('input',drev);
+function drev(){const fx=+$('#gfx').value;$('#gfxo').textContent=fx.toFixed(2)+' '+D.cur.split(' ')[0];
+ const yr=[0,1,2].map(y=>RV.reduce((s,r)=>s+Math.round(r.c[y]*scn)*r.a*12*(y===0?.5:1),0));const arr=RV.reduce((s,r)=>s+Math.round(r.c[2]*scn)*r.a*12,0);const cust=RV.reduce((s,r)=>s+Math.round(r.c[2]*scn),0);const mx=Math.max(...yr,1);
+ $('#gro').innerHTML=`<small>3-YEAR CUMULATIVE REVENUE · ${['','','',''][0]}${scn===1?'BASE':scn<1?'CONSERVATIVE':'AGGRESSIVE'}</small><div class="g-big">${USD(yr.reduce((a,b)=>a+b,0))}</div><span style="color:#C7D9F5;font-size:13px">≈ ${D.cur.split(' ')[0]} ${(yr.reduce((a,b)=>a+b,0)*fx/1e6).toFixed(1)}M at ${fx.toFixed(2)}/USD</span>
+ <div class="g-yr">${yr.map((v,i)=>`<div><b>${USD(v)}</b><i data-h="${v/mx*100}"></i><span>YEAR ${i+1}</span></div>`).join('')}</div>
+ <div class="g-m3"><div><small>EXIT ARR (Y3)</small><b>${USD(arr)}</b></div><div><small>CUSTOMERS (Y3)</small><b>${cust}</b></div><div><small>AVG / CUSTOMER</small><b>${USD(cust?arr/cust/12:0)}/mo</b></div></div>
+ <p>Year 1 counted at half (customers onboard through the year). Customers ramp 25% → 60% → 100% of the Y3 figure. Excludes partner margin and taxes.</p>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#gro .g-yr i').forEach(i=>i.style.height=Math.max(2,+i.dataset.h)+'%')))}
+let rvS=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!rvS){rvS=true;drev()}},{threshold:.3}).observe($('#gro'));drev();
+
+/* risks */
+const RK=D.risks;let rk=0;const HX=v=>70+v*70,HY=v=>290-v*55;
+function drk(){$('#ghm').innerHTML=[1,2,3,4,5].map(i=>[1,2,3,4,5].map(j=>{const s=i*j;const c=s>=15?'#FFE3E5':s>=8?'#FFF1E3':'#EFFBF4';return `<rect x="${HX(i)-35}" y="${HY(j)-27}" width="68" height="53" rx="6" fill="${c}"/>`}).join('')).join('')+
+ `<text x="245" y="332" text-anchor="middle" font-family="Sora" font-weight="600" font-size="12" fill="#1C2A3A">Likelihood →</text><text x="14" y="150" transform="rotate(-90 14 150)" text-anchor="middle" font-family="Sora" font-weight="600" font-size="12" fill="#1C2A3A">Impact →</text>`+
+ RK.map((r,i)=>{const off=RK.slice(0,i).filter(x=>x[1]===r[1]&&x[2]===r[2]).length*16;return `<g class="rk" data-i="${i}" transform="translate(${HX(r[1])-8+off},${HY(r[2])})"><circle r="${i===rk?14:11}" fill="${r[1]*r[2]>=15?'#E60012':r[1]*r[2]>=8?'#FF8C1A':'#12924f'}" stroke="${i===rk?'#041E42':'#fff'}" stroke-width="2.5">${RM?'':`<animate attributeName="r" from="0" to="${i===rk?14:11}" dur=".5s" begin="${i*.08}s" fill="freeze"/>`}</circle><text y="4" text-anchor="middle" font-family="Sora" font-weight="800" font-size="11" fill="#fff" pointer-events="none">${i+1}</text></g>`}).join('');
+ const r=RK[rk],sc=r[1]*r[2];const x=$('#grx');re(x);x.innerHTML=`<small style="color:${sc>=15?'#E60012':sc>=8?'#B25E00':'#12924f'}">RISK ${rk+1} · SCORE ${sc}/25</small><h3>${r[0]}</h3><p>${r[3]}</p><div class="mit"><b>MITIGATION</b>${r[4]}</div><p class="note" style="margin-top:10px">Owner: ${r[5]}</p>`}
+$('#ghm').addEventListener('click',e=>{const g=e.target.closest('g.rk');if(g){rk=+g.dataset.i;drk()}});drk();
+
+/* KPIs */
+$('#gkp').innerHTML=D.kpi.map(k=>`<div class="card g-kc rv"><div class="ring"><svg viewBox="0 0 110 110"><circle class="t" cx="55" cy="55" r="45"/><circle class="v" cx="55" cy="55" r="45" stroke="${k[3]}" stroke-dasharray="282.7" stroke-dashoffset="282.7" data-f="${k[2]}"/></svg><div>${k[0]}</div></div><b>${k[1]}</b><span>${k[4]}</span></div>`).join('');
+
+/* decisions */
+const dk=JSON.parse((()=>{try{return localStorage.getItem('gtm-'+D.code)}catch(e){return null}})()||'[]');
+$('#gdc').innerHTML=D.dec.map((d,i)=>`<div class="card g-di rv${dk.includes(i)?' ok':''}"><span class="n">${i+1}</span><div><b>${d[0]}</b><span>${d[1]}</span></div><label><input type="checkbox" data-i="${i}" ${dk.includes(i)?'checked':''}> Decided</label></div>`).join('');
+$('#gdc').addEventListener('change',e=>{const c=e.target;const i=+c.dataset.i;c.closest('.g-di').classList.toggle('ok',c.checked);const s=new Set(dk);c.checked?s.add(i):s.delete(i);dk.length=0;dk.push(...s);try{localStorage.setItem('gtm-'+D.code,JSON.stringify(dk))}catch(e){}});
+$('#gmail').href='mailto:support@xcellhost.cloud?subject='+encodeURIComponent(D.name+' GTM: feedback')+'&body='+encodeURIComponent('Feedback on the '+D.name+' go-to-market draft:\n\n');
+$('#gsrc').innerHTML=D.src.map(s=>`<li>${s[1]?`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`:s[0]}</li>`).join('');
+
+/* reveal */
+const rev=el=>{el.classList.add('in');$$('[data-n]',el).forEach(count);$$('.bar i',el).forEach(i=>i.style.width=i.dataset.w+'%');$$('.g-kc .v',el).forEach(c=>c.style.strokeDashoffset=282.7*(1-+c.dataset.f))};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rev(e.target);io.unobserve(e.target)}}),{threshold:.05});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*60)+'ms';io.observe(el)});
+const vis=()=>$$('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)rev(el)});setTimeout(vis,1000);
+addEventListener('scroll', () => setTimeout(vis, 400), { passive: true });
+})();
+</script>
+</body>
+</html>

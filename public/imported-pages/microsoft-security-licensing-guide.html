@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Microsoft Security Licensing Guide 2026: Business Premium vs E3 vs E5 vs E7 | XcellHost</title>
+<meta name="description" content="Interactive guide to Microsoft security licensing after the July 2026 price changes: compare Business Premium, Defender and Purview Suites, Microsoft 365 E3, E5 and E7, find the right plan, and estimate cost. From XcellHost, Microsoft CSP partner.">
+<link rel="canonical" href="https://xcellhost.cloud/microsoft-security-licensing-guide">
+<meta name="theme-color" content="#041E42">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+html,:root{color-scheme:light;--blue:#1565D8;--blue2:#1769FF;--sky:#69B6FF;--navy:#041E42;--deep:#03112A;--orange:#FF8C1A;--green:#2ECC71;--gd:#12924f;--red:#E60012;--purple:#7B3FE4;--ink:#1C2A3A;--mut:#667085;--soft:#F3F7FF;--tint:#EAF2FF;--line:#DCE7F8;--hd:'Sora',system-ui,sans-serif;--bd:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 var(--bd);color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,h4{font-family:var(--hd);line-height:1.14;margin:0;letter-spacing:-.02em;text-wrap:balance;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}.sec{padding:84px 0;position:relative}.soft{background:linear-gradient(180deg,#F3F7FF,#fff)}
+.ey{font:600 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+h2{font-size:clamp(27px,3.3vw,40px);font-weight:700;color:#0B1736}
+.acc{color:var(--blue);background:linear-gradient(transparent 88%,rgba(105,182,255,.35) 88%) no-repeat 0 0/0 100%;transition:background-size 1s .3s}.in .acc{background-size:100% 100%}
+.lead{color:var(--mut);font-size:16.5px;margin:12px 0 0;max-width:76ch}
+.note{font-size:12.5px;color:var(--mut)}
+.ic{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 14.5px var(--hd);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(21,101,216,.15)}.btn.b{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.o{background:var(--orange);border-color:var(--orange);color:#03112A;position:relative;overflow:hidden}.btn.o::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.2s ease-in-out infinite}
+.btn.g{background:transparent;border-color:rgba(156,200,255,.4);color:#fff}
+@keyframes shine{60%,100%{left:130%}}@keyframes pop{from{opacity:0;transform:scale(.95)}}@keyframes bob{50%{transform:translateY(-8px)}}@keyframes blink{50%{opacity:0}}@keyframes drift{to{background-position:260px 130px}}@keyframes dash{to{stroke-dashoffset:-24}}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.card{background:linear-gradient(145deg,#fff,#F3F7FF);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px rgba(4,30,66,.05)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:48px 0 70px;background:radial-gradient(900px 520px at 78% 45%,rgba(21,101,216,.28),transparent 65%),radial-gradient(700px 400px at 10% 0%,rgba(105,182,255,.12),transparent 60%),linear-gradient(170deg,#06204A,#041E42 55%,#03112A)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(127,168,232,.45) 1.4px,transparent 1.7px) 0 0/26px 26px;-webkit-mask:radial-gradient(ellipse 60% 60% at 60% 45%,#000 30%,transparent 75%);mask:radial-gradient(ellipse 60% 60% at 60% 45%,#000 30%,transparent 75%);opacity:.5;animation:drift 40s linear infinite;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.02fr;gap:40px;align-items:center;position:relative}
+.crumb{font:500 11px var(--mono);letter-spacing:.08em;color:#9FB8D8;text-transform:uppercase}.crumb b{color:var(--sky);font-weight:500}
+.kick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 12px}.kick .ai{font:700 11px var(--mono);letter-spacing:.1em;background:var(--red);color:#fff;border-radius:99px;padding:4px 10px}.kick span:last-child{font:600 13px var(--hd);color:#C7D9F5}
+.hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:800}.hero h1 em{font-style:normal;color:var(--sky)}
+.sub{color:#C7D9F5;font-size:17px;margin:16px 0 14px;max-width:56ch}
+.tw{font:600 17px var(--hd);color:var(--sky);min-height:26px;margin-bottom:16px}.tw span{border-right:2px solid var(--sky);padding-right:3px;animation:blink .8s steps(1) infinite}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:0 0 22px;padding:0;list-style:none}.chk li{display:flex;gap:8px;align-items:center;font-size:14.5px;color:#DCE7F8}
+.chk li::before{content:"";flex:none;width:17px;height:17px;border-radius:4px;background:#1565D8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.hst{display:flex;gap:30px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(156,200,255,.2);margin-bottom:22px}.hst b{display:block;font:800 30px var(--hd)}.hst small{font-size:12.5px;color:#9FB8D8}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.dashw{position:relative;margin-top:30px}
+.dash{background:#fff;color:var(--ink);border-radius:20px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45);border:6px solid #0C2244}
+.dh{display:flex;justify-content:space-between;align-items:center;font:600 12px var(--mono);color:var(--mut);padding:2px 4px 10px}.dh b{font:700 14px var(--hd);color:#0B1736}.dh i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 0 4px rgba(46,204,113,.2)}
+.kp4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kp4 div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.kp4 small{font:600 10px var(--mono);color:var(--mut);letter-spacing:.06em}.kp4 b{display:block;font:800 19px var(--hd);color:#0B1736}.kp4 b.g{color:var(--gd)}.kp4 b.r{color:var(--red)}
+.dg{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-top:8px}
+.chart{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.chart small{font:600 10px var(--mono);color:var(--mut)}.chart svg{width:100%;height:96px;display:block}
+.wol{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;align-content:start;min-height:130px}
+.wo{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-size:11.5px;animation:pop .35s both}.wo em{font:700 9.5px var(--mono);font-style:normal;border-radius:4px;padding:1px 5px;color:#fff;grid-row:span 2;align-self:center}.wo b{font:600 11.5px var(--hd)}.wo span{color:var(--mut);font-size:10.5px}
+.aib{margin-top:8px;display:flex;gap:8px;align-items:center;background:linear-gradient(90deg,#EFE8FF,#EAF2FF);border-radius:10px;padding:8px 10px;font-size:12.5px;color:#3d2a7a}.aib b{font:700 10px var(--mono);background:var(--purple);color:#fff;border-radius:5px;padding:2px 6px}
+.fl{position:absolute;z-index:2;display:flex;gap:8px;align-items:center;background:rgba(6,32,74,.94);border:1px solid rgba(105,182,255,.4);border-radius:12px;padding:8px 12px;font:600 12px var(--hd);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:bob 4s ease-in-out infinite}.fl small{display:block;font:500 10.5px var(--mono);color:#9FB8D8}.fl i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.fl.a{top:-38px;left:8px}.fl.c{top:-38px;right:8px;background:var(--orange);border-color:var(--orange);color:#03112A;animation-delay:-1s}.fl.c small{color:#4a2a00}.fl.b{bottom:-40px;right:30px;animation-delay:-2s}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.chk{grid-template-columns:1fr}.kp4{grid-template-columns:1fr 1fr}.dg{grid-template-columns:1fr}.fl.a,.fl.b{display:none}.ctas .btn{flex:1;justify-content:center}}
+
+.trust{background:#fff;border-bottom:1px solid var(--line);padding:16px 0}.trust .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center}.trust span{display:flex;gap:8px;align-items:center;font:600 13.5px var(--hd)}.trust .ic{color:var(--blue)}
+
+/* deliver / faq / cta */
+.dlv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.dc{padding:20px}.dc .n{font:800 28px var(--hd);color:var(--tint);-webkit-text-stroke:1.5px var(--blue);line-height:1}.dc h3{font-size:17px;margin:10px 0 6px}.dc p{margin:0;color:var(--mut);font-size:14px}
+@media(max-width:900px){.dlv{grid-template-columns:1fr 1fr}}@media(max-width:560px){.dlv{grid-template-columns:1fr}}
+.faq{max-width:920px;margin-top:22px}.q{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px;overflow:hidden}
+.q button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;background:none;border:0;padding:17px 20px;text-align:left;font:600 16px var(--hd)}.q button .ic{color:var(--blue);transition:.25s}.q.open button .ic{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .35s}.q .a p{margin:0;padding:0 20px 18px;color:var(--mut)}
+.cta{background:linear-gradient(135deg,#1565D8,#0B3FA8);color:#fff;border-radius:24px;padding:40px;margin-top:50px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.cta h2{color:#fff;font-size:clamp(26px,3.2vw,40px)}.cta p{color:#DCE7F8;margin:10px 0 0}.cta .bb{display:flex;flex-wrap:wrap;gap:8px}.cta .btn.g{border-color:rgba(255,255,255,.5)}
+@media(max-width:860px){.cta{grid-template-columns:1fr;padding:28px 20px}}
+.src{padding-left:22px;font-size:13px;color:var(--mut);margin:14px 0 0}.src a{text-decoration:underline;color:var(--ink)}
+.sl{margin-bottom:14px}.sl label{display:flex;justify-content:space-between;font:600 14px var(--hd);margin-bottom:6px;gap:10px}.sl output{color:var(--blue);font-family:var(--mono);white-space:nowrap}.sl input{width:100%;accent-color:#1565D8}
+.mic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* hero shield */
+.m-hs{position:relative;width:min(460px,100%);aspect-ratio:1;margin:0 auto}
+.m-ring{position:absolute;border-radius:50%;border:2px solid;display:grid;place-items:start center;transition:.5s}
+.m-ring span{font:700 10.5px var(--mono);letter-spacing:.08em;background:#041E42;padding:2px 8px;border-radius:99px;margin-top:-10px}
+.m-core{position:absolute;inset:38%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#1565D8,#041E42 70%);display:grid;place-items:center;text-align:center;color:#fff;box-shadow:0 0 60px rgba(21,101,216,.6)}
+.m-core b{font:800 22px var(--hd);display:block}.m-core small{font:600 9.5px var(--mono);color:#9FB8D8}
+.m-threat{position:absolute;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:#E60012;box-shadow:0 0 18px rgba(230,0,18,.7);transition:all 1.2s cubic-bezier(.4,0,.2,1)}
+.m-threat.blk{background:#2ECC71;box-shadow:0 0 18px rgba(46,204,113,.7);transform:scale(.6);opacity:0}
+.m-tick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}.m-tick div{background:rgba(3,17,42,.7);border:1px solid rgba(156,200,255,.25);border-radius:10px;padding:6px 10px;text-align:center}.m-tick small{font:600 9px var(--mono);color:#9FB8D8;display:block}.m-tick b{font:800 14px var(--mono);color:#fff}
+/* price change */
+.m-pc{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:26px;align-items:center}
+.m-bars{padding:22px}.m-br{display:grid;grid-template-columns:170px 1fr 120px;gap:12px;align-items:center;margin-bottom:10px;font:600 13.5px var(--hd)}
+.m-br .tr{height:22px;background:var(--soft);border-radius:6px;position:relative;overflow:hidden}.m-br .tr i{position:absolute;left:0;top:0;height:100%;border-radius:6px;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}.m-br .tr i.o{background:#9CC8FF}.m-br .tr i.n{background:linear-gradient(90deg,#1565D8,#FF8C1A);height:50%;top:25%;opacity:.95}
+.m-br em{font:700 12px var(--mono);font-style:normal;text-align:right}.m-br em s{color:var(--mut);font-weight:500;margin-right:4px}
+.m-pn{padding:22px}.m-pn h3{font-size:19px;margin-bottom:8px}.m-pn ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}.m-pn li{display:flex;gap:10px;font-size:14px}.m-pn li b{font-family:var(--hd)}.m-pn li i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none;font-style:normal;font-size:13px}
+@media(max-width:900px){.m-pc{grid-template-columns:1fr}.m-br{grid-template-columns:110px 1fr 96px;font-size:12px}}
+/* finder */
+.m-fw{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px;align-items:start}
+.m-q{padding:22px}.m-qh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.m-qh small{font:700 11px var(--mono);letter-spacing:.12em;color:var(--blue)}
+.m-dots{display:flex;gap:5px}.m-dots i{width:24px;height:6px;border-radius:99px;background:var(--line);transition:.3s}.m-dots i.on{background:var(--blue)}.m-dots i.dn{background:var(--gd)}
+.m-q h3{font-size:20px;margin-bottom:4px}.m-q p{color:var(--mut);margin:0 0 14px;font-size:14px}
+.m-op{display:grid;gap:8px}.m-op button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font:600 14.5px var(--hd);cursor:pointer;transition:.2s;display:flex;justify-content:space-between;align-items:center}.m-op button small{font:400 12.5px var(--bd);color:var(--mut);display:block;margin-top:2px}.m-op button:hover{border-color:var(--blue);background:var(--tint)}.m-op button.on{border-color:var(--blue);background:var(--tint);box-shadow:0 0 0 3px rgba(21,101,216,.12)}
+.m-qn{display:flex;justify-content:space-between;margin-top:14px}
+.m-res{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);color:#fff;border-radius:20px;padding:24px;position:sticky;top:86px}.m-res>small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--sky)}
+.m-res h3{font-size:26px;margin:8px 0 4px;animation:pop .4s both}.m-res .pr{font:800 34px var(--hd);color:var(--green)}.m-res .pr span{font:500 14px var(--bd);color:#C7D9F5}
+.m-why{display:grid;gap:6px;margin:14px 0}.m-why div{background:rgba(10,42,87,.8);border-radius:10px;padding:8px 10px;font-size:13px;animation:pop .3s both}.m-why b{color:#FFB37A}
+.m-alt{font-size:13px;color:#C7D9F5;border-top:1px solid rgba(156,200,255,.2);padding-top:10px}
+@media(max-width:900px){.m-fw{grid-template-columns:1fr}.m-res{position:static}}
+/* matrix */
+.m-mt{margin-top:22px;border:1px solid var(--line);border-radius:18px;overflow:auto;background:#fff;max-height:none}
+.m-mt table{width:100%;border-collapse:separate;border-spacing:0;min-width:900px}
+.m-mt th{position:sticky;top:0;background:#041E42;color:#fff;padding:12px 8px;font:700 11.5px var(--mono);letter-spacing:.03em;text-align:center;cursor:pointer;transition:.2s;z-index:1}.m-mt th:first-child{text-align:left;cursor:default;min-width:220px}.m-mt th small{display:block;font:600 13px var(--hd);color:#FFB37A;margin-top:3px}
+.m-mt th.hl{background:var(--blue)}
+.m-mt td{padding:10px 8px;border-top:1px solid var(--line);text-align:center;font-size:12.5px;transition:background .2s;position:relative}.m-mt td:first-child{text-align:left;font:600 13.5px var(--hd)}.m-mt td:first-child small{display:block;font:400 11.5px var(--bd);color:var(--mut)}
+.m-mt td.hl{background:rgba(21,101,216,.06)}
+.m-mt tr.grp td{background:var(--soft);font:700 11px var(--mono);letter-spacing:.1em;color:var(--blue);padding:8px 10px}
+.m-c{display:inline-flex;flex-direction:column;align-items:center;gap:3px;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.m-mt.in .m-c{transform:scale(1)}
+.m-c i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:800 11px var(--hd);font-style:normal;color:#fff}.m-c span{font:600 10.5px var(--mono);color:var(--mut);line-height:1.2}
+.m-mtf{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;align-items:center}.m-mtf button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font:600 13px var(--hd);cursor:pointer}.m-mtf button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.m-mtf label{margin-left:auto;display:flex;gap:8px;align-items:center;font:600 13px var(--hd);cursor:pointer}.m-mtf input{accent-color:#1565D8;width:17px;height:17px}
+.m-mt tr.same{display:none}.m-mt.diff tr.same{display:none}.m-mt:not(.diff) tr.same{display:table-row}
+.m-lgd{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--mut)}.m-lgd span{display:flex;gap:6px;align-items:center}.m-lgd i{width:14px;height:14px;border-radius:50%}
+/* threats */
+.m-tw{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;margin-top:26px;align-items:start}
+.m-tl{display:grid;gap:8px}.m-tl button{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font:600 14.5px var(--hd);cursor:pointer;transition:.2s}.m-tl button span{font-size:20px}.m-tl button small{display:block;font:400 12.5px var(--bd);color:var(--mut)}.m-tl button.on{border-color:#E60012;background:#FFF5F5;box-shadow:0 0 0 3px rgba(230,0,18,.1)}
+.m-tx{padding:22px;animation:pop .3s both}.m-tx small{font:700 11px var(--mono);letter-spacing:.12em;color:#E60012}.m-tx h3{font-size:21px;margin:6px 0 8px}.m-tx p{color:var(--mut);margin:0 0 12px}
+.m-chain{display:grid;gap:8px}.m-chain div{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:10px 12px;font-size:13.5px;opacity:0;transform:translateX(-8px);animation:mslin .45s forwards}.m-chain div i{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}.m-chain b{font-family:var(--hd)}.m-chain em{font:700 10.5px var(--mono);font-style:normal;border-radius:6px;padding:3px 7px;white-space:nowrap}
+@keyframes mslin{to{opacity:1;transform:none}}
+@media(max-width:900px){.m-tw{grid-template-columns:1fr}}
+/* ladder */
+.m-ld{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:30px;align-items:end;height:380px}
+.m-st{display:flex;flex-direction:column;justify-content:flex-end;height:100%;cursor:pointer}
+.m-st .bl{border-radius:14px 14px 0 0;padding:12px 10px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;height:0;transition:height 1s cubic-bezier(.2,.7,.2,1),filter .2s;overflow:hidden}.m-st:hover .bl,.m-st.on .bl{filter:brightness(1.12)}.m-st.on .bl{box-shadow:0 0 0 3px #FF8C1A inset}
+.m-st b{font:700 13px var(--hd);line-height:1.25}.m-st .p{font:800 20px var(--hd)}.m-st .d{font:700 11px var(--mono);color:#FFE0B8}
+.m-sx{margin-top:14px;padding:20px 22px;animation:pop .3s both}.m-sx h3{font-size:19px;margin-bottom:6px}.m-sx p{color:var(--mut);margin:0 0 10px}.m-sx .gain{display:flex;flex-wrap:wrap;gap:6px}.m-sx .gain span{background:#EFFBF4;color:#0B6B39;border-radius:99px;padding:6px 12px;font:600 12.5px var(--hd)}
+@media(max-width:900px){.m-ld{grid-template-columns:repeat(3,1fr);height:auto;gap:10px}.m-st .bl{height:auto!important;min-height:120px;border-radius:14px}}
+/* calculator */
+.m-cw{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px;align-items:start}
+.m-ci{padding:22px}.m-ci select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:600 14px var(--hd);background:#fff;margin-bottom:14px}
+.m-ad{display:grid;gap:8px}.m-ad label{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;cursor:pointer;background:#fff;transition:.2s}.m-ad label:has(input:checked){border-color:var(--blue);background:var(--tint)}.m-ad label.dis{opacity:.45;pointer-events:none}.m-ad input{accent-color:#1565D8;width:18px;height:18px}.m-ad b{font:600 12.5px var(--mono);color:var(--blue);white-space:nowrap}.m-ad small{display:block;font-size:11.5px;color:var(--mut)}
+.m-co{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);color:#fff;border-radius:20px;padding:24px}.m-co>small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--sky)}
+.m-co .tot{font:800 clamp(32px,4.4vw,46px) var(--hd);color:var(--green);line-height:1;margin:8px 0 2px}
+.m-cur{display:inline-flex;background:rgba(10,42,87,.8);border-radius:10px;padding:3px;margin:6px 0 10px}.m-cur button{border:0;background:none;color:#C7D9F5;border-radius:8px;padding:6px 12px;font:600 12.5px var(--hd);cursor:pointer}.m-cur button.on{background:#1565D8;color:#fff}
+.m-co table{width:100%;border-collapse:collapse;font-size:14px}.m-co td{padding:8px 0;border-bottom:1px solid rgba(156,200,255,.18);color:#C7D9F5}.m-co td:last-child{text-align:right;font:700 14px var(--hd);color:#fff}
+.m-donut{display:flex;gap:16px;align-items:center;margin:12px 0}.m-donut svg{width:110px;height:110px;flex:none;transform:rotate(-90deg)}.m-donut ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:12px;color:#C7D9F5}.m-donut li{display:flex;gap:6px;align-items:center}.m-donut li i{width:10px;height:10px;border-radius:3px}
+.m-co p{color:#C7D9F5;font-size:12.5px;margin:10px 0 0}
+@media(max-width:900px){.m-cw{grid-template-columns:1fr}}
+/* services */
+.m-sv{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.m-sc{padding:22px;transition:.3s}.m-sc:hover{transform:translateY(-6px);border-color:var(--blue)}.m-sc i{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--tint);color:var(--blue);margin-bottom:10px}.m-sc h3{font-size:17px}.m-sc p{margin:6px 0 0;color:var(--mut);font-size:13.5px}
+@media(max-width:1000px){.m-sv{grid-template-columns:1fr 1fr}}@media(max-width:520px){.m-sv{grid-template-columns:1fr}}
+main :is(h1,h2,h3,h4){text-transform:capitalize}
+#top .xh-banner-ai-nowrap{flex-wrap:wrap!important}
+#top .xh-banner-ai-nowrap>.xh-banner-ai-label{max-width:100%;white-space:normal!important;overflow-wrap:anywhere}
+#top .xh-banner-ai-nowrap>.xh-banner-ai-links{max-width:100%;flex-wrap:wrap}
+</style>
+<link rel="stylesheet" href="/assets/styles/faq-layout.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 7 6-3 6 3-2-7"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/></symbol>
+<symbol id="s-rev" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></symbol>
+<symbol id="s-mig" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+<symbol id="s-soc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></symbol>
+<symbol id="s-cfg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+</defs></svg>
+
+<main data-customer-testimonials="off">
+<section class="hero" id="top" data-product="Microsoft Security Licensing Guide"><div class="wrap">
+<div>
+<div class="crumb">Home › Microsoft › <b>Security Licensing Guide</b></div>
+<div class="kick"><span class="ai">UPDATED DEC 2026</span><span>Business Premium · E3 · E5 · E7 · add-on suites</span></div>
+<h1>Microsoft security licensing, <em>finally made simple.</em></h1>
+<p class="sub">Which plan includes Defender for Endpoint P2? Is Business Premium enough? What changed in July 2026, and is E7 worth it? Answer six questions, compare every plan side by side and estimate your cost, then let XcellHost buy, deploy and run it.</p>
+<div class="tw">Protects <span id="tw"></span></div>
+<ul class="chk"><li>Post-July 2026 list prices</li><li>Defender &amp; Purview Suites explained</li><li>Plan finder in six questions</li><li>Coverage mapped to real threats</li><li>Cost estimate in USD or INR</li><li>Bought, deployed &amp; run by XcellHost</li></ul>
+<div class="ctas"><a class="btn o" href="#finder">Find my plan <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn g" href="#compare">Compare all plans</a></div>
+</div>
+<div class="dashw">
+<div class="fl a"><i></i><span>Phish blocked<small>Defender for Office 365</small></span></div>
+<div class="fl c"><span>Risky sign-in stopped<small>Entra ID Protection</small></span></div>
+<div class="m-hs" id="mhs"><div class="m-core"><div><b>Your users</b><small>DEVICES · DATA · AI</small></div></div></div>
+<div class="m-tick" id="mtick"></div>
+</div>
+</div></section>
+
+<div class="trust"><div class="wrap"><span><svg class="ic"><use href="#i-award"/></svg>Microsoft CSP partner</span><span><svg class="ic"><use href="#i-shield"/></svg>ISO 27001 · 27017 · 27018</span><span><svg class="ic"><use href="#i-check"/></svg>ISO 20000-1</span><span><svg class="ic"><use href="#i-award"/></svg>SOC 2 Type I &amp; II</span><span><svg class="ic"><use href="#i-clock"/></svg>Since 1999</span><span><svg class="ic"><use href="#i-pin"/></svg>Mumbai SOC</span></div></div>
+
+<section class="sec" id="changes"><div class="wrap">
+<div class="rv"><div class="ey">What changed in 2026</div><h2>New prices, new suites, <span class="acc">more security inside</span></h2><p class="lead">US list prices per user per month, annual commitment, with Teams. Existing subscribers keep their rate until renewal.</p></div>
+<div class="m-pc"><div class="card m-bars rv" id="mbars"></div><div class="card m-pn rv"><h3>The headlines</h3><ul>
+<li><i style="background:#EFFBF4;color:#12924f">=</i><span><b>Business Premium held at $22.</b> Now the best-value security plan for up to 300 users.</span></li>
+<li><i style="background:#EAF2FF;color:#1565D8">+</i><span><b>E3 gains Defender for Office 365 P1,</b> plus Intune Remote Help and Advanced Analytics.</span></li>
+<li><i style="background:#F1EBFF;color:#7B3FE4">AI</i><span><b>Security Copilot now included in E5,</b> rolled out to E5 tenants during 2026.</span></li>
+<li><i style="background:#FFF1E3;color:#B25E00">E7</i><span><b>New E7 Frontier Suite at $99:</b> E5 + Microsoft 365 Copilot + Entra Suite + Agent 365.</span></li>
+<li><i style="background:#FFF0F0;color:#E60012">BP</i><span><b>Business Premium add-ons:</b> Defender Suite $10, Purview Suite $10, or both for $15.</span></li></ul></div></div>
+</div></section>
+
+<section class="sec soft" id="finder"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · plan finder</div><h2>Six questions to <span class="acc">your right plan</span></h2><p class="lead">A starting recommendation based on Microsoft’s licensing rules and typical needs. We confirm it in a free review.</p></div>
+<div class="m-fw"><div class="card m-q rv" id="mq"></div><div class="m-res rv" id="mres"></div></div>
+</div></section>
+
+<section class="sec" id="compare"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · comparison</div><h2>Every plan, <span class="acc">side by side</span></h2><p class="lead">Filter by layer, click a column to highlight a plan, or show only the rows where plans differ.</p></div>
+<div class="m-mtf rv" id="mmtf"></div>
+<div class="m-mt rv" id="mmt"></div>
+<div class="m-lgd"><span><i style="background:#12924f"></i>Full / Plan 2</span><span><i style="background:#1565D8"></i>Plan 1 / core</span><span><i style="background:#9CC8FF"></i>Basic</span><span><i style="background:#E5E7EB"></i>Not included</span></div>
+<p class="note" style="margin-top:8px">Simplified from Microsoft service descriptions; some features have limits or need configuration. Microsoft Sentinel is billed separately by data volume in every case.</p>
+</div></section>
+
+<section class="sec soft" id="threats"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · by threat</div><h2>Which licence stops <span class="acc">which attack?</span></h2><p class="lead">Pick a threat to see the controls that block it and the lowest plan that includes them.</p></div>
+<div class="m-tw"><div class="m-tl rv" id="mtl"></div><div class="card m-tx" id="mtx"></div></div>
+</div></section>
+
+<section class="sec" id="ladder"><div class="wrap">
+<div class="rv"><div class="ey">Upgrade path</div><h2>Each step up, <span class="acc">and what it buys you</span></h2><p class="lead">Click a step to see the extra cost per user and what you gain. US list prices per user per month.</p></div>
+<div class="m-ld" id="mld"></div><div class="card m-sx" id="msx"></div>
+</div></section>
+
+<section class="sec soft" id="calc"><div class="wrap">
+<div class="rv"><div class="ey">Interactive · cost estimate</div><h2>What will it <span class="acc">cost you?</span></h2><p class="lead">US list prices, annual commitment. INR figures use the exchange rate you set; XcellHost CSP quotes in INR may differ and exclude 18% GST.</p></div>
+<div class="m-cw"><div class="card m-ci rv">
+<label style="font:600 14px var(--hd);display:block;margin-bottom:6px" for="mplan">Base plan</label><select id="mplan"></select>
+<div class="sl"><label>Users <output id="mo1">50</output></label><input type="range" id="mr1" min="1" max="1000" value="50"></div>
+<p style="font:600 14px var(--hd);margin:4px 0 8px">Add-ons</p><div class="m-ad" id="mad"></div>
+<div class="sl" style="margin-top:14px"><label>Exchange rate (₹ per US$) <output id="mo2">88</output></label><input type="range" id="mr2" min="80" max="95" step="0.5" value="88"></div>
+</div><div class="m-co rv" id="mco"></div></div>
+</div></section>
+
+<section class="sec" id="services"><div class="wrap">
+<div class="rv"><div class="ey">Why buy through XcellHost</div><h2>Licences are the start, <span class="acc">not the finish</span></h2><p class="lead">Most tenants use a fraction of what they pay for. We license, configure and run it.</p></div>
+<div class="m-sv" id="msv"></div>
+</div></section>
+
+<section class="sec soft" id="faq"><div class="wrap">
+<div class="rv"><div class="ey">FAQ</div><h2>Microsoft security licensing, <span class="acc">answered</span></h2></div>
+<div class="faq" id="faqL"></div>
+<div class="cta rv" id="cta"><div><h2>Stop paying for security you don’t use.</h2><p>Book a free licensing review. We check what you own, what’s switched on and where you’re over- or under-licensed, then quote the right mix in INR.</p></div>
+<div class="bb"><a class="btn o" href="mailto:support@xcellhost.cloud?subject=Microsoft%20security%20licensing%20review">Book a free review</a><a class="btn g" href="tel:+912267111555"><svg class="ic"><use href="#i-phone"/></svg>+91-22-67111555</a><a class="btn g" href="https://wa.me/918657032540" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a></div></div>
+<p class="note">Prices are Microsoft US list prices as published for July 2026 and may change; local pricing varies. Microsoft and product names are trademarks of Microsoft Corporation.</p>
+</div></section>
+</main>
+
+<script>
+(function(){
+const $=(s,c)=>(c||document).querySelector(s),$$=(s,c)=>[...(c||document).querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const re=el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''};
+const $f=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+
+/* typed */
+const TW=['identities.','devices.','email.','data.','cloud apps.','AI agents.'];let ti=0,tc=0,td=1;
+(function tick(){if(RM){$('#tw').textContent=TW[0];return}const w=TW[ti];tc+=td;$('#tw').textContent=w.slice(0,tc);let d=td>0?60:25;if(tc===w.length){td=-1;d=1400}else if(tc===0){td=1;ti=(ti+1)%TW.length;d=300}setTimeout(tick,d)})();
+
+/* hero shield rings */
+const LY=[['IDENTITY · ENTRA',2,'#7B3FE4'],['EMAIL · DEFENDER O365',10,'#1565D8'],['DEVICES · DEFENDER & INTUNE',18,'#12924f'],['DATA · PURVIEW',26,'#FF8C1A']];
+const hs=$('#mhs');hs.insertAdjacentHTML('afterbegin',LY.map(l=>`<div class="m-ring" style="inset:${l[1]}%;border-color:${l[2]}66;box-shadow:0 0 0 1px ${l[2]}22 inset"><span style="color:${l[2]}">${l[0]}</span></div>`).join(''));
+const TH=['🎣','🦠','🔑','📤','👤'];
+function shoot(){if(RM)return;const a=Math.random()*Math.PI*2;const el=document.createElement('div');el.className='m-threat';el.textContent=TH[Math.random()*TH.length|0];el.style.left=(50+52*Math.cos(a))+'%';el.style.top=(50+52*Math.sin(a))+'%';el.style.transform='translate(-50%,-50%)';hs.appendChild(el);
+ const stop=[48,40,32,24][Math.random()*4|0];requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.left=(50+stop*Math.cos(a))+'%';el.style.top=(50+stop*Math.sin(a))+'%'}));
+ setTimeout(()=>{el.classList.add('blk')},1300);setTimeout(()=>el.remove(),2600)}
+setInterval(shoot,700);
+$('#mtick').innerHTML=[['BUSINESS PREMIUM','$22'],['M365 E3','$39'],['M365 E5','$60'],['M365 E7','$99']].map(t=>`<div><small>${t[0]}</small><b>${t[1]}</b></div>`).join('');
+
+/* price changes */
+const PCH=[['Business Basic',6,7],['Business Standard',12.5,14],['Business Premium',22,22],['Office 365 E3',23,26],['Microsoft 365 E3',36,39],['Microsoft 365 E5',57,60]];
+$('#mbars').innerHTML=`<h4 style="font:700 12px var(--mono);letter-spacing:.1em;color:var(--blue);margin:0 0 14px">BEFORE vs FROM 1 JULY 2026 (US$)</h4>`+PCH.map(p=>{const pct=Math.round((p[2]-p[1])/p[1]*100);return `<div class="m-br"><span>${p[0]}</span><div class="tr"><i class="o" data-w="${p[1]/62*100}"></i><i class="n" data-w="${p[2]/62*100}"></i></div><em>${p[1]===p[2]?`<span style="color:#12924f">${$f(p[2])} · no change</span>`:`<s>${$f(p[1])}</s>${$f(p[2])} <span style="color:#E60012">+${pct}%</span>`}</em></div>`}).join('')+`<p class="note" style="margin:8px 0 0"><span style="color:#9CC8FF">■</span> before &nbsp; <span style="color:#FF8C1A">■</span> from July 2026</p>`;
+
+/* plan data: 0 none,1 basic,2 P1/core,3 full/P2 */
+const PL=[['Business Standard','BS',14,300],['Business Premium','BP',22,300],['BP + Defender Suite','BP+D',32,300],['BP + Defender & Purview','BP+DP',37,300],['Microsoft 365 E3','E3',39,0],['Microsoft 365 E5','E5',60,0],['Microsoft 365 E7','E7',99,0]];
+const FT=[['IDENTITY'],
+ ['Multi-factor authentication','Security defaults vs Conditional Access',[1,2,2,2,2,2,2],['Security defaults','Conditional Access','Conditional Access','Conditional Access','Conditional Access','Conditional Access','Conditional Access']],
+ ['Microsoft Entra ID','Identity & access management',[1,2,3,3,2,3,3],['Free','P1','P2','P2','P1','P2','Entra Suite']],
+ ['Risk-based sign-in & ID Protection','Blocks risky users and sign-ins automatically',[0,0,3,3,0,3,3],[]],
+ ['Defender for Identity','Detects attacks on Active Directory',[0,0,3,3,0,3,3],[]],
+ ['Global Secure Access (Entra Suite)','Zero-trust network access to apps',[0,0,0,0,0,0,3],[]],
+ ['EMAIL & COLLABORATION'],
+ ['Exchange Online Protection','Anti-spam & anti-malware',[1,1,1,1,1,1,1],['Included','Included','Included','Included','Included','Included','Included']],
+ ['Defender for Office 365','Safe Links, Safe Attachments, phishing',[0,2,3,3,2,3,3],['','P1','P2','P2','P1 (from 2026)','P2','P2']],
+ ['DEVICES'],
+ ['Endpoint protection','Next-gen AV, EDR',[1,2,3,3,2,3,3],['Defender AV only','Defender for Business','Endpoint P2','Endpoint P2','Endpoint P1','Endpoint P2','Endpoint P2']],
+ ['Microsoft Intune','Device & app management',[0,2,2,2,2,2,3],['','P1','P1','P1','P1 + Remote Help','P1 + extras','Advanced']],
+ ['Automated investigation & response','Auto-remediates endpoint threats',[0,2,3,3,0,3,3],[]],
+ ['DATA & COMPLIANCE'],
+ ['Sensitivity labels & DLP','Information protection',[1,2,2,3,2,3,3],['Basic','P1','P1','Full','P1','Full','Full']],
+ ['Insider risk & communication compliance','Purview premium',[0,0,0,3,0,3,3],[]],
+ ['eDiscovery & Audit (Premium)','Investigations and long audit retention',[1,1,1,3,1,3,3],['Standard','Standard','Standard','Premium','Standard','Premium','Premium']],
+ ['APPS, CLOUD & SECOPS'],
+ ['Defender for Cloud Apps','Shadow IT discovery & SaaS control',[0,0,3,3,0,3,3],[]],
+ ['Microsoft Defender XDR portal','Unified incidents across products',[0,2,3,3,2,3,3],['','Business','Full','Full','Partial','Full','Full']],
+ ['Microsoft Sentinel','SIEM, billed by data volume',[0,0,0,0,0,1,1],['','','','','','Data grant','Data grant']],
+ ['AI'],
+ ['Security Copilot','AI for security teams',[0,0,0,0,0,3,3],['','','','','','Included','Included']],
+ ['Microsoft 365 Copilot','AI assistant in Office apps',[0,0,0,0,0,0,3],['Add-on','Add-on','Add-on','Add-on','Add-on','Add-on','Included']],
+ ['Agent 365','Identity & governance for AI agents',[0,0,0,0,0,0,3],[]],
+ ['LIMITS'],
+ ['Maximum users','Per tenant for this plan',[2,2,2,2,3,3,3],['300','300','300','300','Unlimited','Unlimited','Unlimited']]];
+const CC=['#E5E7EB','#9CC8FF','#1565D8','#12924f'];
+let grp='ALL',hl=4,diff=false;
+const GRPS=['ALL','IDENTITY','EMAIL & COLLABORATION','DEVICES','DATA & COMPLIANCE','APPS, CLOUD & SECOPS','AI'];
+$('#mmtf').innerHTML=GRPS.map(g=>`<button class="${g==='ALL'?'on':''}" data-g="${g}">${g==='ALL'?'All layers':g.charAt(0)+g.slice(1).toLowerCase()}</button>`).join('')+`<label><input type="checkbox" id="mdiff"> Only differences</label>`;
+function dmt(){let cur='',out=`<table><tr><th>CAPABILITY</th>${PL.map((p,i)=>`<th class="${i===hl?'hl':''}" data-i="${i}">${p[1].toUpperCase()}<small>${$f(p[2])}</small></th>`).join('')}</tr>`;
+ FT.forEach(r=>{if(r.length===1){cur=r[0];if(grp==='ALL'||grp===cur)out+=`<tr class="grp"><td colspan="${PL.length+1}">${cur}</td></tr>`;return}
+  if(grp!=='ALL'&&grp!==cur)return;const same=r[2].every(v=>v===r[2][0])&&(!r[3].length||r[3].every(v=>v===r[3][0]));if(diff&&same)return;
+  out+=`<tr><td>${r[0]}<small>${r[1]}</small></td>${r[2].map((v,i)=>`<td class="${i===hl?'hl':''}"><span class="m-c" style="transition-delay:${i*40}ms"><i style="background:${CC[v]}">${v?'✓':''}</i><span>${r[3][i]||(v===3?'Included':v===0?'—':'')}</span></span></td>`).join('')}</tr>`});
+ $('#mmt').innerHTML=out+'</table>'}
+$('#mmtf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;grp=b.dataset.g;$$('#mmtf button').forEach(x=>x.classList.toggle('on',x===b));dmt()});
+$('#mmtf').addEventListener('change',e=>{if(e.target.id==='mdiff'){diff=e.target.checked;dmt()}});
+$('#mmt').addEventListener('click',e=>{const th=e.target.closest('th[data-i]');if(th){hl=+th.dataset.i;dmt()}});dmt();
+
+/* finder */
+const Q=[['How many users need licences?','Business plans are capped at 300 users per plan.',[['Up to 300','',0],['More than 300','',1]],'users'],
+ ['Do users need the full desktop Office apps?','Word, Excel and Outlook on PCs, not just web versions.',[['Yes','',1],['Web & mobile is enough','',0]],'apps'],
+ ['How sensitive is your data?','Customer PII, financial or health data, IP.',[['Standard business data','',0],['Regulated or highly sensitive','e.g. BFSI, healthcare, DPDP/GDPR heavy',1]],'data'],
+ ['How mature is your security team?','Who will investigate alerts?',[['No dedicated security staff','',0],['IT team handles security','',1],['SOC / MDR partner or in-house SOC','',2]],'soc'],
+ ['Do you have on-premises Active Directory?','Hybrid identity is a common attack path.',[['Yes, hybrid AD','',1],['Cloud-only','',0]],'ad'],
+ ['Are you planning Microsoft 365 Copilot for most users?','AI assistant across Office apps.',[['Yes, broadly','',1],['Not yet / a few users','',0]],'ai']];
+const A={};let qi=0;
+function dq(){const q=Q[qi];$('#mq').innerHTML=`<div class="m-qh"><small>QUESTION ${qi+1} OF ${Q.length}</small><div class="m-dots">${Q.map((_,i)=>`<i class="${i<qi?'dn':i===qi?'on':''}"></i>`).join('')}</div></div><h3>${q[0]}</h3><p>${q[1]}</p><div class="m-op">${q[2].map(o=>`<button class="${A[q[3]]===o[2]?'on':''}" data-v="${o[2]}"><span>${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</span><span>→</span></button>`).join('')}</div><div class="m-qn"><button class="btn" id="mqb" ${qi?'':'disabled style="opacity:.4"'}>← Back</button><button class="btn" id="mqr">Restart</button></div>`;re($('#mq'))}
+$('#mq').addEventListener('click',e=>{const b=e.target.closest('.m-op button');if(b){A[Q[qi][3]]=+b.dataset.v;if(qi<Q.length-1)qi++;dq();drec();return}if(e.target.id==='mqb'&&qi){qi--;dq()}if(e.target.id==='mqr'){for(const k in A)delete A[k];qi=0;dq();drec()}});
+function drec(){const n=Object.keys(A).length;let p,why=[],alt='';
+ if(A.ai===1){p=6;why.push(['AI','Copilot for most users: E7 bundles Copilot, E5, Entra Suite and Agent 365 for less than buying them separately.']);alt='Alternative: E5 + Copilot add-on if you don’t need Entra Suite or Agent 365.'}
+ else if(A.users===1){p=(A.data===1||A.soc===2||A.ad===1)?5:4;why.push(['Size','Over 300 users rules out Business plans.']);if(p===5)why.push(['Risk',A.data===1?'Sensitive data needs Purview premium and E5-level protection.':A.ad===1?'Hybrid AD benefits from Defender for Identity (E5).':'A SOC can use E5’s full XDR, P2 endpoint and Security Copilot.']);else why.push(['Value','E3 now includes Defender for Office 365 P1; add E5 Security later if needed.']);alt=p===5?'Alternative: E3 + E5 Security add-on for a subset of high-risk users.':'Upgrade to E5 for admins and executives first.'}
+ else{const sec=(A.soc>=1||A.ad===1),dat=A.data===1;p=sec&&dat?3:sec?2:dat?3:1;if(A.apps===0&&!sec&&!dat){p=1;why.push(['Apps','Even without desktop apps, Business Premium is the security baseline; Basic/Standard lack Intune and Defender for Business.'])}
+  why.push(['Size','Up to 300 users: Business Premium is the best-value base at $22.']);if(sec)why.push(['Threats',A.ad===1?'Hybrid AD: the Defender Suite adds Defender for Identity and Entra ID P2.':'Your team can use Defender for Endpoint P2 and Defender for Cloud Apps from the Defender Suite.']);if(dat)why.push(['Data','Sensitive data: the Purview Suite adds insider risk, premium eDiscovery and full DLP.']);alt='Bundle both suites for $15 instead of $20 when you need Defender and Purview.'}
+ const pl=PL[p];
+ $('#mres').innerHTML=n<2?`<small>YOUR RECOMMENDATION</small><h3>Answer a few questions…</h3><p style="color:#C7D9F5">Your recommended plan, price and reasons appear here as you go.</p>`:`<small>YOUR RECOMMENDATION · ${n}/${Q.length} ANSWERED</small><h3>${pl[0]}</h3><div class="pr">${$f(pl[2])}<span> /user/month (US list)</span></div><div class="m-why">${why.map(w=>`<div><b>${w[0]}:</b> ${w[1]}</div>`).join('')}</div><div class="m-alt">${alt}</div><a class="btn o" style="width:100%;justify-content:center;margin-top:14px" href="#calc" id="mgo">Estimate cost for this plan</a>`;
+ const g=$('#mgo');if(g)g.onclick=()=>{$('#mplan').value=p;dco()}}
+dq();drec();
+
+/* threats */
+const TR=[['🎣','Phishing email','Fake invoice with a malicious link',[['Exchange Online Protection','Filters known spam & malware','All plans','#9CC8FF'],['Safe Links & Safe Attachments','Detonates links and files at click time','Business Premium / E3','#1565D8'],['Automated investigation (O365 P2)','Finds and removes the same email everywhere','Defender Suite / E5','#12924f']],1],
+ ['🔑','Account takeover','Stolen password used from abroad',[['MFA & Conditional Access','Blocks sign-in without second factor','Business Premium / E3','#1565D8'],['Entra ID Protection (P2)','Detects risky sign-ins & leaked credentials','Defender Suite / E5','#12924f'],['Defender for Cloud Apps','Spots impossible travel & mass downloads','Defender Suite / E5','#12924f']],2],
+ ['🦠','Ransomware','Malware spreads across PCs and servers',[['Defender for Business / Endpoint','EDR blocks and contains the attack','Business Premium / E3','#1565D8'],['Attack disruption','Automatically isolates compromised devices and accounts','Business Premium / E5','#1565D8'],['Defender for Identity','Detects lateral movement on Active Directory','Defender Suite / E5','#12924f']],1],
+ ['📤','Data leak','Customer list emailed outside the company',[['Sensitivity labels & DLP','Blocks sharing of sensitive data','Business Premium / E3','#1565D8'],['Endpoint DLP & auto-labelling','Stops copy to USB, cloud and AI apps','Purview Suite / E5','#12924f'],['Insider Risk Management','Flags risky behaviour before people leave','Purview Suite / E5','#12924f']],3],
+ ['👤','Malicious insider','Departing employee downloads files',[['Audit (Standard)','Logs who accessed what','All plans','#9CC8FF'],['Insider Risk Management','Correlates downloads with HR signals','Purview Suite / E5','#12924f'],['eDiscovery (Premium)','Preserves and reviews evidence','Purview Suite / E5','#12924f']],3],
+ ['☁','Shadow IT & risky AI apps','Staff paste data into unsanctioned apps',[['Defender for Cloud Apps','Discovers and blocks unsanctioned apps','Defender Suite / E5','#12924f'],['Purview DSPM for AI','Monitors sensitive data in AI prompts','Purview Suite / E5','#12924f'],['Agent 365','Governs AI agents like identities','E7','#7B3FE4']],5]];
+let tk=0;$('#mtl').innerHTML=TR.map((t,i)=>`<button class="${i?'':'on'}" data-i="${i}"><span>${t[0]}</span><span>${t[1]}<small>${t[2]}</small></span></button>`).join('');
+function dtr(){$$('#mtl button').forEach(b=>b.classList.toggle('on',+b.dataset.i===tk));const t=TR[tk];const x=$('#mtx');re(x);
+ x.innerHTML=`<small>THREAT</small><h3>${t[0]} ${t[1]}</h3><p>${t[2]}. Controls in the order they stop it:</p><div class="m-chain">${t[3].map((c,i)=>`<div style="animation-delay:${i*.18}s"><i style="background:${c[3]}">${i+1}</i><span><b>${c[0]}</b><br><span style="color:var(--mut);font-size:12.5px">${c[1]}</span></span><em style="background:${c[3]}22;color:${c[3]==='#9CC8FF'?'#1565D8':c[3]}">${c[2]}</em></div>`).join('')}</div><p class="note" style="margin-top:12px">Lowest plan with full coverage: <b style="color:var(--ink)">${PL[t[4]][0]} (${$f(PL[t[4]][2])}/user)</b> for up to 300 users; E5 above that.</p>`}
+$('#mtl').onclick=e=>{const b=e.target.closest('button');if(b){tk=+b.dataset.i;dtr()}};dtr();
+
+/* ladder */
+const LD=[[0,'#94A3B8','Productivity apps, email, Teams, basic protection.',['Office apps','Exchange & Teams','Security defaults']],[1,'#1565D8','The SMB security baseline.',['Intune P1','Defender for Business','Entra ID P1','Defender for Office 365 P1','Purview info protection P1']],[2,'#0B6B8C','Enterprise-grade threat protection.',['Defender for Endpoint P2','Defender for Identity','Defender for Office 365 P2','Entra ID P2','Defender for Cloud Apps']],[3,'#12924f','Add full data protection.',['Insider Risk Management','Premium eDiscovery & Audit','Full DLP incl. endpoints']],[5,'#7B3FE4','Everything, no user cap, plus Security Copilot.',['Unlimited users','Full Purview & Defender','Security Copilot included','Sentinel data grant']],[6,'#E60012','E5 plus AI at work and for agents.',['Microsoft 365 Copilot','Entra Suite','Agent 365']]];
+let lk=1;$('#mld').innerHTML=LD.map((l,i)=>{const p=PL[l[0]],prev=i?PL[LD[i-1][0]][2]:null;return `<div class="m-st${i===lk?' on':''}" data-i="${i}"><div class="bl" style="background:${l[1]}" data-h="${p[2]/99*100}"><b>${p[0]}</b><div><div class="p">${$f(p[2])}</div><div class="d">${prev===null?'base':'+'+$f(p[2]-prev)}</div></div></div></div>`}).join('');
+function dld(){$$('.m-st').forEach(s=>s.classList.toggle('on',+s.dataset.i===lk));const l=LD[lk],p=PL[l[0]],prev=lk?PL[LD[lk-1][0]]:null;const x=$('#msx');re(x);
+ x.innerHTML=`<h3>${p[0]} · ${$f(p[2])}/user${prev?` <span class="note">(+${$f(p[2]-prev[2])} vs ${prev[0]})</span>`:''}</h3><p>${l[2]}</p><div class="gain">${l[3].map(g=>`<span>+ ${g}</span>`).join('')}</div>`}
+$('#mld').addEventListener('click',e=>{const s=e.target.closest('.m-st');if(s){lk=+s.dataset.i;dld()}});dld();
+let ldS=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!ldS){ldS=true;$$('#mld .bl').forEach((b,i)=>setTimeout(()=>b.style.height=Math.max(34,+b.dataset.h)+'%',RM?0:i*150))}},{threshold:.3}).observe($('#mld'));
+
+/* calculator */
+const AD=[['Microsoft 365 Copilot',30,'AI assistant in Office apps',[0,1,2,3,4,5]],['Defender Suite for Business Premium',10,'Endpoint P2, Identity, O365 P2, Entra P2, Cloud Apps',[1]],['Purview Suite for Business Premium',10,'Insider risk, premium eDiscovery, full DLP',[1]],['Entra Suite',12,'Global Secure Access, ID Governance',[0,1,2,3,4,5]],['Agent 365',15,'Govern and secure AI agents',[0,1,2,3,4,5]]];
+const adOn=new Set();let cur='USD';
+$('#mplan').innerHTML=PL.map((p,i)=>`<option value="${i}" ${i===1?'selected':''}>${p[0]} · ${$f(p[2])}</option>`).join('');
+function dad(){const p=+$('#mplan').value;$('#mad').innerHTML=AD.map((a,i)=>{const ok=a[3].includes(p);if(!ok)adOn.delete(i);return `<label class="${ok?'':'dis'}"><input type="checkbox" data-i="${i}" ${adOn.has(i)?'checked':''} ${ok?'':'disabled'}><span>${a[0]}<small>${ok?a[2]:p===6?'Included in E7':'Not available with this plan'}</small></span><b>+${$f(a[1])}</b></label>`}).join('')}
+$('#mad').addEventListener('change',e=>{const c=e.target;c.checked?adOn.add(+c.dataset.i):adOn.delete(+c.dataset.i);dco()});
+$('#mplan').addEventListener('change',()=>{dad();dco()});['mr1','mr2'].forEach(id=>$('#'+id).addEventListener('input',dco));
+function dco(){let p=+$('#mplan').value,u=+$('#mr1').value,fx=+$('#mr2').value;$('#mo1').textContent=u;$('#mo2').textContent=fx;
+ if(PL[p][3]&&u>PL[p][3]){/* cap */}
+ const D=adOn.has(1),Pv=adOn.has(2);let lines=[[PL[p][0],PL[p][2],'#1565D8']];
+ AD.forEach((a,i)=>{if(!adOn.has(i))return;if(p===1&&D&&Pv&&(i===1||i===2))return;lines.push([a[0],a[1],['#7B3FE4','#12924f','#FF8C1A','#0B6B8C','#E60012'][i]])});
+ if(p===1&&D&&Pv)lines.push(['Defender + Purview Suites (bundle)',15,'#12924f']);
+ const per=lines.reduce((s,l)=>s+l[1],0),mo=per*u,yr=mo*12;const fmt=v=>cur==='USD'?$f(v):'₹'+Math.round(v*fx).toLocaleString('en-IN');
+ let off=0;const C=2*Math.PI*40;const arcs=lines.map(l=>{const f=l[1]/per;const s=`<circle cx="55" cy="55" r="40" fill="none" stroke="${l[2]}" stroke-width="16" stroke-dasharray="${f*C} ${C}" stroke-dashoffset="${-off*C}"/>`;off+=f;return s}).join('');
+ const capW=PL[p][3]&&u>PL[p][3];
+ $('#mco').innerHTML=`<small>ESTIMATED ANNUAL COST · ${u} USERS</small><div><div class="m-cur" id="mcur"><button class="${cur==='USD'?'on':''}" data-c="USD">US$</button><button class="${cur==='INR'?'on':''}" data-c="INR">₹ INR</button></div></div><div class="tot">${fmt(yr)}</div><span style="color:#C7D9F5;font-size:13px">${fmt(mo)} per month · ${fmt(per)} per user per month</span>
+ ${capW?`<div style="margin-top:10px;background:rgba(230,0,18,.2);border-radius:10px;padding:8px 10px;font-size:13px;color:#FF8A93">⚠ ${PL[p][0]} is limited to ${PL[p][3]} users. Consider Microsoft 365 E3 or E5 for the rest.</div>`:''}
+ <div class="m-donut"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="40" fill="none" stroke="rgba(156,200,255,.15)" stroke-width="16"/>${arcs}</svg><ul>${lines.map(l=>`<li><i style="background:${l[2]}"></i>${l[0]} · ${fmt(l[1])}</li>`).join('')}</ul></div>
+ <table><tr><td>Per user per month</td><td>${fmt(per)}</td></tr><tr><td>Monthly (${u} users)</td><td>${fmt(mo)}</td></tr><tr><td>Annual</td><td>${fmt(yr)}</td></tr>${cur==='INR'?`<tr><td>+ GST 18% (annual)</td><td>${fmt(yr*.18)}</td></tr>`:''}</table>
+ <p>Microsoft US list prices, annual commitment. Sentinel, Defender for Servers and Copilot Studio usage are billed separately. Ask XcellHost for CSP pricing in INR.</p>
+ <a class="btn o" style="width:100%;justify-content:center;margin-top:12px" href="mailto:support@xcellhost.cloud?subject=${encodeURIComponent('Microsoft licensing quote: '+PL[p][0]+', '+u+' users')}&body=${encodeURIComponent(`Plan: ${PL[p][0]}\nUsers: ${u}\nAdd-ons: ${[...adOn].map(i=>AD[i][0]).join(', ')||'None'}\nEstimate (US list): ${$f(per)}/user/month\n\nCompany:\nContact:`)}">Get an INR quote</a>`;
+ $('#mcur').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;dco()}}}
+dad();dco();
+
+/* services */
+const SV=[['s-rev','Licence review','We map what you own vs what you use, and right-size every user.'],['s-cfg','Deploy & harden','Conditional Access, Intune, Defender and Purview configured to best practice, not defaults.'],['s-mig','Migrate & consolidate','Retire overlapping third-party tools once Microsoft covers them.'],['s-soc','24×7 managed SOC','Microsoft Perception: Sentinel and Defender run by our Mumbai SOC.']];
+$('#msv').innerHTML=SV.map(s=>`<div class="card m-sc rv"><i><svg class="mic"><use href="#${s[0]}"/></svg></i><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+
+/* faq */
+const F=[['Is Business Premium enough for security?','For most organisations up to 300 users it is the best-value baseline: Intune, Defender for Business, Defender for Office 365 P1 and Entra ID P1. Add the Defender Suite for higher threat exposure or hybrid AD.'],
+ ['What is the Defender Suite for Business Premium?','The add-on formerly called Microsoft 365 E5 Security. It adds Entra ID P2, Defender for Identity, Defender for Endpoint P2, Defender for Office 365 P2 and Defender for Cloud Apps.'],
+ ['Does Business Premium plus both suites equal E5?','Close on security and compliance, but not identical, and Business plans stay capped at 300 users. E5 also includes Security Copilot and other E5-only features.'],
+ ['What changed on 1 July 2026?','List prices rose for most suites, while Business Premium and Office 365 E1 stayed flat. E3 gained Defender for Office 365 P1. Existing subscribers keep their price until renewal.'],
+ ['Is Microsoft Sentinel included in E5?','No. Sentinel is billed by data volume. E5 customers may be eligible for a data grant on certain Microsoft data sources.'],
+ ['Can we mix plans in one tenant?','Yes. Many organisations give E5 to admins and high-risk users and Business Premium or E3 to everyone else, within each plan’s rules.'],
+ ['Is E7 worth it?','If most users need Microsoft 365 Copilot and you would also buy the Entra Suite and Agent 365, E7 can cost less than buying them separately. Otherwise E5 plus Copilot is often cheaper.'],
+ ['Why buy through XcellHost?','You get INR billing as a Microsoft CSP partner, local support and an optional 24×7 SOC, plus help deploying what you pay for.']];
+$('#faqL').innerHTML=F.map(q=>`<div class="q faq-item"><button aria-expanded="false">${q[0]}<svg class="ic"><use href="#i-plus"/></svg></button><div class="a"><p>${q[1]}</p></div></div>`).join('');
+$$('.q button').forEach(b=>b.onclick=()=>{const q=b.parentNode,a=$('.a',q),o=q.classList.toggle('open');b.setAttribute('aria-expanded',o);a.style.maxHeight=o?a.scrollHeight+'px':0});
+const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:F.map(q=>({"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});document.head.appendChild(ld);
+
+/* reveal */
+const rev=el=>{el.classList.add('in');$$('.m-br .tr i',el).forEach(i=>i.style.width=i.dataset.w+'%')};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rev(e.target);io.unobserve(e.target)}}),{threshold:.05});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*60)+'ms';io.observe(el)});
+const vis=()=>$$('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)rev(el)});setTimeout(vis,1000);
+addEventListener('scroll', () => setTimeout(vis, 400), { passive: true });
+})();
+</script>
+</body>
+</html>

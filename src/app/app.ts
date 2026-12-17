@@ -197,6 +197,7 @@ export class App {
           ? this.currentDescription()
           : routeDescription || this.descriptionFromPage() || this.genericDescription(pageTitle);
         const uniqueDescription = curatedSeo?.description || this.uniqueDescription(pageTitle, pageDescription);
+        this.seo.setRobots(leaf.data['robots'] ?? 'index, follow');
         this.seo.set(pageTitle, uniqueDescription, canonicalPath, curatedSeo?.image);
         this.updateRouteSeoSummary(pageTitle, uniqueDescription);
         this.updateStructuredData(canonicalPath, pageTitle, uniqueDescription);

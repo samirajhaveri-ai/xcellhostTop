@@ -142,7 +142,7 @@ if (fs.existsSync(cmsSnapshotPath)) {
 }
 const escape = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 const origin = SITE.siteUrl.replace(/\/$/, '');
-const urls = [...paths].sort().map(p => {
+const urls = [...paths].filter(p => !concreteRoutes.get(p)?.data?.robots?.split(/\s*,\s*/).includes('noindex')).sort().map(p => {
   const modified = lastModified.get(p);
   return `  <url><loc>${escape(origin + '/' + (p ? p + '/' : ''))}</loc>${modified ? `<lastmod>${modified}</lastmod>` : ''}</url>`;
 });

@@ -21,6 +21,10 @@ export class SeoService {
     return this.descriptionUpdateRevision;
   }
 
+  setRobots(content: string): void {
+    this.meta.updateTag({ name: 'robots', content });
+  }
+
   set(pageTitle: string, description?: string, canonicalPath?: string, imagePath?: string): void {
     this.updateRevision += 1;
     this.title.setTitle(pageTitle);

@@ -462,6 +462,27 @@ export const routes: Routes = [
   { path: 'ethiopia-go-to-market-strategy', title: 'Ethiopia Go-to-Market Strategy | XcellHost', loadComponent: () => import('./pages/ethiopia-go-to-market.page').then(m => m.EthiopiaGoToMarketPage) },
   { path: 'sweden-go-to-market-strategy', title: 'Sweden Go-to-Market Strategy | XcellHost', loadComponent: () => import('./pages/sweden-go-to-market.page').then(m => m.SwedenGoToMarketPage) },
   { path: 'finland-go-to-market-strategy', title: 'Finland Go-to-Market Strategy | XcellHost', loadComponent: () => import('./pages/finland-go-to-market.page').then(m => m.FinlandGoToMarketPage) },
+  ...[
+    'Algeria', 'Bhutan', 'Botswana', 'Burkina Faso', 'Estonia', 'Georgia',
+    'Jordan', 'Madagascar', 'Namibia', 'Nepal', 'Serbia', 'South Korea',
+  ].map(country => {
+    const slug = `${country.toLowerCase().replaceAll(' ', '-')}-go-to-market-strategy`;
+    const name = `${country} Go-to-Market Strategy`;
+    const title = `${name} | XcellHost (Internal)`;
+    return {
+      path: slug,
+      title,
+      data: {
+        suppliedPageSlug: slug,
+        pageTitle: title,
+        searchTitle: name,
+        searchDescription: `Internal XcellHost planning brief for ${country}, covering market conditions, entry options, roadmap and revenue assumptions.`,
+        completeSuppliedContent: true,
+        robots: 'noindex',
+      },
+      loadComponent: () => import('./pages/supplied-content.page').then(m => m.SuppliedContentPage),
+    };
+  }),
   {
     path: 'tunisia-go-to-market-strategy',
     title: 'Tunisia Go-to-Market Strategy | XcellHost',
@@ -552,8 +573,32 @@ export const routes: Routes = [
   { path: 'microsoft-csp-licencing-guide', redirectTo: 'microsoft-csp-licensing-guide', pathMatch: 'full' },
   { path: 'microsoft-365-licensing-guide', title: 'Microsoft 365 Licensing Guide | XcellHost', data: { searchTitle: 'Microsoft 365 Licensing Guide', searchDescription: 'Compare Microsoft 365 plans, licensing rules, pricing and interactive tools for Indian businesses.' }, loadComponent: () => import('./pages/licensing-guide.page').then(m => m.LicensingGuidePage) },
   { path: 'microsoft-365-licencing-guide', redirectTo: 'microsoft-365-licensing-guide', pathMatch: 'full' },
+  {
+    path: 'microsoft-security-licensing-guide',
+    title: 'Microsoft Security Licensing Guide 2026 | XcellHost',
+    data: {
+      suppliedPageSlug: 'microsoft-security-licensing-guide',
+      pageTitle: 'Microsoft Security Licensing Guide 2026 | XcellHost',
+      searchTitle: 'Microsoft Security Licensing Guide',
+      searchDescription: 'Compare Microsoft security plans, use the plan finder and estimate licensing costs with the interactive guide.',
+      completeSuppliedContent: true,
+    },
+    loadComponent: () => import('./pages/supplied-content.page').then(m => m.SuppliedContentPage),
+  },
 
   { path: 'smart-manufacturing', title: 'Industry 5.0 & Smart Manufacturing | XcellHost', loadComponent: () => import('./pages/smart-manufacturing.page').then(m => m.SmartManufacturingPage) },
+  {
+    path: 'cloud-transformation',
+    title: 'Cloud Transformation & Managed Cloud for Growing Businesses | XcellHost',
+    data: {
+      suppliedPageSlug: 'cloud-transformation',
+      pageTitle: 'Cloud Transformation & Managed Cloud for Growing Businesses | XcellHost',
+      searchTitle: 'Cloud Transformation',
+      searchDescription: 'Explore cloud migration, modern workplace, disaster recovery and managed cloud operations for growing businesses.',
+      completeSuppliedContent: true,
+    },
+    loadComponent: () => import('./pages/supplied-content.page').then(m => m.SuppliedContentPage),
+  },
   {
     path: 'legaltech',
     title: 'LegalTech Cloud for Indian Law Firms & Legal Teams | XcellHost',
