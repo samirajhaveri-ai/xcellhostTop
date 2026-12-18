@@ -1,7 +1,10 @@
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), {parse} = require('parse5');
 const root = path.resolve(__dirname, '..');
 if (!process.argv[2]) throw Error('Pass the supplied CA Cloud HTML file.');
-const source = fs.readFileSync(process.argv[2], 'utf8'), nodes = [];
+const source = fs.readFileSync(process.argv[2], 'utf8')
+  .replace(/(?<![\d,])399(?!\d)/g, '499')
+  .replace(/<s>₹499<\/s>\s*(?=₹499)/g, '')
+  .replaceAll(' (regular price ₹499)', ''), nodes = [];
 function walk(n) { nodes.push(n); (n.childNodes || []).forEach(walk); }
 walk(parse(source, {sourceCodeLocationInfo: true}));
 const attr = (n, k) => n.attrs?.find(a => a.name === k)?.value || '';

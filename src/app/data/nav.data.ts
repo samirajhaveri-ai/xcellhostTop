@@ -6125,6 +6125,18 @@ export const MEGA_MENU: MenuTop[] = [
         ]
       },
       {
+        "g": "By Indian State",
+        "label": "By Indian State",
+        "on": false,
+        "featureCards": [],
+        "groups": [
+          {
+            "heading": "By Indian State",
+            "items": []
+          }
+        ]
+      },
+      {
         "g": "By Indian Govt",
         "label": "By Indian Govt",
         "on": false,
