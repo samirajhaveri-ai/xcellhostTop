@@ -4246,7 +4246,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "pill": null,
                 "desc": "Detect issues and automate routine IT operations with AI"
               },
-              
+              {
+                "title": "Crypto Forensics as a Service",
+                "href": "/crypto-forensics",
+                "pill": null,
+                "desc": "Trace cryptocurrency fraud and prepare investigation reports."
+              }
             ]
           }
         ]

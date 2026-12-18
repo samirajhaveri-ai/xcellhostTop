@@ -17,6 +17,17 @@ const blockchainInfrastructureRedirect: RedirectFunction = ({ queryParams, fragm
 
 const suppliedPageRoutes: Routes = [
   {
+    path: 'crypto-forensics',
+    title: 'Crypto Forensics as a Service (CFaaS) | XcellHost',
+    data: {
+      suppliedPageSlug: 'crypto-forensics',
+      pageTitle: 'Crypto Forensics as a Service (CFaaS) | XcellHost',
+      searchTitle: 'Crypto Forensics as a Service',
+      searchDescription: 'Explore cryptocurrency fraud investigations, reporting and a browser-based demo using training data.',
+      completeSuppliedContent: true,
+    },
+  },
+  {
     path: 'faceoff-social-investigator',
     title: 'FaceOff Social Investigator | XcellHost',
     data: {
