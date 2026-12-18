@@ -219,8 +219,24 @@ h2{font-size:clamp(27px,3.3vw,40px);font-weight:700;color:#0B1736}
 .g-di label{display:flex;gap:8px;align-items:center;font:600 13px var(--hd);cursor:pointer;white-space:nowrap}.g-di input{width:18px;height:18px;accent-color:#12924f}.g-di.ok{border-color:#BFE6CF;background:#F6FDF9}
 .g-src{margin-top:22px;font-size:13px;color:var(--mut)}.g-src li{margin-bottom:5px}.g-src a{color:var(--blue)}
 main :is(h1,h2,h3,h4){text-transform:capitalize}
-.hero .planning-notice{margin:0 0 12px;color:#C7D9F5;font-size:13px}
-.planning-notice a{text-decoration:underline}
+.s-hero .wrap > :first-child {
+  container-type: inline-size;
+}
+.s-hero .s-pill,
+.s-hero h1.s-t {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.s-hero .s-pill {
+  font-size: clamp(8px, 2.65cqw, 11.5px);
+}
+.s-hero .s-pill svg {
+  flex: none;
+}
+.s-hero h1.s-t {
+  font-size: clamp(14px, 3.68cqw, 29px);
+}
 #stabs{display:flex;flex-wrap:nowrap;overflow-x:auto;padding-block:3px}
 #stabs button{flex:1 0 auto;white-space:nowrap}
 #top .s-ai>span{white-space:normal!important;overflow-wrap:anywhere}
@@ -253,7 +269,6 @@ main :is(h1,h2,h3,h4){text-transform:capitalize}
 
 <section class="hero s-hero" id="top" data-product="Gujarat Go-to-Market Strategy"><canvas id="snet" aria-hidden="true"></canvas><div class="wrap">
 <div>
-<p class="planning-notice">🔒 <b>Internal — XcellHost leadership &amp; partners only.</b> Planning draft; figures to be validated before decisions. <strong>Confidential.</strong> <a href="#decisions">Decisions needed →</a></p>
 <div class="s-crumb">Home › Company › Strategy › <b>Gujarat GTM</b></div>
 <span class="s-pill"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>STRATEGY DOCUMENT · INTERNAL / PARTNER BRIEFING</span>
 <h1 class="s-t"><span class="xc">Xcell</span>Host<i>|</i>Gujarat Go-To-Market Strategy</h1>
