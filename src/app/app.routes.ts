@@ -476,9 +476,10 @@ export const routes: Routes = [
   ...[
     'Algeria', 'Bhutan', 'Botswana', 'Burkina Faso', 'Estonia', 'Georgia',
     'Jordan', 'Madagascar', 'Namibia', 'Nepal', 'Serbia', 'South Korea',
-  ].map(country => {
-    const slug = `${country.toLowerCase().replaceAll(' ', '-')}-go-to-market-strategy`;
-    const name = `${country} Go-to-Market Strategy`;
+    'Gujarat', 'Maharashtra', 'Uttar Pradesh',
+  ].map(market => {
+    const slug = `${market.toLowerCase().replaceAll(' ', '-')}-go-to-market-strategy`;
+    const name = `${market} Go-to-Market Strategy`;
     const title = `${name} | XcellHost (Internal)`;
     return {
       path: slug,
@@ -487,7 +488,7 @@ export const routes: Routes = [
         suppliedPageSlug: slug,
         pageTitle: title,
         searchTitle: name,
-        searchDescription: `Internal XcellHost planning brief for ${country}, covering market conditions, entry options, roadmap and revenue assumptions.`,
+        searchDescription: `Internal XcellHost planning brief for ${market}, covering market conditions, entry options, roadmap and revenue assumptions.`,
         completeSuppliedContent: true,
         robots: 'noindex',
       },

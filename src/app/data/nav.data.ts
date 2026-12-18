@@ -6132,7 +6132,26 @@ export const MEGA_MENU: MenuTop[] = [
         "groups": [
           {
             "heading": "By Indian State",
-            "items": []
+            "items": [
+              {
+                "title": "Gujarat Go-to-Market Strategy",
+                "href": "/gujarat-go-to-market-strategy",
+                "pill": null,
+                "desc": "Market analysis, priority cities and revenue modelling for Gujarat."
+              },
+              {
+                "title": "Maharashtra Go-to-Market Strategy",
+                "href": "/maharashtra-go-to-market-strategy",
+                "pill": null,
+                "desc": "Market analysis, priority cities and revenue modelling for Maharashtra."
+              },
+              {
+                "title": "Uttar Pradesh Go-to-Market Strategy",
+                "href": "/uttar-pradesh-go-to-market-strategy",
+                "pill": null,
+                "desc": "Market analysis, priority cities and revenue modelling for Uttar Pradesh."
+              }
+            ]
           }
         ]
       },
