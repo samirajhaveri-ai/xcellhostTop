@@ -4246,7 +4246,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "pill": null,
                 "desc": "Detect issues and automate routine IT operations with AI"
               },
-              
+              {
+                "title": "Crypto Forensics as a Service",
+                "href": "/crypto-forensics",
+                "pill": null,
+                "desc": "Trace cryptocurrency fraud and prepare investigation reports."
+              }
             ]
           }
         ]
@@ -6115,6 +6120,37 @@ export const MEGA_MENU: MenuTop[] = [
                 "pill": null,
                 "desc": "Cloud, security, AI and training strategy for Togo, with sector insights and revenue modelling."
               },
+            ]
+          }
+        ]
+      },
+      {
+        "g": "By Indian State",
+        "label": "By Indian State",
+        "on": false,
+        "featureCards": [],
+        "groups": [
+          {
+            "heading": "By Indian State",
+            "items": [
+              {
+                "title": "Gujarat Go-to-Market Strategy",
+                "href": "/gujarat-go-to-market-strategy",
+                "pill": null,
+                "desc": "Market analysis, priority cities and revenue modelling for Gujarat."
+              },
+              {
+                "title": "Maharashtra Go-to-Market Strategy",
+                "href": "/maharashtra-go-to-market-strategy",
+                "pill": null,
+                "desc": "Market analysis, priority cities and revenue modelling for Maharashtra."
+              },
+              {
+                "title": "Uttar Pradesh Go-to-Market Strategy",
+                "href": "/uttar-pradesh-go-to-market-strategy",
+                "pill": null,
+                "desc": "Market analysis, priority cities and revenue modelling for Uttar Pradesh."
+              }
             ]
           }
         ]

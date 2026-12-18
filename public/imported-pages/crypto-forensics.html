@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Crypto Forensics as a Service (CFaaS): trace crypto fraud from wallet to cash-out | XcellHost</title>
+<meta name="description" content="Crypto Forensics as a Service (CFaaS) by XcellHost traces cryptocurrency from a wallet address through mixers, P2P traders and exchanges, then drafts investigation reports and Section 94 BNSS notices. Hosted in Mumbai or on-premises, for police cyber cells, banks and exchanges.">
+<link rel="canonical" href="https://xcellhost.cloud/crypto-forensics">
+<meta name="theme-color" content="#041E42">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+html,:root{color-scheme:light;--blue:#1565D8;--blue2:#1769FF;--sky:#69B6FF;--navy:#041E42;--deep:#03112A;--orange:#FF8C1A;--green:#2ECC71;--gd:#12924f;--red:#E60012;--purple:#7B3FE4;--ink:#1C2A3A;--mut:#667085;--soft:#F3F7FF;--tint:#EAF2FF;--line:#DCE7F8;--hd:'Sora',system-ui,sans-serif;--bd:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 var(--bd);color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,h4{font-family:var(--hd);line-height:1.14;margin:0;letter-spacing:-.02em;text-wrap:balance;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}.sec{padding:84px 0;position:relative}.soft{background:linear-gradient(180deg,#F3F7FF,#fff)}
+.ey{font:600 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+h2{font-size:clamp(27px,3.3vw,40px);font-weight:700;color:#0B1736}
+.acc{color:var(--blue);background:linear-gradient(transparent 88%,rgba(105,182,255,.35) 88%) no-repeat 0 0/0 100%;transition:background-size 1s .3s}.in .acc{background-size:100% 100%}
+.lead{color:var(--mut);font-size:16.5px;margin:12px 0 0;max-width:76ch}
+.note{font-size:12.5px;color:var(--mut)}
+.ic{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 14.5px var(--hd);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(21,101,216,.15)}.btn.b{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.o{background:var(--orange);border-color:var(--orange);color:#03112A;position:relative;overflow:hidden}.btn.o::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.2s ease-in-out infinite}
+.btn.g{background:transparent;border-color:rgba(156,200,255,.4);color:#fff}
+@keyframes shine{60%,100%{left:130%}}@keyframes pop{from{opacity:0;transform:scale(.95)}}@keyframes bob{50%{transform:translateY(-8px)}}@keyframes blink{50%{opacity:0}}@keyframes drift{to{background-position:260px 130px}}@keyframes dash{to{stroke-dashoffset:-24}}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.card{background:linear-gradient(145deg,#fff,#F3F7FF);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px rgba(4,30,66,.05)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.hero{position:relative;overflow:hidden;color:#fff;padding:48px 0 70px;background:radial-gradient(900px 520px at 78% 45%,rgba(21,101,216,.28),transparent 65%),radial-gradient(700px 400px at 10% 0%,rgba(105,182,255,.12),transparent 60%),linear-gradient(170deg,#06204A,#041E42 55%,#03112A)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(127,168,232,.45) 1.4px,transparent 1.7px) 0 0/26px 26px;-webkit-mask:radial-gradient(ellipse 60% 60% at 60% 45%,#000 30%,transparent 75%);mask:radial-gradient(ellipse 60% 60% at 60% 45%,#000 30%,transparent 75%);opacity:.5;animation:drift 40s linear infinite;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.02fr;gap:40px;align-items:center;position:relative}
+.crumb{font:500 11px var(--mono);letter-spacing:.08em;color:#9FB8D8;text-transform:uppercase}.crumb b{color:var(--sky);font-weight:500}
+.kick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 12px}.kick .ai{font:700 11px var(--mono);letter-spacing:.1em;background:var(--red);color:#fff;border-radius:99px;padding:4px 10px}.kick span:last-child{font:600 13px var(--hd);color:#C7D9F5}
+.hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:800}.hero h1 em{font-style:normal;color:var(--sky)}
+.sub{color:#C7D9F5;font-size:17px;margin:16px 0 14px;max-width:56ch}
+.tw{font:600 17px var(--hd);color:var(--sky);min-height:26px;margin-bottom:16px}.tw span{border-right:2px solid var(--sky);padding-right:3px;animation:blink .8s steps(1) infinite}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:0 0 22px;padding:0;list-style:none}.chk li{display:flex;gap:8px;align-items:center;font-size:14.5px;color:#DCE7F8}
+.chk li::before{content:"";flex:none;width:17px;height:17px;border-radius:4px;background:#1565D8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.hst{display:flex;gap:30px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(156,200,255,.2);margin-bottom:22px}.hst b{display:block;font:800 30px var(--hd)}.hst small{font-size:12.5px;color:#9FB8D8}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.dashw{position:relative;margin-top:30px}
+.dash{background:#fff;color:var(--ink);border-radius:20px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45);border:6px solid #0C2244}
+.dh{display:flex;justify-content:space-between;align-items:center;font:600 12px var(--mono);color:var(--mut);padding:2px 4px 10px}.dh b{font:700 14px var(--hd);color:#0B1736}.dh i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 0 4px rgba(46,204,113,.2)}
+.kp4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kp4 div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.kp4 small{font:600 10px var(--mono);color:var(--mut);letter-spacing:.06em}.kp4 b{display:block;font:800 19px var(--hd);color:#0B1736}.kp4 b.g{color:var(--gd)}.kp4 b.r{color:var(--red)}
+.dg{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-top:8px}
+.chart{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.chart small{font:600 10px var(--mono);color:var(--mut)}.chart svg{width:100%;height:96px;display:block}
+.wol{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;align-content:start;min-height:130px}
+.wo{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-size:11.5px;animation:pop .35s both}.wo em{font:700 9.5px var(--mono);font-style:normal;border-radius:4px;padding:1px 5px;color:#fff;grid-row:span 2;align-self:center}.wo b{font:600 11.5px var(--hd)}.wo span{color:var(--mut);font-size:10.5px}
+.aib{margin-top:8px;display:flex;gap:8px;align-items:center;background:linear-gradient(90deg,#EFE8FF,#EAF2FF);border-radius:10px;padding:8px 10px;font-size:12.5px;color:#3d2a7a}.aib b{font:700 10px var(--mono);background:var(--purple);color:#fff;border-radius:5px;padding:2px 6px}
+.fl{position:absolute;z-index:2;display:flex;gap:8px;align-items:center;background:rgba(6,32,74,.94);border:1px solid rgba(105,182,255,.4);border-radius:12px;padding:8px 12px;font:600 12px var(--hd);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:bob 4s ease-in-out infinite}.fl small{display:block;font:500 10.5px var(--mono);color:#9FB8D8}.fl i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.fl.a{top:-38px;left:8px}.fl.c{top:-38px;right:8px;background:var(--orange);border-color:var(--orange);color:#03112A;animation-delay:-1s}.fl.c small{color:#4a2a00}.fl.b{bottom:-40px;right:30px;animation-delay:-2s}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.chk{grid-template-columns:1fr}.kp4{grid-template-columns:1fr 1fr}.dg{grid-template-columns:1fr}.fl.a,.fl.b{display:none}.ctas .btn{flex:1;justify-content:center}}
+
+.trust{background:#fff;border-bottom:1px solid var(--line);padding:16px 0}.trust .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center}.trust span{display:flex;gap:8px;align-items:center;font:600 13.5px var(--hd)}.trust .ic{color:var(--blue)}
+
+
+/* deliver / faq / cta */
+.dlv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.dc{padding:20px}.dc .n{font:800 28px var(--hd);color:var(--tint);-webkit-text-stroke:1.5px var(--blue);line-height:1}.dc h3{font-size:17px;margin:10px 0 6px}.dc p{margin:0;color:var(--mut);font-size:14px}
+@media(max-width:900px){.dlv{grid-template-columns:1fr 1fr}}@media(max-width:560px){.dlv{grid-template-columns:1fr}}
+.faq{max-width:920px;margin-top:22px}.q{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px;overflow:hidden}
+.q button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;background:none;border:0;padding:17px 20px;text-align:left;font:600 16px var(--hd)}.q button .ic{color:var(--blue);transition:.25s}.q.open button .ic{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .35s}.q .a p{margin:0;padding:0 20px 18px;color:var(--mut)}
+.cta{background:linear-gradient(135deg,#1565D8,#0B3FA8);color:#fff;border-radius:24px;padding:40px;margin-top:50px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.cta h2{color:#fff;font-size:clamp(26px,3.2vw,40px)}.cta p{color:#DCE7F8;margin:10px 0 0}.cta .bb{display:flex;flex-wrap:wrap;gap:8px}.cta .btn.g{border-color:rgba(255,255,255,.5)}
+@media(max-width:860px){.cta{grid-template-columns:1fr;padding:28px 20px}}
+.src{padding-left:22px;font-size:13px;color:var(--mut);margin:14px 0 0}.src a{text-decoration:underline;color:var(--ink)}
+
+.logo{white-space:nowrap;margin-right:18px}
+.sl{margin-bottom:14px}.sl label{display:flex;justify-content:space-between;font:600 14px var(--hd);margin-bottom:6px;gap:10px}.sl output{color:var(--blue);font-family:var(--mono);white-space:nowrap}.sl input{width:100%;accent-color:#1565D8}
+.mic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* graph */
+.k-g{width:100%;height:auto;display:block}
+.k-g .ed{stroke:rgba(156,200,255,.35);stroke-width:2;fill:none;stroke-dasharray:5 6;animation:kdash 1.4s linear infinite}
+.k-g .ed.hot{stroke:#FF8C1A;stroke-width:2.6}
+@keyframes kdash{to{stroke-dashoffset:-22}}
+.k-g .nd{cursor:pointer}.k-g .nd circle.o{transition:r .25s}.k-g .nd:hover circle.o,.k-g .nd.on circle.o{r:27}
+.k-g .nd text{font:700 10px "IBM Plex Mono",monospace;fill:#fff;text-anchor:middle;pointer-events:none}
+.k-g .nd text.l{font:600 10.5px "IBM Plex Sans",sans-serif;fill:#C7D9F5}
+.k-g .pt{fill:#FFB37A;filter:drop-shadow(0 0 4px #FF8C1A)}
+.k-hw{position:relative;background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);border:1px solid rgba(105,182,255,.3);border-radius:22px;padding:16px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.k-hh{display:flex;justify-content:space-between;align-items:center;font:600 11px var(--mono);color:#9FB8D8;letter-spacing:.06em;margin-bottom:6px;gap:8px}.k-hh b{color:#fff}
+.k-hh span.dm{background:rgba(255,140,26,.18);color:#FFB37A;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.k-info{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.k-info div{background:rgba(10,42,87,.8);border:1px solid rgba(156,200,255,.18);border-radius:10px;padding:8px 10px;min-width:0}.k-info small{display:block;font:600 9.5px var(--mono);color:#9FB8D8;letter-spacing:.06em}.k-info b{font:700 13px var(--hd);color:#fff;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-tip{margin-top:8px;background:rgba(21,101,216,.18);border:1px solid rgba(105,182,255,.35);border-radius:12px;padding:10px 12px;font-size:13px;color:#DDE9FA;min-height:58px;animation:pop .3s both}.k-tip b{color:#FFB37A;font-family:var(--hd)}
+@media(max-width:600px){.k-info{grid-template-columns:1fr 1fr}}
+/* steps */
+.k-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;position:relative}
+.k-step{padding:24px;position:relative}.k-step .n{width:44px;height:44px;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 18px var(--hd);margin-bottom:12px;box-shadow:0 8px 20px rgba(4,30,66,.25)}
+.k-step h3{font-size:19px}.k-step p{color:var(--mut);margin:6px 0 0;font-size:14.5px}
+.k-step code{display:block;margin-top:12px;background:var(--soft);border-radius:10px;padding:9px 12px;font:600 12px var(--mono);color:var(--blue);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k-line{position:absolute;top:46px;left:12%;right:12%;height:3px;background:var(--line);z-index:0;border-radius:3px;overflow:hidden}.k-line i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1565D8,#FF8C1A);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}.in .k-line i,.k-line.in i{width:100%}
+.k-steps .card{z-index:1}
+@media(max-width:900px){.k-steps{grid-template-columns:1fr}.k-line{display:none}}
+/* demo */
+.k-dw{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;margin-top:26px;align-items:start}
+.k-in{padding:22px}.k-in label{font:600 14px var(--hd);display:block;margin-bottom:6px}
+.k-row{display:flex;gap:8px}.k-row input{flex:1;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:500 13px var(--mono)}
+.k-sam{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}.k-sam button{border:1px dashed var(--line);background:#fff;border-radius:99px;padding:6px 11px;font:600 12px var(--hd);cursor:pointer}.k-sam button:hover{border-color:var(--blue);color:var(--blue)}
+.k-ck{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:c}
+.k-ck li{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;transition:.3s;background:#fff}
+.k-ck li i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 11px var(--mono);font-style:normal;background:var(--soft);color:var(--mut);transition:.3s}
+.k-ck li em{font:700 10.5px var(--mono);font-style:normal;color:var(--mut)}
+.k-ck li.run{border-color:var(--blue);background:var(--tint)}.k-ck li.run i{background:var(--blue);color:#fff;animation:kp 1s infinite}
+.k-ck li.dn i{background:#12924f;color:#fff}.k-ck li.dn em{color:#12924f}.k-ck li.fl2 i{background:#E60012;color:#fff}.k-ck li.fl2 em{color:#E60012}
+@keyframes kp{50%{box-shadow:0 0 0 6px rgba(21,101,216,.2)}}
+.k-out{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);color:#fff;border-radius:20px;padding:20px;position:sticky;top:86px}
+.k-out>small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--sky)}
+.k-pb{height:6px;background:rgba(156,200,255,.15);border-radius:99px;overflow:hidden;margin:8px 0 10px}.k-pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1565D8,#FF8C1A);transition:width .4s}
+.k-rs{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-top:10px}
+.k-gauge{width:120px;height:120px;position:relative}.k-gauge svg{width:100%;height:100%;transform:rotate(-90deg)}.k-gauge b{position:absolute;inset:0;display:grid;place-items:center;font:800 30px var(--hd)}.k-gauge b small{font:600 10px var(--mono);color:#9FB8D8;display:block;text-align:center}
+.k-fd{display:grid;gap:6px}.k-fd div{background:rgba(10,42,87,.8);border-radius:10px;padding:7px 10px;font-size:13px;animation:pop .3s both}.k-fd b{color:#FFB37A}
+.k-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:900px){.k-dw{grid-template-columns:1fr}.k-out{position:static}}
+/* india */
+.k-in4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.k-ic{padding:22px;transition:.3s}.k-ic:hover{transform:translateY(-6px);border-color:var(--blue)}.k-ic i{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--tint);color:var(--blue);margin-bottom:10px}.k-ic h3{font-size:17px}.k-ic p{margin:6px 0 0;color:var(--mut);font-size:13.5px}
+.k-ic .tg{display:inline-block;margin-top:10px;font:700 10.5px var(--mono);color:#FF8C1A;background:#FFF3E6;border-radius:6px;padding:3px 7px}
+@media(max-width:1000px){.k-in4{grid-template-columns:1fr 1fr}}@media(max-width:520px){.k-in4{grid-template-columns:1fr}}
+/* use cases */
+.k-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}.k-tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:10px 16px;font:600 14px var(--hd);cursor:pointer;display:flex;gap:8px;align-items:center}.k-tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.k-uc{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:16px;padding:24px;animation:pop .35s both}
+.k-uc h3{font-size:22px;margin-bottom:6px}.k-uc p{color:var(--mut);margin:0 0 12px}
+.k-flow{display:grid;gap:8px}.k-flow div{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;opacity:0;transform:translateX(-8px);animation:kin .45s forwards}.k-flow div i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--blue);color:#fff;font:700 12px var(--mono);font-style:normal}
+@keyframes kin{to{opacity:1;transform:none}}
+.k-oc{display:grid;gap:10px}.k-oc div{border-left:4px solid #12924f;background:#F3FBF6;border-radius:0 12px 12px 0;padding:10px 14px}.k-oc b{font:800 22px var(--hd);color:#0B6B39;display:block}.k-oc span{font-size:13.5px;color:var(--mut)}
+@media(max-width:900px){.k-uc{grid-template-columns:1fr}}
+/* security */
+.k-sec{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-top:26px;align-items:start}
+.k-s4{display:grid;grid-template-columns:1fr 1fr;gap:12px}.k-s4 .card{padding:18px}.k-s4 h3{font-size:16px;display:flex;gap:8px;align-items:center}.k-s4 p{color:var(--mut);margin:6px 0 0;font-size:13.5px}
+.k-log{background:#03112A;color:#C7D9F5;border-radius:18px;padding:16px;font:500 12px var(--mono);min-height:300px;overflow:hidden;box-shadow:0 20px 60px rgba(4,30,66,.3)}
+.k-log h4{margin:0 0 10px;font:700 11px var(--mono);letter-spacing:.12em;color:var(--sky);display:flex;justify-content:space-between}
+#klog>div{padding:6px 0;border-bottom:1px solid rgba(156,200,255,.1);display:grid;grid-template-columns:62px 80px 1fr;gap:8px;animation:pop .35s both}#klog>div span:nth-child(2){color:#FFB37A}#klog>div span:last-child{color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k-log .hs{color:#2ECC71}
+@media(max-width:900px){.k-sec{grid-template-columns:1fr}}@media(max-width:520px){.k-s4{grid-template-columns:1fr}#klog>div{grid-template-columns:52px 64px 1fr}}
+/* calc */
+.k-cw{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px;align-items:start}
+.k-ci{padding:22px}
+.k-co{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);color:#fff;border-radius:20px;padding:24px}.k-co>small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--sky)}
+.k-co .tot{font:800 clamp(34px,4.6vw,48px) var(--hd);color:var(--green);line-height:1;margin:8px 0 4px}
+.k-bars{display:grid;gap:10px;margin:16px 0}.k-bars div{font-size:13px;color:#C7D9F5}.k-bars .tr{height:18px;background:rgba(156,200,255,.12);border-radius:6px;margin-top:4px;overflow:hidden}.k-bars .tr i{display:block;height:100%;border-radius:6px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.k-co table{width:100%;border-collapse:collapse;font-size:14px}.k-co td{padding:8px 0;border-bottom:1px solid rgba(156,200,255,.18);color:#C7D9F5}.k-co td:last-child{text-align:right;font:700 14px var(--hd);color:#fff}
+.k-co p{color:#C7D9F5;font-size:12.5px;margin:10px 0 0}
+@media(max-width:900px){.k-cw{grid-template-columns:1fr}}
+/* plans */
+.k-pl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.k-pc{padding:24px;display:flex;flex-direction:column;transition:.3s}.k-pc:hover{transform:translateY(-6px)}.k-pc.hl{border:2px solid var(--orange);box-shadow:0 20px 50px rgba(255,140,26,.18)}
+.k-pc small{font:700 11px var(--mono);letter-spacing:.1em;color:var(--blue)}.k-pc h3{font-size:22px;margin:6px 0}.k-pc p{color:var(--mut);margin:0 0 12px;font-size:14px}
+.k-pc ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;font-size:14px;flex:1}.k-pc li{display:flex;gap:8px}.k-pc li::before{content:"✓";color:#12924f;font-weight:800}.k-pc li.no::before{content:"–";color:var(--mut)}.k-pc li.no{color:var(--mut)}
+@media(max-width:900px){.k-pl{grid-template-columns:1fr}}
+/* modal */
+.k-md{position:fixed;inset:var(--dialog-top, 8vh) 0 auto;margin:0 auto;border:0;width:min(640px,calc(100% - 32px));max-height:var(--dialog-height, 84vh);padding:0;background:#fff;border-radius:18px;overflow:auto}
+.k-md::backdrop{background:rgba(3,17,42,.7)}
+.k-mb{padding:24px;animation:pop .3s both}
+.k-mb h3{font-size:20px;margin-bottom:4px}.k-mb pre{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:14px;font:500 12.5px/1.55 var(--mono);color:var(--ink)}
+.k-mb .tag{display:inline-block;background:#FFF3E6;color:#B45309;border-radius:6px;padding:3px 8px;font:700 11px var(--mono);margin-bottom:8px}
+main :is(h1,h2,h3,h4){text-transform:capitalize}
+#top .xh-banner-ai {
+  gap: 8px;
+  padding-inline: 10px;
+}
+#top .xh-banner-ai > .xh-banner-ai-label {
+  font-size: 10px;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+#top .xh-banner-ai > .xh-banner-ai-links {
+  gap: 6px;
+}
+#top .xh-banner-ai-links > a {
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+}
+@media (max-width: 540px) {
+  #top .xh-banner-ai.xh-banner-ai-nowrap {
+    flex-wrap: wrap !important;
+  }
+  #top .xh-banner-ai > .xh-banner-ai-label {
+    flex-basis: 100%;
+  }
+  #top .xh-banner-ai > .xh-banner-ai-links {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+}
+#ktabs,.k-sam{flex-wrap:nowrap;overflow-x:auto;padding-block:4px}
+#ktabs button,.k-sam>*{flex:none;white-space:nowrap}
+.q button{cursor:pointer}
+.q:not(.open) .a{display:none}
+.q.open .a{max-height:none}
+.k-mb:focus-visible{outline:2px solid var(--blue)}
+</style>
+<link rel="stylesheet" href="/assets/styles/faq-layout.css">
+</head>
+<body>
+<main data-customer-testimonials="off">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/></symbol>
+<symbol id="k-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8h4.5a2 2 0 0 1 0 4H9h5a2 2 0 0 1 0 4H9M9 8v8M11 6v2M11 16v2"/></symbol>
+<symbol id="k-p2p" viewBox="0 0 24 24"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2 20c0-3 2.5-5 5-5s5 2 5 5M12 20c0-3 2.5-5 5-5s5 2 5 5"/></symbol>
+<symbol id="k-fuse" viewBox="0 0 24 24"><path d="M4 6h6v6H4zM14 12h6v6h-6zM10 9h4v6"/></symbol>
+<symbol id="k-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></symbol>
+<symbol id="k-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="k-log" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+<symbol id="k-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="k-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+</defs></svg>
+
+<section class="hero" id="top" data-product="Crypto Forensics as a Service"><div class="wrap">
+<div>
+<div class="crumb">Home › Cybersecurity › <b>Crypto Forensics</b></div>
+<div class="kick"><span class="ai">CFaaS</span><span>Crypto Forensics as a Service, for Indian investigators</span></div>
+<h1>Follow crypto fraud from the <em>wallet to the cash-out.</em></h1>
+<p class="sub">Paste a wallet address. Our Crypto Forensics as a Service follows the money across chains, through mixers and intermediary wallets, to the P2P traders and exchanges where it is cashed out. Then it drafts the report and the notice to the exchange, with no software to buy, host or maintain.</p>
+<div class="tw">Traces <span id="tw"></span></div>
+<ul class="chk"><li>USDT on TRON first</li><li>P2P trader &amp; UPI linkage</li><li>Exchange off-ramp leads</li><li>§94 BNSS notice drafts</li><li>Hosted in Mumbai or on-prem</li><li>Audit log on every search</li></ul>
+<div class="ctas"><a class="btn o" href="#demo">Run a sample trace <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn g" href="#plans">Request an agency pilot</a></div>
+<div class="hst" id="hst"></div>
+</div>
+<div class="dashw">
+<div class="fl a"><i></i><span>Exchange reached<small>2 hops from mixer</small></span></div>
+<div class="fl c"><span>Notice drafted<small>§94 BNSS · nodal officer</small></span></div>
+<div class="k-hw">
+<div class="k-hh"><span>CASE <b>#TR-0427</b> · USDT · TRON</span><span class="dm">ILLUSTRATIVE</span></div>
+<svg class="k-g" id="hg" viewBox="0 0 520 300" role="img" aria-label="Illustrative flow of funds from victim wallet to exchange"></svg>
+<div class="k-info" id="hinfo"></div>
+<div class="k-tip" id="htip"></div>
+</div>
+</div>
+</div></section>
+
+<section class="sec" id="how"><div class="wrap">
+<div class="rv"><div class="ey">How it works</div><h2>Three steps from address <span class="acc">to evidence</span></h2><p class="lead">No blockchain expertise needed. Investigators work in plain language; every finding links back to the transactions behind it.</p></div>
+<div class="k-steps rv"><div class="k-line"><i></i></div>
+<div class="card k-step"><div class="n">1</div><h3>Paste an address</h3><p>Wallet, transaction hash or exchange deposit address from the complaint. CFaaS detects the chain automatically.</p><code>TQ7…victim wallet</code></div>
+<div class="card k-step"><div class="n">2</div><h3>Run the investigation</h3><p>Ten automated checks trace funds backwards and forwards, flag mixers and bridges, and find P2P traders and exchanges.</p><code>10 checks · ~minutes, not days</code></div>
+<div class="card k-step"><div class="n">3</div><h3>Export the case</h3><p>A written report with graph, evidence appendix and draft notices to exchange nodal officers, ready for review and signature.</p><code>PDF · CSV · notice drafts</code></div>
+</div>
+</div></section>
+
+<section class="sec soft" id="demo"><div class="wrap">
+<div class="rv"><div class="ey">Live demo</div><h2>Run a trace on <span class="acc">a training case</span></h2><p class="lead">Try any address or pick a sample. This demo runs on training data in your browser; nothing is sent anywhere.</p></div>
+<div class="k-dw">
+<div class="card k-in rv">
+<label for="kaddr">Wallet address or transaction hash</label>
+<div class="k-row"><input id="kaddr" value="TXcLLtRaCeTrAiNiNgCaSe0000000427" spellcheck="false" autocomplete="off"><button class="btn o" id="krun">Trace</button></div>
+<div class="k-sam" id="ksam"></div>
+<ol class="k-ck" id="kck"></ol>
+</div>
+<div class="k-out rv" id="kout"></div>
+</div>
+</div></section>
+
+<section class="sec" id="india"><div class="wrap">
+<div class="rv"><div class="ey">Built for India</div><h2>Designed around how fraud <span class="acc">actually moves here</span></h2><p class="lead">Generic analytics tools start with Bitcoin and US exchanges. Indian cases usually start with USDT on TRON and end at a P2P trader with a UPI account.</p></div>
+<div class="k-in4" id="kin4"></div>
+</div></section>
+
+<section class="sec soft" id="uses"><div class="wrap">
+<div class="rv"><div class="ey">Who it’s for</div><h2>One platform, <span class="acc">four kinds of investigator</span></h2></div>
+<div class="k-tabs rv" id="ktabs"></div>
+<div class="card k-uc" id="kuc"></div>
+</div></section>
+
+<section class="sec" id="security"><div class="wrap">
+<div class="rv"><div class="ey">Security &amp; evidence</div><h2>Built to stand up <span class="acc">in court</span></h2><p class="lead">Case data stays in India, every action is logged, and every export is hashed so you can show it hasn’t changed.</p></div>
+<div class="k-sec"><div class="k-s4" id="ks4"></div>
+<div class="k-log rv"><h4><span>AUDIT LOG · LIVE</span><span id="kclk"></span></h4><div id="klog"></div></div></div>
+</div></section>
+
+<section class="sec soft" id="calc"><div class="wrap">
+<div class="rv"><div class="ey">Time saved</div><h2>What faster tracing is worth <span class="acc">to your unit</span></h2><p class="lead">Adjust the sliders to match your caseload. All figures are illustrative estimates, not guarantees.</p></div>
+<div class="k-cw"><div class="card k-ci rv">
+<div class="sl"><label>Crypto cases per month <output id="co1">40</output></label><input type="range" id="cr1" min="5" max="500" step="5" value="40"></div>
+<div class="sl"><label>Manual tracing hours per case <output id="co2">12 h</output></label><input type="range" id="cr2" min="2" max="40" value="12"></div>
+<div class="sl"><label>Time saved with automation <output id="co3">70%</output></label><input type="range" id="cr3" min="30" max="90" step="5" value="70"></div>
+<div class="sl"><label>Loaded cost per officer-hour <output id="co4">₹600</output></label><input type="range" id="cr4" min="200" max="3000" step="50" value="600"></div>
+</div><div class="k-co rv" id="kco"></div></div>
+</div></section>
+
+<section class="sec" id="plans"><div class="wrap">
+<div class="rv"><div class="ey">Service plans</div><h2>Crypto forensics, <span class="acc">delivered as a service</span></h2><p class="lead">Pay per month instead of buying licences: we host, update and support the platform, and our analysts can help on complex cases. Pricing depends on users, case volume and deployment. Ask us for a quote in INR.</p></div>
+<div class="k-pl">
+<div class="card k-pc rv"><small>FREE TRIAL</small><h3>Explore</h3><p>For an individual investigator to evaluate tracing.</p><ul><li>Multi-chain tracing &amp; graph</li><li>Case building &amp; export</li><li>Training cases</li><li class="no">Automated investigation</li><li class="no">Notice drafting</li></ul><a class="btn" href="mailto:support@xcellhost.cloud?subject=CFaaS%20free%20trial">Start a free trial</a></div>
+<div class="card k-pc hl rv"><small>MOST POPULAR</small><h3>Agency pilot</h3><p>For a cyber cell, bank or exchange team, typically 60–90 days.</p><ul><li>Everything in Explore</li><li>10-check automated investigation</li><li>P2P &amp; UPI linkage, OSINT</li><li>§94 BNSS notice drafts</li><li>Onboarding &amp; officer training</li></ul><a class="btn o" href="mailto:support@xcellhost.cloud?subject=CFaaS%20agency%20pilot">Request a pilot</a></div>
+<div class="card k-pc rv"><small>ENTERPRISE</small><h3>On-premises</h3><p>For state police HQs, regulators and large banks.</p><ul><li>Deployed in your data centre</li><li>SSO &amp; role-based access</li><li>Integration with case systems</li><li>Dedicated support &amp; SLA</li><li>Managed by XcellHost NOC</li></ul><a class="btn" href="mailto:support@xcellhost.cloud?subject=CFaaS%20on-premises">Talk to us</a></div>
+</div>
+</div></section>
+
+<section class="sec soft" id="faq"><div class="wrap">
+<div class="rv"><div class="ey">FAQ</div><h2>Crypto Forensics as a Service, <span class="acc">answered</span></h2></div>
+<div class="faq" id="faqL"></div>
+<div class="cta rv" id="cta"><div><h2>Turn a wallet address into a case file.</h2><p>Book a 30-minute walkthrough on a training case, or request a pilot for your unit. Hosted in our Mumbai data centre or on your premises.</p></div>
+<div class="bb"><a class="btn o" href="mailto:support@xcellhost.cloud?subject=CFaaS%20walkthrough">Book a walkthrough</a><a class="btn g" href="tel:+912267111555"><svg class="ic"><use href="#i-phone"/></svg>+91-22-67111555</a><a class="btn g" href="https://wa.me/918657032540" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a></div></div>
+</div></section>
+<div class="wrap"><p class="note">Demo and hero graph use training data, not live cases. CFaaS supports investigations; findings must be verified and legal process followed. Exchange and chain names are used for illustration only.</p></div>
+</main>
+
+<dialog class="k-md" id="kmd" aria-labelledby="kmt"><div class="k-mb"><span class="tag">DRAFT · TRAINING CASE</span><h3 id="kmt">Notice to exchange nodal officer</h3><p class="note">Auto-drafted from the trace. Officer must review, edit and sign.</p><pre id="kmp"></pre><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="kmc" autofocus>Close</button><button class="btn o" id="kmx">Copy text</button></div></div></dialog>
+
+<script>
+(function(){
+const $=(s,c)=>(c||document).querySelector(s),$$=(s,c)=>[...(c||document).querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const re=el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''};
+const NS='http://www.w3.org/2000/svg';
+
+/* typed */
+const TW=['USDT on TRON.','P2P traders.','mixer hops.','exchange deposits.','UPI mule accounts.','round-trips.'];let ti=0,tc=0,td=1;
+(function tick(){if(RM){$('#tw').textContent=TW[0];return}const w=TW[ti];tc+=td;$('#tw').textContent=w.slice(0,tc);let d=td>0?60:25;if(tc===w.length){td=-1;d=1400}else if(tc===0){td=1;ti=(ti+1)%TW.length;d=300}setTimeout(tick,d)})();
+
+/* hero stats */
+$('#hst').innerHTML=[['5+','major chains'],['10','automated checks'],['§94','BNSS notice drafts'],['IN','Mumbai or on-prem']].map(h=>`<div><b>${h[0]}</b><small>${h[1]}</small></div>`).join('');
+
+/* graph */
+const N={v:[50,150,'#E60012','VICTIM','Victim wallet','Funds sent here after the “investment” scam: 18,400 USDT over 6 transfers.'],
+ a:[165,70,'#1565D8','W1','Intermediary 1','Fresh wallet, active for 3 days. Splits funds within minutes of receipt.'],
+ b:[165,230,'#1565D8','W2','Intermediary 2','Peel-chain pattern: small amounts peeled off at each hop.'],
+ m:[285,150,'#7B3FE4','MIX','Mixer / bridge','Funds pass through a mixing service, then bridge from TRON to another chain.'],
+ p:[395,65,'#FF8C1A','P2P','P2P trader','Repeat counterparty linked to a P2P merchant profile with UPI payment details.'],
+ u:[480,135,'#FFB37A','UPI','Bank / UPI','Cash-out lead: UPI handle and bank account linked to the P2P trader.'],
+ e:[420,235,'#12924f','EXCH','Exchange deposit','Deposit address at a centralised exchange, 2 hops after the mixer. KYC request possible.']};
+const E=[['v','a'],['v','b'],['a','m'],['b','m'],['m','p'],['p','u'],['m','e'],['b','e']];
+function graph(svg,show){svg.innerHTML='';const g=(t,a)=>{const el=document.createElementNS(NS,t);for(const k in a)el.setAttribute(k,a[k]);return el};
+ E.forEach(([s,t],i)=>{const A=N[s],B=N[t];const p=g('path',{d:`M${A[0]},${A[1]} Q${(A[0]+B[0])/2},${(A[1]+B[1])/2-18} ${B[0]},${B[1]}`,class:'ed'+((t==='e'||t==='u')?' hot':''),id:svg.id+'e'+i});if(show&&!show.has(s+t))p.style.opacity=0;p.dataset.k=s+t;svg.appendChild(p);
+  if(!RM&&!show){const c=g('circle',{r:3.6,class:'pt'});const am=g('animateMotion',{dur:(2.2+i*.25)+'s',repeatCount:'indefinite',begin:(-i*.4)+'s'});const mp=g('mpath',{});mp.setAttributeNS('http://www.w3.org/1999/xlink','href','#'+svg.id+'e'+i);mp.setAttribute('href','#'+svg.id+'e'+i);am.appendChild(mp);c.appendChild(am);svg.appendChild(c)}});
+ Object.entries(N).forEach(([k,n])=>{const gr=g('g',{class:'nd','data-k':k,tabindex:0,role:'button','aria-label':n[4]});if(show&&!show.has(k))gr.style.opacity=0;gr.style.transition='opacity .5s';
+  gr.appendChild(g('circle',{cx:n[0],cy:n[1],r:30,fill:n[2],opacity:.18}));const o=g('circle',{cx:n[0],cy:n[1],r:22,fill:n[2],class:'o'});gr.appendChild(o);
+  const t=g('text',{x:n[0],y:n[1]+3.5});t.textContent=n[3];gr.appendChild(t);const l=g('text',{x:n[0],y:n[1]+(n[1]>200?44:-36),class:'l'});l.textContent=n[4];gr.appendChild(l);svg.appendChild(gr)})}
+const hg=$('#hg');graph(hg);
+$('#hinfo').innerHTML=[['CHAIN','TRON · USDT'],['NEAREST EXCHANGE','2 hops'],['P2P TRADER','Linked to UPI'],['REPORT','Draft ready']].map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('');
+function tip(k){const n=N[k];$$('.nd',hg).forEach(x=>x.classList.toggle('on',x.dataset.k===k));const t=$('#htip');re(t);t.innerHTML=`<b>${n[4]}:</b> ${n[5]}`}
+hg.addEventListener('click',e=>{const n=e.target.closest('.nd');if(n){tip(n.dataset.k);auto=false}});
+hg.addEventListener('keydown',e=>{const n=e.target.closest('.nd');if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tip(n.dataset.k);auto=false}});
+let auto=true,hk=0;const ORD=['v','a','b','m','p','u','e'];tip('v');if(!RM)setInterval(()=>{if(auto){hk=(hk+1)%ORD.length;tip(ORD[hk])}},3200);
+
+/* demo */
+const CK=[['Validate address & detect chain','v'],['Label lookup (exchanges, mixers, scam lists)',''],['Transaction velocity','a'],['Counterparty clustering','b'],['Backward trace: source of funds',''],['Forward trace: destination of funds','m'],['Mixer & bridge detection',''],['P2P trader & UPI linkage','p'],['Indian exchange off-ramp','e'],['Round-trip & peel-chain detection','u']];
+const SAM=[['TRON · USDT','TXcLLtRaCeTrAiNiNgCaSe0000000427'],['Ethereum','0x7e11d0000000000000000000000000000000beef'],['Bitcoin','bc1qxcelltracetrainingcase0000000000demo']];
+$('#ksam').innerHTML='<span class="note" style="align-self:center">Samples:</span>'+SAM.map(s=>`<button data-a="${s[1]}">${s[0]}</button>`).join('');
+$('#ksam').onclick=e=>{const b=e.target.closest('button');if(b){$('#kaddr').value=b.dataset.a;run()}};
+const chain=a=>/^T[0-9A-Za-z]{20,}$/.test(a)?'TRON':/^0x[0-9a-fA-F]{20,}$/.test(a)?'Ethereum / BSC':/^(bc1|[13])[0-9A-Za-z]{20,}$/.test(a)?'Bitcoin':'';
+function idle(){$('#kck').innerHTML=CK.map((c,i)=>`<li><i>${i+1}</i><span>${c[0]}</span><em>—</em></li>`).join('');
+ $('#kout').innerHTML=`<small>INVESTIGATION</small><h3 style="font-size:22px;margin:8px 0">Ready to trace</h3><p style="color:#C7D9F5;margin:0 0 10px">Press <b>Trace</b>. The graph builds as each check runs.</p><div class="k-pb"><i id="kpb"></i></div><svg class="k-g" id="dg" viewBox="0 0 520 300"></svg>`;graph($('#dg'),new Set())}
+let running=false;
+function run(){if(running)return;const a=$('#kaddr').value.trim();if(!a){$('#kaddr').focus();return}running=true;const ch=chain(a);idle();
+ const show=new Set();const dg=$('#dg');$('#kout h3').textContent=ch?`Tracing on ${ch}…`:'Tracing (training data)…';$('#kout p').innerHTML=ch?`Address <b style="font-family:var(--mono);font-size:12px">${a.slice(0,10)}…${a.slice(-6)}</b>`:'Chain not recognised, so this demo uses the training case.';
+ const lis=$$('#kck li');let i=0;
+ (function step(){if(i>0){const p=lis[i-1];p.classList.remove('run');const flag=[5,6,7,8].includes(i-1);p.classList.add(flag?'fl2':'dn');$('em',p).textContent=flag?'FLAG':'OK'}
+  if(i===CK.length){finish(ch);return}
+  const li=lis[i];li.classList.add('run');$('em',li).textContent='…';$('#kpb').style.width=((i+1)/CK.length*100)+'%';
+  const k=CK[i][1];if(k){show.add(k);E.forEach(([s,t])=>{if(show.has(s)&&show.has(t))show.add(s+t)});$$('.nd',dg).forEach(n=>{if(show.has(n.dataset.k))n.style.opacity=1});$$('.ed',dg).forEach(p=>{if(show.has(p.dataset.k))p.style.opacity=1})}
+  i++;setTimeout(step,RM?60:520)})()}
+function finish(ch){running=false;const sc=87,C=2*Math.PI*48;
+ $('#kout').insertAdjacentHTML('beforeend',`<div class="k-rs"><div class="k-gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="none" stroke="rgba(156,200,255,.15)" stroke-width="12"/><circle id="kgc" cx="60" cy="60" r="48" fill="none" stroke="#E60012" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 ${C}" style="transition:stroke-dasharray 1.2s cubic-bezier(.2,.7,.2,1)"/></svg><b><span>${sc}<small>RISK / 100</small></span></b></div>
+ <div class="k-fd"><div><b>Mixer:</b> funds mixed and bridged after 2 hops</div><div><b>P2P:</b> trader linked to a UPI handle and bank account</div><div><b>Exchange:</b> deposit address 2 hops after mixer</div><div><b>Pattern:</b> peel chain across 14 wallets</div></div></div>
+ <div class="k-acts"><button class="btn o" id="knot">View draft §94 notice</button><button class="btn g" id="krep">View report summary</button></div>`);
+ $('#kout h3').textContent='Investigation complete';requestAnimationFrame(()=>requestAnimationFrame(()=>$('#kgc').setAttribute('stroke-dasharray',`${sc/100*C} ${C}`)));
+ $('#knot').onclick=openN;$('#krep').onclick=()=>{$('#kmt').textContent='Investigation summary';$('#kmd .note').textContent='Auto-generated from the trace. Review before sharing.';$('#kmp').textContent=report(ch);showCaseDialog()}}
+const today=()=>new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+function report(ch){const a=$('#kaddr').value.trim();return `XCELLHOST CFaaS · INVESTIGATION SUMMARY (TRAINING CASE)\nGenerated: ${today()}\nAddress: ${a}\nChain: ${ch||'Not recognised (training data used)'}\n\nRisk score: 87 / 100 (High)\n\nFindings\n1. Funds split across two intermediary wallets within minutes of receipt.\n2. Peel-chain pattern across 14 wallets.\n3. Funds passed through a mixer and bridged to another chain.\n4. Repeat counterparty linked to a P2P trader with UPI payment details.\n5. Deposit address at a centralised exchange, 2 hops after the mixer.\n\nRecommended actions\n- Send notice under Section 94 BNSS to the exchange nodal officer for KYC and transaction records.\n- Request bank / UPI account details for the P2P trader's payment handle.\n- Preserve evidence: report hash recorded in audit log.\n\nThis is a demonstration using training data. Not a real case.`}
+function openN(){const a=$('#kaddr').value.trim();$('#kmt').textContent='Notice to exchange nodal officer';$('#kmd .note').textContent='Auto-drafted from the trace. Officer must review, edit and sign.';$('#kmp').textContent=`To: The Nodal Officer, [Exchange name]\nFrom: [Investigating Officer, Rank], [Police Station / Cyber Cell]\nDate: ${today()}\nRef: FIR No. [____] / [Year], u/s [sections]\n\nSubject: Notice under Section 94 of the Bharatiya Nagarik Suraksha Sanhita, 2023 to produce documents\n\nIn connection with the above case, you are directed to produce the following records relating to deposit address(es) linked to wallet ${a.slice(0,12)}…:\n\n1. KYC documents of the account holder(s), including PAN and linked bank / UPI accounts\n2. Deposit and withdrawal history from [date] to [date]\n3. Login IP addresses and device details\n4. Present balance and any holds placed\n\nPlease also place a temporary hold on the above account(s) pending investigation, where permitted.\n\nKindly furnish the information within [__] days to [email / address].\n\n[Signature]\n[Name, Rank, Contact]`;showCaseDialog()}
+const caseDialog=$('#kmd');
+function showCaseDialog(){
+ const frameTop=window.frameElement?.getBoundingClientRect().top ?? 0;
+ const hostHeight=window.frameElement ? window.parent.innerHeight : window.innerHeight;
+ const inset=Math.min(112, Math.round(hostHeight * .16));
+ caseDialog.style.setProperty('--dialog-top', Math.max(16, inset-frameTop)+'px');
+ caseDialog.style.setProperty('--dialog-height', Math.max(120, hostHeight-inset-16)+'px');
+ $('#kmx').textContent='Copy text';
+ caseDialog.showModal();
+}
+$('#kmc').onclick=()=>caseDialog.close();
+caseDialog.addEventListener('click', e=>{if(e.target===caseDialog)caseDialog.close()});
+$('#kmx').onclick=()=>{const t=$('#kmp').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#kmx').textContent='Copied ✓'},()=>{const r=document.createRange();r.selectNodeContents($('#kmp'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#kmx').textContent='Text selected'});setTimeout(()=>$('#kmx').textContent='Copy text',1800)};
+$('#krun').onclick=run;$('#kaddr').addEventListener('keydown',e=>{if(e.key==='Enter')run()});idle();
+
+/* india */
+const IN=[['k-coin','USDT on TRON first','Most Indian scam money moves as USDT on TRON. Tracing, labels and heuristics are tuned for it first, then Ethereum, BSC, Bitcoin and more.','TRON · USDT'],
+ ['k-p2p','P2P traders & UPI mules','Links wallets to P2P merchant profiles and their UPI handles and bank accounts, where most cash-outs actually happen.','P2P → UPI'],
+ ['k-fuse','Fusion of records','Combine crypto traces with bank statements, CDRs and social-media records in one case graph.','Bank · CDR · social'],
+ ['k-doc','Notices that are ready to send','Drafts Section 94 BNSS notices to exchange nodal officers and requests to banks, pre-filled from the trace.','§94 BNSS']];
+$('#kin4').innerHTML=IN.map(s=>`<div class="card k-ic rv"><i><svg class="mic"><use href="#${s[0]}"/></svg></i><h3>${s[1]}</h3><p>${s[2]}</p><span class="tg">${s[3]}</span></div>`).join('');
+
+/* use cases */
+const UC=[['🚓','Police cyber cells','Complaints arrive via the 1930 helpline and cybercrime portal with a wallet address and little else.',['Paste the victim’s wallet or transaction hash','Trace to exchange deposits and P2P traders','Send §94 notices to exchange nodal officers','Request holds and KYC; build the charge-sheet appendix'],[['Days → hours','to first exchange lead (illustrative)'],['1 report','graph, findings and evidence in one export']]],
+ ['🏦','Banks & fintech','Mule accounts receive UPI payments from P2P crypto sales tied to fraud.',['Screen counterparties linked to crypto off-ramps','Trace wallets named in customer complaints','Support suspicious transaction reports to FIU-IND','Freeze and investigate mule accounts faster'],[['Fewer mules','by spotting P2P cash-out patterns'],['STR-ready','evidence for suspicious transaction reports']]],
+ ['💱','Crypto exchanges','Registered with FIU-IND as reporting entities under the PMLA, exchanges must screen deposits.',['Screen incoming deposits for mixer and scam exposure','Respond to law-enforcement notices with traced context','Investigate flagged accounts end-to-end','Keep an auditable record of every review'],[['Faster LE response','with pre-traced context'],['Lower risk','of onboarding tainted funds']]],
+ ['⚖️','Corporate & legal','Companies and law firms recovering funds from crypto fraud, ransomware or insider theft.',['Trace ransom or stolen funds','Identify exchanges for recovery or freezing orders','Prepare expert-ready reports for courts','Coordinate with police and exchanges'],[['Recovery leads','for freezing and civil action'],['Court-ready','hashed evidence appendix']]]];
+let uk=0;$('#ktabs').innerHTML=UC.map((u,i)=>`<button class="${i?'':'on'}" data-i="${i}"><span>${u[0]}</span>${u[1]}</button>`).join('');
+function duc(){$$('#ktabs button').forEach(b=>b.classList.toggle('on',+b.dataset.i===uk));const u=UC[uk],x=$('#kuc');re(x);
+ x.innerHTML=`<div><h3>${u[0]} ${u[1]}</h3><p>${u[2]}</p><div class="k-flow">${u[3].map((s,i)=>`<div style="animation-delay:${i*.15}s"><i>${i+1}</i><span>${s}</span></div>`).join('')}</div></div><div><p style="font:700 11px var(--mono);letter-spacing:.12em;color:var(--blue);margin:0 0 10px">OUTCOMES</p><div class="k-oc">${u[4].map(o=>`<div><b>${o[0]}</b><span>${o[1]}</span></div>`).join('')}</div><a class="btn o" style="margin-top:16px" href="mailto:support@xcellhost.cloud?subject=${encodeURIComponent('Crypto Forensics as a Service for '+u[1])}">Talk to us about ${u[1].toLowerCase()}</a></div>`}
+$('#ktabs').onclick=e=>{const b=e.target.closest('button');if(b){uk=+b.dataset.i;duc()}};duc();
+
+/* security */
+const S4=[['k-pin','Hosted in India','Runs in XcellHost’s ISO 27001 Mumbai data centre, or on your own servers.'],['k-log','Every action logged','Each search, export and notice is written to a tamper-evident audit log.'],['k-user','Role-based access','Admin, officer and analyst roles, with single sign-on and MFA.'],['k-lock','Hashed evidence','Reports carry a SHA-256 hash and an evidence appendix for chain of custody.']];
+$('#ks4').innerHTML=S4.map(s=>`<div class="card rv"><h3><svg class="mic" style="color:var(--blue)"><use href="#${s[0]}"/></svg>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+const LG=[['officer.r','SEARCH','TXcLL…0427 (TRON)'],['officer.r','RUN','10-check investigation'],['analyst.k','VIEW','case #TR-0427 graph'],['officer.r','EXPORT','report.pdf'],['system','HASH','sha256 9f3a…c71e'],['officer.r','DRAFT','§94 notice → exchange'],['admin.s','ROLE','analyst.k → case access'],['analyst.k','FUSION','bank statement uploaded']];
+let lgi=0;const hex=()=>[...Array(4)].map(()=>(Math.random()*16|0).toString(16)).join('');
+function lg(){const l=LG[lgi%LG.length];lgi++;const t=new Date().toLocaleTimeString('en-GB');const d=document.createElement('div');d.innerHTML=`<span>${t.slice(0,5)}</span><span>${l[1]}</span><span${l[1]==='HASH'?' class="hs"':''}>${l[0]} · ${l[1]==='HASH'?'sha256 '+hex()+'…'+hex():l[2]}</span>`;const box=$('#klog');box.prepend(d);while(box.children.length>9)box.lastChild.remove()}
+for(let i=0;i<6;i++)lg();if(!RM)setInterval(lg,2200);
+setInterval(()=>$('#kclk').textContent=new Date().toLocaleTimeString('en-GB')+' IST',1000);
+
+/* calc */
+function dco(){const c=+$('#cr1').value,h=+$('#cr2').value,p=+$('#cr3').value/100,r=+$('#cr4').value;
+ $('#co1').textContent=c;$('#co2').textContent=h+' h';$('#co3').textContent=Math.round(p*100)+'%';$('#co4').textContent='₹'+r.toLocaleString('en-IN');
+ const man=c*h,auto=man*(1-p),sav=man-auto,val=sav*r*12,fte=sav/160;
+ $('#kco').innerHTML=`<small>ESTIMATED VALUE PER YEAR</small><div class="tot">₹${Math.round(val).toLocaleString('en-IN')}</div><span style="color:#C7D9F5;font-size:13px">${Math.round(sav).toLocaleString('en-IN')} officer-hours freed every month</span>
+ <div class="k-bars"><div>Manual tracing · ${Math.round(man).toLocaleString('en-IN')} h/month<div class="tr"><i style="width:100%;background:#9CC8FF"></i></div></div><div>With CFaaS · ${Math.round(auto).toLocaleString('en-IN')} h/month<div class="tr"><i style="width:${(1-p)*100}%;background:linear-gradient(90deg,#1565D8,#2ECC71)"></i></div></div></div>
+ <table><tr><td>Hours saved per month</td><td>${Math.round(sav).toLocaleString('en-IN')} h</td></tr><tr><td>Equivalent full-time officers</td><td>${fte.toFixed(1)}</td></tr><tr><td>Hours per case, after</td><td>${(h*(1-p)).toFixed(1)} h</td></tr></table>
+ <p>Illustrative only, based on your inputs. Actual time saved depends on case complexity, data access and exchange response times.</p>`}
+['cr1','cr2','cr3','cr4'].forEach(id=>$('#'+id).addEventListener('input',dco));dco();
+
+/* faq */
+const F=[['Which blockchains does CFaaS support?','Tracing starts with USDT on TRON, the most common chain in Indian fraud cases, and covers Ethereum, BSC, Bitcoin and other major chains. Confirm the current chain list for your pilot with our team.'],
+ ['Can it identify who owns a wallet?','No tool can name a wallet owner from the blockchain alone. CFaaS finds the exchanges, P2P traders and payment accounts the money reaches, so you can lawfully request KYC records from them.'],
+ ['What is a Section 94 BNSS notice?','Section 94 of the Bharatiya Nagarik Suraksha Sanhita, 2023 lets a police officer require a person or organisation to produce documents or records. CFaaS drafts these notices from the trace; an officer must review and sign them.'],
+ ['Where is our case data stored?','In XcellHost’s ISO 27001-certified data centre in Mumbai, or on your own servers for on-premises deployments. Case data is not sent outside India.'],
+ ['Is the evidence admissible?','CFaaS produces hashed reports, audit logs and an evidence appendix to support chain of custody. Admissibility is decided by the court, so follow your standard procedures for electronic evidence.'],
+ ['Who can use it?','Police and investigating agencies, banks and fintechs, crypto exchanges, and corporate or legal investigators. Access is verified before accounts are activated.'],
+ ['What does “as a service” include?','We host and run the platform in our Mumbai data centre (or manage it on your premises), keep chain coverage and labels up to date, train your officers, and provide analyst support on complex cases, all for a monthly fee.'],
+ ['How long does a pilot take?','Typically 60–90 days, including onboarding, officer training and support on live cases.'],
+ ['Is the demo on this page real data?','No. The demo and the hero graph use training data only. Nothing you type is sent anywhere.']];
+$('#faqL').innerHTML=F.map(q=>`<div class="q faq-item"><button aria-expanded="false">${q[0]}<svg class="ic"><use href="#i-plus"/></svg></button><div class="a"><p>${q[1]}</p></div></div>`).join('');
+$$('#faqL button').forEach(button => {
+  button.onclick = () => {
+    const open = button.parentElement.classList.toggle('open');
+    button.setAttribute('aria-expanded', String(open));
+  };
+});
+const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:F.map(q=>({"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});document.head.appendChild(ld);
+
+/* reveal */
+const rev=el=>el.classList.add('in');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rev(e.target);io.unobserve(e.target)}}),{threshold:.05});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*60)+'ms';io.observe(el)});
+const vis=()=>$$('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)rev(el)});setTimeout(vis,1000);
+addEventListener('scroll', () => setTimeout(vis, 400), { passive: true });
+})();
+</script>
+</body>
+</html>
