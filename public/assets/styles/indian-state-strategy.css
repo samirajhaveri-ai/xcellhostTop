@@ -1,0 +1,12 @@
+/* Embed the supplied state briefing in the site's native header and footer. */
+html, body { margin: 0; height: auto; }
+main { display: flow-root; }
+.s-hero .wrap > div { min-width: 0; }
+.s-ai > span { overflow-wrap: anywhere; }
+#stabs { display: flex; flex-wrap: nowrap; overflow-x: auto; padding-block: 3px; }
+#stabs button { flex: 1 0 auto; white-space: nowrap; }
+.s-ai > div { max-width: 100%; overflow-x: auto; padding-block: 3px; }
+.s-ai > div > a { flex: none; white-space: nowrap; }
+@media (max-width: 540px) {
+  .s-ai > span { flex-basis: 100%; }
+}

@@ -8,6 +8,7 @@
 import { MenuTop } from './models';
 import { VPS_PRODUCT_COPY } from './vps-product-copy.data';
 import { FULL_STACK_CYBER_RESILIENCE_HEADING, FULL_STACK_CYBER_RESILIENCE_SERVICES } from './full-stack-cyber-resilience.data';
+import { INDIAN_STATE_GTM_PAGES } from './indian-state-gtm.data';
 
 export const MEGA_MENU: MenuTop[] = [
   {
@@ -6150,7 +6151,13 @@ export const MEGA_MENU: MenuTop[] = [
                 "href": "/uttar-pradesh-go-to-market-strategy",
                 "pill": null,
                 "desc": "Market analysis, priority cities and revenue modelling for Uttar Pradesh."
-              }
+              },
+              ...INDIAN_STATE_GTM_PAGES.map(({ state, slug }) => ({
+                title: `${state} Go-to-Market Strategy`,
+                href: `/${slug}`,
+                pill: null,
+                desc: `Market analysis, priority cities and revenue modelling for ${state}.`,
+              })),
             ]
           }
         ]

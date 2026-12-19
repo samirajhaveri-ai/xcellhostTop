@@ -6,6 +6,7 @@ import { AI_TRAINING_PAGES } from './data/ai-training-pages.data';
 import { CLOUD_CONNECTIVITY_PAGES } from './data/cloud-connectivity-pages.data';
 import { GCP_SERVICE_PAGE } from './data/gcp-services.data';
 import { FULL_STACK_CYBER_RESILIENCE_SERVICES } from './data/full-stack-cyber-resilience.data';
+import { INDIAN_STATE_GTM_PAGES } from './data/indian-state-gtm.data';
 
 const blockchainInfrastructureRedirect: RedirectFunction = ({ queryParams, fragment }) => {
   const query = new URLSearchParams();
@@ -16,6 +17,18 @@ const blockchainInfrastructureRedirect: RedirectFunction = ({ queryParams, fragm
 };
 
 const suppliedPageRoutes: Routes = [
+  ...INDIAN_STATE_GTM_PAGES.map(({ state, slug }) => ({
+    path: slug,
+    title: `${state} Go-to-Market Strategy | XcellHost (Internal)`,
+    data: {
+      suppliedPageSlug: slug,
+      pageTitle: `${state} Go-to-Market Strategy | XcellHost (Internal)`,
+      searchTitle: `${state} Go-to-Market Strategy`,
+      searchDescription: `Internal XcellHost planning brief for ${state}, covering market conditions, priority cities, entry options, roadmap and revenue assumptions.`,
+      completeSuppliedContent: true,
+      robots: 'noindex',
+    },
+  })),
   {
     path: 'crypto-forensics',
     title: 'Crypto Forensics as a Service (CFaaS) | XcellHost',
