@@ -35,4 +35,32 @@
 .xh-banner-ai-nowrap.xh-banner-ai-nowrap>*{min-width:0!important;white-space:nowrap!important}
 .xh-banner-ai-nowrap.xh-banner-ai-nowrap .chips{display:flex!important;flex:1 1 auto!important;min-width:0!important;white-space:nowrap!important;flex-wrap:nowrap!important}
 .xh-banner-ai-nowrap.xh-banner-ai-nowrap .chips>a{flex:1 1 auto!important;min-width:0!important;white-space:nowrap!important}
+.xh-banner-ai-nowrap.xh-country-banner-ai {
+  flex-wrap: nowrap !important;
+  gap: 8px;
+  padding-inline: 10px;
+  overflow-x: auto !important;
+  scrollbar-width: none;
+}
+.xh-country-banner-ai::-webkit-scrollbar {
+  display: none;
+}
+.xh-banner-ai-nowrap.xh-country-banner-ai > * {
+  flex: none;
+}
+.xh-banner-ai-nowrap.xh-country-banner-ai .chips,
+.xh-banner-ai-nowrap.xh-country-banner-ai .chips > a {
+  flex: none !important;
+}
+.xh-country-banner-ai .xh-banner-ai-label {
+  font-size: 10px;
+}
+.xh-country-banner-ai .xh-banner-ai-links {
+  gap: 6px;
+}
+.xh-country-banner-ai .xh-banner-ai-links a {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+}
 @media(max-width:480px){.xh-banner-actions .xh-banner-button{font-size:10px;padding:9px 8px}.xh-banner-actions{gap:5px}.xh-banner-ai{padding:8px 10px}}

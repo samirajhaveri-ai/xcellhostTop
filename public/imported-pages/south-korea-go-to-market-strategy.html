@@ -74,7 +74,6 @@ h2{font-size:clamp(27px,3.3vw,40px);font-weight:700;color:#0B1736}
 .src{padding-left:22px;font-size:13px;color:var(--mut);margin:14px 0 0}.src a{text-decoration:underline;color:var(--ink)}
 .sl{margin-bottom:14px}.sl label{display:flex;justify-content:space-between;font:600 14px var(--hd);margin-bottom:6px;gap:10px}.sl output{color:var(--blue);font-family:var(--mono);white-space:nowrap}.sl input{width:100%;accent-color:#1565D8}
 .gic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.g-cs{display:flex;gap:6px;flex-wrap:wrap}.g-cs a{font:600 12.5px var(--hd);padding:7px 12px;border-radius:99px;border:1px solid rgba(156,200,255,.3);color:#C7D9F5;text-decoration:none;transition:.2s}.g-cs a.on{background:#FF8C1A;border-color:#FF8C1A;color:#03112A}.g-cs a:hover{border-color:#fff;color:#fff}
 .g-int{display:inline-flex;align-items:center;gap:6px;font:700 10.5px var(--mono);letter-spacing:.1em;background:rgba(230,0,18,.18);color:#FF8A93;border:1px solid rgba(230,0,18,.4);border-radius:99px;padding:4px 10px}
 /* hero route */
 .g-rt{background:rgba(3,17,42,.65);border:1px solid rgba(156,200,255,.25);border-radius:22px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
@@ -162,13 +161,6 @@ h2{font-size:clamp(27px,3.3vw,40px);font-weight:700;color:#0B1736}
 .g-di label{display:flex;gap:8px;align-items:center;font:600 13px var(--hd);cursor:pointer;white-space:nowrap}.g-di input{width:18px;height:18px;accent-color:#12924f}.g-di.ok{border-color:#BFE6CF;background:#F6FDF9}
 .g-src{margin-top:22px;font-size:13px;color:var(--mut)}.g-src li{margin-bottom:5px}.g-src a{color:var(--blue)}
 main :is(h1,h2,h3,h4){text-transform:capitalize}
-.hero .planning-notice{margin:12px 0;color:#C7D9F5;font-size:13px}
-.planning-notice a{text-decoration:underline}
-.g-cs{flex-wrap:nowrap;overflow-x:auto}
-.g-cs a{flex:none;white-space:nowrap}
-#top .xh-banner-ai-nowrap{flex-wrap:wrap!important}
-#top .xh-banner-ai-nowrap>.xh-banner-ai-label{max-width:100%;white-space:normal!important;overflow-wrap:anywhere}
-#top .xh-banner-ai-nowrap>.xh-banner-ai-links{max-width:100%;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -193,12 +185,10 @@ main :is(h1,h2,h3,h4){text-transform:capitalize}
 <section class="hero" id="top" data-product="South Korea Go-to-Market Strategy"><div class="wrap">
 <div>
 <div class="crumb">XcellHost › International expansion › <b>South Korea</b></div>
-<p class="planning-notice">🔒 <b>Internal — XcellHost leadership &amp; partners only.</b> Planning draft; figures to be validated before decisions. <a href="#decisions">Decisions needed →</a></p>
 <div class="kick"><span class="g-int">INTERNAL GTM STRATEGY</span><span id="hsub"></span></div>
 <h1 id="hh1"></h1>
 <p class="sub" id="hp"></p>
 <div class="tw">Lead with <span id="tw"></span></div>
-<div class="g-cs" style="margin:16px 0 4px"><a href="/botswana-go-to-market-strategy" target="_top" data-c="BW">🇧🇼 Botswana</a><a href="/namibia-go-to-market-strategy" target="_top" data-c="NA">🇳🇦 Namibia</a><a href="/georgia-go-to-market-strategy" target="_top" data-c="GE">🇬🇪 Georgia</a><a href="/estonia-go-to-market-strategy" target="_top" data-c="EE">🇪🇪 Estonia</a><a href="/south-korea-go-to-market-strategy" target="_top" data-c="KR">🇰🇷 South Korea</a></div>
 <div class="hst" id="hst"></div>
 <div class="ctas"><a class="btn o" href="#revenue">Model the revenue <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn g" href="#roadmap">See the 18-month plan</a></div>
 </div>
@@ -277,7 +267,6 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ic=id=>`<svg class="gic"><use href="#${id}"/></svg>`;const re=el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''};
 const USD=n=>'$'+(n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(0)+'K':Math.round(n));
 const count=el=>{const to=+el.dataset.n,dp=+(el.dataset.d||0),s=el.dataset.s||'',p=el.dataset.p||'',t0=performance.now();const f=t=>{const k=RM?1:Math.min(1,(t-t0)/1400);el.textContent=p+(to*(1-Math.pow(1-k,3))).toFixed(dp)+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-$$('.g-cs a').forEach(a=>a.classList.toggle('on',a.dataset.c===D.code));
 $('#hsub').textContent=D.sub;$('#hh1').innerHTML=D.h1;$('#hp').textContent=D.intro;$('#rcap').textContent=D.capital.toUpperCase();$('#fla').innerHTML=D.fla;$('#flc').innerHTML=D.flc;$('#snl').textContent=D.snl;
 $('#hst').innerHTML=D.hst.map(h=>`<div><b ${h.length>2?`data-n="${h[0]}" data-d="${h[2]}" data-p="${h[3]||''}" data-s="${h[4]||''}"`:''}>${h.length>2?'0':h[0]}</b><small>${h[1]}</small></div>`).join('');$$('#hst [data-n]').forEach(count);
 

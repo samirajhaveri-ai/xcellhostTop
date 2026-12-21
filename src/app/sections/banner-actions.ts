@@ -1,12 +1,23 @@
 import { findBannerTarget, scrollToBannerTarget } from './banner-navigation';
+import { MEGA_MENU } from '../data/nav.data';
 
 export type BannerAction = 'tour' | 'trial' | 'callback';
 type Root = Document | ShadowRoot;
 type Handler = (action: BannerAction, product: string, hero: HTMLElement, trigger: HTMLElement, fallback?: boolean) => void;
 const stylesheet = '/assets/styles/banner-actions.css';
 const installations = new WeakMap<Root, () => void>();
+const countryPagePaths = new Set(
+  MEGA_MENU.find(menu => menu.label === 'Solutions')?.tabs
+    .find(tab => tab.g === 'By Country')?.groups
+    .flatMap(group => group.items.map(item => item.href)),
+);
 const heroSelector = '.home-hero-slide,section[class*="hero"],section[id$="Hero"],header[class*="hero"],section.xh[aria-labelledby],section.xts,.hero,.pp-hero,#hero,.people-banner,.testimonials-intro';
 const aiSelector = '.lh-ask,.xt-ai,.ask-ai,.ai-ask,[class*="ask-ai"],[class*="askai"],[class*="-ask"],[class*="-ai"],[data-banner-ai]';
+function findBannerAi(hero: HTMLElement): HTMLElement | undefined {
+  return Array.from(hero.querySelectorAll<HTMLElement>(aiSelector))
+    .filter(row => /ask\s+ai/i.test(row.textContent || '') && row.querySelector('a') && !row.querySelector('h1'))
+    .sort((a, b) => (a.textContent?.length || 0) - (b.textContent?.length || 0))[0];
+}
 const clean = (text: string | null | undefined) => (text || '').replace(/\s+/g, ' ').trim();
 const askAiLabel = (product: string, suffix = '· XcellHost'): string => {
   const name = clean(product)
@@ -94,7 +105,14 @@ export function installBannerActions(root: Root, handle: Handler): () => void {
   }
 
   function enhance(hero: HTMLElement, heading: HTMLElement): void {
-    if (hero.closest('[data-banner-actions="off"],dialog,[role="dialog"],nav,footer')) return;
+    if (hero.closest('dialog,[role="dialog"],nav,footer')) return;
+    const actionsDisabled = hero.closest('[data-banner-actions="off"]');
+    const pagePath = (win!.frameElement?.ownerDocument.location.pathname ?? win!.location.pathname).replace(/\/$/, '');
+    const countryPage = countryPagePaths.has(pagePath);
+    if (actionsDisabled) {
+      if (countryPage) findBannerAi(hero)?.classList.add('xh-banner-ai-nowrap', 'xh-country-banner-ai');
+      return;
+    }
     let copy = heading.parentElement!;
     // An hgroup/title wrapper is not the content column.
     if (copy.matches('hgroup,.hero-title,.title-wrap,.hero-heading') && copy.parentElement) copy = copy.parentElement;
@@ -124,9 +142,7 @@ export function installBannerActions(root: Root, handle: Handler): () => void {
       callback: labels.some(t => /let.?s talk|talk to (?:sales|us|an expert)/.test(t)),
     };
     if (!hero.dataset['bannerOriginalActions']) hero.dataset['bannerOriginalActions'] = JSON.stringify(present);
-    const ai = Array.from(hero.querySelectorAll<HTMLElement>(aiSelector))
-      .filter(row => /ask\s+ai/i.test(row.textContent || '') && row.querySelector('a') && !row.querySelector('h1'))
-      .sort((a, b) => (a.textContent?.length || 0) - (b.textContent?.length || 0))[0];
+    const ai = findBannerAi(hero);
     let row = hero.querySelector<HTMLElement>('[data-banner-added-actions]');
     if (Object.values(present).some(value => !value)) {
       if (!row) {
@@ -164,9 +180,8 @@ export function installBannerActions(root: Root, handle: Handler): () => void {
         if (row.parentElement !== primaryRow) primaryRow.appendChild(row);
       }
     }
-    if (ai) {
-      ai.classList.add('xh-banner-ai-nowrap');
-    } else {
+    let aiBar = ai;
+    if (!aiBar) {
       const bar = doc.createElement('div'); bar.className = 'xh-banner-ai xh-banner-ai-nowrap'; bar.dataset['bannerAi'] = '';
       bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Ask AI about ' + product);
       const label = doc.createElement('span');
@@ -183,7 +198,10 @@ export function installBannerActions(root: Root, handle: Handler): () => void {
       }
       bar.append(label, links); (row?.closest('.xh-banner-actions-line') || row || copy.lastElementChild)?.after(bar);
       if (!bar.isConnected) copy.appendChild(bar);
+      aiBar = bar;
     }
+    aiBar.classList.add('xh-banner-ai-nowrap');
+    aiBar.classList.toggle('xh-country-banner-ai', countryPage);
     hero.dataset['bannerReady'] = 'true';
   }
 

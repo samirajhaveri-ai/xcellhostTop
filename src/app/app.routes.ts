@@ -17,6 +17,28 @@ const blockchainInfrastructureRedirect: RedirectFunction = ({ queryParams, fragm
 };
 
 const suppliedPageRoutes: Routes = [
+  {
+    path: 'robotics-as-a-service-india',
+    title: 'XcellRobotics | Robotics as a Service India | XcellHost',
+    data: {
+      suppliedPageSlug: 'robotics-as-a-service-india',
+      pageTitle: 'XcellRobotics | Robotics as a Service India | XcellHost',
+      searchTitle: 'Robotics as a Service India',
+      searchDescription: 'Explore managed robot fleets, deployment options and an illustrative ROI calculator.',
+      completeSuppliedContent: true,
+    },
+  },
+  {
+    path: 'drone-as-a-service-india',
+    title: 'XcellDrone | Drone as a Service India | XcellHost',
+    data: {
+      suppliedPageSlug: 'drone-as-a-service-india',
+      pageTitle: 'XcellDrone | Drone as a Service India | XcellHost',
+      searchTitle: 'Drone as a Service India',
+      searchDescription: 'Explore managed drone surveys, inspections and an illustrative savings calculator.',
+      completeSuppliedContent: true,
+    },
+  },
   ...INDIAN_STATE_GTM_PAGES.map(({ state, slug }) => ({
     path: slug,
     title: `${state} Go-to-Market Strategy | XcellHost (Internal)`,
@@ -487,8 +509,8 @@ export const routes: Routes = [
   { path: 'sweden-go-to-market-strategy', title: 'Sweden Go-to-Market Strategy | XcellHost', loadComponent: () => import('./pages/sweden-go-to-market.page').then(m => m.SwedenGoToMarketPage) },
   { path: 'finland-go-to-market-strategy', title: 'Finland Go-to-Market Strategy | XcellHost', loadComponent: () => import('./pages/finland-go-to-market.page').then(m => m.FinlandGoToMarketPage) },
   ...[
-    'Algeria', 'Bhutan', 'Botswana', 'Burkina Faso', 'Estonia', 'Georgia',
-    'Jordan', 'Madagascar', 'Namibia', 'Nepal', 'Serbia', 'South Korea',
+    'Algeria', 'Austria', 'Bhutan', 'Botswana', 'Burkina Faso', 'Estonia', 'Georgia',
+    'Jordan', 'Kyrgyzstan', 'Madagascar', 'Mali', 'Mauritania', 'Namibia', 'Nepal', 'Serbia', 'South Korea', 'Ukraine',
     'Gujarat', 'Maharashtra', 'Uttar Pradesh',
   ].map(market => {
     const slug = `${market.toLowerCase().replaceAll(' ', '-')}-go-to-market-strategy`;
