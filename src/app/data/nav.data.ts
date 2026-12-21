@@ -5314,10 +5314,10 @@ export const MEGA_MENU: MenuTop[] = [
                 "href": "/digital-twin"
               },
               {
-                "title": "PlantOps",
+                "title": "PlantOps 360",
                 "pill": null,
                 "desc": "AI-powered predictive maintenance and real-time machine monitoring",
-                "href": "/plantops"
+                "href": "/plantops-360"
               }
             ]
           }
@@ -6126,13 +6126,13 @@ export const MEGA_MENU: MenuTop[] = [
         ]
       },
       {
-        "g": "By Indian State",
-        "label": "By Indian State",
+        "g": "By Indian Stats",
+        "label": "By Indian States",
         "on": false,
         "featureCards": [],
         "groups": [
           {
-            "heading": "By Indian State",
+            "heading": "By Indian States",
             "items": [
               {
                 "title": "Gujarat Go-to-Market Strategy",
