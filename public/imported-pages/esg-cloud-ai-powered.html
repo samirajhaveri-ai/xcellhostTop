@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>XcellESG | ESG Cloud - AI Powered | XcellHost</title>
+<meta name="description" content="ESG Cloud - AI Powered by XcellHost: ESG data management, Scope 1-3 carbon accounting, BRSR and BRSR Core, supplier ESG, CBAM and CCTS readiness, with AI assistants and hosting in India.">
+<link rel="canonical" href="https://xcellhost.cloud/esg-cloud-ai-powered">
+<meta name="theme-color" content="#041E42">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+html,:root{color-scheme:light;--blue:#1565D8;--blue2:#1769FF;--sky:#69B6FF;--navy:#041E42;--deep:#03112A;--orange:#FF8C1A;--green:#2ECC71;--gd:#12924f;--red:#E60012;--purple:#7B3FE4;--ink:#1C2A3A;--mut:#667085;--soft:#F3F7FF;--tint:#EAF2FF;--line:#DCE7F8;--hd:'Sora',system-ui,sans-serif;--bd:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 var(--bd);color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,h4{font-family:var(--hd);line-height:1.14;margin:0;letter-spacing:-.02em;text-wrap:balance;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}.sec{padding:84px 0;position:relative}.soft{background:linear-gradient(180deg,#F3F7FF,#fff)}
+.ey{font:600 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+h2{font-size:clamp(27px,3.3vw,40px);font-weight:700;color:#0B1736}
+.acc{color:var(--blue);background:linear-gradient(transparent 88%,rgba(105,182,255,.35) 88%) no-repeat 0 0/0 100%;transition:background-size 1s .3s}.in .acc{background-size:100% 100%}
+.lead{color:var(--mut);font-size:16.5px;margin:12px 0 0;max-width:76ch}
+.note{font-size:12.5px;color:var(--mut)}
+.ic{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 14.5px var(--hd);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(21,101,216,.15)}.btn.b{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.o{background:var(--orange);border-color:var(--orange);color:#03112A;position:relative;overflow:hidden}.btn.o::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.2s ease-in-out infinite}
+.btn.g{background:transparent;border-color:rgba(156,200,255,.4);color:#fff}
+@keyframes shine{60%,100%{left:130%}}@keyframes pop{from{opacity:0;transform:scale(.95)}}@keyframes bob{50%{transform:translateY(-8px)}}@keyframes blink{50%{opacity:0}}@keyframes drift{to{background-position:260px 130px}}@keyframes dash{to{stroke-dashoffset:-24}}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.card{background:linear-gradient(145deg,#fff,#F3F7FF);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px rgba(4,30,66,.05)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.hero{position:relative;overflow:hidden;color:#fff;padding:48px 0 70px;background:radial-gradient(900px 520px at 78% 45%,rgba(21,101,216,.28),transparent 65%),radial-gradient(700px 400px at 10% 0%,rgba(105,182,255,.12),transparent 60%),linear-gradient(170deg,#06204A,#041E42 55%,#03112A)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(127,168,232,.45) 1.4px,transparent 1.7px) 0 0/26px 26px;-webkit-mask:radial-gradient(ellipse 60% 60% at 60% 45%,#000 30%,transparent 75%);mask:radial-gradient(ellipse 60% 60% at 60% 45%,#000 30%,transparent 75%);opacity:.5;animation:drift 40s linear infinite;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.02fr;gap:40px;align-items:center;position:relative}
+.crumb{font:500 11px var(--mono);letter-spacing:.08em;color:#9FB8D8;text-transform:uppercase}.crumb b{color:var(--sky);font-weight:500}
+.kick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 12px}.kick .ai{font:700 11px var(--mono);letter-spacing:.1em;background:var(--red);color:#fff;border-radius:99px;padding:4px 10px}.kick span:last-child{font:600 13px var(--hd);color:#C7D9F5}
+.hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:800}.hero h1 em{font-style:normal;color:var(--sky)}
+.sub{color:#C7D9F5;font-size:17px;margin:16px 0 14px;max-width:56ch}
+.tw{font:600 17px var(--hd);color:var(--sky);min-height:26px;margin-bottom:16px}.tw span{border-right:2px solid var(--sky);padding-right:3px;animation:blink .8s steps(1) infinite}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:0 0 22px;padding:0;list-style:none}.chk li{display:flex;gap:8px;align-items:center;font-size:14.5px;color:#DCE7F8}
+.chk li::before{content:"";flex:none;width:17px;height:17px;border-radius:4px;background:#1565D8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.hst{display:flex;gap:30px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(156,200,255,.2);margin-bottom:22px}.hst b{display:block;font:800 30px var(--hd)}.hst small{font-size:12.5px;color:#9FB8D8}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.dashw{position:relative;margin-top:30px}
+.dash{background:#fff;color:var(--ink);border-radius:20px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45);border:6px solid #0C2244}
+.dh{display:flex;justify-content:space-between;align-items:center;font:600 12px var(--mono);color:var(--mut);padding:2px 4px 10px}.dh b{font:700 14px var(--hd);color:#0B1736}.dh i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 0 4px rgba(46,204,113,.2)}
+.kp4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kp4 div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.kp4 small{font:600 10px var(--mono);color:var(--mut);letter-spacing:.06em}.kp4 b{display:block;font:800 19px var(--hd);color:#0B1736}.kp4 b.g{color:var(--gd)}.kp4 b.r{color:var(--red)}
+.dg{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-top:8px}
+.chart{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.chart small{font:600 10px var(--mono);color:var(--mut)}.chart svg{width:100%;height:96px;display:block}
+.wol{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;align-content:start;min-height:130px}
+.wo{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-size:11.5px;animation:pop .35s both}.wo em{font:700 9.5px var(--mono);font-style:normal;border-radius:4px;padding:1px 5px;color:#fff;grid-row:span 2;align-self:center}.wo b{font:600 11.5px var(--hd)}.wo span{color:var(--mut);font-size:10.5px}
+.aib{margin-top:8px;display:flex;gap:8px;align-items:center;background:linear-gradient(90deg,#EFE8FF,#EAF2FF);border-radius:10px;padding:8px 10px;font-size:12.5px;color:#3d2a7a}.aib b{font:700 10px var(--mono);background:var(--purple);color:#fff;border-radius:5px;padding:2px 6px}
+.fl{position:absolute;z-index:2;display:flex;gap:8px;align-items:center;background:rgba(6,32,74,.94);border:1px solid rgba(105,182,255,.4);border-radius:12px;padding:8px 12px;font:600 12px var(--hd);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:bob 4s ease-in-out infinite}.fl small{display:block;font:500 10.5px var(--mono);color:#9FB8D8}.fl i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.fl.a{top:-38px;left:8px}.fl.c{top:-38px;right:8px;background:var(--orange);border-color:var(--orange);color:#03112A;animation-delay:-1s}.fl.c small{color:#4a2a00}.fl.b{bottom:-40px;right:30px;animation-delay:-2s}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.chk{grid-template-columns:1fr}.kp4{grid-template-columns:1fr 1fr}.dg{grid-template-columns:1fr}.fl.a,.fl.b{display:none}.ctas .btn{flex:1;justify-content:center}}
+
+.trust{background:#fff;border-bottom:1px solid var(--line);padding:16px 0}.trust .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center}.trust span{display:flex;gap:8px;align-items:center;font:600 13.5px var(--hd)}.trust .ic{color:var(--blue)}
+
+
+/* deliver / faq / cta */
+.dlv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.dc{padding:20px}.dc .n{font:800 28px var(--hd);color:var(--tint);-webkit-text-stroke:1.5px var(--blue);line-height:1}.dc h3{font-size:17px;margin:10px 0 6px}.dc p{margin:0;color:var(--mut);font-size:14px}
+@media(max-width:900px){.dlv{grid-template-columns:1fr 1fr}}@media(max-width:560px){.dlv{grid-template-columns:1fr}}
+.faq{max-width:920px;margin-top:22px}.q{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px;overflow:hidden}
+.q button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;background:none;border:0;padding:17px 20px;text-align:left;font:600 16px var(--hd)}.q button .ic{color:var(--blue);transition:.25s}.q.open button .ic{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .35s}.q .a p{margin:0;padding:0 20px 18px;color:var(--mut)}
+.cta{background:linear-gradient(135deg,#1565D8,#0B3FA8);color:#fff;border-radius:24px;padding:40px;margin-top:50px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.cta h2{color:#fff;font-size:clamp(26px,3.2vw,40px)}.cta p{color:#DCE7F8;margin:10px 0 0}.cta .bb{display:flex;flex-wrap:wrap;gap:8px}.cta .btn.g{border-color:rgba(255,255,255,.5)}
+@media(max-width:860px){.cta{grid-template-columns:1fr;padding:28px 20px}}
+.src{padding-left:22px;font-size:13px;color:var(--mut);margin:14px 0 0}.src a{text-decoration:underline;color:var(--ink)}
+
+.logo{white-space:nowrap;margin-right:18px}
+.pic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* hero cell */
+.x-cell{background:rgba(3,17,42,.68);border:1px solid rgba(156,200,255,.25);border-radius:22px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45);position:relative}
+.x-ch{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 11px var(--mono);color:#9FB8D8;margin-bottom:8px;flex-wrap:wrap}.x-ch i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 0 4px rgba(46,204,113,.2);animation:blink 1.6s infinite}
+.x-cell svg.sc{width:100%;display:block;border-radius:14px;background:#06204A}
+.x-k4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.x-k4 div{background:#06204A;border:1px solid rgba(156,200,255,.2);border-radius:10px;padding:7px 9px}.x-k4 small{font:600 9px var(--mono);color:#9FB8D8;letter-spacing:.04em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.x-k4 b{display:block;font:800 17px var(--mono);color:#fff}.x-k4 b.g{color:var(--green)}.x-k4 b.o{color:var(--orange)}
+.x-feed{margin-top:8px;display:grid;gap:5px;height:68px;overflow:hidden}.x-feed div{display:flex;gap:8px;align-items:center;background:#06204A;border:1px solid rgba(156,200,255,.15);border-radius:8px;padding:5px 8px;font-size:11.5px;color:#DCE7F8;animation:pop .35s both}.x-feed em{font:700 9px var(--mono);font-style:normal;border-radius:4px;padding:1px 6px;color:#fff;flex:none}.x-feed span{color:#9FB8D8;margin-left:auto;font:500 10px var(--mono);flex:none}
+.x-sw{display:flex;background:#06204A;border-radius:10px;padding:3px}.x-sw button{border:0;background:none;color:#9FB8D8;font:600 11px var(--hd);padding:5px 10px;border-radius:8px}.x-sw button.on{background:#1565D8;color:#fff}
+@media(max-width:600px){.x-k4{grid-template-columns:1fr 1fr}}
+/* model compare */
+.x-md{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;margin-top:28px;align-items:start}
+.x-tg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:16px}.x-tg button{border:0;background:none;padding:10px 16px;border-radius:10px;font:600 14px var(--hd)}.x-tg button.on{background:var(--navy);color:#fff}.x-tg button.on.s{background:var(--blue)}
+.x-mc{padding:22px}.x-mc h3{font-size:22px;margin-bottom:6px}.x-mc p{color:var(--mut);margin:0 0 12px}.x-mc ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.x-mc li{display:flex;gap:8px;font-size:14.5px}.x-mc li .ic{flex:none;margin-top:3px}
+.x-rows{display:grid;gap:12px}.x-row{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:center}.x-row>b{font:600 13.5px var(--hd)}
+.x-bars{display:grid;gap:5px}.x-bar{display:grid;grid-template-columns:1fr 128px;gap:8px;align-items:center;font:600 11.5px var(--mono);color:var(--mut)}.x-bar i{display:block;height:12px;border-radius:99px;background:#E2E8F0;position:relative;overflow:hidden}.x-bar i::after{content:"";position:absolute;inset:0;width:var(--w);border-radius:99px;background:var(--c);transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.x-md:not(.in) .x-bar i::after{width:0}.x-bar.dim{opacity:.35}.x-leg{display:flex;gap:14px;font:600 12px var(--mono);color:var(--mut);margin-bottom:10px}.x-leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+@media(max-width:900px){.x-md{grid-template-columns:1fr}.x-row{grid-template-columns:1fr}}
+/* catalogue */
+.x-cat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.x-cc{padding:20px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;cursor:default}.x-cc:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(21,101,216,.15)}
+.x-cc .bi{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff;margin-bottom:12px;transition:transform .4s}.x-cc:hover .bi{transform:rotate(-8deg) scale(1.08)}.x-cc .bi .pic{width:28px;height:28px}
+.x-cc h3{font-size:18px}.x-cc p{color:var(--mut);margin:6px 0 10px;font-size:14px}.x-cc .bf{font-size:13px;display:flex;flex-wrap:wrap;gap:6px}.x-cc .bf span{background:var(--soft);border-radius:99px;padding:4px 10px}
+.x-cc .out{margin-top:12px;font:600 12.5px var(--mono);color:var(--gd);border-top:1px dashed var(--line);padding-top:10px}
+@media(max-width:900px){.x-cat{grid-template-columns:1fr 1fr}}@media(max-width:600px){.x-cat{grid-template-columns:1fr}}
+/* steps */
+.x-st{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:30px;position:relative}
+.x-st::before{content:"";position:absolute;left:8%;right:8%;top:34px;height:3px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 18px)}
+.x-st .fill{position:absolute;left:8%;top:34px;height:3px;background:var(--blue);transition:width .6s;border-radius:3px}
+.x-s{text-align:center;position:relative;z-index:1;background:none;border:0;padding:0}.x-s i{width:70px;height:70px;border-radius:20px;display:grid;place-items:center;margin:0 auto 10px;background:#fff;border:2px solid var(--line);color:var(--blue);transition:.35s;box-shadow:0 6px 16px rgba(4,30,66,.06)}.x-s i .pic{width:30px;height:30px}
+.x-s b{font:700 14px var(--hd);display:block}.x-s small{font:600 10.5px var(--mono);color:var(--mut)}
+.x-s.on i{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(-6px) scale(1.06);box-shadow:0 16px 30px rgba(21,101,216,.3)}.x-s.done i{border-color:var(--blue)}
+.x-sd{margin-top:20px;padding:22px;display:grid;grid-template-columns:1.2fr .8fr;gap:22px;animation:pop .35s both}.x-sd small{font:700 11px var(--mono);letter-spacing:.12em;color:var(--orange)}.x-sd h3{font-size:22px;margin:6px 0 8px}.x-sd p{color:var(--mut);margin:0 0 10px}
+.x-sd ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}.x-sd li{display:flex;gap:8px;font-size:14px}.x-sd li .ic{color:var(--gd);margin-top:3px;flex:none}
+.x-wh{background:var(--soft);border-radius:14px;padding:16px;display:grid;gap:10px;align-content:start}.x-wh div{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:8px}.x-wh b{font-family:var(--hd);color:var(--blue);text-align:right}
+@media(max-width:1000px){.x-st{grid-template-columns:repeat(3,1fr);row-gap:20px}.x-st::before,.x-st .fill{display:none}.x-sd{grid-template-columns:1fr}}
+/* use cases */
+.x-ut{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}.x-ut button{min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 14px var(--hd);display:flex;gap:8px;align-items:center}.x-ut button .pic{width:18px;height:18px;color:var(--blue)}.x-ut button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.x-ut button.on .pic{color:var(--orange)}
+.x-uw{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:16px}
+.x-ux{padding:24px;animation:pop .35s both}.x-ux small{font:700 11px var(--mono);letter-spacing:.12em;color:var(--orange)}.x-ux h3{font-size:22px;margin:6px 0 8px}.x-ux p{color:var(--mut);margin:0 0 12px}.x-ux p b{color:var(--ink)}
+.x-chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:600 12.5px var(--hd)}.x-chain span{background:var(--tint);color:var(--blue);border-radius:8px;padding:6px 10px}.x-chain em{color:var(--mut);font-style:normal}
+.x-uk{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);color:#fff;border-radius:20px;padding:22px;display:grid;gap:14px;align-content:start}.x-uk>small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--sky)}
+.x-uk .m{display:grid;gap:6px}.x-uk .m div{display:flex;justify-content:space-between;font-size:13.5px;color:#C7D9F5}.x-uk .m b{font:800 15px var(--mono);color:#fff}.x-uk .m i{display:block;height:8px;border-radius:99px;background:rgba(156,200,255,.15);overflow:hidden}.x-uk .m i::after{content:"";display:block;height:100%;width:var(--w);background:linear-gradient(90deg,#1565D8,#2ECC71);border-radius:99px;animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes grow{from{width:0}}
+.x-uk p{margin:0;font-size:12px;color:#9FB8D8}
+@media(max-width:900px){.x-uw{grid-template-columns:1fr}}
+/* calculator */
+.x-cl{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;margin-top:26px;align-items:start}
+.x-in{padding:22px}.sl{margin-bottom:16px}.sl label{display:flex;justify-content:space-between;font:600 14px var(--hd);margin-bottom:6px;gap:10px}.sl output{color:var(--blue);font-family:var(--mono);white-space:nowrap}.sl input{width:100%;accent-color:#1565D8}
+.x-out{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);color:#fff;border-radius:20px;padding:22px}.x-out>small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--sky)}
+.x-o4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.x-o4 div{background:rgba(10,42,87,.8);border-radius:12px;padding:12px}.x-o4 small{font:600 10px var(--mono);color:#9FB8D8;letter-spacing:.04em}.x-o4 b{display:block;font:800 24px var(--hd)}.x-o4 b.g{color:var(--green)}.x-o4 b.o{color:var(--orange)}
+.x-out svg{width:100%;display:block}.x-out p{color:#9FB8D8;font-size:12px;margin:8px 0 0}
+.x-lg{display:flex;gap:14px;flex-wrap:wrap;font:600 11.5px var(--mono);color:#C7D9F5;margin-top:6px}.x-lg span::before{content:"";display:inline-block;width:10px;height:3px;background:var(--c);margin-right:6px;vertical-align:middle}
+@media(max-width:900px){.x-cl{grid-template-columns:1fr}}
+/* platform */
+.x-pf{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px;align-items:center}
+.x-ly{display:grid;gap:8px;position:relative;padding-left:26px}.x-ly::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:3px;background:var(--line);border-radius:3px}
+.x-ly .dot{position:absolute;left:3px;width:13px;height:13px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 5px rgba(255,140,26,.2);animation:climb 4s linear infinite}@keyframes climb{from{bottom:6px}to{bottom:calc(100% - 20px)}}
+.x-l{display:flex;gap:12px;align-items:center;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;text-align:left;font:600 15px var(--hd);transition:.25s}.x-l .pic{color:var(--blue)}.x-l small{display:block;font:500 12px var(--bd);color:var(--mut)}
+.x-l.on,.x-l:hover{border-color:var(--blue);background:var(--tint);transform:translateX(6px)}
+.x-pd{padding:26px;animation:pop .35s both}.x-pd small{font:700 11px var(--mono);letter-spacing:.12em;color:var(--orange)}.x-pd h3{font-size:24px;margin:6px 0 8px}.x-pd p{color:var(--mut)}.x-pd ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}.x-pd li{display:flex;gap:8px;font-size:14.5px}.x-pd li .ic{color:var(--gd);flex:none;margin-top:3px}
+@media(max-width:900px){.x-pf{grid-template-columns:1fr}}
+/* india facts */
+.x-fx{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}.x-f{padding:20px}.x-f b{display:block;font:800 34px var(--hd);color:#0B1736}.x-f b em{font-style:normal;color:var(--blue)}.x-f span{display:block;font:600 14px var(--hd);margin-top:4px}.x-f small{display:block;color:var(--mut);font-size:12px;margin-top:6px}
+.x-rl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.x-r{display:flex;gap:14px;padding:18px}.x-r .bi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--tint);color:var(--blue);flex:none}.x-r h4{font-size:16px}.x-r p{margin:4px 0 0;color:var(--mut);font-size:14px}.x-r em{font:700 10px var(--mono);font-style:normal;background:var(--gd);color:#fff;border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+@media(max-width:900px){.x-fx{grid-template-columns:1fr 1fr}.x-rl{grid-template-columns:1fr}}
+/* airspace */
+.x-as{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-top:26px;align-items:center}
+#asv{width:100%;display:block;border-radius:20px;background:#EAF2FF;border:1px solid var(--line)}
+#asv .z{cursor:pointer;transition:opacity .25s}#asv .z:hover{opacity:.85}
+.x-zd{padding:24px;animation:pop .35s both}.x-zd .tag{display:inline-block;font:700 11px var(--mono);color:#fff;border-radius:6px;padding:3px 9px}.x-zd h3{font-size:22px;margin:10px 0 6px}.x-zd p{color:var(--mut);margin:0 0 10px}.x-zd ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}.x-zd li{display:flex;gap:8px;font-size:14px}.x-zd li .ic{color:var(--gd);flex:none;margin-top:3px}
+.x-zb{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.x-zb button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:600 13px var(--hd)}.x-zb button.on{color:#fff;border-color:transparent}
+@media(max-width:900px){.x-as{grid-template-columns:1fr}}
+/* plans */
+.x-pl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px;align-items:stretch}
+.x-p{padding:26px;display:flex;flex-direction:column;position:relative;transition:transform .3s}.x-p:hover{transform:translateY(-6px)}.x-p.hl{border:2px solid var(--blue);background:linear-gradient(160deg,#fff,#EAF2FF)}.x-p .rb{position:absolute;top:-12px;right:18px;background:var(--orange);color:#03112A;font:700 11px var(--mono);border-radius:99px;padding:4px 10px}
+.x-p small{font:700 11px var(--mono);letter-spacing:.12em;color:var(--blue)}.x-p h3{font-size:24px;margin:6px 0}.x-p .pr{font:800 15px var(--hd);color:var(--gd);margin-bottom:10px}.x-p p{color:var(--mut);margin:0 0 12px;font-size:14px}
+.x-p ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px;flex:1}.x-p li{display:flex;gap:8px;font-size:14px}.x-p li .ic{color:var(--gd);flex:none;margin-top:3px}.x-p .btn{justify-content:center}
+@media(max-width:900px){.x-pl{grid-template-columns:1fr}}
+.x-srcs{font-size:12.5px;color:var(--mut);margin-top:18px}.x-srcs a{text-decoration:underline}
+.x-zd ul,.x-sd ul,.x-pd ul,.x-p ul,.x-mc ul{grid-template-columns:minmax(0,1fr)}.x-as,.x-cl,.x-pf,.x-uw,.x-md{grid-template-columns:minmax(0,1fr)}@media(min-width:901px){.x-as{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.x-cl{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.x-pf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.x-uw{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.x-md{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.hero h1.lh1{font-size:clamp(28px,3.3vw,44px);font-weight:800;letter-spacing:-.025em;margin-top:6px}.lh1 .x{color:#E60012}.lh1 .bar{color:#9FB8D8;font-weight:300}
+.tg1{font:700 clamp(16px,1.5vw,19px)/1.4 var(--hd);color:#C7D9F5;margin:14px 0 6px}.tg2{font:700 clamp(14.5px,1.25vw,16.5px)/1.45 var(--hd);color:#fff;margin:0 0 12px}
+.btn.tr{background:rgba(255,255,255,.04);border-color:rgba(156,200,255,.45);color:#fff;font-size:13.5px;min-height:40px}.ctas .btn.o{min-height:40px;font-size:13.5px}
+.askai{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;padding:12px 14px;border:1px solid rgba(156,200,255,.22);border-radius:14px;background:rgba(255,255,255,.03)}.askai>span{font:600 12.5px var(--mono);color:#fff}
+.askai>div{display:flex;gap:6px;flex-wrap:wrap}.askai a{display:grid;place-items:center;min-width:34px;height:34px;padding:0 9px;border-radius:9px;background:#0C2B5A;border:1px solid rgba(156,200,255,.25);font:700 11.5px var(--hd);color:#fff;transition:transform .2s,background .2s}.askai a:hover{transform:translateY(-3px);background:#1565D8}
+.pow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;font-size:13.5px;color:#C7D9F5}.pow i{font-style:normal;color:#5B76A0}.pow .pb{font:700 12px var(--mono);background:#16385F;border:1px solid rgba(156,200,255,.25);border-radius:6px;padding:7px 12px;color:#69B6FF;letter-spacing:.04em}.pow b{font:700 17px var(--hd);color:#fff}
+@media(max-width:600px){.askai>span{width:100%}}
+/* ai assistant */
+.x-ai{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px;margin-top:26px;align-items:start}
+.x-aq{display:grid;gap:10px}.x-aq button{text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;font:600 14.5px var(--hd);display:flex;gap:10px;align-items:center;transition:.25s}.x-aq button::before{content:"✦";color:var(--orange)}.x-aq button:hover,.x-aq button.on{border-color:var(--blue);background:var(--tint);transform:translateX(6px)}
+.x-ab{background:linear-gradient(170deg,#06204A,#041E42 60%,#03112A);border-radius:20px;padding:20px;min-height:330px;display:flex;flex-direction:column;gap:12px}
+.x-ab .hd{display:flex;justify-content:space-between;font:600 11px var(--mono);color:#9FB8D8;letter-spacing:.08em}.x-ab .hd i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;animation:blink 1.6s infinite}
+.x-ab .me{align-self:flex-end;max-width:85%;background:#1565D8;color:#fff;border-radius:14px 14px 4px 14px;padding:10px 14px;font-size:14px;animation:pop .3s both}
+.x-ab .bot{max-width:94%;background:rgba(10,42,87,.9);border:1px solid rgba(156,200,255,.2);color:#DCE7F8;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:14px;animation:pop .3s .1s both}.x-ab .bot b{font:700 11px var(--mono);color:var(--orange);letter-spacing:.08em}.x-ab .bot p{margin:6px 0 0;line-height:1.6;min-height:3em}
+.x-ab .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.x-ab .acts span{font:600 12px var(--hd);background:rgba(46,204,113,.14);color:#7EE2A8;border:1px solid rgba(46,204,113,.35);border-radius:8px;padding:5px 9px;animation:pop .3s both}
+.x-ab .ft{margin-top:auto;font-size:11.5px;color:#9FB8D8}
+@media(max-width:900px){.x-ai{grid-template-columns:minmax(0,1fr)}}
+/* framework mapper */
+.x-fm{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:22px;margin-top:26px;align-items:start}
+.x-fmb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.x-fmb button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font:700 13px var(--hd);transition:.2s}.x-fmb button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.x-fmt{padding:16px;overflow-x:auto}.x-fmt .fh,.x-fmt .fr{display:grid;grid-template-columns:minmax(150px,1.6fr) repeat(7,minmax(46px,1fr));align-items:center;gap:4px;min-width:520px}
+.x-fmt .fh span{font:700 10px var(--mono);color:var(--mut);text-align:center;padding:6px 0;border-radius:6px}.x-fmt .fh span:first-child{text-align:left}.x-fmt .fh span.on{background:var(--blue);color:#fff}
+.x-fmt .fr{border-top:1px solid var(--line);padding:7px 0}.x-fmt .fr>span{font-size:13.5px}.x-fmt .fr.hit>span{font-weight:600;color:var(--ink)}.x-fmt .fr:not(.hit)>span{color:var(--mut)}
+.x-fmt i{width:14px;height:14px;border-radius:50%;margin:auto;background:#EEF2F7;display:block}.x-fmt i.y{background:#BFD7F7}.x-fmt i.y.on{background:var(--blue);box-shadow:0 0 0 5px rgba(21,101,216,.15);animation:pop .4s both}.x-fmt i.on:not(.y){background:#FDE2E2}
+.x-fmd{padding:22px;display:grid;gap:12px;justify-items:start}.x-fmd small{font:700 11px var(--mono);letter-spacing:.12em;color:var(--orange)}.x-fmd h3{font-size:20px;margin:4px 0}.x-fmd p{color:var(--mut);margin:0}
+@media(max-width:900px){.x-fm{grid-template-columns:minmax(0,1fr)}}
+
+main :is(h1,h2,h3,h4){text-transform:capitalize}
+.hero .wrap > :first-child{container-type:inline-size}
+.hero h1.lh1{font-size:clamp(16px,3.7cqw,29px);white-space:nowrap;overflow-x:auto}
+.askai,.askai > div{flex-wrap:nowrap}
+.askai{overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.askai > *, .askai a{flex:none}
+.askai > span{font-size:11px}
+.x-ut,.x-zb{flex-wrap:nowrap;overflow-x:auto;padding-block:3px}
+.x-ut button,.x-zb button{flex:none;white-space:nowrap}
+@media(max-width:1000px){.x-st{grid-template-columns:repeat(6,minmax(105px,1fr));overflow-x:auto;padding-bottom:4px}}
+</style>
+<link rel="stylesheet" href="/assets/styles/faq-layout.css">
+</head>
+<body>
+<main data-customer-testimonials="off">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 7 6-3 6 3-2-7"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/></symbol>
+<symbol id="k-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+<symbol id="k-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10"/></symbol>
+<symbol id="k-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="k-ai" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+<symbol id="k-bank" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></symbol>
+<symbol id="k-robot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M3 12v3M21 12v3M9 21h6"/><circle cx="12" cy="3.5" r="1"/></symbol>
+<symbol id="k-arm" viewBox="0 0 24 24"><path d="M4 20h8M8 20v-4l4-6 5 2"/><circle cx="12" cy="10" r="1.6"/><path d="M17 12l2-3M17 12l3 1"/></symbol>
+<symbol id="k-amr" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="7" rx="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M7 9V6h10v3"/></symbol>
+<symbol id="k-drone" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/><path d="M7 7l2 2M17 7l-2 2M7 17l2-2M17 17l-2-2"/></symbol>
+<symbol id="k-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3"/></symbol>
+<symbol id="k-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="k-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+<symbol id="k-gpu" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><rect x="7" y="9" width="6" height="6" rx="1"/><path d="M16 9v6M18 9v6M6 18v3M10 18v3M14 18v3"/></symbol>
+<symbol id="k-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="k-edge" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></symbol>
+<symbol id="k-mon" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+<symbol id="k-fac" viewBox="0 0 24 24"><path d="M3 21V11l5 3V11l5 3V8l5 3V4h3v17z"/></symbol>
+<symbol id="k-box" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5"/></symbol>
+<symbol id="k-hos" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M12 9v6M9 12h6"/></symbol>
+<symbol id="k-city" viewBox="0 0 24 24"><path d="M3 21V9h6v12M9 21V4h7v17M16 21v-9h5v9"/></symbol>
+<symbol id="k-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="k-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M11 7l-5 10M13 7l5 10M7.5 19h9"/></symbol>
+<symbol id="k-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="k-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="k-wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/></symbol>
+<symbol id="k-sun" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="9" rx="1"/><path d="M3 15.5h18M9 11v9M15 11v9M12 2v3M5 5l1.5 1.5M19 5l-1.5 1.5"/></symbol>
+<symbol id="k-leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l7-7"/></symbol>
+<symbol id="k-tower" viewBox="0 0 24 24"><path d="M12 3v18M8 21l4-18 4 18M9 14h6M10 9h4M5 6a8 8 0 0 1 3-3M19 6a8 8 0 0 0-3-3"/></symbol>
+<symbol id="k-map" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></symbol>
+<symbol id="k-hat" viewBox="0 0 24 24"><path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M10 8V5h4v3"/></symbol>
+<symbol id="k-mine" viewBox="0 0 24 24"><path d="M3 20h18L15 8l-3 5-2-3z"/><path d="M14 4l3 3M17 4l-3 3"/></symbol>
+<symbol id="k-cart" viewBox="0 0 24 24"><path d="M3 4h2l2 11h11l2-7H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></symbol>
+<symbol id="k-pill" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-30 12 12)"/><path d="M9 7l6 10"/></symbol>
+<symbol id="k-car" viewBox="0 0 24 24"><path d="M3 16v-4l2-5h14l2 5v4z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M3 12h18"/></symbol>
+<symbol id="k-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+<symbol id="k-broom" viewBox="0 0 24 24"><path d="M14 3l7 7M11 6l7 7-4 4H7l-3 3 0-7z"/></symbol>
+<symbol id="k-doc" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></symbol>
+<symbol id="k-rupee" viewBox="0 0 24 24"><path d="M6 4h12M6 9h12M6 4h3a5 5 0 0 1 0 10H6l8 7"/></symbol>
+<symbol id="k-up" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+<symbol id="k-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21a7 7 0 0 1 14 0M16 4a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 7"/></symbol>
+<symbol id="k-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/></symbol>
+<symbol id="k-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+</defs></svg>
+
+<section class="hero" id="top" data-banner-actions="off"><div class="wrap">
+<div>
+<div class="crumb">Home › AI › <b>ESG Cloud - AI Powered</b></div>
+<h1 class="lh1"><span class="x">Xcell</span>ESG <span class="bar">|</span> ESG Cloud - AI Powered</h1>
+<p class="tg1">One AI-powered cloud for ESG data, carbon accounting & BRSR. From measurement to action!</p>
+<p class="tg2">Your stakeholders want proof. Make your ESG run on our cloud.</p>
+<div class="tw">Automate <span id="tw"></span></div>
+<ul class="chk"><li>BRSR & BRSR Core Reports</li><li>Scope 1, 2 & 3 Carbon Accounting</li><li>Supplier ESG & Scope 3</li><li>CBAM & CCTS Readiness</li><li>AI Data Extraction & Checks</li><li>Hosted in India, Assurance-Ready</li></ul>
+<div class="ctas"><a class="btn tr" href="#cta"><svg class="ic"><use href="#i-cal"/></svg>7 Days Free Trial</a><a class="btn o" href="#cta">Let’s Talk →</a></div>
+<div class="askai"><span>✦ Ask AI About ESG Cloud from XcellHost</span><div><a href="https://chatgpt.com/?q=What%20is%20XcellHost%20ESG%20Cloud%20-%20AI%20Powered%20and%20how%20does%20it%20help%20Indian%20companies%20with%20BRSR%2C%20carbon%20accounting%20and%20CBAM%3F%20xcellhost.cloud/esg-cloud-ai-powered" target="_blank" rel="noopener" title="Ask ChatGPT" aria-label="Ask ChatGPT">GPT</a><a href="https://www.perplexity.ai/search?q=What%20is%20XcellHost%20ESG%20Cloud%20-%20AI%20Powered%20and%20how%20does%20it%20help%20Indian%20companies%20with%20BRSR%2C%20carbon%20accounting%20and%20CBAM%3F%20xcellhost.cloud/esg-cloud-ai-powered" target="_blank" rel="noopener" title="Ask Perplexity" aria-label="Ask Perplexity">Px</a><a href="https://claude.ai/new?q=What%20is%20XcellHost%20ESG%20Cloud%20-%20AI%20Powered%20and%20how%20does%20it%20help%20Indian%20companies%20with%20BRSR%2C%20carbon%20accounting%20and%20CBAM%3F%20xcellhost.cloud/esg-cloud-ai-powered" target="_blank" rel="noopener" title="Ask Claude" aria-label="Ask Claude">Cl</a><a href="https://gemini.google.com/app?q=What%20is%20XcellHost%20ESG%20Cloud%20-%20AI%20Powered%20and%20how%20does%20it%20help%20Indian%20companies%20with%20BRSR%2C%20carbon%20accounting%20and%20CBAM%3F%20xcellhost.cloud/esg-cloud-ai-powered" target="_blank" rel="noopener" title="Ask Gemini" aria-label="Ask Gemini">Gm</a><a href="https://grok.com/?q=What%20is%20XcellHost%20ESG%20Cloud%20-%20AI%20Powered%20and%20how%20does%20it%20help%20Indian%20companies%20with%20BRSR%2C%20carbon%20accounting%20and%20CBAM%3F%20xcellhost.cloud/esg-cloud-ai-powered" target="_blank" rel="noopener" title="Ask Grok" aria-label="Ask Grok">Gk</a></div></div>
+<div class="pow">Powered by <i>|</i><span class="pb">XCELLHOST AI CLOUD</span><b>ESG Cloud</b></div>
+</div>
+<div class="dashw">
+<div class="fl a"><i></i><div>AI extraction live<small>bills · invoices · PDFs</small></div></div>
+<div class="fl c"><div>BRSR Core-ready<small>every number has evidence</small></div></div>
+<div class="x-cell">
+<div class="x-ch"><span><i></i>LIVE ESG DATA HUB · GROUP (DEMO)</span><div class="x-sw"><button class="on">Flow</button><button>Data quality</button></div></div>
+<svg class="sc" id="hs" viewBox="0 0 520 300" role="img" aria-label="Animated ESG data hub with data flowing from ERP, meters, bills, HRMS and suppliers into a Scope 1, 2 and 3 emissions view"></svg>
+<div class="x-k4" id="k4"></div>
+<div class="x-feed" id="feed"></div>
+</div>
+</div>
+</div></section>
+
+<div class="trust"><div class="wrap"><span><svg class="ic"><use href="#i-award"/></svg>Since 1999</span><span><svg class="ic"><use href="#i-shield"/></svg>ISO 27001 · ISO 20000-1</span><span><svg class="ic"><use href="#i-pin"/></svg>Hosted in India</span><span><svg class="ic"><use href="#i-clock"/></svg>24×7 support</span><span><svg class="ic"><use href="#i-check"/></svg>Human-approved AI</span></div></div>
+
+<section class="sec" id="model"><div class="wrap">
+<div class="rv"><div class="ey">Spreadsheets vs platform</div><h2>From spreadsheets to <span class="acc">sustainability intelligence</span></h2><p class="lead">ESG data lives in plants, finance, HR and suppliers. ESG Cloud brings it together, checks it and turns it into reports and reductions.</p></div>
+<div class="x-md rv">
+<div><div class="x-tg"><button>Spreadsheets</button><button class="s">ESG Cloud</button></div><div class="card x-mc" id="mdC"></div></div>
+<div class="card" style="padding:22px" id="mdR"></div>
+</div>
+</div></section>
+
+<section class="sec soft" id="modules"><div class="wrap">
+<div class="rv"><div class="ey">Modules</div><h2>Measure, report and <span class="acc">reduce</span></h2><p class="lead">Start with BRSR and carbon accounting, then add suppliers, CBAM and decarbonisation as you grow.</p></div>
+<div class="x-cat" id="cat"></div>
+</div></section>
+
+<section class="sec" id="how"><div class="wrap">
+<div class="rv"><div class="ey">How it works</div><h2>First data in <span class="acc">3–5 weeks</span></h2><p class="lead">Click any step, or let it play. We configure, connect and train with your team.</p></div>
+<div class="x-st" id="st"></div>
+<div class="card x-sd" id="sd"></div>
+</div></section>
+
+<section class="sec" id="frameworks"><div class="wrap">
+<div class="rv"><div class="ey">Collect once, report everywhere</div><h2>One data point, <span class="acc">every framework</span></h2><p class="lead">Pick a framework to see which sample data points it reuses. XcellESG maps each value once, so the same approved number flows into BRSR, CDP, CBAM and more.</p></div>
+<div class="x-fmb rv" id="fmb"></div>
+<div class="x-fm rv"><div class="card x-fmt" id="fmt"></div><div class="card x-fmd" id="fmd"></div></div>
+<p class="note">Simplified illustration of common overlaps; exact requirements vary by framework version and company.</p>
+</div></section><section class="sec soft" id="ai"><div class="wrap">
+<div class="rv"><div class="ey">XcellESG AI</div><h2>Ask your ESG data <span class="acc">anything</span></h2><p class="lead">AI assistants extract data, explain trends, chase suppliers and draft disclosures. Your team reviews and approves every output.</p></div>
+<div class="x-ai rv"><div class="x-aq" id="aq"></div><div class="x-ab"><div class="hd"><span><i></i>XCELLESG AI · DEMO DATA</span><span>HOSTED IN INDIA</span></div><div id="ab" style="display:flex;flex-direction:column;gap:12px"></div><div class="ft">Sample answers on demo data. AI outputs are reviewed and approved by your ESG team.</div></div></div>
+</div></section>
+
+<section class="sec soft" id="usecases"><div class="wrap">
+<div class="rv"><div class="ey">Industries</div><h2>Built for India’s <span class="acc">ESG and carbon rules</span></h2><p class="lead">Pick an industry to see the challenge, the ESG Cloud workflow and the outcomes we target.</p></div>
+<div class="x-ut" id="ut"></div>
+<div class="x-uw"><div class="card x-ux" id="ux"></div><div class="x-uk" id="uk"></div></div>
+</div></section>
+
+<section class="sec" id="roi"><div class="wrap">
+<div class="rv"><div class="ey">ROI calculator</div><h2>What is better ESG data <span class="acc">worth to you?</span></h2><p class="lead">Move the sliders to estimate time saved on reporting and energy savings from insights, against the cost of ESG Cloud.</p></div>
+<div class="x-cl rv"><div class="card x-in" id="sls"></div>
+<div class="x-out"><small>12-MONTH VIEW · ILLUSTRATIVE</small><div class="x-o4" id="o4"></div><svg id="ch" viewBox="0 0 520 190"></svg><div class="x-lg" id="lg"></div><p>Illustrative model only. Assumes 70% of manual collection time is automated at ₹800 per hour. Your quote comes after a discovery call.</p></div></div>
+</div></section>
+
+<section class="sec soft" id="platform"><div class="wrap">
+<div class="rv"><div class="ey">The platform</div><h2>From raw data to <span class="acc">assured reports</span></h2><p class="lead">Hover or tap a layer. Every layer runs on XcellHost, with ESG data kept in India.</p></div>
+<div class="x-pf rv"><div class="x-ly" id="ly"></div><div class="card x-pd" id="pd"></div></div>
+</div></section>
+
+<section class="sec" id="india"><div class="wrap">
+<div class="rv"><div class="ey">India</div><h2>ESG in India is now <span class="acc">mandatory and measurable</span></h2><p class="lead">BRSR assurance, India’s carbon market and EU CBAM all need accurate, auditable emissions data. ESG Cloud keeps it ready.</p></div>
+<div class="x-fx" id="fx"></div>
+<div class="x-rl" id="rl"></div>
+<p class="x-srcs" id="srcs"></p>
+</div></section>
+
+<section class="sec soft" id="plans"><div class="wrap">
+<div class="rv"><div class="ey">Plans</div><h2>Start with BRSR. <span class="acc">Grow into net zero.</span></h2><p class="lead">Every plan includes India hosting, the KPI library and support. Pricing is quoted per entity and module.</p></div>
+<div class="x-pl" id="pl"></div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+<div class="rv"><div class="ey">FAQ</div><h2>ESG Cloud, <span class="acc">answered</span></h2></div>
+<div class="faq" id="faqL"></div>
+<div class="cta rv" id="cta"><div><h2>Turn ESG reporting into real progress.</h2><p>Book a demo or a free BRSR and carbon readiness assessment. We’ll show ESG Cloud on your own data sources.</p></div>
+<div class="bb"><a class="btn o" href="mailto:support@xcellhost.cloud?subject=ESG%20Cloud%20demo">Book a demo</a><a class="btn g" href="tel:+912267111555"><svg class="ic"><use href="#i-phone"/></svg>+91-22-67111555</a><a class="btn g" href="https://wa.me/918657032540" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a></div></div>
+</div></section>
+<div class="wrap">
+<p class="note">Dashboards, AI answers, framework mapping, outcomes and calculator results are illustrative demo data. Not legal or assurance advice.</p>
+</div>
+</main>
+<script>
+(function(){
+const D={
+tw:['BRSR & BRSR Core reporting.','Scope 1, 2 & 3 carbon accounting.','supplier ESG assessments.','CBAM data for EU exports.','carbon credit (CCTS) readiness.','assurance-ready audit trails.'],
+model:{a:'Spreadsheets & email',b:'XcellESG Cloud',
+ rows:[['Data collection time',90,'weeks per cycle',20,'days, automated'],['Data accuracy',45,'manual errors',90,'AI-validated'],['Scope 3 coverage',20,'estimates only',75,'supplier data'],['Assurance readiness',30,'evidence scattered',90,'full audit trail'],['Frameworks covered',30,'one at a time',90,'collect once, map many'],['Reduction tracking',25,'year-end only',85,'live vs targets']],
+ note:'Indicative comparison. Results depend on data sources, sites and supplier participation.',
+ own:['ESG on spreadsheets','Hundreds of KPIs collected by email from plants, HR, finance and suppliers, then stitched together each year.',['Weeks of chasing data before every report','Copy-paste errors and missing evidence','Scope 3 left as rough estimates','Each framework rebuilt from scratch']],
+ svc:['One AI-powered ESG cloud','Collect ESG data once from every source, calculate emissions, and report to every framework with full evidence.',['AI reads bills, invoices and PDFs','Built-in emission factors for Scopes 1–3','One data point mapped to many frameworks','Hosted in India on XcellHost cloud']]},
+cat:[['k-data','#1565D8','ESG data management','Collect 1,000+ ESG metrics from plants, teams and systems with workflows, reminders and approvals.',['Workflows','Validation','Evidence'],'One source of truth for ESG'],
+ ['k-cloud','#0E7C5A','Carbon accounting','Scope 1, 2 and 3 emissions with built-in emission factors and GHG Protocol logic.',['Scope 1–3','Factors','Targets'],'Credible, traceable footprints'],
+ ['k-doc','#7B3FE4','BRSR & BRSR Core','SEBI BRSR and BRSR Core reports generated from live data, ready for assessment or assurance.',['BRSR','BRSR Core','Value chain'],'Report in days, not months'],
+ ['k-net','#FF8C1A','Supplier ESG & Scope 3','Supplier questionnaires, scoring and data collection to replace Scope 3 estimates.',['Surveys','Scoring','Scope 3'],'Real supplier data, fewer estimates'],
+ ['k-box','#92400E','CBAM & product footprint','Embedded emissions per product for EU buyers, plus product carbon footprints.',['CBAM','PCF','Exports'],'Keep EU customers supplied'],
+ ['k-up','#12924f','Targets & decarbonisation','Set net-zero and intensity targets, model reduction levers and track progress.',['Net zero','Levers','Tracking'],'From reporting to real reductions'],
+ ['k-eye','#E60012','Materiality & risk','Double materiality, climate risk and gap assessments with stakeholder inputs.',['Materiality','Climate risk','Gaps'],'Focus on what matters most'],
+ ['k-check','#041E42','Assurance & audit trail','Every number linked to its source document, approver and change history.',['Evidence','Approvals','Versioning'],'Assurance without the scramble'],
+ ['k-ai','#0B5BD3','AI ESG assistants','AI that extracts data from documents, flags anomalies, benchmarks peers and drafts narratives.',['Extraction','Anomalies','Drafting'],'Hours of work in minutes']],
+steps:[['k-chat','Assess','WEEK 0','Gap and readiness assessment','We map your obligations (BRSR, CCTS, CBAM, customers) and your current data sources.',['Framework and obligation mapping','Data source inventory','Materiality starting point'],[['Output','Readiness report'],['Cost','Free'],['Time','1 week']]],
+ ['k-gear','Configure','WEEKS 1–3','Set up your ESG structure','Entities, sites, KPIs, emission factors and approval chains configured for your business.',['Entities, sites and boundaries','KPI library and owners','Emission factors and units'],[['Effort','No-code'],['KPIs','1,000+ library'],['Owner','XcellHost team']]],
+ ['k-data','Connect','WEEKS 2–5','Connect data sources','We connect ERP, energy meters, HRMS and travel data, and AI reads bills and PDFs.',['ERP, HRMS and meter connectors','AI extraction from documents','Supplier portal invitations'],[['Sources','Systems + files'],['Extraction','AI-assisted'],['Data','Hosted in India']]],
+ ['k-cloud','Calculate','WEEK 5+','Emissions and KPIs calculated','Scopes 1–3 and every KPI are calculated automatically, with AI flagging anomalies.',['GHG Protocol calculations','Data-quality heat map','Variance and anomaly alerts'],[['Scopes','1, 2 and 3'],['Checks','Automatic'],['Review','Multi-level']]],
+ ['k-doc','Report','CYCLE END','Reports for every framework','Generate BRSR, CDP, GRI, CBAM and custom reports from the same data, with evidence.',['BRSR and BRSR Core formats','Investor and customer reports','Assurance evidence pack'],[['Formats','Many'],['Evidence','Linked'],['Time','Days']]],
+ ['k-up','Reduce','ONGOING','Act on the insights','Targets, reduction levers and dashboards help teams cut emissions and costs.',['Target tracking','Reduction scenarios','Quarterly reviews'],[['Review','Quarterly'],['Dashboards','Board-ready'],['Support','24×7']]]],
+uc:[['k-fac','Manufacturing','AUTO · ENGINEERING · TEXTILES','From energy bills to Scope 1–3','Energy and fuel data sit in plant files and invoices; Scope 3 is guesswork.','AI reads bills, meters feed live data and suppliers report through a portal.',['Meters & bills','AI extraction','Scope 1–3','Targets','BRSR'],[['Data collection effort','−60–70%',65],['Scope 3 from real data','Majority of spend',60],['Reporting cycle','Weeks → days',80]]],
+ ['k-box','Steel, aluminium & cement','CBAM · CCTS EXPOSED','CBAM and carbon-market readiness','EU buyers ask for embedded emissions, and CCTS sets intensity targets.','Product-level embedded emissions and intensity tracking against targets, with evidence.',['Process data','Embedded emissions','CBAM report','Intensity vs target','Credits view'],[['CBAM data turnaround','Days',80],['Intensity tracking','Monthly',85],['Evidence for verifiers','Linked',90]]],
+ ['k-bank','Banks & financial services','BANKS · NBFCs · AMCs','Financed emissions and ESG risk','Portfolio emissions and borrower ESG data are hard to gather.','Borrower questionnaires, financed-emissions calculations and portfolio dashboards.',['Borrower data','PCAF-style calc','Portfolio view','Risk flags','Disclosures'],[['Portfolio coverage','Rising each quarter',60],['Borrower response time','−50%',55],['Disclosure readiness','Board-ready',80]]],
+ ['k-hos','Hospitality & real estate','HOTELS · OFFICES · MALLS','Energy, water and waste per property','Each property tracks utilities differently.','Property-level dashboards for energy, water and waste with intensity targets.',['Utility data','Per-property KPIs','Benchmarks','Targets','Green certifications'],[['Utility data captured','95%+',90],['Energy intensity','Tracked monthly',80],['Certification evidence','Ready',75]]],
+ ['k-pill','Pharma & chemicals','API · FORMULATIONS · SPECIALITY','Customer ESG questionnaires','Global customers send long ESG and carbon questionnaires.','One data set answers customer questionnaires, CDP and BRSR consistently.',['ESG data','Questionnaire library','AI drafting','Review','Submit'],[['Questionnaire time','−50–70%',65],['Answer consistency','One source',90],['Product footprints','On request',70]]],
+ ['k-cart','Consumer goods & retail','FMCG · APPAREL · E-COMMERCE','Supply chain and packaging','Most emissions sit in suppliers and packaging.','Supplier scoring, packaging data and Scope 3 hotspots across the value chain.',['Supplier portal','Scoring','Scope 3 hotspots','Packaging','Targets'],[['Suppliers engaged','Top spend covered',70],['Scope 3 hotspots','Identified',80],['Value-chain reporting','BRSR-ready',75]]]],
+calc:{sl:[['si','Sites and entities',1,200,1,12,v=>v],['kp','ESG metrics per site',20,500,10,150,v=>v],['mn','Manual minutes per metric per cycle',5,60,5,20,v=>v],['cy','Reporting cycles per year',1,12,1,4,v=>v],['eb','Annual energy bill',1000000,1000000000,1000000,50000000,v=>L(v)],['es','Energy saved from insights',0,10,0.5,2,v=>v+'%'],['fee','ESG Cloud fee per month',20000,500000,5000,75000,v=>L(v)]]},
+pf:[['k-data','Data sources','ERP, meters, HRMS, bills, suppliers','Data flows in from systems, IoT meters, documents and supplier portals.',['ERP and HRMS connectors','Energy and water meters','Supplier and customer portals']],
+ ['k-ai','AI layer','Extraction, validation, drafting','AI reads documents, checks quality, spots anomalies and drafts narratives for review.',['Document extraction','Data-quality heat map','Narrative drafting with approval']],
+ ['k-cloud','Calculation engine','GHG Protocol, emission factors','Emissions and KPIs calculated with versioned factors and clear methodology.',['Scope 1, 2 and 3','Intensity metrics','Versioned emission factors']],
+ ['k-doc','Framework mapper','BRSR, CDP, GRI, CBAM and more','Each data point is mapped once to every framework it serves.',['BRSR and BRSR Core','CDP, GRI, TCFD, CSRD','CBAM and customer formats']],
+ ['i-shield','Security & hosting','ISO 27001 · Indian data centres','ESG data is hosted in India under XcellHost’s certified security with SOC monitoring.',['Data residency in India','Role-based access and audit trail','24×7 SOC monitoring']],
+ ['k-up','Dashboards & reports','Board, investors, regulators','Live dashboards and exportable reports for every audience.',['Board and investor dashboards','Assurance evidence packs','Excel, PDF and API exports']]],
+fx:[['Top ','1000','0','','listed firms under BRSR Core assessment or assurance','FY 2026-27, SEBI glide path'],['~','490','0','','entities with carbon-intensity targets under CCTS','Seven sectors, FY 2025-26 onwards'],['','1','0',' Jan 2026','EU CBAM definitive phase began','Steel, aluminium, cement, fertilisers, more'],['','1000','0','+','ESG metrics in the XcellESG library','Configurable per company']],
+rl:[['k-doc','SEBI BRSR & BRSR Core','SEBI','Top 1,000 listed companies file BRSR; BRSR Core assessment or assurance covers all of them from FY 2026-27.'],['k-up','Carbon Credit Trading Scheme','CCTS','Obligated entities in seven sectors have legally binding emission-intensity targets for 2025-26 and 2026-27.'],['k-box','EU CBAM','EXPORTS','Since 1 January 2026, EU importers of steel, aluminium, cement and other goods need embedded-emissions data from suppliers.'],['k-lock','DPDP Act & Rules','DATA','Employee and stakeholder data in ESG reports is handled with India hosting, access control and audit trails.']],
+src:[['Compliance Calendar, BRSR Core','https://www.compliancecalendar.in/learn/brsr-core'],['SEBI circular, 12 July 2023 (NSE)','https://nsearchives.nseindia.com/web/sites/default/files/inline-files/SEBI_Circular_12072023.pdf'],['ICAP, CCTS obligations in seven sectors','https://icapcarbonaction.com/en/node/1140'],['PIB, GEI targets for additional sectors','https://www.pib.gov.in/PressReleasePage.aspx?PRID=2217239'],['Down To Earth, CBAM implementation phase','https://www.downtoearth.org.in/economy/eus-carbon-rules-enter-implementation-phase-putting-indian-msmes-under-pressure'],['IISD, Navigating EU CBAM','https://iisd.org/publications/guide/navigating-eu-carbon-border-adjustment-mechanism']],
+plans:[['START','Essentials','BRSR-ready','For first-time BRSR filers and mid-sized companies.',['ESG data management','BRSR and BRSR Core reports','Scope 1 and 2 accounting','Evidence and approvals'],'','Start free trial'],
+ ['GROW','Professional','Multi-entity','Full carbon accounting, suppliers and AI assistants.',['Everything in Essentials','Scope 3 and supplier portal','Targets and reduction tracking','AI extraction and anomaly checks','CDP, GRI and customer formats'],'MOST POPULAR','Book a demo'],
+ ['SCALE','Enterprise','Group-wide','For exporters, large groups and financial institutions.',['Everything in Professional','CBAM and product footprints','CCTS intensity tracking','ERP and IoT integrations','Dedicated ESG success manager'],'','Talk to us']],
+faq:[['What is XcellESG Cloud?','An AI-powered ESG platform on XcellHost cloud that collects ESG data, calculates emissions, tracks targets and produces BRSR and other framework reports with full evidence.'],['Does it support BRSR and BRSR Core?','Yes. BRSR and BRSR Core reports are generated from your live data, with each value linked to its source for assessment or assurance.'],['Can it calculate Scope 3 emissions?','Yes. It combines spend-based estimates with real supplier data collected through a supplier portal, improving accuracy over time.'],['How does the AI help?','AI extracts data from bills and documents, flags anomalies, benchmarks peers and drafts report narratives. Your team reviews and approves everything.'],['Can it help with CBAM?','Yes. It calculates embedded emissions per product so you can share the data EU importers need for CBAM declarations.'],['Does it track carbon-market (CCTS) targets?','Yes. Obligated entities can track emission intensity against their notified targets and see the gap or surplus.'],['Which frameworks are covered?','BRSR, BRSR Core, CDP, GRI, TCFD, CSRD/ESRS, CBAM and custom customer or investor formats, all from one data set.'],['Where is our ESG data stored?','On XcellHost cloud in Indian data centres, encrypted, with role-based access and a full audit trail.'],['How long does implementation take?','Most companies are collecting data within 3–5 weeks and produce their first reports in the next cycle.'],['How is it priced?','Pricing depends on entities, modules and integrations. We share a quote after a short discovery call.']]};
+function CALC(v){const hrs=v.si*v.kp*v.mn/60*v.cy*0.7,lab=hrs*800,eng=v.eb*v.es/100,ben=lab+eng,cost=v.fee*12;return R(ben,cost,hrs,lab,eng,v.fee)}
+function R(ben,cost,hrs,lab,eng,fee){const mb=ben/12,a=[],b=[];for(let m=0;m<=12;m++){a.push(m*mb);b.push(m*fee)}let be=null;for(let m=1;m<=12;m++)if(be===null&&a[m]>=b[m])be=m;
+return{k:[['HOURS SAVED / YEAR',Math.round(hrs).toLocaleString('en-IN'),'g'],['ENERGY SAVINGS / YEAR',L(eng),'g'],['ESG CLOUD COST / YEAR',L(cost),'o'],['RETURN ON COST',(ben/cost).toFixed(1)+'×',ben>=cost?'g':'o']],
+s:[{n:'Cumulative benefit',c:'#2ECC71',v:a},{n:'Cumulative ESG Cloud cost',c:'#94A3B8',v:b}],xl:i=>'M'+i,mark:be,ms:0,ml:be?'Pays back':null}}
+const HERO=()=>{const S=$('#hs');let dq=false;
+const N=[['ERP','k-data',70,50,'#1565D8',.9],['Energy meters','k-bolt',60,150,'#FF8C1A',.95],['Utility bills','k-doc',70,250,'#12924f',.7],['HRMS','k-people',450,50,'#7B3FE4',.85],['Suppliers','k-net',460,150,'#E60012',.45],['Travel & fleet','k-car',450,250,'#0E7C5A',.6]];
+const cx=260,cy=150;
+S.innerHTML=`<defs><pattern id="gd4" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(105,182,255,.08)"/></pattern><radialGradient id="core"><stop offset="0" stop-color="#1565D8" stop-opacity=".55"/><stop offset="1" stop-color="#1565D8" stop-opacity="0"/></radialGradient></defs>
+<rect width="520" height="300" fill="url(#gd4)"/>
+${N.map((n,i)=>`<path id="ln${i}" d="M${n[2]} ${n[3]} C ${(n[2]+cx)/2} ${n[3]}, ${(n[2]+cx)/2} ${cy}, ${cx} ${cy}" fill="none" stroke="rgba(105,182,255,.3)" stroke-width="1.5" stroke-dasharray="4 5" style="animation:dash 1.4s linear infinite"/>`).join('')}
+<circle cx="${cx}" cy="${cy}" r="95" fill="url(#core)"/>
+<g id="dn" transform="translate(${cx} ${cy}) rotate(-90)"></g>
+<circle cx="${cx}" cy="${cy}" r="44" fill="#041E42" stroke="rgba(156,200,255,.35)"/>
+<text x="${cx}" y="${cy-8}" text-anchor="middle" fill="#9FB8D8" font-size="8.5" font-family="IBM Plex Mono">tCO₂e YTD</text>
+<text id="tc" x="${cx}" y="${cy+10}" text-anchor="middle" fill="#fff" font-size="17" font-weight="800" font-family="Sora">0</text>
+<text x="${cx}" y="${cy+24}" text-anchor="middle" fill="#2ECC71" font-size="8.5" font-family="IBM Plex Mono">▼ 8.4% vs target</text>
+<g id="pk"></g>
+${N.map((n,i)=>`<g class="nd" data-q="${n[5]}" transform="translate(${n[2]} ${n[3]})"><rect x="-50" y="-17" width="100" height="34" rx="9" fill="#06204A" stroke="${n[4]}" stroke-opacity=".7" class="nb"/><svg x="-44" y="-9" width="18" height="18" style="color:${n[4]}"><use href="#${n[1]}" class="pic"/></svg><text x="-22" y="4" fill="#DCE7F8" font-size="9.5" font-family="IBM Plex Sans" font-weight="600">${n[0]}</text></g>`).join('')}
+<g font-family="IBM Plex Mono" font-size="8.5"><text x="${cx-78}" y="${cy+82}" fill="#69B6FF">● S1 31%</text><text x="${cx-22}" y="${cy+82}" fill="#FF8C1A">● S2 24%</text><text x="${cx+34}" y="${cy+82}" fill="#7B3FE4">● S3 45%</text></g>`;
+const segs=[[.31,'#69B6FF'],[.24,'#FF8C1A'],[.45,'#7B3FE4']];const r=62,C=2*Math.PI*r;let off=0;$('#dn').innerHTML=segs.map(s=>{const l=s[0]*C;const e=`<circle r="${r}" fill="none" stroke="${s[1]}" stroke-width="13" stroke-dasharray="${l-3} ${C}" stroke-dashoffset="${-off}"><animate attributeName="stroke-dasharray" from="0 ${C}" to="${l-3} ${C}" dur="1.4s" fill="freeze"/></circle>`;off+=l;return e}).join('');
+let tco=0;const tgt=48216;const t0=performance.now();const cnt=t=>{const k=Math.min(1,(t-t0)/1600);tco=Math.round(tgt*(1-Math.pow(1-k,3)));$('#tc').textContent=tco.toLocaleString('en-IN');if(k<1)requestAnimationFrame(cnt)};requestAnimationFrame(cnt);
+const P=[];const spawn=()=>{const i=Math.floor(Math.random()*N.length);P.push({i,t:0,c:N[i][4]})};
+const loop=t=>{if(Math.random()<.06)spawn();const g=$('#pk');let h='';for(let j=P.length-1;j>=0;j--){const p=P[j];p.t+=.012;if(p.t>=1){P.splice(j,1);continue}const el=$('#ln'+p.i),L2=el.getTotalLength(),pt=el.getPointAtLength(p.t*L2);h+=`<circle cx="${pt.x}" cy="${pt.y}" r="3" fill="${dq?(N[p.i][5]>.8?'#2ECC71':N[p.i][5]>.6?'#FF8C1A':'#E60012'):p.c}"/>`}g.innerHTML=h;if(!RM)requestAnimationFrame(loop)};requestAnimationFrame(loop);
+let rd=78,q=91,sup=64;const k4=()=>{$('#k4').innerHTML=`<div><small>BRSR READINESS</small><b class="g">${rd}%</b></div><div><small>DATA QUALITY</small><b>${q}/100</b></div><div><small>SUPPLIERS RESPONDED</small><b class="o">${sup}%</b></div><div><small>KPIs TRACKED</small><b>1,148</b></div>`};k4();
+const M=[['AI EXTRACT','#7B3FE4','MSEDCL bill, Pune plant · 184,220 kWh captured'],['SCOPE 3','#E60012','Supplier Shree Castings submitted questionnaire'],['ANOMALY','#FF8C1A','Diesel use at Site 4 is 3× last month · sent for review'],['BRSR','#12924f','Principle 6 (environment) section 92% complete'],['CBAM','#1565D8','Embedded emissions ready for 3 EU shipments'],['APPROVED','#12924f','Water withdrawal FY26 Q3 approved by plant head']];let mi=0;
+const tick=()=>{const m=M[mi++%M.length];feed(m[0],m[1],m[2]);if(m[0]==='BRSR'||m[0]==='APPROVED')rd=Math.min(96,rd+1);if(m[0]==='SCOPE 3')sup=Math.min(92,sup+1);k4()};tick();tick();if(!RM)setInterval(tick,3200);
+$$('.x-sw button').forEach((b,i)=>b.onclick=()=>{dq=i===1;$$('.x-sw button').forEach((x,j)=>x.classList.toggle('on',j===i));$$('#hs .nd').forEach((n,k)=>{const qv=+n.dataset.q;$('.nb',n).setAttribute('stroke',dq?(qv>.8?'#2ECC71':qv>.6?'#FF8C1A':'#E60012'):N[k][4]);$('.nb',n).setAttribute('stroke-width',dq?2.5:1)})})};
+const EXTRA=()=>{
+const F=[['BRSR','SEBI Business Responsibility & Sustainability Report for the top 1,000 listed companies.'],['BRSR Core','Assured subset of BRSR KPIs, on a glide path to the top 1,000 by FY 2026-27.'],['CDP','Global climate, water and forest disclosures requested by investors and customers.'],['GRI','Widely used global sustainability reporting standards.'],['CBAM','Embedded emissions data for goods exported to the EU.'],['CCTS','India’s carbon market: emission-intensity targets for obligated entities.'],['CSRD','EU sustainability reporting for groups with EU operations or customers.']];
+const K=[['Scope 1 emissions',[1,1,1,1,1,1,1]],['Scope 2 emissions',[1,1,1,1,1,1,1]],['Scope 3 emissions',[1,1,1,1,0,0,1]],['Energy consumption',[1,1,1,1,1,1,1]],['Production volume & intensity',[1,1,0,0,1,1,0]],['Water withdrawal',[1,1,1,1,0,0,1]],['Waste generated',[1,1,0,1,0,0,1]],['Safety (LTIFR)',[1,1,0,1,0,0,1]],['Women in workforce',[1,1,0,1,0,0,1]],['Board & governance',[1,0,1,1,0,0,1]]];
+let f=0;const dr=()=>{$('#fmb').innerHTML=F.map((x,i)=>`<button data-i="${i}" class="${i===f?'on':''}">${x[0]}</button>`).join('');
+const cov=K.filter(k=>k[1][f]).length;$('#fmt').innerHTML=`<div class="fh"><span>DATA POINT</span>${F.map((x,i)=>`<span class="${i===f?'on':''}">${x[0]}</span>`).join('')}</div>`+K.map((k,r)=>`<div class="fr${k[1][f]?' hit':''}"><span>${k[0]}</span>${k[1].map((v,i)=>`<i class="${v?'y':''}${i===f?' on':''}" style="animation-delay:${r*40}ms"></i>`).join('')}</div>`).join('');
+const pc=Math.round(cov/K.length*100),C=2*Math.PI*44;$('#fmd').innerHTML=`<svg viewBox="0 0 110 110" width="110" height="110"><circle cx="55" cy="55" r="44" fill="none" stroke="#E2E8F0" stroke-width="10"/><circle cx="55" cy="55" r="44" fill="none" stroke="#1565D8" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pc/100} ${C}" transform="rotate(-90 55 55)" style="transition:stroke-dasharray .8s"/><text x="55" y="61" text-anchor="middle" font-family="Sora" font-weight="800" font-size="22" fill="#0B1736">${cov}/${K.length}</text></svg><div><small>${F[f][0]}</small><h3>${cov} of ${K.length} sample data points reused</h3><p>${F[f][1]}</p></div>`;
+$$('#fmb button').forEach(b=>b.onclick=()=>{f=+b.dataset.i;dr()})};dr();
+const Q=[['What drove our emissions up in Q3?','Q3 emissions rose 6.2% to 12,940 tCO₂e. 70% of the increase came from diesel generators at Site 4 during grid outages, and 20% from higher production at Pune. Emission intensity per tonne actually fell 1.8%. Suggested levers: battery backup at Site 4 and a green-power contract for Pune.',['Battery backup · Site 4','Green PPA · Pune','Explain in BRSR P6']],
+ ['Which suppliers matter most for Scope 3?','Your top 25 suppliers cover 68% of purchased-goods emissions. 9 have not responded yet, including 3 steel and casting suppliers that make up 22% of Scope 3. I have drafted reminder emails and a simplified questionnaire for them.',['Send 9 reminders','Simplified questionnaire','Escalate 3 key suppliers']],
+ ['Are we ready for BRSR Core assurance?','BRSR Core readiness is 88%. 4 KPIs need evidence: water discharge at 2 sites, Scope 2 for leased offices, and gender pay data. All other values are linked to source documents and approved.',['Upload 4 evidence files','Assign owners','Share pack with assurer']],
+ ['Draft our CBAM note for the EU buyer.','Draft ready: embedded emissions for HS 7208 hot-rolled coil are 2.31 tCO₂e per tonne (direct 1.92, indirect 0.39) for Q3 shipments, using plant-specific data. Methodology and evidence are attached for the importer’s declaration.',['Review draft','Attach evidence','Send to buyer']]];
+$('#aq').innerHTML=Q.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join('');let tm;
+const ask=i=>{clearInterval(tm);$$('#aq button').forEach((b,j)=>b.classList.toggle('on',j===i));const q=Q[i];$('#ab').innerHTML=`<div class="me">${q[0]}</div><div class="bot"><b>XcellESG AI</b><p id="at"></p><div class="acts" id="aa"></div></div>`;let n=0;const txt=q[1];
+if(RM){$('#at').textContent=txt;$('#aa').innerHTML=q[2].map(a=>`<span>${a}</span>`).join('');return}
+tm=setInterval(()=>{n+=3;$('#at').textContent=txt.slice(0,n);if(n>=txt.length){clearInterval(tm);$('#aa').innerHTML=q[2].map((a,k)=>`<span style="animation-delay:${k*120}ms">+ ${a}</span>`).join('')}},16)};
+$$('#aq button').forEach(b=>b.onclick=()=>ask(+b.dataset.i));onView($('#ab'),()=>ask(0),.3)};
+
+const $=(s,c)=>(c||document).querySelector(s),$$=(s,c)=>[...(c||document).querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ic=id=>`<svg class="pic"><use href="#${id}"/></svg>`,ck=`<svg class="ic"><use href="#i-check"/></svg>`;
+const INR=n=>'₹'+Math.round(n).toLocaleString('en-IN');const L=n=>{const a=Math.abs(n),s=n<0?'−':'';return a>=1e7?s+'₹'+(a/1e7).toFixed(2)+' Cr':a>=1e5?s+'₹'+(a/1e5).toFixed(1)+' L':s+INR(a)};
+const count=el=>{const to=+el.dataset.n,dec=+(el.dataset.d||0),t0=performance.now();const f=t=>{const k=RM?1:Math.min(1,(t-t0)/1400);el.textContent=(to*(1-Math.pow(1-k,3))).toLocaleString('en-IN',{minimumFractionDigits:dec,maximumFractionDigits:dec});if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const onView=(el,fn,th)=>{let d=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!d){d=true;fn()}},{threshold:th||.3}).observe(el)};
+
+/* typed */
+(function(){let ti=0,tc=0,td=1;const T=D.tw;(function tick(){if(RM){$('#tw').textContent=T[0];return}const w=T[ti];tc+=td;$('#tw').textContent=w.slice(0,tc);let d=td>0?55:22;if(tc===w.length){td=-1;d=1500}else if(tc===0){td=1;ti=(ti+1)%T.length;d=300}setTimeout(tick,d)})()})();
+
+/* feed helper */
+const feed=(t,c,txt)=>{const f=$('#feed');const d=document.createElement('div');const now=new Date();d.innerHTML=`<em style="background:${c}">${t}</em>${txt}<span>${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}</span>`;f.prepend(d);while(f.children.length>3)f.lastChild.remove()};
+
+/* model compare */
+(function(){const M=D.model;let mode=1;
+$('#mdR').innerHTML=`<div class="x-leg"><span style="--c:#94A3B8">${M.a}</span><span style="--c:#1565D8">${M.b}</span></div>`+M.rows.map(r=>`<div class="x-row"><b>${r[0]}</b><div class="x-bars"><div class="x-bar a"><i style="--w:${r[1]}%;--c:#94A3B8"></i>${r[2]}</div><div class="x-bar b"><i style="--w:${r[3]}%;--c:#1565D8"></i>${r[4]}</div></div></div>`).join('')+`<p class="note" style="margin:6px 0 0">${M.note}</p>`;
+const dm=()=>{const c=mode?M.svc:M.own;$('#mdC').innerHTML=`<h3>${c[0]}</h3><p>${c[1]}</p><ul>${c[2].map(x=>`<li><svg class="ic" style="color:${mode?'#12924f':'#E60012'}"><use href="#${mode?'i-check':'i-plus'}"/></svg>${x}</li>`).join('')}</ul>`;$$('.x-tg button').forEach((b,i)=>b.classList.toggle('on',i===mode));$$('.x-bar.a').forEach(b=>b.classList.toggle('dim',mode===1));$$('.x-bar.b').forEach(b=>b.classList.toggle('dim',mode===0));$('#mdC').style.animation='none';$('#mdC').offsetHeight;$('#mdC').style.animation=''};
+$$('.x-tg button').forEach((b,i)=>b.onclick=()=>{mode=i;dm()});dm();})();
+
+/* catalogue */
+$('#cat').innerHTML=D.cat.map(c=>`<div class="card x-cc rv"><div class="bi" style="background:${c[1]}">${ic(c[0])}</div><h3>${c[2]}</h3><p>${c[3]}</p><div class="bf">${c[4].map(x=>`<span>${x}</span>`).join('')}</div><div class="out">↗ ${c[5]}</div></div>`).join('');
+
+/* steps */
+(function(){const S=D.steps;let k=0,tm;$('#st').innerHTML=`<div class="fill"></div>`+S.map((s,i)=>`<button class="x-s" data-i="${i}"><i>${ic(s[0])}</i><b>${s[1]}</b><small>${s[2]}</small></button>`).join('');
+const ds=()=>{const s=S[k];$$('.x-s').forEach((b,i)=>{b.classList.toggle('on',i===k);b.classList.toggle('done',i<k)});$('#st .fill').style.width=(k/(S.length-1)*84)+'%';const d=$('#sd');d.innerHTML=`<div><small>STEP ${k+1} OF ${S.length} · ${s[2]}</small><h3>${s[3]}</h3><p>${s[4]}</p><ul>${s[5].map(x=>`<li>${ck}${x}</li>`).join('')}</ul></div><div class="x-wh">${s[6].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`;d.style.animation='none';d.offsetHeight;d.style.animation=''};
+$$('.x-s').forEach(b=>b.onclick=()=>{k=+b.dataset.i;clearInterval(tm);ds()});ds();
+onView($('#st'),()=>{if(!RM)tm=setInterval(()=>{k=(k+1)%S.length;ds()},3400)},.4);})();
+
+/* use cases */
+(function(){const U=D.uc;let k=0;$('#ut').innerHTML=U.map((u,i)=>`<button data-i="${i}">${ic(u[0])}${u[1]}</button>`).join('');
+const du=()=>{const u=U[k];$$('#ut button').forEach((b,i)=>b.classList.toggle('on',i===k));$('#ux').innerHTML=`<small>${u[2]}</small><h3>${u[3]}</h3><p><b>Challenge:</b> ${u[4]}</p><p><b>As a service:</b> ${u[5]}</p><div class="x-chain">${u[6].map((x,i)=>(i?'<em>→</em>':'')+`<span>${x}</span>`).join('')}</div>`;$('#uk').innerHTML=`<small>TYPICAL OUTCOMES · ILLUSTRATIVE</small><div class="m">${u[7].map(m=>`<div><span>${m[0]}</span><b>${m[1]}</b></div><i style="--w:${m[2]}%"></i>`).join('')}</div><p>Indicative ranges from similar deployments; your results depend on site, volumes and processes. We confirm them in the pilot.</p>`;['#ux','#uk'].forEach(s=>{const e=$(s);e.style.animation='none';e.offsetHeight;e.style.animation=''})};
+$$('#ut button').forEach(b=>b.onclick=()=>{k=+b.dataset.i;du()});du();})();
+
+/* calculator */
+(function(){const C=D.calc;$('#sls').innerHTML=C.sl.map(s=>`<div class="sl"><label for="${s[0]}">${s[1]}<output id="${s[0]}o"></output></label><input type="range" id="${s[0]}" min="${s[2]}" max="${s[3]}" step="${s[4]}" value="${s[5]}"></div>`).join('');
+const run=()=>{const v={};C.sl.forEach(s=>{v[s[0]]=+$('#'+s[0]).value;$('#'+s[0]+'o').textContent=s[6](v[s[0]])});const r=CALC(v);
+$('#o4').innerHTML=r.k.map(x=>`<div><small>${x[0]}</small><b class="${x[2]||''}">${x[1]}</b></div>`).join('');
+const W=520,H=190,P=34,n=r.s[0].v.length,all=r.s.flatMap(s=>s.v),mx=Math.max(...all,1),mn=Math.min(...all,0),X=i=>P+i*(W-P-8)/(n-1),Y=y=>H-22-(y-mn)/(mx-mn)*(H-36);
+let g=`<line x1="${P}" x2="${W-8}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(156,200,255,.35)" stroke-dasharray="4 4"/>`;
+for(let i=0;i<n;i+=Math.ceil(n/6))g+=`<text x="${X(i)}" y="${H-6}" fill="#9FB8D8" font-size="10" font-family="IBM Plex Mono" text-anchor="middle">${r.xl(i)}</text>`;
+g+=`<text x="4" y="${Y(mx)+4}" fill="#9FB8D8" font-size="10" font-family="IBM Plex Mono">${L(mx)}</text><text x="4" y="${Y(mn)}" fill="#9FB8D8" font-size="10" font-family="IBM Plex Mono">${mn<0?L(mn):''}</text>`;
+r.s.forEach(s=>{const pts=s.v.map((y,i)=>X(i)+','+Y(y)).join(' ');g+=`<polyline points="${pts}" fill="none" stroke="${s.c}" stroke-width="3" stroke-linejoin="round" stroke-dasharray="2000" stroke-dashoffset="2000"><animate attributeName="stroke-dashoffset" to="0" dur="${RM?0.01:1.2}s" fill="freeze"/></polyline>`});
+if(r.mark!=null)g+=`<circle cx="${X(r.mark)}" cy="${Y(r.s[r.ms||0].v[r.mark])}" r="6" fill="#FF8C1A" stroke="#fff" stroke-width="2"/><text x="${Math.min(X(r.mark)+8,W-90)}" y="${Y(r.s[r.ms||0].v[r.mark])-10}" fill="#FF8C1A" font-size="11" font-weight="700" font-family="Sora">${r.ml}</text>`;
+$('#ch').innerHTML=g;$('#lg').innerHTML=r.s.map(s=>`<span style="--c:${s.c}">${s.n}</span>`).join('')};
+$$('#sls input').forEach(i=>i.oninput=run);run();})();
+
+/* platform */
+(function(){const P=D.pf;let k=0;$('#ly').innerHTML=`<span class="dot"></span>`+P.map((p,i)=>`<button class="x-l" data-i="${i}">${ic(p[0])}<span>${p[1]}<small>${p[2]}</small></span></button>`).join('');
+const dp=()=>{const p=P[k];$$('.x-l').forEach((b,i)=>b.classList.toggle('on',i===k));$('#pd').innerHTML=`<small>LAYER ${k+1} OF ${P.length}</small><h3>${p[1]}</h3><p>${p[3]}</p><ul>${p[4].map(x=>`<li>${ck}${x}</li>`).join('')}</ul>`;const e=$('#pd');e.style.animation='none';e.offsetHeight;e.style.animation=''};
+$$('.x-l').forEach(b=>b.onmouseenter=b.onclick=()=>{k=+b.dataset.i;dp()});dp();})();
+
+/* facts, rules, plans */
+$('#fx').innerHTML=D.fx.map(f=>`<div class="card x-f rv"><b>${f[0]}<em data-n="${f[1]}" data-d="${f[2]}">0</em>${f[3]}</b><span>${f[4]}</span><small>${f[5]}</small></div>`).join('');
+$('#rl').innerHTML=D.rl.map(r=>`<div class="card x-r rv"><div class="bi">${ic(r[0])}</div><div><h4>${r[1]}${r[2]?`<em>${r[2]}</em>`:''}</h4><p>${r[3]}</p></div></div>`).join('');
+$('#srcs').innerHTML='Sources: '+D.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(' · ');
+$('#pl').innerHTML=D.plans.map(p=>`<div class="card x-p rv${p[5]?' hl':''}">${p[5]?`<span class="rb">${p[5]}</span>`:''}<small>${p[0]}</small><h3>${p[1]}</h3><div class="pr">${p[2]}</div><p>${p[3]}</p><ul>${p[4].map(x=>`<li>${ck}${x}</li>`).join('')}</ul><a class="btn ${p[5]?'b':''}" href="#cta">${p[6]}</a></div>`).join('');
+
+/* faq */
+$('#faqL').innerHTML=D.faq.map(q=>`<div class="q"><button aria-expanded="false">${q[0]}<svg class="ic"><use href="#i-plus"/></svg></button><div class="a"><p>${q[1]}</p></div></div>`).join('');
+$$('.q button').forEach(b=>b.onclick=()=>{const q=b.parentNode,a=$('.a',q),o=q.classList.toggle('open');b.setAttribute('aria-expanded',o);a.style.maxHeight=o?a.scrollHeight+'px':0});
+{const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:D.faq.map(q=>({"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});document.head.appendChild(ld)}
+
+/* reveal */
+const rev=el=>{el.classList.add('in');$$('[data-n]',el).forEach(count)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rev(e.target);io.unobserve(e.target)}}),{threshold:.05});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*60)+'ms';io.observe(el)});
+$$('.hst [data-n]').forEach(count);
+const vis=()=>$$('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)rev(el)});setTimeout(vis,900);
+addEventListener('scroll', () => setTimeout(vis, 400), { passive: true });
+if(typeof HERO==='function')HERO();if(typeof EXTRA==='function')EXTRA();
+
+})();
+</script>
+</body>
+</html>

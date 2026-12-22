@@ -3754,6 +3754,18 @@ export const MEGA_MENU: MenuTop[] = [
                 "pill": "In focus",
                 "desc": null
               },
+              {
+                "title": "Cyber Crisis Simulation",
+                "href": "/cyber-crisis-simulation",
+                "pill": null,
+                "desc": "Rehearse incident response and crisis decisions with facilitated tabletop simulations."
+              },
+              {
+                "title": "Cyber Range Learning Pathways",
+                "href": "/cyber-range-learning-pathways",
+                "pill": null,
+                "desc": "Explore role-based cybersecurity training, assessments and learning pathways."
+              },
             ]
           }
         ]
@@ -5326,10 +5338,22 @@ export const MEGA_MENU: MenuTop[] = [
                 "href": "/digital-twin"
               },
               {
-                "title": "PlantOps 360",
+                "title": "PlantOps360",
                 "pill": null,
                 "desc": "AI-powered predictive maintenance and real-time machine monitoring",
-                "href": "/plantops-360"
+                "href": "/plantops360"
+              },
+              {
+                "title": "EHS Cloud - AI Powered",
+                "href": "/ehs-cloud-ai-powered",
+                "pill": null,
+                "desc": "Manage workplace safety, incidents and environmental compliance."
+              },
+              {
+                "title": "ESG Cloud - AI Powered",
+                "href": "/esg-cloud-ai-powered",
+                "pill": null,
+                "desc": "Track sustainability metrics, carbon emissions and ESG reporting."
               }
             ]
           }
@@ -5850,6 +5874,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "href": "/south-korea-go-to-market-strategy",
                 "pill": null,
                 "desc": "Market analysis, entry options and revenue modelling for South Korea."
+              },
+              {
+                "title": "Sri Lanka Go-to-Market Strategy",
+                "href": "/sri-lanka-go-to-market-strategy",
+                "pill": null,
+                "desc": "Market analysis, entry options and revenue modelling for Sri Lanka."
               },
               {
                 "title": "Tunisia Go-to-Market Strategy",

@@ -18,6 +18,50 @@ const blockchainInfrastructureRedirect: RedirectFunction = ({ queryParams, fragm
 
 const suppliedPageRoutes: Routes = [
   {
+    path: 'cyber-crisis-simulation',
+    title: 'XcellCrisis Sim | Cyber Crisis Simulation Platform | XcellHost',
+    data: {
+      suppliedPageSlug: 'cyber-crisis-simulation',
+      pageTitle: 'XcellCrisis Sim | Cyber Crisis Simulation Platform | XcellHost',
+      searchTitle: 'Cyber Crisis Simulation',
+      searchDescription: 'Rehearse incident response and crisis decisions with facilitated tabletop simulations.',
+      completeSuppliedContent: true,
+    },
+  },
+  {
+    path: 'cyber-range-learning-pathways',
+    title: 'XcellCyber Range | Role-Based Cybersecurity Learning Pathways | XcellHost',
+    data: {
+      suppliedPageSlug: 'cyber-range-learning-pathways',
+      pageTitle: 'XcellCyber Range | Role-Based Cybersecurity Learning Pathways | XcellHost',
+      searchTitle: 'Cyber Range Learning Pathways',
+      searchDescription: 'Explore role-based cybersecurity training, assessments and learning pathways.',
+      completeSuppliedContent: true,
+    },
+  },
+  {
+    path: 'ehs-cloud-ai-powered',
+    title: 'XcellEHS | EHS Cloud - AI Powered | XcellHost',
+    data: {
+      suppliedPageSlug: 'ehs-cloud-ai-powered',
+      pageTitle: 'XcellEHS | EHS Cloud - AI Powered | XcellHost',
+      searchTitle: 'EHS Cloud - AI Powered',
+      searchDescription: 'Manage workplace safety, incidents and environmental compliance.',
+      completeSuppliedContent: true,
+    },
+  },
+  {
+    path: 'esg-cloud-ai-powered',
+    title: 'XcellESG | ESG Cloud - AI Powered | XcellHost',
+    data: {
+      suppliedPageSlug: 'esg-cloud-ai-powered',
+      pageTitle: 'XcellESG | ESG Cloud - AI Powered | XcellHost',
+      searchTitle: 'ESG Cloud - AI Powered',
+      searchDescription: 'Track sustainability metrics, carbon emissions and ESG reporting.',
+      completeSuppliedContent: true,
+    },
+  },
+  {
     path: 'robotics-as-a-service-india',
     title: 'XcellRobotics | Robotics as a Service India | XcellHost',
     data: {
@@ -465,15 +509,16 @@ export const routes: Routes = [
   { path: 'azure-ai-foundry-copilot-studio', title: 'Azure AI Foundry & Copilot Studio India | XcellHost', loadComponent: () => import('./pages/azure-ai-foundry-copilot-studio.page').then(m => m.AzureAiFoundryCopilotStudioPage) },
   { path: 'cloud-native-security-platform', title: 'Cloud Native Security Platform (CNAPP) India | XcellHost', loadComponent: () => import('./pages/cloud-native-security-platform.page').then(m => m.CloudNativeSecurityPlatformPage) },
   { path: 'digital-twin', title: 'Digital Twin as a Service India | XcellHost', loadComponent: () => import('./pages/digital-twin.page').then(m => m.DigitalTwinPage) },
-  { path: 'plantops', redirectTo: 'plantops-360', pathMatch: 'full' },
+  { path: 'plantops', redirectTo: 'plantops360', pathMatch: 'full' },
+  { path: 'plantops-360', redirectTo: 'plantops360', pathMatch: 'full' },
   {
-    path: 'plantops-360',
-    title: 'AI-Powered Predictive Maintenance with PlantOps 360 | XcellHost',
+    path: 'plantops360',
+    title: 'AI-Powered Predictive Maintenance with PlantOps360 | XcellHost',
     data: {
-      suppliedPageSlug: 'plantops-360',
-      pageTitle: 'AI-Powered Predictive Maintenance with PlantOps 360 | XcellHost',
-      searchTitle: 'PlantOps 360',
-      searchDescription: 'PlantOps 360 AI predictive maintenance through XcellHost: real-time machine monitoring, failure prediction up to 30 days out, integrated CMMS, 9 industrial protocols and a 4–8 week rollout.',
+      suppliedPageSlug: 'plantops360',
+      pageTitle: 'AI-Powered Predictive Maintenance with PlantOps360 | XcellHost',
+      searchTitle: 'PlantOps360',
+      searchDescription: 'PlantOps360 AI predictive maintenance through XcellHost: real-time machine monitoring, failure prediction up to 30 days out, integrated CMMS, 9 industrial protocols and a 4–8 week rollout.',
       completeSuppliedContent: true,
     },
     loadComponent: () => import('./pages/supplied-content.page').then(m => m.SuppliedContentPage),
@@ -511,7 +556,8 @@ export const routes: Routes = [
   { path: 'finland-go-to-market-strategy', title: 'Finland Go-to-Market Strategy | XcellHost', loadComponent: () => import('./pages/finland-go-to-market.page').then(m => m.FinlandGoToMarketPage) },
   ...[
     'Algeria', 'Austria', 'Bhutan', 'Botswana', 'Burkina Faso', 'Estonia', 'Georgia',
-    'Jordan', 'Kyrgyzstan', 'Madagascar', 'Mali', 'Mauritania', 'Namibia', 'Nepal', 'Serbia', 'South Korea', 'Ukraine',
+    'Jordan', 'Kyrgyzstan', 'Madagascar', 'Mali', 'Mauritania', 'Namibia', 'Nepal', 'Serbia', 'South Korea',
+    'Sri Lanka', 'Ukraine',
     'Gujarat', 'Maharashtra', 'Uttar Pradesh',
   ].map(market => {
     const slug = `${market.toLowerCase().replaceAll(' ', '-')}-go-to-market-strategy`;
