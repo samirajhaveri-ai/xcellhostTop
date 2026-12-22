@@ -434,8 +434,8 @@
                     height="360"
                     (error)="useRelatedCoverFallback($event)"
                   />
-                  <span>{{ titleCase(item.category) }}</span>
-                  <h3>{{ titleCase(item.title) }}</h3>
+                  <span>{{ item.category }}</span>
+                  <h3>{{ item.title }}</h3>
                   @if (item.description) {
                     <p class="article-related-description">{{ item.description }}</p>
                   }

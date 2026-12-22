@@ -71,6 +71,22 @@ describe('Blog summary links', () => {
     expect(print).toHaveBeenCalledTimes(1);
   });
 
+  it('preserves Strapi capitalization in related article titles and categories', async () => {
+    const fixture = await render();
+    const related = {
+      ...post,
+      slug: 'privileged-access-management',
+      title: 'Privileged Access Management (PAM) for XcellHost',
+      category: 'IAM & Security',
+    } as CmsArticle;
+    fixture.componentInstance.allPosts.set([post, related]);
+    fixture.detectChanges();
+
+    const card = fixture.nativeElement.querySelector('.article-related-card') as HTMLElement;
+    expect(card.querySelector('h3')?.textContent?.trim()).toBe(related.title);
+    expect(card.querySelector('span')?.textContent?.trim()).toBe(related.category);
+  });
+
   it('refreshes the full encoded prompt when the article changes', async () => {
     const fixture = await render();
     fixture.componentInstance.post.set({ ...post, slug: 'second-article' });
