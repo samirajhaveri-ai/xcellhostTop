@@ -87,7 +87,6 @@ type InteractiveContentSource =
   | 'nvidia-server-gpu-comparison'
   | 'cloud-disaster-recovery-smb-opening'
   | 'cloud-disaster-recovery-smb-faq'
-  | 'mdr-as-a-service'
   | 'ai-training-live-online'
   | 'ai-training-educators'
   | 'ai-adoption-framework'
@@ -365,7 +364,6 @@ export class ImportedInteractiveContentComponent implements AfterViewInit, OnCha
     'enterprise-dpdp-platform': '/imported-enterprise-dpdp-platform.html',
     'cloud-disaster-recovery-smb': '/imported-cloud-disaster-recovery-smb.html',
     'cloud-disaster-recovery-smb-faq': '/imported-cloud-disaster-recovery-smb-faq.html',
-    'mdr-as-a-service': '/imported-pages/mdr-as-a-service.html',
     'cloud-disaster-recovery-smb-opening': '/imported-cloud-disaster-recovery-smb-opening.html',
     'ai-training-live-online': '/imported-ai-training-live-online.html',
     'ai-training-educators': '/imported-ai-training-educators.html',
@@ -730,7 +728,6 @@ export class ImportedInteractiveContentComponent implements AfterViewInit, OnCha
     'cyber-insurance-for-executives': 'Cyber Insurance for Executives',
     'enterprise-dpdp-platform': 'DPDPA for Enterprise',
     'cloud-disaster-recovery-smb-faq': 'Cloud DR for SMBs, answered',
-    'mdr-as-a-service': 'Managed Detection and Response Use Cases and Planning Tools',
     'cloud-disaster-recovery-smb-opening': 'Cloud Disaster Recovery for SMB',
 
     'ai-training-live-online': 'Live Online AI Training',
