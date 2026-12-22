@@ -5770,6 +5770,8 @@
                   <!-- The supplied XcellHost privacy desk replaces the generic use cases. -->
                 } @else if (slug() === 'vciso-as-a-service') {
                   <!-- The supplied XcellHost security office replaces the generic use cases. -->
+                } @else if (slug() === 'managed-detection-and-response-mdr') {
+                  <xh-imported-interactive-content id="ppUses" source="mdr-as-a-service" />
                 } @else if (
                   slug() !== 'imunify360' &&
                   slug() !== 'plesk-servers' && slug() !== 'cpanel-servers' &&
@@ -6823,6 +6825,10 @@
             <!-- The imported content includes its FAQ. -->
           } @else if (slug() === 'cloud-disaster-recovery-for-smb') {
             <xh-imported-interactive-content id="ppFaq" source="cloud-disaster-recovery-smb-faq" />
+          } @else if (slug() === 'managed-detection-and-response-mdr') {
+            <div class="pp-faq" id="ppFaq" data-preserve-copy>
+              <xh-product-faq [faqs]="mdrAsAServiceFaqs" />
+            </div>
           } @else if (slug() === 'managed-pki') {
             <div class="pp-faq" id="ppFaq" data-preserve-copy>
               <xh-product-faq [faqs]="managedPkiFaqs" />

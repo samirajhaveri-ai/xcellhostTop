@@ -1,4 +1,5 @@
 import { DEDICATED_EUROPE_FAQS } from '../data/dedicated-servers-europe-faq.data';
+import { MDR_AS_A_SERVICE_FAQS } from '../data/mdr-as-a-service-faq.data';
 import { DEDICATED_USA_FAQS } from '../data/dedicated-servers-usa-faq.data';
 import { DEDICATED_INDIA_FAQS } from '../data/dedicated-servers-india-faq.data';
 import { DEDICATED_SERVERS_FAQS } from '../data/bare-metal-servers-faq.data';
@@ -4693,6 +4694,7 @@ class ProductPageComponent {
   /** Current portion of an optional rotating product hero message. */
   readonly typedHeroText = signal('');
   readonly managedPkiFaqs = MANAGED_PKI_FAQS;
+  readonly mdrAsAServiceFaqs = MDR_AS_A_SERVICE_FAQS;
   readonly privateCaFaqs = PRIVATE_CA_FAQS;
   readonly iotPkiFaqs = IOT_PKI_FAQS;
   readonly iotDeviceCertificatesFaqs = IOT_DEVICE_CERTIFICATES_FAQS;
