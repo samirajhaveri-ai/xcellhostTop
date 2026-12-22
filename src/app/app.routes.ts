@@ -18,6 +18,28 @@ const blockchainInfrastructureRedirect: RedirectFunction = ({ queryParams, fragm
 
 const suppliedPageRoutes: Routes = [
   {
+    path: 'ehs-cloud-ai-powered',
+    title: 'XcellEHS | EHS Cloud - AI Powered | XcellHost',
+    data: {
+      suppliedPageSlug: 'ehs-cloud-ai-powered',
+      pageTitle: 'XcellEHS | EHS Cloud - AI Powered | XcellHost',
+      searchTitle: 'EHS Cloud - AI Powered',
+      searchDescription: 'Manage workplace safety, incidents and environmental compliance.',
+      completeSuppliedContent: true,
+    },
+  },
+  {
+    path: 'esg-cloud-ai-powered',
+    title: 'XcellESG | ESG Cloud - AI Powered | XcellHost',
+    data: {
+      suppliedPageSlug: 'esg-cloud-ai-powered',
+      pageTitle: 'XcellESG | ESG Cloud - AI Powered | XcellHost',
+      searchTitle: 'ESG Cloud - AI Powered',
+      searchDescription: 'Track sustainability metrics, carbon emissions and ESG reporting.',
+      completeSuppliedContent: true,
+    },
+  },
+  {
     path: 'robotics-as-a-service-india',
     title: 'XcellRobotics | Robotics as a Service India | XcellHost',
     data: {
@@ -511,7 +533,8 @@ export const routes: Routes = [
   { path: 'finland-go-to-market-strategy', title: 'Finland Go-to-Market Strategy | XcellHost', loadComponent: () => import('./pages/finland-go-to-market.page').then(m => m.FinlandGoToMarketPage) },
   ...[
     'Algeria', 'Austria', 'Bhutan', 'Botswana', 'Burkina Faso', 'Estonia', 'Georgia',
-    'Jordan', 'Kyrgyzstan', 'Madagascar', 'Mali', 'Mauritania', 'Namibia', 'Nepal', 'Serbia', 'South Korea', 'Ukraine',
+    'Jordan', 'Kyrgyzstan', 'Madagascar', 'Mali', 'Mauritania', 'Namibia', 'Nepal', 'Serbia', 'South Korea',
+    'Sri Lanka', 'Ukraine',
     'Gujarat', 'Maharashtra', 'Uttar Pradesh',
   ].map(market => {
     const slug = `${market.toLowerCase().replaceAll(' ', '-')}-go-to-market-strategy`;

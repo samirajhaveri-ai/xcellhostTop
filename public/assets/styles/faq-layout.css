@@ -47,3 +47,47 @@
     grid-auto-flow: row !important;
   }
 }
+
+/* Native accordions on the country strategy briefings share the product FAQ treatment. */
+.gtm-faq-list > details {
+  border: 1.5px solid var(--line, #d7e3f8);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink, #041e42);
+}
+.gtm-faq-list > details[open] {
+  border-color: var(--blue, #1565d8);
+  box-shadow: 0 12px 30px rgba(21, 101, 216, .1);
+}
+.gtm-faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  font: 700 15px/1.45 var(--hd, sans-serif);
+  cursor: pointer;
+}
+.gtm-faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.gtm-faq-icon {
+  display: grid;
+  flex: 0 0 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf4ff;
+  color: var(--blue, #1565d8);
+  font-size: 18px;
+}
+.gtm-faq-list details[open] .gtm-faq-icon {
+  transform: rotate(45deg);
+  background: var(--blue, #1565d8);
+  color: #fff;
+}
+.gtm-faq-list details p {
+  margin: 0;
+  padding: 0 20px 18px;
+  color: var(--mut, #425674);
+}
