@@ -5338,9 +5338,10 @@ export const MEGA_MENU: MenuTop[] = [
                 "href": "/digital-twin"
               },
               {
-                "title": "PlantOps 360",
+                "title": "PlantOps360",
                 "pill": null,
                 "desc": "AI-powered predictive maintenance and real-time machine monitoring",
+                "href": "/plantops360"
                 "href": "/plantops-360"
               },
               {
