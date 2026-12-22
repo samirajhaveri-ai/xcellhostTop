@@ -3754,6 +3754,18 @@ export const MEGA_MENU: MenuTop[] = [
                 "pill": "In focus",
                 "desc": null
               },
+              {
+                "title": "Cyber Crisis Simulation",
+                "href": "/cyber-crisis-simulation",
+                "pill": null,
+                "desc": "Rehearse incident response and crisis decisions with facilitated tabletop simulations."
+              },
+              {
+                "title": "Cyber Range Learning Pathways",
+                "href": "/cyber-range-learning-pathways",
+                "pill": null,
+                "desc": "Explore role-based cybersecurity training, assessments and learning pathways."
+              },
             ]
           }
         ]

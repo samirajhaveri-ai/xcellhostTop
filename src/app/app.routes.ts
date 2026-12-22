@@ -18,6 +18,28 @@ const blockchainInfrastructureRedirect: RedirectFunction = ({ queryParams, fragm
 
 const suppliedPageRoutes: Routes = [
   {
+    path: 'cyber-crisis-simulation',
+    title: 'XcellCrisis Sim | Cyber Crisis Simulation Platform | XcellHost',
+    data: {
+      suppliedPageSlug: 'cyber-crisis-simulation',
+      pageTitle: 'XcellCrisis Sim | Cyber Crisis Simulation Platform | XcellHost',
+      searchTitle: 'Cyber Crisis Simulation',
+      searchDescription: 'Rehearse incident response and crisis decisions with facilitated tabletop simulations.',
+      completeSuppliedContent: true,
+    },
+  },
+  {
+    path: 'cyber-range-learning-pathways',
+    title: 'XcellCyber Range | Role-Based Cybersecurity Learning Pathways | XcellHost',
+    data: {
+      suppliedPageSlug: 'cyber-range-learning-pathways',
+      pageTitle: 'XcellCyber Range | Role-Based Cybersecurity Learning Pathways | XcellHost',
+      searchTitle: 'Cyber Range Learning Pathways',
+      searchDescription: 'Explore role-based cybersecurity training, assessments and learning pathways.',
+      completeSuppliedContent: true,
+    },
+  },
+  {
     path: 'ehs-cloud-ai-powered',
     title: 'XcellEHS | EHS Cloud - AI Powered | XcellHost',
     data: {
