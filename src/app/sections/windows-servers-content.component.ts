@@ -1,5 +1,7 @@
 ﻿import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { CartService } from '../core/cart.service';
+import { CurrencyService } from '../core/currency.service';
+import { formatMoney } from '../core/currency-format';
 import { WINDOWS_SERVER_DATA } from './windows-servers-plans.data';
 
 type WindowsPlan = (typeof WINDOWS_SERVER_DATA.plans)[number];
@@ -20,7 +22,8 @@ export class WindowsServersContentComponent {
   readonly series = [['all', 'All servers'], ...this.data.series];
   readonly selectedSeries = signal('ryzen');
   readonly location = signal('dc1');
-  readonly currency = signal('inr');
+  readonly currencies = inject(CurrencyService);
+  readonly currency = computed(() => this.currencies.selected().toLowerCase());
   readonly sort = signal('rec');
   readonly dc = signal(0);
   readonly selectedPlan = signal<WindowsPlan | null>(null);
@@ -69,9 +72,7 @@ export class WindowsServersContentComponent {
   planPrice(plan: WindowsPlan): number { return plan.inr + this.licence(plan); }
 
   money(amount: number): string {
-    return this.currency() === 'usd'
-      ? '$' + Math.round(amount / this.data.rate).toLocaleString('en-US')
-      : '₹' + Math.round(amount).toLocaleString('en-IN');
+    return this.currencies.money(amount);
   }
 
   configure(plan: WindowsPlan, event: Event): void {
@@ -99,12 +100,10 @@ export class WindowsServersContentComponent {
       this.data.panels[this.panel()][0], this.raid(), this.data.terms[this.term()][1],
       this.managed() ? 'Managed' : 'Unmanaged', `${this.ips()} extra IPv4`, `${this.backup()} GB backup`,
       this.unmetered() ? 'Unmetered 1 Gbps' : `${plan.bw} transfer`];
-    const inUsd = this.currency() === 'usd';
-    const amount = inUsd ? Math.round(this.total() / this.data.rate) : this.total();
     const quoted = this.panel() > 0 || this.windowsOs[this.os()][1] === 'quote';
     const suffix = quoted ? '/month + GST; additional licences quoted separately' : '/month + GST';
-    this.cart.add('Windows Servers — ' + details.join(' · '), this.money(this.total()) + suffix, 1,
-      { unitAmount: amount, currency: inUsd ? 'USD' : 'INR', locale: inUsd ? 'en-US' : 'en-IN', suffix });
+    this.cart.add('Windows Servers — ' + details.join(' · '), formatMoney(this.total(), 'INR', 'INR') + suffix, 1,
+      { unitAmount: this.total(), currency: 'INR', locale: 'en-IN', suffix });
     this.close(); this.cart.open();
   }
 }

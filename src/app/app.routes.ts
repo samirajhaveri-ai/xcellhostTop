@@ -7,6 +7,7 @@ import { CLOUD_CONNECTIVITY_PAGES } from './data/cloud-connectivity-pages.data';
 import { GCP_SERVICE_PAGE } from './data/gcp-services.data';
 import { FULL_STACK_CYBER_RESILIENCE_SERVICES } from './data/full-stack-cyber-resilience.data';
 import { INDIAN_STATE_GTM_PAGES } from './data/indian-state-gtm.data';
+import { PLANTOPS_INDUSTRIES } from './data/plantops-industries.data';
 
 const blockchainInfrastructureRedirect: RedirectFunction = ({ queryParams, fragment }) => {
   const query = new URLSearchParams();
@@ -91,6 +92,18 @@ const suppliedPageRoutes: Routes = [
       pageTitle: `${state} Go-to-Market Strategy | XcellHost (Internal)`,
       searchTitle: `${state} Go-to-Market Strategy`,
       searchDescription: `Internal XcellHost planning brief for ${state}, covering market conditions, priority cities, entry options, roadmap and revenue assumptions.`,
+      completeSuppliedContent: true,
+      robots: 'noindex',
+    },
+  })),
+  ...['Croatia', 'Slovenia', 'Iraq'].map(country => ({
+    path: `${country.toLowerCase()}-go-to-market-strategy`,
+    title: `${country} Go-to-Market Strategy | XcellHost (Internal)`,
+    data: {
+      suppliedPageSlug: `${country.toLowerCase()}-go-to-market-strategy`,
+      pageTitle: `${country} Go-to-Market Strategy | XcellHost (Internal)`,
+      searchTitle: `${country} Go-to-Market Strategy`,
+      searchDescription: `Internal XcellHost planning brief for ${country}, covering market conditions, target segments, entry options, roadmap, revenue assumptions and leadership approvals.`,
       completeSuppliedContent: true,
       robots: 'noindex',
     },
@@ -511,6 +524,18 @@ export const routes: Routes = [
   { path: 'digital-twin', title: 'Digital Twin as a Service India | XcellHost', loadComponent: () => import('./pages/digital-twin.page').then(m => m.DigitalTwinPage) },
   { path: 'plantops', redirectTo: 'plantops360', pathMatch: 'full' },
   { path: 'plantops-360', redirectTo: 'plantops360', pathMatch: 'full' },
+  {
+    path: 'plantops360/industries',
+    title: 'PlantOps360 Industries | Maintenance Software | XcellHost',
+    data: { searchTitle: 'PlantOps360 Industries', searchDescription: 'Explore PlantOps360 maintenance workflows for 20 industries through XcellHost.' },
+    loadComponent: () => import('./pages/plantops-industry.page').then(m => m.PlantopsIndustryPage),
+  },
+  ...PLANTOPS_INDUSTRIES.map(industry => ({
+    path: `plantops360/industries/${industry.slug}`,
+    title: `PlantOps360 for ${industry.name} | XcellHost`,
+    data: { plantopsIndustrySlug: industry.slug, searchTitle: `PlantOps360 for ${industry.name}`, searchDescription: industry.summary },
+    loadComponent: () => import('./pages/plantops-industry.page').then(m => m.PlantopsIndustryPage),
+  })),
   {
     path: 'plantops360',
     title: 'AI-Powered Predictive Maintenance with PlantOps360 | XcellHost',

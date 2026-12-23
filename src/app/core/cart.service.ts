@@ -1,4 +1,6 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { CurrencyService } from './currency.service';
+import { DisplayCurrency, formatMoney, formatMoneyText, singleMoneyPrice } from './currency-format';
 
 export interface CartLine {
   name: string;
@@ -12,6 +14,7 @@ export interface CartPricing {
   currency: string;
   locale: string;
   suffix: string;
+  prefix?: string;
   domain?: { name: string; type: 'register' | 'transfer'; register: number; renew: number; tld: string };
 }
 
@@ -23,6 +26,7 @@ const STORAGE_KEY = 'xh_cart_v1';
  */
 @Injectable({ providedIn: 'root' })
 export class CartService {
+  private readonly currency = inject(CurrencyService);
   private readonly _lines = signal<CartLine[]>(this.restore());
   private readonly _open = signal(false);
   private readonly _checkout = signal(false);
@@ -69,16 +73,25 @@ export class CartService {
   toCheckout(): void { this._checkout.set(true); }
   backToCart(): void { this._checkout.set(false); }
 
-  displayPrice(line: CartLine): string {
-    const pricing = line.pricing;
-    if (!pricing || !Number.isFinite(pricing.unitAmount)) return line.price || 'Quote on request';
+  displayPrice(line: CartLine, target: DisplayCurrency = this.currency.selected()): string {
+    const pricing: CartPricing | undefined = line.pricing ?? singleMoneyPrice(line.price);
+    if (!pricing || !Number.isFinite(pricing.unitAmount)) return formatMoneyText(line.price || 'Quote on request', target);
     const total = pricing.domain?.type === 'register'
       ? pricing.unitAmount + pricing.domain.renew * (line.qty - 1)
       : pricing.unitAmount * line.qty;
+    if (pricing.currency === 'INR' || pricing.currency === 'USD') {
+      return `${pricing.prefix || ''}${formatMoney(total, pricing.currency, target)}${pricing.suffix}`;
+    }
     return `${new Intl.NumberFormat(pricing.locale, {
       style: 'currency', currency: pricing.currency, maximumFractionDigits: 2,
       minimumFractionDigits: 0,
     }).format(total)}${pricing.suffix}`;
+  }
+
+  /** Preserve the original quoted currency for the existing estimate integration. */
+  basePrice(line: CartLine): string {
+    const currency = (line.pricing ?? singleMoneyPrice(line.price))?.currency;
+    return currency === 'INR' || currency === 'USD' ? this.displayPrice(line, currency) : line.price;
   }
 
   /** Plain-text summary used by the WhatsApp and email handoffs. */
