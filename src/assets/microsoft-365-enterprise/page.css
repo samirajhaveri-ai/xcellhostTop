@@ -4898,6 +4898,22 @@
         }
       }
 
+      /* Keep intrinsic text widths from squeezing the illustration. */
+      .pp-hero .wrap > div {
+        min-width: 0;
+      }
+      .pp-hero .hvis {
+        width: 100%;
+      }
+      .pp-hero .plan-powered {
+        flex-wrap: wrap;
+      }
+      @media (min-width: 1101px) {
+        .pp-hero .wrap {
+          grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+          gap: 32px;
+        }
+      }
       /* Keep the hero copy compact without changing the artwork column. */
       @media (min-width: 1101px) {
         .pp-hero {

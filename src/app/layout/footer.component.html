@@ -91,6 +91,11 @@
         @for (entry of catalogLinks; track entry.name) {
           <a [href]="entry.href" target="_blank" rel="noopener noreferrer">{{ entry.name }}</a>
         }
+        <span class="nf-investigation-links">
+          @for (entry of investigationLinks; track entry.name) {
+            <a [href]="entry.href" target="_blank" rel="noopener noreferrer">{{ entry.name }}</a>
+          }
+        </span>
       </div>
     </div>
     <div class="nf-row"><span class="nf-rlbl">Ebooks</span>

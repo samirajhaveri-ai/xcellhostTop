@@ -3220,6 +3220,7 @@
   .nf-row{display:flex;gap:20px;align-items:baseline;margin-bottom:18px;flex-wrap:wrap}
   .nf-rlbl{font-family:var(--disp);font-weight:600;font-size:15px;color:#fff;min-width:120px;flex:none;margin:0}
   .nf-links{display:flex;flex-wrap:wrap;gap:8px 22px;flex:1}
+  .nf-investigation-links{display:flex;flex-wrap:wrap;gap:inherit}
   .nf-links a{color:#E4ECFF;text-decoration:none;font-size:14px;transition:color .2s}
   .nf-links a::before{content:"›";color:#BBD0FF;margin-right:6px}
   .nf-links a:hover{color:#fff}

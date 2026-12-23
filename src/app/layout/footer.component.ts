@@ -19,10 +19,13 @@ const CATALOG_LINKS = [
   { name: 'CloudBaba Performance Cloud', href: 'https://flipbooks.officeinfra.com/books/guzk/' },
   { name: 'BFSI Cloud', href: 'https://flipbooks.officeinfra.com/books/gith/' },
   { name: 'DPDPA Platform', href: 'https://flipbooks.officeinfra.com/books/svfi/' },
-  { name: 'Digital Authenticity Verification', href: 'https://flipbooks.officeinfra.com/books/Digital-Authenticity-Verification-oKus/' },
   { name: 'Video Surveillance as a Service', href: 'https://flipbooks.officeinfra.com/books/uygx/' },
   { name: 'XcellWorkSpace', href: 'https://flipbooks.officeinfra.com/books/XcellWorkSpace/' },
+  { name: 'Plant Automation', href: 'https://online.fliphtml5.com/dzuan/agua/' },
+];
+const INVESTIGATION_LINKS = [
   { name: 'FaceOff Social Investigator', href: 'https://flipbooks.officeinfra.com/books/FaceOff-Social-Investigator-pdf/' },
+  { name: 'FaceOff Digital Authenticity Verification', href: 'https://flipbooks.officeinfra.com/books/Digital-Authenticity-Verification-oKus/' },
 ];
 /**
  * The site footer: about blurb and socials, the About/Catalog columns, the
@@ -50,6 +53,7 @@ export class FooterComponent {
 
   /** Resolved once so the slugs match the directory the service pages use. */
   readonly catalogLinks = CATALOG_LINKS;
+  readonly investigationLinks = INVESTIGATION_LINKS;
 
   constructor() {
     afterNextRender(() => {
