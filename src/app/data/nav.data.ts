@@ -5756,6 +5756,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "desc": "Market analysis, entry options and revenue modelling for Burkina Faso."
               },
               {
+                "title": "Croatia Go-to-Market Strategy",
+                "href": "/croatia-go-to-market-strategy",
+                "pill": null,
+                "desc": "Market analysis, entry options and revenue modelling for Croatia."
+              },
+              {
                 "title": "Denmark Go-to-Market Strategy",
                 "href": "/denmark-go-to-market-strategy",
                 "pill": null,
@@ -5772,6 +5778,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "href": "/georgia-go-to-market-strategy",
                 "pill": null,
                 "desc": "Market analysis, entry options and revenue modelling for Georgia."
+              },
+              {
+                "title": "Iraq Go-to-Market Strategy",
+                "href": "/iraq-go-to-market-strategy",
+                "pill": null,
+                "desc": "Market analysis, entry options and revenue modelling for Iraq."
               },
               {
                 "title": "Israel Go-to-Market Strategy",
@@ -5868,6 +5880,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "href": "/serbia-go-to-market-strategy",
                 "pill": null,
                 "desc": "Market analysis, entry options and revenue modelling for Serbia."
+              },
+              {
+                "title": "Slovenia Go-to-Market Strategy",
+                "href": "/slovenia-go-to-market-strategy",
+                "pill": null,
+                "desc": "Market analysis, entry options and revenue modelling for Slovenia."
               },
               {
                 "title": "South Korea Go-to-Market Strategy",

@@ -1,0 +1,14 @@
+/* Supplied country briefings inside the website's shared header and footer. */
+html, body { margin: 0; height: auto; }
+main { display: flow-root; }
+.hero .wrap > div { min-width: 0; }
+.hero h1 { overflow-wrap: anywhere; }
+.g-cs a { min-height: 40px; display: inline-flex; align-items: center; }
+@media (max-width: 540px) {
+  .g-scn { display: flex; flex-wrap: wrap; }
+  .g-scn button { flex: 1 1 auto; min-height: 44px; }
+  .g-rr { grid-template-columns: minmax(0, 1fr) 70px 70px; gap: 6px; }
+  .g-m3 { grid-template-columns: 1fr; }
+  .g-di { grid-template-columns: auto minmax(0, 1fr); }
+  .g-di label { grid-column: 2; min-height: 44px; }
+}

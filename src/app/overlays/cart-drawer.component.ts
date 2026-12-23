@@ -13,6 +13,8 @@ import { Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 
 import { CartLine, CartService } from '../core/cart.service';
+import { CurrencyService } from '../core/currency.service';
+import { CurrencySwitchComponent } from '../layout/currency-switch.component';
 import { LeadService } from '../core/lead.service';
 import { OverlayService } from '../core/overlay.service';
 import { EMAIL_VALIDATORS, PHONE_VALIDATORS, ZOHO_ORG_ID, firstError } from './form.util';
@@ -33,12 +35,13 @@ const SUBMIT_LABEL = 'Place Order — Get Zoho Payment Link';
   selector: 'xh-cart-drawer',
   standalone: true,
   host: { style: 'display:contents' },
-  imports: [QuantityInputDirective, ReactiveFormsModule],
+  imports: [QuantityInputDirective, ReactiveFormsModule, CurrencySwitchComponent],
   templateUrl: './cart-drawer.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CartDrawerComponent {
   readonly cart = inject(CartService);
+  readonly currency = inject(CurrencyService);
   private readonly overlay = inject(OverlayService);
   private readonly leads = inject(LeadService);
   private readonly fb = inject(FormBuilder);
@@ -165,7 +168,8 @@ export class CartDrawerComponent {
       },
       items: this.cart
         .lines()
-        .map((l) => ({ name: l.name, qty: l.qty, price_note: this.cart.displayPrice(l) })),
+        .map((l) => ({ name: l.name, qty: l.qty, price_note: this.cart.basePrice(l), display_price_note: this.cart.displayPrice(l) })),
+      display_currency: this.currency.selected(),
       zoho: { org_id: ZOHO_ORG_ID, action: 'create_estimate_and_send_payment_link' },
       delivery: ['email', 'whatsapp'],
     });

@@ -5,6 +5,7 @@ import { SITE } from '../data/site.data';
 import { LanguagePickerComponent } from './language-picker.component';
 import { RouterLink } from '@angular/router';
 import { ToolsMenuComponent } from './tools-menu.component';
+import { CurrencySwitchComponent } from './currency-switch.component';
 
 /**
  * The navy strip above the header: portal shortcuts on the left, phone number
@@ -15,7 +16,7 @@ import { ToolsMenuComponent } from './tools-menu.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { style: 'display: contents' },
   templateUrl: './utility-bar.component.html',
-  imports: [LanguagePickerComponent, RouterLink, ToolsMenuComponent],
+  imports: [LanguagePickerComponent, RouterLink, ToolsMenuComponent, CurrencySwitchComponent],
 })
 export class UtilityBarComponent implements AfterViewInit {
   readonly linksExpanded = signal(false);

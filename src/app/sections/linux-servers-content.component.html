@@ -55,7 +55,7 @@
       </select>
     </div>
     <div class="bx-ctl"><span class="bx-cnt">Showing {{ plans().length }} of {{ data.plans.length }}</span><div class="bx-seg">
-      <button type="button" [attr.aria-pressed]="currency() === 'inr'" (click)="currency.set('inr')">₹ INR</button><button type="button" [attr.aria-pressed]="currency() === 'usd'" (click)="currency.set('usd')">$ USD</button>
+      <button type="button" [attr.aria-pressed]="currency() === 'inr'" (click)="currencies.select('INR')">₹ INR</button><button type="button" [attr.aria-pressed]="currency() === 'usd'" (click)="currencies.select('USD')">$ USD</button>
     </div></div>
   </div>
   <div class="bx-lay nof"><div><div class="bx-tbl" role="table" aria-label="Dedicated server plans">

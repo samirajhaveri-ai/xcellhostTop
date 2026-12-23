@@ -27,10 +27,15 @@
 
 <div class="cart-back" id="cartBack" [class.open]="cart.isOpen()" (click)="close()"></div>
 
-<aside class="cart" id="cart" aria-label="Your quote cart" [class.open]="cart.isOpen()">
+<aside class="cart" id="cart" aria-label="Your quote cart" [class.open]="cart.isOpen()" data-currency-native>
   <div class="cart-head">
     <h3>Your Quote Cart</h3>
     <button class="cart-x" id="cartX" aria-label="Close" (click)="close()">✕</button>
+  </div>
+
+  <div class="cart-currency">
+    <span>Currency</span><xh-currency-switch />
+    <small [title]="currency.rateDescription">US$1 = ₹{{ currency.inrPerUsd }}</small>
   </div>
 
   @if (!cart.showCheckout() && !done()) {

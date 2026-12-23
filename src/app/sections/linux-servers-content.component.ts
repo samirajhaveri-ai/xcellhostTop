@@ -1,5 +1,7 @@
 ﻿import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { CartService } from '../core/cart.service';
+import { CurrencyService } from '../core/currency.service';
+import { formatMoney } from '../core/currency-format';
 import { LINUX_SERVER_DATA } from './linux-servers-plans.data';
 
 type LinuxPlan = (typeof LINUX_SERVER_DATA.plans)[number];
@@ -20,7 +22,8 @@ export class LinuxServersContentComponent {
   readonly series = [['all', 'All servers'], ...this.data.series];
   readonly selectedSeries = signal('ryzen');
   readonly location = signal('dc1');
-  readonly currency = signal('inr');
+  readonly currencies = inject(CurrencyService);
+  readonly currency = computed(() => this.currencies.selected().toLowerCase());
   readonly sort = signal('rec');
   readonly dc = signal(0);
   readonly selectedPlan = signal<LinuxPlan | null>(null);
@@ -56,9 +59,7 @@ export class LinuxServersContentComponent {
     + (this.unmetered() ? this.data.add.bw_unmetered : 0) + (this.managed() ? this.data.add.managed : 0));
 
   money(amount: number): string {
-    return this.currency() === 'usd'
-      ? '$' + Math.round(amount / this.data.rate).toLocaleString('en-US')
-      : '₹' + Math.round(amount).toLocaleString('en-IN');
+    return this.currencies.money(amount);
   }
 
   configure(plan: LinuxPlan, event: Event): void {
@@ -86,11 +87,9 @@ export class LinuxServersContentComponent {
       this.data.panels[this.panel()][0], this.raid(), this.data.terms[this.term()][1],
       this.managed() ? 'Managed' : 'Unmanaged', `${this.ips()} extra IPv4`, `${this.backup()} GB backup`,
       this.unmetered() ? 'Unmetered 1 Gbps' : `${plan.bw} transfer`];
-    const inUsd = this.currency() === 'usd';
-    const amount = inUsd ? Math.round(this.total() / this.data.rate) : this.total();
     const suffix = this.panel() > 0 ? '/month + GST; panel licence quoted separately' : '/month + GST';
-    this.cart.add('Linux Servers — ' + details.join(' · '), this.money(this.total()) + suffix, 1,
-      { unitAmount: amount, currency: inUsd ? 'USD' : 'INR', locale: inUsd ? 'en-US' : 'en-IN', suffix });
+    this.cart.add('Linux Servers — ' + details.join(' · '), formatMoney(this.total(), 'INR', 'INR') + suffix, 1,
+      { unitAmount: this.total(), currency: 'INR', locale: 'en-IN', suffix });
     this.close(); this.cart.open();
   }
 }

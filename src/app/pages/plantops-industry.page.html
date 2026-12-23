@@ -1,0 +1,37 @@
+<main class="industry-page">
+  @if (industry; as current) {
+    <section class="industry-hero" data-banner-actions="off" [attr.data-group]="current.group">
+      <div class="wrap">
+        <nav class="industry-crumbs" aria-label="Breadcrumb"><a routerLink="/">Home</a><span aria-hidden="true">›</span><a routerLink="/plantops360">PlantOps360</a><span aria-hidden="true">›</span><a [routerLink]="path()">Industries</a><span aria-hidden="true">›</span><span aria-current="page">{{ current.name }}</span></nav>
+        <div class="industry-hero-grid">
+          <div><p class="industry-eyebrow">PlantOps360 · {{ groupFor(current.group).name }}</p><h1>Maintenance built for <span>{{ current.name }}.</span></h1><p class="industry-intro">{{ current.summary }}</p>
+            <div class="industry-actions"><button class="industry-button primary" type="button" (click)="bookDemo()">Book an industry demo <span aria-hidden="true">↗</span></button><a class="industry-button ghost" routerLink="/plantops360" fragment="pricing">View plans <span aria-hidden="true">→</span></a></div>
+            <a class="industry-back" routerLink="/plantops360" fragment="industries">← Back to PlantOps360</a>
+          </div>
+          <aside class="industry-context" aria-label="Equipment focus">
+            <div class="industry-context-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="groupFor(current.group).icon"/></svg><span>Equipment focus</span></div>
+            <h2>{{ current.name }}</h2><ul>@for (asset of current.assets; track asset) { <li><span aria-hidden="true">✓</span>{{ asset }}</li> }</ul>
+            <div class="industry-flow" aria-label="Maintenance workflow"><span>Plan</span><i aria-hidden="true">→</i><span>Assign</span><i aria-hidden="true">→</i><span>Record</span></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section class="industry-section"><div class="wrap"><p class="industry-eyebrow">Maintenance priorities</p><h2>Focus on the work <span>that matters.</span></h2><div class="industry-priorities">
+      @for (priority of current.priorities; track priority.title; let index = $index) { <article class="industry-priority" data-industry-reveal><span class="industry-number">0{{ index + 1 }}</span><h3>{{ priority.title }}</h3><p>{{ priority.description }}</p></article> }
+    </div></div></section>
+    <section class="industry-section tinted"><div class="wrap"><p class="industry-eyebrow">A connected maintenance workflow</p><h2>From equipment records <span>to completed work.</span></h2><ol class="industry-steps">
+      <li data-industry-reveal><span>01</span><h3>Map your equipment</h3><p>Organise assets, locations and maintenance history.</p></li><li data-industry-reveal><span>02</span><h3>Plan maintenance</h3><p>Connect schedules, inspections and work orders.</p></li><li data-industry-reveal><span>03</span><h3>Equip technicians</h3><p>Keep job details and findings available in the field.</p></li><li data-industry-reveal><span>04</span><h3>Review performance</h3><p>Use recorded work and reports to guide follow-up.</p></li>
+    </ol></div></section>
+    <section class="industry-section"><div class="wrap"><div class="industry-consult" data-industry-reveal><div><p class="industry-eyebrow">Your plant. Your workflow.</p><h2>Plan PlantOps360 for <span>{{ current.name }}.</span></h2><p>Tell XcellHost about your equipment, users and sites to scope the right setup.</p></div><button class="industry-button primary" type="button" (click)="bookDemo()">Discuss your requirements <span aria-hidden="true">→</span></button></div></div></section>
+    <section class="industry-section tinted"><div class="wrap"><div class="industry-section-top"><div><p class="industry-eyebrow">Explore more</p><h2>Connected industries.</h2></div><a class="industry-text-link" [routerLink]="path()">All industries →</a></div><div class="industry-related">
+      @for (item of related; track item.slug) { <a class="industry-related-card" [routerLink]="path(item.slug)"><h3>{{ item.name }}</h3><p>{{ item.summary }}</p><span>Explore industry <i aria-hidden="true">→</i></span></a> }
+    </div></div></section>
+  } @else {
+    <section class="industry-hero directory-hero" data-banner-actions="off"><div class="wrap"><nav class="industry-crumbs" aria-label="Breadcrumb"><a routerLink="/">Home</a><span aria-hidden="true">›</span><a routerLink="/plantops360">PlantOps360</a><span aria-hidden="true">›</span><span aria-current="page">Industries</span></nav><p class="industry-eyebrow">PlantOps360 industries</p><h1>One maintenance platform.<br><span>20 industry workflows.</span></h1><p class="industry-intro">Find equipment workflows and maintenance priorities for your sector, with PlantOps360 through XcellHost.</p><a class="industry-back" routerLink="/plantops360" fragment="industries">← Back to PlantOps360</a></div></section>
+    <section class="industry-section" id="industry-directory"><div class="wrap"><div class="industry-section-top"><div><p class="industry-eyebrow">Find your industry</p><h2>Where does your <span>plant fit?</span></h2></div><label class="industry-search"><span class="industry-sr-only">Search industries or equipment</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" placeholder="Search industries or equipment…" [value]="query()" (input)="search($event)"></label></div>
+      <div class="industry-filters" role="group" aria-label="Filter industries"><button type="button" [attr.aria-pressed]="group() === 'all'" (click)="group.set('all')">All industries</button>@for (item of groups; track item.id) { <button type="button" [attr.aria-pressed]="group() === item.id" (click)="group.set(item.id)">{{ item.name }}</button> }</div>
+      <p class="industry-results" role="status" aria-live="polite">{{ filtered().length }} {{ filtered().length === 1 ? 'industry' : 'industries' }}</p>
+      <div class="industry-directory-grid">@for (item of filtered(); track item.slug) { <a class="industry-directory-card" [routerLink]="path(item.slug)" [attr.data-group]="item.group" data-industry-reveal><span class="industry-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="groupFor(item.group).icon"/></svg></span><span class="industry-card-group">{{ groupFor(item.group).name }}</span><h2>{{ item.name }}</h2><p>{{ item.summary }}</p><span class="industry-card-link">Explore industry <i aria-hidden="true">→</i></span></a> } @empty { <div class="industry-empty"><h3>No matching industries</h3><p>Try a different industry or equipment name.</p><button type="button" class="industry-button secondary" (click)="clear()">Clear filters</button></div> }</div>
+    </div></section>
+  }
+</main>

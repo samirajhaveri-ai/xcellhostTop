@@ -1,0 +1,32 @@
+.po-industries { background: linear-gradient(180deg, #f3f7ff, #fff); border-block: 1px solid #e8eef8; }
+.po-industries-heading { display: flex; justify-content: space-between; align-items: center; gap: 30px; margin-bottom: 32px; }
+.po-industries-heading h2 { max-width: 800px; }
+.po-industries-heading .acc { background-size: 100% 100%; }
+.po-industry-total { display: flex; flex-direction: column; align-items: center; flex: none; min-width: 120px; padding: 18px; border: 1px solid #dce7f8; border-radius: 20px; background: #fff; color: #62718b; font-size: 12px; box-shadow: 0 10px 30px #041e4208; }
+.po-industry-total b { font: 800 48px/1.15 var(--hd); color: #1565d8; letter-spacing: -.06em; }
+.po-industry-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.po-industry-group { padding: 22px 16px 18px; border: 1px solid #dce7f8; border-radius: 19px; background: #fff; box-shadow: 0 8px 24px #041e4205; }
+.po-industry-group-heading { display: flex; align-items: center; gap: 12px; min-height: 61px; padding: 0 5px 19px; margin-bottom: 12px; border-bottom: 1px solid #e7edf7; }
+.po-industry-group-icon { display: grid; place-items: center; width: 43px; height: 43px; flex: none; background: #eaf2ff; color: #1565d8; border-radius: 12px; }
+.po-industry-group-icon svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.po-industry-group[data-industry-group="manufacturing"] .po-industry-group-icon { color: #078468; background: #e5f7ef; }
+.po-industry-group[data-industry-group="process"] .po-industry-group-icon { color: #7654b7; background: #f1ebfc; }
+.po-industry-group[data-industry-group="energy"] .po-industry-group-icon { color: #b26008; background: #fff2df; }
+.po-industry-group h3 { font: 600 14px/1.5 var(--hd); letter-spacing: -.02em; color: #122b50; }
+.po-industry-group-heading div > span { display: block; font-size: 11px; color: #75839a; margin-top: 3px; }
+.po-industry-group ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.po-industry-group a { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 9px; min-height: 46px; border-radius: 9px; font: 500 13px/1.65 var(--bd); color: #3a4e6c; transition: background .2s, color .2s, transform .2s; }
+.po-industry-group a > span { overflow-wrap: anywhere; }
+.po-industry-group a .ic { flex: none; color: #8ba0bd; width: 14px; height: 14px; transition: transform .2s, color .2s; }
+.po-industry-group a:hover { color: #1565d8; background: #edf4ff; }
+.po-industry-group a:hover .ic { color: #1565d8; transform: translateX(3px); }
+.po-industries a:focus-visible { outline: 3px solid #ff8c1a; outline-offset: 3px; }
+.po-industry-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; margin-top: 26px; padding: 20px 24px; border-radius: 16px; border: 1px solid #dce7f8; background: #f4f8ff; }
+.po-industry-footer p { margin: 0; font-size: 16px; color: #62718b; }
+.po-industry-footer strong { font-weight: 600; color: #122b50; }
+.po-industry-footer .btn { font-size: 12px; }
+.po-industry-entered { animation: po-industry-enter .55s ease var(--industry-delay, 0ms) backwards; }
+@keyframes po-industry-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 1100px) { .po-industry-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .po-industry-groups { grid-template-columns: minmax(0, 1fr); gap: 18px; } .po-industry-total { display: none; } .po-industry-group { padding: 21px; } .po-industry-group h3 { font-size: 16px; } .po-industry-group a { font-size: 14px; } .po-industry-footer .btn { width: 100%; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .po-industries *, .po-industries *::after { animation: none !important; transition: none !important; } .po-industry-group a:hover .ic { transform: none; } }

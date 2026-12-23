@@ -8,6 +8,7 @@ import { OverlayService } from './core/overlay.service';
 import { DocRequestService } from './core/doc-request.service';
 import { CallbackTopicService } from './overlays/callback-topic.service';
 import { SiteCopyService } from './core/site-copy.service';
+import { CurrencyDisplayService } from './core/currency-display.service';
 import { SeoService } from './core/seo.service';
 import { PAGE_SEO } from './data/page-seo.data';
 import sitemapPages from '../../public/sitemap-pages.json';
@@ -154,6 +155,7 @@ export class App {
 
   constructor() {
     inject(SiteCopyService);
+    inject(CurrencyDisplayService);
     this.installRouteSeoFallback();
     const application = inject(ApplicationRef);
     afterNextRender(async () => {
