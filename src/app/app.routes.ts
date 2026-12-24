@@ -533,8 +533,15 @@ export const routes: Routes = [
   ...PLANTOPS_INDUSTRIES.map(industry => ({
     path: `plantops360/industries/${industry.slug}`,
     title: `PlantOps360 for ${industry.name} | XcellHost`,
-    data: { plantopsIndustrySlug: industry.slug, searchTitle: `PlantOps360 for ${industry.name}`, searchDescription: industry.summary },
-    loadComponent: () => import('./pages/plantops-industry.page').then(m => m.PlantopsIndustryPage),
+    data: {
+      plantopsIndustrySlug: industry.slug,
+      suppliedPageSlug: `plantops360/industries/${industry.slug}`,
+      pageTitle: `PlantOps360 for ${industry.name} | XcellHost`,
+      searchTitle: `PlantOps360 for ${industry.name}`,
+      searchDescription: industry.summary,
+      completeSuppliedContent: true,
+    },
+    loadComponent: () => import('./pages/supplied-content.page').then(m => m.SuppliedContentPage),
   })),
   {
     path: 'plantops360',

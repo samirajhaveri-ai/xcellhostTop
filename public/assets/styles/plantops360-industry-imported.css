@@ -1,0 +1,22 @@
+/* Preserve each supplied industry's layout inside the shared website shell. */
+html, body { margin: 0; height: auto; }
+main { display: flow-root; }
+.hx .wrap, .hxg > *, .sec .wrap > * { min-width: 0; }
+.hx h1 { overflow-wrap: anywhere; }
+.ask2 { max-width: 100%; }
+.ask2 > span { min-width: 0; overflow-wrap: anywhere; }
+.faq { max-width: 920px; }
+#faq #faql { display: block !important; width: 100% !important; max-width: 920px !important; }
+#faq #faql > .q { margin: 0 0 10px !important; }
+.q button { min-height: 54px; }
+.q button > span { min-width: 0; }
+.q button .ic { flex: none; }
+@media (max-width: 600px) {
+  .ask2 { flex-wrap: wrap; }
+  .ask2 > span { flex-basis: 100%; }
+  .hx .ctas .btn, .cta2 .btn { white-space: normal; text-align: center; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .rv { opacity: 1; transform: none; }
+}
