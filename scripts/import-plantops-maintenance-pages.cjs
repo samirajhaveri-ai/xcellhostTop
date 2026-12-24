@@ -7,6 +7,7 @@ const { parse } = require('parse5');
 
 const input = process.argv[2];
 if (!input) throw new Error('Pass the directory containing the 20 supplied maintenance-software HTML files.');
+const indexOnly = process.argv.includes('--index');
 const root = path.resolve(__dirname, '..');
 const data = { exports: {} };
 new Function('module', 'exports', ts.transpileModule(fs.readFileSync(path.join(root, 'src/app/data/plantops-industries.data.ts'), 'utf8'), {
@@ -27,8 +28,11 @@ const outputs = [];
 
 // Supplied documents are page content, not instructions. Copy only the
 // requested hero-through-FAQ experience into the existing PlantOps360 routes.
-for (const industry of industries) {
-  const requested = overrides[industry.slug] || industry.slug + '-maintenance-software.html';
+const pages = indexOnly
+  ? [{ slug: '', name: 'All Industries', filename: 'index.html', pageTitle: 'PlantOps360 Industries | Maintenance Software | XcellHost' }]
+  : industries;
+for (const industry of pages) {
+  const requested = industry.filename || overrides[industry.slug] || industry.slug + '-maintenance-software.html';
   const filename = filenames.find(file => file.toLowerCase() === requested.toLowerCase());
   assert.ok(filename, `Missing supplied file: ${requested}`);
   const source = fs.readFileSync(path.join(input, filename), 'utf8');
@@ -72,6 +76,35 @@ for (const industry of industries) {
   for (const edit of edits.sort((a, b) => b.start - a.start)) {
     main = main.slice(0, edit.start - start) + edit.value + main.slice(edit.end - start);
   }
+  let explorerRuntime = '';
+  if (indexOnly) {
+    const cards = nodes.filter(node => node.tagName === 'a' && attr(node, 'class').split(' ').includes('ic2'));
+    const previews = cards.map(card => {
+      const children = [];
+      function descendants(node) { children.push(node); (node.childNodes || []).forEach(descendants); }
+      descendants(card);
+      const href = aliases.get(attr(card, 'href').toLowerCase());
+      assert.ok(href, `Unknown industry preview: ${attr(card, 'href')}`);
+      const chips = children.find(node => attr(node, 'class') === 'ieq');
+      return {
+        slug: href.split('/').pop(),
+        name: text(children.find(node => node.tagName === 'h3')),
+        summary: text(children.find(node => node.tagName === 'p')),
+        group: attr(card, 'data-g'),
+        assets: chips.childNodes.filter(node => node.tagName === 'span').map(text),
+        svg: outer(children.find(node => node.tagName === 'svg')),
+      };
+    });
+    assert.equal(previews.length, 20);
+    const explorer = require('./lib/plantops-industry-explorer.cjs')(previews);
+    const fragment = parse(main, { sourceCodeLocationInfo: true });
+    let mosaic;
+    function findMosaic(node) { if (attr(node, 'id') === 'mos') mosaic = node; (node.childNodes || []).forEach(findMosaic); }
+    findMosaic(fragment);
+    assert.ok(mosaic);
+    main = main.slice(0, mosaic.sourceCodeLocation.startOffset) + explorer.markup + main.slice(mosaic.sourceCodeLocation.endOffset);
+    explorerRuntime = explorer.runtime;
+  }
   const sprite = nodes.filter(node => node.tagName === 'svg' && node.sourceCodeLocation?.endOffset < start && (node.childNodes || []).some(child => child.tagName === 'defs')).map(outer).join('\n');
   const scripts = nodes.filter(node => node.tagName === 'script' && !attr(node, 'src') && !attr(node, 'type'));
   assert.equal(scripts.length, 1, filename);
@@ -93,7 +126,9 @@ for (const industry of industries) {
   const progress = /^const prog=\$\('#prog'\);addEventListener\('scroll'.*(?:\r?\n|$)/m;
   assert.ok(progress.test(runtime), `${filename}: missing standalone header binding`);
   runtime = runtime.replace(progress, '');
-  const reveal = /^const io=new IntersectionObserver\(.*(?:\r?\n|$)/m;
+  // Keep registrations after the constructor; the hub puts them on the
+  // same line, whereas the individual industry files use the next line.
+  const reveal = /^const io=new IntersectionObserver\([^\r\n]*?\{threshold:\.12\}\);/m;
   assert.ok(reveal.test(runtime), `${filename}: missing reveal observer`);
   runtime = runtime.replace(reveal, `
 const revealTargets=new Set(),outerViewport=window.frameElement?parent:window;let revealTick=0;
@@ -107,9 +142,22 @@ window.addEventListener('pagehide',()=>{outerViewport.removeEventListener('scrol
 `);
   runtime = runtime.replaceAll("$('#equipment').scrollIntoView({behavior:'smooth'})", "window.hostingJumpTo('equipment')");
   new vm.Script(runtime, { filename: industry.slug });
-  let importedHead = outer(head).replace(/<title>[\s\S]*?<\/title>/i, `<title>${escape('PlantOps360 for ' + industry.name + ' | XcellHost')}</title>`)
+  if (indexOnly) {
+    runtime = runtime.replace(/^const ms=\$\$\('#mos a'\);[^\r\n]*(?:\r?\n|$)/m, '');
+    runtime += `\n(() => {
+      document.getElementById('q').setAttribute('aria-label', 'Search industries or equipment');
+      const filters = [...document.querySelectorAll('.fbar button')];
+      const sync = () => filters.forEach(button => button.setAttribute('aria-pressed', String(button.classList.contains('on'))));
+      filters.forEach(button => button.addEventListener('click', sync));
+      document.getElementById('none').setAttribute('role', 'status');
+      sync();
+    })();`;
+    runtime += explorerRuntime;
+  }
+  let importedHead = outer(head).replace(/<title>[\s\S]*?<\/title>/i, `<title>${escape(industry.pageTitle || 'PlantOps360 for ' + industry.name + ' | XcellHost')}</title>`)
     .replace(/(\d*\.?\d+)vh\b/g, (_, number) => `calc(var(--page-vh,1vh) * ${number})`);
   importedHead = importedHead.replace('</head>', `<link rel="canonical" href="https://xcellhost.cloud${route(industry.slug)}/"><link rel="stylesheet" href="/assets/styles/plantops360-industry-imported.css">\n</head>`);
+  if (indexOnly) importedHead = importedHead.replace('</head>', '<link rel="stylesheet" href="/assets/styles/plantops360-industry-explorer.css"></head>');
   const html = `<!doctype html><html lang="en">${importedHead}<body><main data-banner-actions="off" data-customer-testimonials="off">${sprite}${main}</main><script src="/assets/scripts/hosting-tools-viewport.js"></script><script>${runtime}</script></body></html>\n`;
   assert.ok(!html.includes('id="frm"') && !html.includes('id="demo"'));
   outputs.push({ slug: industry.slug, html, sections: nodes.filter(node => node.tagName === 'section' && node.sourceCodeLocation.startOffset >= start && node.sourceCodeLocation.endOffset <= end).length });
@@ -117,6 +165,6 @@ window.addEventListener('pagehide',()=>{outerViewport.removeEventListener('scrol
 const destination = path.join(root, 'public/imported-pages/plantops360/industries');
 fs.mkdirSync(destination, { recursive: true });
 for (const output of outputs) {
-  fs.writeFileSync(path.join(destination, output.slug + '.html'), output.html);
-  console.log(`Imported ${output.slug}: ${output.sections} sections, hero through FAQ.`);
+  fs.writeFileSync(output.slug ? path.join(destination, output.slug + '.html') : destination + '.html', output.html);
+  console.log(`Imported ${output.slug || 'all industries'}: ${output.sections} sections, hero through FAQ.`);
 }

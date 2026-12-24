@@ -17,6 +17,7 @@ import { installFaqLayout } from './sections/faq-layout';
 import { installBannerActions } from './sections/banner-actions';
 import { BannerActionsService } from './core/banner-actions.service';
 import { BannerTourComponent } from './overlays/banner-tour.component';
+import { ChristmasEffectsComponent } from './layout/christmas-effects.component';
 import {
   BackToTopComponent,
   CallbackModalComponent,
@@ -113,6 +114,7 @@ interface RouteSeoSummary {
     WhatsappFabComponent,
     BackToTopComponent,
     BannerTourComponent,
+    ChristmasEffectsComponent,
   ],
   templateUrl: './app.html',
   host: {

@@ -17,6 +17,14 @@ const blockchainInfrastructureRedirect: RedirectFunction = ({ queryParams, fragm
   return '/blockchain-infrastructure' + (query.size ? '?' + query.toString() : '') + (fragment ? '#' + fragment : '');
 };
 
+const cyberSecurityTrainingRedirect: RedirectFunction = ({ queryParams, fragment }) => {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(queryParams)) {
+    for (const item of Array.isArray(value) ? value : [value]) query.append(key, String(item));
+  }
+  return '/cyber-security-training' + (query.size ? '?' + query.toString() : '') + (fragment ? '#' + fragment : '');
+};
+
 const suppliedPageRoutes: Routes = [
   {
     path: 'cyber-crisis-simulation',
@@ -30,13 +38,13 @@ const suppliedPageRoutes: Routes = [
     },
   },
   {
-    path: 'cyber-range-learning-pathways',
-    title: 'XcellCyber Range | Role-Based Cybersecurity Learning Pathways | XcellHost',
+    path: 'cyber-security-training',
+    title: 'Cyber Security Training | Role-Based Learning | XcellHost',
     data: {
-      suppliedPageSlug: 'cyber-range-learning-pathways',
-      pageTitle: 'XcellCyber Range | Role-Based Cybersecurity Learning Pathways | XcellHost',
-      searchTitle: 'Cyber Range Learning Pathways',
-      searchDescription: 'Explore role-based cybersecurity training, assessments and learning pathways.',
+      suppliedPageSlug: 'cyber-security-training',
+      pageTitle: 'Cyber Security Training | Role-Based Learning | XcellHost',
+      searchTitle: 'Cyber Security Training',
+      searchDescription: 'Build practical cyber security skills with 10 role-based training tracks, isolated virtual labs, assessments and capstone projects from XcellHost.',
       completeSuppliedContent: true,
     },
   },
@@ -442,6 +450,7 @@ export const routes: Routes = [
   { path: 'xcellshield-social-investigator', redirectTo: 'faceoff-social-investigator', pathMatch: 'full' },
   { path: 'xcellsquare-social-investigator', redirectTo: 'faceoff-social-investigator', pathMatch: 'full' },
   { path: 'xcellsecure-social-investigator', redirectTo: 'faceoff-social-investigator', pathMatch: 'full' },
+  { path: 'cyber-range-learning-pathways', redirectTo: cyberSecurityTrainingRedirect, pathMatch: 'full' },
   ...suppliedPageRoutes,
 
   ...[
@@ -527,8 +536,14 @@ export const routes: Routes = [
   {
     path: 'plantops360/industries',
     title: 'PlantOps360 Industries | Maintenance Software | XcellHost',
-    data: { searchTitle: 'PlantOps360 Industries', searchDescription: 'Explore PlantOps360 maintenance workflows for 20 industries through XcellHost.' },
-    loadComponent: () => import('./pages/plantops-industry.page').then(m => m.PlantopsIndustryPage),
+    data: {
+      suppliedPageSlug: 'plantops360/industries',
+      pageTitle: 'PlantOps360 Industries | Maintenance Software | XcellHost',
+      searchTitle: 'PlantOps360 Industries',
+      searchDescription: 'Explore PlantOps360 maintenance workflows for 20 industries through XcellHost.',
+      completeSuppliedContent: true,
+    },
+    loadComponent: () => import('./pages/supplied-content.page').then(m => m.SuppliedContentPage),
   },
   ...PLANTOPS_INDUSTRIES.map(industry => ({
     path: `plantops360/industries/${industry.slug}`,

@@ -1,0 +1,19 @@
+@if (enabled()) {
+  <div class="christmas-snow">
+    @for (flake of snowflakes; track flake.id) {
+      <i
+        class="christmas-flake"
+        [style.left.%]="flake.left"
+        [style.width.px]="flake.size"
+        [style.height.px]="flake.size"
+        [style.opacity]="flake.opacity"
+        [style.animationDuration]="flake.duration + 's'"
+        [style.animationDelay]="flake.delay + 's'"
+        [style.--snow-drift]="flake.drift + 'px'"
+      ></i>
+    }
+  </div>
+  <div class="christmas-santa">
+    <img src="/assets/images/christmas-santa-sleigh.gif" alt="" width="350" height="120" draggable="false" />
+  </div>
+}

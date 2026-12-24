@@ -3761,10 +3761,10 @@ export const MEGA_MENU: MenuTop[] = [
                 "desc": "Rehearse incident response and crisis decisions with facilitated tabletop simulations."
               },
               {
-                "title": "Cyber Range Learning Pathways",
-                "href": "/cyber-range-learning-pathways",
+                "title": "Cyber Security Training",
+                "href": "/cyber-security-training",
                 "pill": null,
-                "desc": "Explore role-based cybersecurity training, assessments and learning pathways."
+                "desc": "Build practical skills with role-based cyber security training, virtual labs & assessments."
               },
             ]
           }

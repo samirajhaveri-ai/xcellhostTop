@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://xcellhost.cloud/plantops360">
 <meta name="theme-color" content="#041E42">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&family=Montserrat:wght@700&display=swap" rel="stylesheet">
 <style>
 
 html,:root{color-scheme:light;--blue:#1565D8;--blue2:#1769FF;--sky:#69B6FF;--navy:#041E42;--deep:#03112A;--orange:#FF8C1A;--green:#2ECC71;--gd:#12924f;--red:#E60012;--purple:#7B3FE4;--ink:#1C2A3A;--mut:#667085;--soft:#F3F7FF;--tint:#EAF2FF;--line:#DCE7F8;--hd:'Sora',system-ui,sans-serif;--bd:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
@@ -232,6 +232,18 @@ h2{font-size:clamp(27px,3.3vw,40px);font-weight:700;color:#0B1736}
 <link rel="stylesheet" href="/assets/styles/plantops360-pricing.css">
 <link rel="stylesheet" href="/assets/styles/plantops360-why.css">
 <link rel="stylesheet" href="/assets/styles/plantops360-industries.css">
+<style>
+.po-powered{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.po-powered-label{display:inline-flex;align-items:center;gap:12px;color:#b8cbe3;font:400 13px/1.4 var(--bd);white-space:nowrap}
+.po-powered-label::after{content:'';display:block;width:1px;height:15px;background:#7088a666}
+.po-powered-brand{display:inline-flex;align-items:center;gap:12px;max-width:100%;border-radius:7px;color:#fff;text-decoration:none}
+.po-powered-logo{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;min-height:32px;border:1px solid #d8e6f5;border-radius:5px;background:#fff;color:#0f2d6b;font:700 16px/1.2 'Montserrat',sans-serif;letter-spacing:-.5px;white-space:nowrap}
+.po-powered-logo>span{color:#e43036}
+.po-powered-name{font:700 18px/1.4 var(--hd);color:#fff;white-space:nowrap}
+.po-powered-brand:hover .po-powered-name{color:var(--sky)}
+.po-powered-brand:focus-visible{outline:2px solid var(--sky);outline-offset:6px}
+@media(max-width:420px){.po-powered{gap:8px}.po-powered-label{gap:8px;font-size:11px}.po-powered-brand{gap:8px}.po-powered-logo{padding:5px 7px;font-size:13px}.po-powered-name{font-size:14px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -281,6 +293,7 @@ h2{font-size:clamp(27px,3.3vw,40px);font-weight:700;color:#0B1736}
 <div class="hst"><div><b data-n="50" data-p="−" data-s="%">0</b><small>unplanned downtime*</small></div><div><b data-n="30" data-p="−" data-s="%">0</b><small>maintenance cost*</small></div><div><b data-n="30">0</b><small>days early warning*</small></div><div><b data-n="18">0</b><small>asset types</small></div></div>
 <div class="ctas"><a class="btn o" href="#monitor">Watch a failure being predicted <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn g" href="#roi">Estimate my savings</a><a class="btn g" href="#pricing">View pricing</a></div>
 <p style="font-size:12px;color:#9FB8D8;margin:14px 0 0">*Up-to figures as published in the PlantOps360 product profile.</p>
+<div class="po-powered"><span class="po-powered-label">Powered by</span><a class="po-powered-brand" href="https://plantops360.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit PlantOps360 website (opens in a new tab)"><span class="po-powered-logo" aria-hidden="true">PlantOps<span>360</span></span><span class="po-powered-name">PlantOps360</span></a></div>
 </div>
 <div class="dashw">
 <div class="fl a"><i></i><span>Bearing wear detected<small>RUL 23 days · P-102</small></span></div>

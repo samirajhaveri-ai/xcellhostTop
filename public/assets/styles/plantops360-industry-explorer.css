@@ -1,0 +1,82 @@
+/* Only the PlantOps360 industry index loads this stylesheet. */
+.hub-h { gap: 36px; grid-template-columns: 1.05fr 1fr; }
+.po-ex {
+  --ex-ink: #0c2346;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  color: var(--ex-ink);
+  background: #fff;
+  border: 1px solid #c4ddff;
+  border-radius: 24px;
+  box-shadow: 0 28px 64px #000b2340, 0 0 60px #247ffc14;
+  overflow: hidden;
+}
+.po-ex-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 17px 22px; background: #f1f7ff; border-bottom: 1px solid #e0ebfa; }
+.po-ex-top > span { display: flex; align-items: center; gap: 8px; font: 600 10px var(--mono); letter-spacing: .1em; color: #1454b0; }
+.po-ex-top i { width: 7px; height: 7px; border-radius: 50%; background: #1468e3; box-shadow: 0 0 0 4px #1468e312; }
+.po-ex-top b { font: 500 11px var(--bd); color: #526884; }
+.po-ex-intro { padding: 23px 24px 17px; }
+.po-ex-intro h2 { font-size: clamp(23px, 2.1vw, 29px); color: var(--ex-ink); line-height: 1.2; letter-spacing: -.035em; }
+.po-ex-intro h2 span { color: #1465d8; }
+.po-ex-intro p { margin: 8px 0 0; font-size: 13px; color: #5a6d85; }
+.po-ex-toolbar { display: flex; gap: 8px; padding: 0 24px 18px; }
+.po-ex-select-wrap { flex: 1; min-width: 0; }
+.po-ex-toolbar select { appearance: auto; width: 100%; min-height: 43px; border: 1px solid #d8e4f3; border-radius: 10px; background: #f9fbff; color: #173c6e; padding: 0 10px; font: 600 12px var(--hd); text-overflow: ellipsis; cursor: pointer; }
+.po-ex-toolbar button { display: grid; place-items: center; flex: 0 0 43px; width: 43px; height: 43px; border: 1px solid #d8e4f3; border-radius: 10px; background: #fff; color: #184f96; transition: background .2s, color .2s; }
+.po-ex-toolbar button:hover { background: #1465d8; color: #fff; border-color: #1465d8; }
+.po-ex-toolbar svg, .po-ex-link svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+#po-ex-prev svg { transform: rotate(180deg); }
+.po-ex-stage { position: relative; margin: 0 14px; border: 1px solid #dceafb; border-radius: 16px; overflow: hidden; background: radial-gradient(ellipse at 50% 60%, #fff 0%, #e9f4ff 68%, #e2efff 100%); }
+.po-ex-stage::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(#1a68bd08 1px, transparent 1px), linear-gradient(90deg, #1a68bd08 1px, transparent 1px); background-size: 26px 26px; mask-image: linear-gradient(transparent, #000); pointer-events: none; }
+.po-ex-stage-label { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 10px; padding: 15px 16px 0; color: #547395; font: 600 9px var(--mono); letter-spacing: .11em; }
+#po-ex-number { color: #155ab2; letter-spacing: .04em; }
+#po-ex-art { position: relative; z-index: 1; padding: 2px 16px 12px; }
+#po-ex-art svg { display: block; width: 100%; height: auto; max-height: 240px; }
+#po-ex-art svg > g { stroke: #1d65ad; stroke-width: 2.6; opacity: 1; }
+#po-ex-art svg text { fill: #416387; font-size: 10px; font-weight: 600; }
+#po-ex-art svg [stroke='#FF8C1A'] { stroke: #e56d05; }
+.po-ex-ground { position: absolute; bottom: 20px; left: 15%; right: 15%; height: 24px; border-radius: 50%; background: #2e7cc622; filter: blur(14px); }
+.po-ex-info { padding: 20px 24px 17px; }
+#po-ex-group { display: block; color: #1163ca; font: 600 9px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+.po-ex-info h3 { margin: 6px 0 8px; color: var(--ex-ink); font-size: 21px; line-height: 1.25; }
+.po-ex-info p { margin: 0; min-height: 40px; color: #536780; font: 400 13px/1.5 var(--bd); }
+.po-ex-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.po-ex-chips span { padding: 4px 8px; border: 1px solid #deebfa; border-radius: 6px; background: #f4f8ff; font: 500 10px/1.4 var(--bd); color: #345477; }
+.po-ex-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 24px; padding: 13px 15px; border: 1px solid #1465d8; border-radius: 11px; background: #1465d8; color: #fff; font: 600 12px/1.45 var(--hd); box-shadow: 0 5px 12px #1465d821; transition: background .2s, box-shadow .2s; }
+.po-ex-link:hover { background: #074cb5; box-shadow: 0 7px 18px #1465d838; }
+.po-ex-link svg { transition: transform .2s; }
+.po-ex-link:hover svg { transform: translateX(3px); }
+.po-ex-quick { padding: 19px 24px 20px; }
+.po-ex-quick > span { display: block; margin-bottom: 9px; color: #73839a; font: 500 9px var(--mono); letter-spacing: .1em; }
+.po-ex-quick > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.po-ex-quick button { padding: 7px 10px; min-height: 34px; border: 1px solid #e1e8f2; border-radius: 7px; color: #48607e; background: #fff; font: 500 11px var(--bd); transition: background .2s, border-color .2s, color .2s; }
+.po-ex-quick button:hover, .po-ex-quick button[aria-pressed='true'] { color: #115cc3; background: #edf5ff; border-color: #a9ccfb; }
+.po-ex-progress { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; padding: 0 24px 20px; }
+.po-ex-progress i { height: 3px; border-radius: 2px; background: #e5eef8; transition: background .2s; }
+.po-ex-progress i.on { background: #1769df; }
+.po-ex :is(a, button, select):focus-visible { outline: 3px solid #ff9d32; outline-offset: 3px; }
+.po-ex-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (min-width: 1001px) { .po-ex { margin-top: 30px; } }
+@media (max-width: 1000px) { .hub-h { grid-template-columns: 1fr; } .po-ex { max-width: 650px; justify-self: center; } }
+@media (max-width: 600px) {
+  .po-ex { border-radius: 18px; }
+  .po-ex-top { padding: 14px 16px; flex-wrap: wrap; }
+  .po-ex-top > span { font-size: 9px; }
+  .po-ex-top b { font-size: 10px; }
+  .po-ex-intro { padding: 20px 18px 16px; }
+  .po-ex-intro h2 { font-size: 25px; }
+  .po-ex-toolbar { padding: 0 14px 15px; gap: 6px; }
+  .po-ex-toolbar button { width: 40px; flex-basis: 40px; }
+  .po-ex-toolbar select { font-size: 10px; padding-left: 8px; }
+  .po-ex-stage { margin: 0 10px; }
+  .po-ex-stage-label { font-size: 8px; padding: 12px 12px 0; }
+  #po-ex-art { padding: 10px 5px; }
+  .po-ex-info { padding: 18px; }
+  .po-ex-info h3 { font-size: 20px; }
+  .po-ex-info p { min-height: 0; }
+  .po-ex-link { margin: 0 18px; font-size: 11px; }
+  .po-ex-quick { padding: 18px; }
+  .po-ex-progress { padding: 0 18px 18px; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .po-ex *, .po-ex *::before, .po-ex *::after { animation: none !important; transition: none !important; } }
