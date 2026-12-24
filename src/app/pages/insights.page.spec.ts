@@ -87,7 +87,7 @@ describe('Insights pagination', () => {
     const item = { kind: 'checklist', slug: 'sample-azure-foundation-checklist', actionUrl: '/insights/sample-azure-foundation-checklist' } as unknown as Parameters<InsightsPage['insightHref']>[0];
     expect(page.insightHref(item)).toBe('/checklists/sample-azure-foundation-checklist');
     expect(page.isExternal(item)).toBeFalse();
-    expect(page.tabCount('Checklists')).toBe(3);
+    expect(page.tabCount('Checklists')).toBe(4);
   });
 
   it('shows the local product datasheets with internal links even when the CMS returns sample datasheets', () => {

@@ -27,6 +27,7 @@ export function mergeChecklistResources(items: readonly CmsInsightResource[]): C
       introduction: fallback?.introduction || [item.description || 'Use this checklist to review readiness with your team. Record evidence, open questions and follow-up owners.'],
       audience: fallback?.audience || 'Business and technology teams', sections: sections.length ? sections : fallback!.sections,
       cover: fallback?.cover || '/assets/images/checklists/review-template.svg', accent: fallback?.accent || '#1769d6', author: item.author || fallback?.author || 'XcellHost Editorial',
+      source: fallback?.source,
     });
   }
   return [...resources.values()];

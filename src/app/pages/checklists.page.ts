@@ -14,7 +14,17 @@ export class ChecklistsPage {
   readonly pageSize = 6;
   readonly count = checklistCount;
   readonly topics = computed(() => ['All topics', ...new Set(this.resources().map(resource => resource.topic))]);
-  readonly filtered = computed(() => { const terms = this.query().toLowerCase().trim().split(/\s+/).filter(Boolean); return this.resources().filter(resource => (this.topic() === 'All topics' || this.topic() === resource.topic) && terms.every(term => (resource.title + ' ' + resource.description + ' ' + resource.topic).toLowerCase().includes(term))); });
+  readonly filtered = computed(() => {
+    const terms = this.query().toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const topic = this.topic();
+    return this.resources()
+      .filter(resource => {
+        const searchable = `${resource.title} ${resource.description} ${resource.topic}`.toLowerCase();
+        return (topic === 'All topics' || topic === resource.topic)
+          && terms.every(term => searchable.includes(term));
+      })
+      .sort((first, second) => second.date.localeCompare(first.date));
+  });
   readonly totalPages = computed(() => Math.max(1, Math.ceil(this.filtered().length / this.pageSize)));
   readonly currentPage = computed(() => Math.min(this.page(), this.totalPages()));
   readonly visible = computed(() => this.filtered().slice((this.currentPage() - 1) * this.pageSize, this.currentPage() * this.pageSize));

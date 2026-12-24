@@ -127,7 +127,31 @@
             </section>
           }
 
-          @if (blogAdvertisements().length) {
+          @if (isBlog && recentBlogs().length) {
+            <nav class="article-blog-ad-stack article-recent-stack" aria-label="Recent blogs">
+              @for (item of recentBlogs(); track item.documentId || item.slug) {
+                <a class="article-blog-ad article-recent-item" [routerLink]="[detailBase, item.slug]">
+                  <span class="article-blog-ad-art">
+                    <img
+                      [class.is-fallback]="!item.coverImageUrl"
+                      [src]="item.coverImageUrl || '/assets/images/xcellhost-logo.png'"
+                      alt=""
+                      width="600"
+                      height="400"
+                      loading="lazy"
+                      decoding="async"
+                      (error)="useRelatedCoverFallback($event)"
+                    />
+                  </span>
+                  <span class="article-blog-ad-copy">
+                    <small>{{ item.category }}</small>
+                    <strong>{{ item.title }}</strong>
+                    <b>Read blog <i aria-hidden="true">&rarr;</i></b>
+                  </span>
+                </a>
+              }
+            </nav>
+          } @else if (blogAdvertisements().length) {
             <div class="article-blog-ad-stack" aria-label="Related XcellHost solutions">
               @for (advertisement of blogAdvertisements(); track advertisement.href) {
                 <a

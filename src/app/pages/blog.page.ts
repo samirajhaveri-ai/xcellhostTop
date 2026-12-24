@@ -1,6 +1,6 @@
 import { DOCUMENT, ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, NgZone, OnDestroy, ViewChild, computed, effect, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { distinctUntilChanged, map, Observable, switchMap, tap } from 'rxjs';
 
@@ -133,6 +133,9 @@ export class BlogPage implements OnDestroy {
   readonly isUseCase = this.contentType === 'use-case';
   readonly isCaseStudy = this.contentType === 'case-study';
   readonly isBlog = !this.isUseCase && !this.isCaseStudy;
+  private readonly publishedBlogs = this.isBlog
+    ? toSignal(this.blogApi.posts$, { initialValue: [] })
+    : signal<readonly CmsArticle[]>([]);
   readonly detailBase = this.isCaseStudy ? '/case-studies' : this.isUseCase ? '/use-cases' : '/insights';
   readonly collectionBase = this.isCaseStudy ? '/case-studies' : '/insights';
   readonly contentLabel = this.isCaseStudy ? 'Case Study' : this.isUseCase ? 'Use Case' : 'Insights';
@@ -206,6 +209,12 @@ export class BlogPage implements OnDestroy {
       .sort((left, right) => right.score - left.score || left.index - right.index)
       .map(({ candidate }) => candidate);
   });
+  readonly recentBlogs = computed(() => {
+    const currentSlug = this.post()?.slug;
+    return this.publishedBlogs()
+      .filter((candidate) => candidate.slug !== currentSlug)
+      .slice(0, 4);
+  });
   readonly waHref = computed(() =>
     this.leads.whatsappLink(
       `Hi XcellHost, I have just read "${this.post()?.title ?? 'your insights'}" and would like to talk.`
@@ -213,7 +222,7 @@ export class BlogPage implements OnDestroy {
   );
   readonly blogAdvertisements = computed(() => {
     const post = this.post();
-    return post ? getBlogAdvertisements(post) : [];
+    return post && !this.isBlog ? getBlogAdvertisements(post) : [];
   });
   readonly tallyInfosheet = PRODUCT_INFOSHEETS['Tally on Cloud'];
   readonly mailHref = computed(() => this.leads.mailtoLink(

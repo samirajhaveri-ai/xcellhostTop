@@ -13,12 +13,12 @@ describe('Blog summary links', () => {
     date: '2026-09-23', time: '05:00',
   } as CmsArticle;
 
-  async function render() {
+  async function render(blogs: readonly CmsArticle[] = []) {
     await TestBed.configureTestingModule({
       imports: [BlogPage],
       providers: [
         provideRouter([]),
-        { provide: BlogApiService, useValue: { postsStatus: () => 'ready', posts$: of([]), cmsArticles$: of([]) } },
+        { provide: BlogApiService, useValue: { postsStatus: () => 'ready', posts$: of(blogs), cmsArticles$: of([]) } },
         { provide: CaseStudiesApiService, useValue: { studies$: of([]) } },
         { provide: SeoService, useValue: { set: () => {}, setJsonLd: () => {} } },
       ],
@@ -85,6 +85,28 @@ describe('Blog summary links', () => {
     const card = fixture.nativeElement.querySelector('.article-related-card') as HTMLElement;
     expect(card.querySelector('h3')?.textContent?.trim()).toBe(related.title);
     expect(card.querySelector('span')?.textContent?.trim()).toBe(related.category);
+  });
+
+  it('uses the existing sidebar cards for the newest other blogs and their covers', async () => {
+    const recent = Array.from({ length: 6 }, (_, index) => ({
+      ...post,
+      documentId: `recent-${index}`,
+      slug: `recent-${index}`,
+      title: `Recent blog ${index}`,
+      coverImageUrl: `/assets/images/recent-${index}.jpg`,
+    } as CmsArticle));
+    const fixture = await render([post, ...recent]);
+    const cards = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll<HTMLAnchorElement>(
+      '.article-sidebar .article-blog-ad-stack .article-blog-ad'
+    ));
+    expect(cards.map(card => card.getAttribute('href'))).toEqual(
+      recent.slice(0, 4).map(item => '/insights/' + item.slug)
+    );
+    expect(cards[0].querySelector('strong')?.textContent?.trim()).toBe('Recent blog 0');
+    expect(cards[0].querySelector('.article-blog-ad-art img')?.getAttribute('src'))
+      .toBe('/assets/images/recent-0.jpg');
+    expect(cards[0].querySelector('.article-blog-ad-art + .article-blog-ad-copy b')?.textContent)
+      .toContain('Read blog');
   });
 
   it('refreshes the full encoded prompt when the article changes', async () => {

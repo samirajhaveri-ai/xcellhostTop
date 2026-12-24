@@ -216,10 +216,14 @@
 
 .xh-blog-article .article-grid {
   max-width: var(--article-layout-width);
-  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-columns: var(--article-sidebar-width, 260px) minmax(0, 1fr);
   gap: 28px;
   padding-top: 32px;
   padding-bottom: 58px;
+}
+
+.xh-blog-article .article-grid:has(.article-recent-stack) {
+  --article-sidebar-width: clamp(320px, 25vw, 360px);
 }
 
 .xh-blog-article .article-sidebar {
@@ -391,6 +395,16 @@
   width: 100%;
   height: auto;
   object-fit: contain;
+}
+
+.xh-blog-article .article-recent-item .article-blog-ad-art img {
+  aspect-ratio: auto 3 / 2;
+}
+
+.xh-blog-article .article-recent-item .article-blog-ad-art img.is-fallback {
+  aspect-ratio: 3 / 2;
+  box-sizing: border-box;
+  padding: 24px;
 }
 
 .xh-blog-article .article-blog-ad-copy {
@@ -831,6 +845,10 @@
   .xh-blog-article .article-blog-ad-stack {
     grid-column: 1 / -1;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .xh-blog-article .article-recent-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

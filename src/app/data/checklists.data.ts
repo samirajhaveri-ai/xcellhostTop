@@ -3,6 +3,7 @@ export interface ChecklistResource {
   slug: string; title: string; coverTitle: readonly string[]; topic: string; date: string;
   description: string; introduction: readonly string[]; audience: string;
   sections: readonly ChecklistSection[]; cover: string; accent: string; author: string;
+  source?: { title: string; url: string };
 }
 export const CHECKLISTS: readonly ChecklistResource[] = [
   {
@@ -70,6 +71,44 @@ export const CHECKLISTS: readonly ChecklistResource[] = [
       { title: 'Data readiness', summary: 'Agree the definitions and responsibilities behind the numbers.', items: ['List the source systems and dataset owners.', 'Define the important metrics, reporting periods and exclusions.', 'Record refresh expectations and known quality issues.', 'Agree access approval and review responsibilities.'] },
       { title: 'Validation', summary: 'Compare results with agreed examples and actual user workflows.', items: ['Check worked examples with a business owner.', 'Compare outputs with the agreed source records or totals.', 'Record mismatches and assign resolution owners.', 'Ask users to test the result in their normal workflow.'] },
       { title: 'Operational handover', summary: 'Explain how the solution will be supported and reviewed.', items: ['Document limitations and the support contact.', 'Explain how data delays will be communicated.', 'Assign ownership for future metric changes.', 'Set a review date for open questions and feedback.'] },
+    ],
+  },
+  {
+    slug: 'pqc-readiness',
+    title: 'PQC Readiness by XcellHost',
+    coverTitle: ['Post-Quantum', 'Readiness', 'Checklist'],
+    topic: 'Post-quantum readiness',
+    date: '2026-12-24',
+    description: 'Review software and cryptographic inventories, supplier plans and migration ownership before adopting post-quantum cryptography.',
+    introduction: [
+      'Use this checklist to plan a post-quantum cryptography (PQC) migration with your application, infrastructure and procurement teams. Start with one critical service and use the results to plan the next review.',
+      'A software bill of materials (SBOM) records software components. A cryptographic bill of materials (CBOM) records where cryptography is used. Link their records so application owners can track changes through each release.',
+    ],
+    audience: 'Security teams, application owners and technology procurement leads',
+    cover: '/assets/images/checklists/pqc-readiness.svg',
+    accent: '#285bb5',
+    author: 'XcellHost Editorial',
+    source: {
+      title: 'CyberNX — Why SBOM, CBOM and PQC Readiness Are One Discipline',
+      url: 'https://www.cybernx.com/sbom-cbom-pqc-one-discipline/',
+    },
+    sections: [
+      { title: 'Inventory the pilot service', summary: 'Define the scope and assign an owner for the inventory.', items: [
+        'List the applications, dependencies and managed services in scope. Assign an owner to each.',
+        'Link each cryptographic inventory entry to its application or dependency. Record where the entry came from and when it was last reviewed.',
+      ] },
+      { title: 'Review supplier plans', summary: 'Identify dependencies that need a supplier update before you can migrate.', items: [
+        'Request current software and cryptographic inventories for in-scope supplier products.',
+        'Ask suppliers which supported releases will offer standards-based PQC and how they will document compatibility and upgrade requirements.',
+      ] },
+      { title: 'Plan and test the migration', summary: 'Record the evidence needed to approve a pilot rollout.', items: [
+        'Set the rollout order with service owners based on business impact, confidentiality requirements and supplier readiness.',
+        'Test supported configurations with representative clients and integrations. Record interoperability, performance and rollback results.',
+      ] },
+      { title: 'Keep evidence current', summary: 'Give each open item a clear owner and review date.', items: [
+        'Refresh the inventories when a release or supplier update changes an in-scope dependency.',
+        'Record pilot findings, assigned actions and target dates. Review unresolved dependencies before expanding the rollout.',
+      ] },
     ],
   },
 ];
