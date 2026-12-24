@@ -148,7 +148,7 @@ export class CompanyPage {
   } as const;
 
 
-  readonly managementTeam = COMPANY_TEAM.managementTeam;
+  readonly managementTeam = COMPANY_TEAM.managementTeam.filter(member => member.name !== 'Rafiq Merchant');
 
   readonly advisoryTeam = COMPANY_TEAM.advisoryTeam.filter(member => member.name.trim() !== 'Upendra Joshi');
 
