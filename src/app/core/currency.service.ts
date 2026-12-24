@@ -9,7 +9,7 @@ export class CurrencyService {
   private readonly value = signal<DisplayCurrency>('INR');
   readonly selected = this.value.asReadonly();
   readonly inrPerUsd = INR_PER_USD;
-  readonly rateDescription = `Website conversion: US$1 = ₹${INR_PER_USD}`;
+  readonly rateDescription = `Display rate: US$1 = ₹${INR_PER_USD} (fixed reference)`;
 
   constructor() {
     afterNextRender(() => {

@@ -1,7 +1,7 @@
 export type DisplayCurrency = 'INR' | 'USD';
 
-/** Website display rate, matching the existing Linux and Windows server plans. */
-export const INR_PER_USD = 88;
+/** Fixed website display rate from the user's USD/INR reference, 24 December 2026. */
+export const INR_PER_USD = 92.98;
 export const CURRENCY_STORAGE_KEY = 'xh_display_currency_v1';
 const SCALES: Readonly<Record<string, number>> = {
   'lakh crore': 1e12, crore: 1e7, crores: 1e7, cr: 1e7,
