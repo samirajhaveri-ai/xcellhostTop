@@ -2868,6 +2868,18 @@ export const MEGA_MENU: MenuTop[] = [
                 "href": "/qnulabs",
                 "pill": null,
                 "desc": "Browse QNu Labs products for quantum-safe encryption, key management and random number generation."
+              },
+              {
+                "title": "Post-Quantum Cryptography Readiness",
+                "href": "/post-quantum-cryptography-readiness",
+                "pill": null,
+                "desc": "Explore cryptographic inventory, readiness demos and phased post-quantum migration."
+              },
+              {
+                "title": "AI-Powered Road Infrastructure Analysis",
+                "href": "/ai-powered-road-infrastructure-analysis",
+                "pill": null,
+                "desc": "Explore AI road surveys, defect detection, GIS mapping and maintenance forecasts."
               }
             ]
           }

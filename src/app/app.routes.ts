@@ -923,6 +923,30 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/digicert-trust.page').then(m => m.DigicertTrustPage),
   })),
   {
+    path: 'post-quantum-cryptography-readiness',
+    title: 'Post-Quantum Cryptography Readiness | XcellHost',
+    data: {
+      suppliedPageSlug: 'post-quantum-cryptography-readiness',
+      pageTitle: 'Post-Quantum Cryptography Readiness | XcellHost',
+      searchTitle: 'Post-Quantum Cryptography Readiness',
+      searchDescription: 'Explore cryptographic inventory, illustrative TLS and SSH readiness checks, and phased post-quantum migration planning with XcellHost.',
+      completeSuppliedContent: true,
+    },
+    loadComponent: () => import('./pages/supplied-content.page').then(m => m.SuppliedContentPage),
+  },
+  {
+    path: 'ai-powered-road-infrastructure-analysis',
+    title: 'AI-Powered Road Infrastructure Analysis | XcellHost',
+    data: {
+      suppliedPageSlug: 'ai-powered-road-infrastructure-analysis',
+      pageTitle: 'AI-Powered Road Infrastructure Analysis | XcellHost',
+      searchTitle: 'AI-Powered Road Infrastructure Analysis',
+      searchDescription: 'Explore AI road surveys, pothole and crack detection, GIS-ready maps, PASER ratings, PCI forecasts and maintenance planning with XcellHost.',
+      completeSuppliedContent: true,
+    },
+    loadComponent: () => import('./pages/supplied-content.page').then(m => m.SuppliedContentPage),
+  },
+  {
     path: 'post-quantum-certificates',
     title: 'Post Quantum Certificates | XcellHost',
     data: { searchTitle: 'Post Quantum Certificates' },

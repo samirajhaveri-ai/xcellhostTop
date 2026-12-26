@@ -1,0 +1,22 @@
+/* Retain supplied artwork while fitting the shared header and footer. */
+html, body { height: auto; margin: 0; }
+main { display: flow-root; }
+.hxg > *, .sec .wrap > *, .hl, .hr { min-width: 0; }
+.hx h1 { overflow-wrap: anywhere; }
+.ask2 { max-width: 100%; flex-wrap: wrap; }
+.ask2 > span { min-width: 0; overflow-wrap: anywhere; }
+#faq #faql { display: block !important; width: 100% !important; max-width: 920px !important; }
+#faq #faql > .q { margin: 0 0 10px !important; }
+.q button { min-height: 54px; }
+.q button > span { min-width: 0; }
+.q button .ic { flex: none; }
+.supplied-demo-note { padding: 12px 16px; margin: 0 0 24px; border: 1px solid #cdddf7; border-radius: 12px; background: #f3f7ff; color: #27446c; font-size: 14px; }
+@media (max-width: 600px) {
+  .ask2 > span { flex-basis: 100%; }
+  .cta2 { display: flex; flex-wrap: wrap; }
+  .cta2 .btn { flex: 1 1 calc(50% - 8px); white-space: normal; text-align: center; justify-content: center; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .rv { opacity: 1; transform: none; }
+}
