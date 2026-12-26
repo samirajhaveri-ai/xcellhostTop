@@ -21,7 +21,7 @@ const CATALOG_LINKS = [
   { name: 'DPDPA Platform', href: 'https://flipbooks.officeinfra.com/books/svfi/' },
   { name: 'Video Surveillance as a Service', href: 'https://flipbooks.officeinfra.com/books/uygx/' },
   { name: 'XcellWorkSpace', href: 'https://flipbooks.officeinfra.com/books/XcellWorkSpace/' },
-  { name: 'Plant Automation', href: 'https://online.fliphtml5.com/dzuan/agua/' },
+  { name: 'Plant Automation', href: 'https://online.fliphtml5.com/bkjmo/Plant-Automation360/#p=1' },
 ];
 const INVESTIGATION_LINKS = [
   { name: 'FaceOff Social Investigator', href: 'https://flipbooks.officeinfra.com/books/FaceOff-Social-Investigator-pdf/' },

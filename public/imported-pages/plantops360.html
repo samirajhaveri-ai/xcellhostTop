@@ -46,7 +46,10 @@ h2{font-size:clamp(27px,3.3vw,40px);font-weight:700;color:#0B1736}
 .chk{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:0 0 22px;padding:0;list-style:none}.chk li{display:flex;gap:8px;align-items:center;font-size:14.5px;color:#DCE7F8}
 .chk li::before{content:"";flex:none;width:17px;height:17px;border-radius:4px;background:#1565D8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
 .hst{display:flex;gap:30px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(156,200,255,.2);margin-bottom:22px}.hst b{display:block;font:800 30px var(--hd)}.hst small{font-size:12.5px;color:#9FB8D8}
-.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.ctas{display:flex;gap:6px;flex-wrap:wrap}
+.ctas .btn{min-height:36px;padding:0 7px;gap:4px;border-radius:9px;font-size:11px;font-weight:700;color:white;cursor:pointer}
+.ctas .btn.g{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.4)}
+.ctas svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .dashw{position:relative;margin-top:30px}
 .dash{background:#fff;color:var(--ink);border-radius:20px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45);border:6px solid #0C2244}
 .dh{display:flex;justify-content:space-between;align-items:center;font:600 12px var(--mono);color:var(--mut);padding:2px 4px 10px}.dh b{font:700 14px var(--hd);color:#0B1736}.dh i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 0 4px rgba(46,204,113,.2)}
@@ -59,7 +62,7 @@ h2{font-size:clamp(27px,3.3vw,40px);font-weight:700;color:#0B1736}
 .fl{position:absolute;z-index:2;display:flex;gap:8px;align-items:center;background:rgba(6,32,74,.94);border:1px solid rgba(105,182,255,.4);border-radius:12px;padding:8px 12px;font:600 12px var(--hd);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:bob 4s ease-in-out infinite}.fl small{display:block;font:500 10.5px var(--mono);color:#9FB8D8}.fl i{width:8px;height:8px;border-radius:50%;background:var(--green)}
 .fl.a{top:-38px;left:8px}.fl.c{top:-38px;right:8px;background:var(--orange);border-color:var(--orange);color:#03112A;animation-delay:-1s}.fl.c small{color:#4a2a00}.fl.b{bottom:-40px;right:30px;animation-delay:-2s}
 @media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
-@media(max-width:600px){.chk{grid-template-columns:1fr}.kp4{grid-template-columns:1fr 1fr}.dg{grid-template-columns:1fr}.fl.a,.fl.b{display:none}.ctas .btn{flex:1;justify-content:center}}
+@media(max-width:600px){.chk{grid-template-columns:1fr}.kp4{grid-template-columns:1fr 1fr}.dg{grid-template-columns:1fr}.fl.a,.fl.b{display:none}.ctas .btn{flex:1 1 calc(50% - 3px);min-height:44px;padding:8px;justify-content:center;white-space:normal;text-align:center}}
 
 .trust{background:#fff;border-bottom:1px solid var(--line);padding:16px 0}.trust .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center}.trust span{display:flex;gap:8px;align-items:center;font:600 13.5px var(--hd)}.trust .ic{color:var(--blue)}
 
@@ -282,7 +285,7 @@ h2{font-size:clamp(27px,3.3vw,40px);font-weight:700;color:#0B1736}
 </defs></svg>
 
 <main>
-<section class="hero" id="top"><div class="wrap">
+<section class="hero" id="top" data-banner-actions="off" data-banner-ready data-banner-product="PlantOps360"><div class="wrap">
 <div>
 <div class="crumb">Home › Vendor Partners › <b>PlantOps360 Predictive Maintenance</b></div>
 <div class="kick"><span class="ai">AI-POWERED PdM</span><span>Next-gen plant maintenance software · via XcellHost</span></div>
@@ -291,7 +294,14 @@ h2{font-size:clamp(27px,3.3vw,40px);font-weight:700;color:#0B1736}
 <div class="tw">Catch it before <span id="tw"></span></div>
 <ul class="chk"><li>Vibration, temperature, current &amp; more</li><li>Remaining useful life per asset</li><li>9 industrial protocols</li><li>Auto work orders in the CMMS</li><li>Cloud, on-premise or hybrid</li><li>Outcomes from week 4</li></ul>
 <div class="hst"><div><b data-n="50" data-p="−" data-s="%">0</b><small>unplanned downtime*</small></div><div><b data-n="30" data-p="−" data-s="%">0</b><small>maintenance cost*</small></div><div><b data-n="30">0</b><small>days early warning*</small></div><div><b data-n="18">0</b><small>asset types</small></div></div>
-<div class="ctas"><button class="btn o" type="button" data-banner-action="tour" data-preserve-banner-tour aria-haspopup="dialog">Screenshot Tour <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button><a class="btn g" href="#roi">Estimate my savings</a><a class="btn g" href="#pricing">View pricing</a></div>
+<div class="ctas">
+  <a class="btn o" href="#pricing">View plans &rarr;</a>
+  <button class="btn g" type="button" data-banner-action="tour" data-preserve-banner-tour aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 4-5 5 6"/></svg>Screenshot Tour</button>
+  <a class="btn g" href="#roi">Estimate my savings</a>
+  <a class="btn g" href="https://wa.me/918657032540?text=I%27m%20interested%20in%20PlantOps360" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21l1.4-5A9.5 9.5 0 1 1 8 19.6Z"/><path d="M8 7q-2 3 2 7t7 2l-3-2-1 1-4-4 1-1Z"/></svg>WhatsApp</a>
+  <button class="btn g" type="button" data-banner-action="trial"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>7 Days Free Trial</button>
+  <button class="btn o" type="button" data-banner-action="callback">Let's Talk &rarr;</button>
+</div>
 <p style="font-size:12px;color:#9FB8D8;margin:14px 0 0">*Up-to figures as published in the PlantOps360 product profile.</p>
 <div class="po-powered"><span class="po-powered-label">Powered by</span><a class="po-powered-brand" href="https://plantops360.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit PlantOps360 website (opens in a new tab)"><span class="po-powered-logo" aria-hidden="true">PlantOps<span>360</span></span><span class="po-powered-name">PlantOps360</span></a></div>
 </div>
