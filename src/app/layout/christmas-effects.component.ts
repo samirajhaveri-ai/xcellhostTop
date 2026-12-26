@@ -56,9 +56,16 @@ export class ChristmasEffectsComponent {
       const syncVisibility = () => {
         this.pageHidden.set(this.document.hidden);
         if (this.document.hidden) this.sound.sync(null);
+        else this.sound.onVisible();
       };
       syncMotion();
       syncVisibility();
+      const startSound = (event: Event) => this.sound.onInteraction(event);
+      this.document.addEventListener('mousedown', startSound, true);
+      this.document.addEventListener('pointerup', startSound, true);
+      this.document.addEventListener('touchend', startSound, true);
+      this.document.addEventListener('click', startSound, true);
+      this.document.addEventListener('keydown', startSound, true);
       reducedMotion.addEventListener('change', syncMotion);
       this.document.addEventListener('visibilitychange', syncVisibility);
       const timer = this.zone.runOutsideAngular(() => window.setInterval(() => this.syncSound(), 150));
@@ -66,6 +73,11 @@ export class ChristmasEffectsComponent {
       window.addEventListener('pagehide', stopSound);
       window.addEventListener('beforeprint', stopSound);
       this.destroyRef.onDestroy(() => {
+        this.document.removeEventListener('mousedown', startSound, true);
+        this.document.removeEventListener('pointerup', startSound, true);
+        this.document.removeEventListener('touchend', startSound, true);
+        this.document.removeEventListener('click', startSound, true);
+        this.document.removeEventListener('keydown', startSound, true);
         window.clearInterval(timer);
         window.removeEventListener('pagehide', stopSound);
         window.removeEventListener('beforeprint', stopSound);
