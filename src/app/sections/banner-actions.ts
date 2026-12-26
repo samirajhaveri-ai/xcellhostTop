@@ -27,6 +27,10 @@ const askAiLabel = (product: string, suffix = '· XcellHost'): string => {
 };
 export function bannerActionFor(control: HTMLElement): BannerAction | null {
   if (control.closest('form,[role="dialog"],dialog')) return null;
+  const declaredAction = control.dataset['bannerAction'];
+  if (declaredAction === 'tour' || declaredAction === 'trial' || declaredAction === 'callback') {
+    return declaredAction;
+  }
   const label = clean(control.textContent);
   if (/screenshot\s*tour/i.test(label)) return 'tour';
   if (/free\s*trial/i.test(label)) return 'trial';

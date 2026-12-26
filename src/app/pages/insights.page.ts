@@ -17,6 +17,7 @@ import { SIMPLE_PAGES } from '../data/site.data';
 import { mergeChecklistResources } from '../core/checklist-resources';
 
 const ALL = 'All';
+const STATE_OF_SECURITY = 'State of Security';
 type InsightTab = 'Blogs' | 'Videos' | 'Use Cases' | 'Case Studies' | typeof INSIGHT_DOCUMENT_TYPES[number]['label'];
 
 interface InsightItem {
@@ -210,6 +211,14 @@ interface InsightCategoryBranch {
                       [attr.aria-pressed]="active() === allCategory" (click)="selectAllCategories()">
                       <span>All {{ activeTab() }}</span><b>{{ sourceItems().length }}</b>
                     </button>
+                    @if (activeTab() === 'Blogs') {
+                      <button type="button" class="insights-topic"
+                        [class.active]="active() === stateOfSecurityCategory"
+                        [attr.aria-pressed]="active() === stateOfSecurityCategory"
+                        (click)="selectCategory(stateOfSecurityCategory)">
+                        <span>{{ stateOfSecurityCategory }}</span><b>{{ stateOfSecurityItems().length }}</b>
+                      </button>
+                    }
                     @for (branch of categoryTree(); track branch.name) {
                       <div class="insights-topic-branch">
                         <button class="insights-topic insights-topic-main"
@@ -425,6 +434,7 @@ export class InsightsPage implements AfterViewInit, OnDestroy {
   readonly expandedSub = signal<string | null>(null);
   readonly query = signal('');
   readonly allCategory = ALL;
+  readonly stateOfSecurityCategory = STATE_OF_SECURITY;
 
   readonly encodeURIComponent = encodeURIComponent;
 
@@ -443,6 +453,9 @@ export class InsightsPage implements AfterViewInit, OnDestroy {
 
   readonly blogItems = computed<readonly InsightItem[]>(() =>
     this.posts().map((post) => this.toBlogItem(post))
+  );
+  readonly stateOfSecurityItems = computed(() =>
+    this.blogItems().filter(item => /^state\s+of\s+security\b/i.test(item.title.trim()))
   );
   readonly videoItems = computed<readonly InsightItem[]>(() =>
     this.videos().map((item) => this.toResourceItem(item))
@@ -522,7 +535,8 @@ export class InsightsPage implements AfterViewInit, OnDestroy {
   });
   readonly visible = computed(() => {
     const terms = this.query().toLocaleLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-    return this.sourceItems().filter((item) => {
+    const items = this.active() === STATE_OF_SECURITY ? this.stateOfSecurityItems() : this.sourceItems();
+    return items.filter((item) => {
       const matchesCategory = !this.activeMain() || this.matchesPlacement(
         item,
         this.activeMain(),
@@ -573,7 +587,9 @@ export class InsightsPage implements AfterViewInit, OnDestroy {
         this.posts.set(posts);
         this.loading.set(false);
         this.error.set(this.blogApi.postsStatus() === 'error');
-        if (this.active() !== ALL && this.categoryCount(this.active()) === 0) this.selectAllCategories();
+        if (this.active() !== ALL && this.active() !== STATE_OF_SECURITY && this.categoryCount(this.active()) === 0) {
+          this.selectAllCategories();
+        }
       },
       error: () => {
         this.loading.set(false);
@@ -625,6 +641,11 @@ export class InsightsPage implements AfterViewInit, OnDestroy {
   }
 
   selectCategory(category: string): void {
+    if (category === STATE_OF_SECURITY && this.activeTab() === 'Blogs') {
+      this.selectAllCategories();
+      this.active.set(category);
+      return;
+    }
     if (category === ALL) {
       this.selectAllCategories();
       return;
@@ -749,6 +770,7 @@ export class InsightsPage implements AfterViewInit, OnDestroy {
   }
 
   categoryCount(category: string): number {
+    if (category === STATE_OF_SECURITY && this.activeTab() === 'Blogs') return this.stateOfSecurityItems().length;
     return category === ALL
       ? this.sourceItems().length
       : this.sourceItems().filter((item) =>
