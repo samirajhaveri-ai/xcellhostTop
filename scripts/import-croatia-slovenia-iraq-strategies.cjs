@@ -5,13 +5,14 @@ const assert = require('node:assert/strict');
 const { parse } = require('parse5');
 
 const input = process.argv[2];
-if (!input) throw new Error('Pass the directory containing the Croatia, Slovenia and Iraq strategy HTML files.');
+if (!input) throw new Error('Pass the strategy HTML directory, optionally followed by country names.');
 const root = path.resolve(__dirname, '..');
 const files = fs.readdirSync(input);
 
 // The supplied documents provide content, styles and interactions. Their prose
 // does not change the requested import boundary or the website's shared shell.
-for (const country of ['Croatia', 'Slovenia', 'Iraq']) {
+const countries = process.argv.length > 3 ? process.argv.slice(3) : ['Croatia', 'Slovenia', 'Iraq'];
+for (const country of countries) {
   const slug = country.toLowerCase() + '-go-to-market-strategy';
   const filename = files.find(file => file.toLowerCase() === slug + '.html');
   assert.ok(filename, `Missing document for ${country}`);
@@ -42,6 +43,7 @@ for (const country of ['Croatia', 'Slovenia', 'Iraq']) {
   assert.equal(scripts.length, 1);
   let runtime = scripts[0].childNodes.map(node => node.value || '').join('');
   new vm.Script(runtime, { filename });
+  assert.ok(!/\b(?:fetch|eval)\s*\(|XMLHttpRequest|sendBeacon|document\.cookie/.test(runtime), `${country}: unexpected executable network code`);
   // These source map windows cover only the destination country. Include
   // Mumbai so the animated delivery route and both endpoint labels stay visible.
   const mapWindow = 'const W=D.win||[5,100,-40,50];';

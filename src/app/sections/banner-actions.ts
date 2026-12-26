@@ -59,7 +59,7 @@ export function installBannerActions(root: Root, handle: Handler): () => void {
 
   function serviceBanner(hero: HTMLElement, copy: HTMLElement, product: string): void {
     hero.querySelectorAll<HTMLElement>('a,button').forEach(control => {
-      if (bannerActionFor(control) === 'tour') control.remove();
+      if (bannerActionFor(control) === 'tour' && !control.hasAttribute('data-preserve-banner-tour')) control.remove();
     });
     if (hero.dataset['serviceBanner'] === product) return;
     const oldActions = copy.querySelector('.lh-ctas');
@@ -129,7 +129,8 @@ export function installBannerActions(root: Root, handle: Handler): () => void {
     }
     hero.dataset['bannerProduct'] = product;
     hero.querySelectorAll<HTMLElement>('a,button').forEach(control => {
-      if (bannerActionFor(control) === 'tour') control.remove();
+      // A supplied page can explicitly opt into the shared screenshot viewer.
+      if (bannerActionFor(control) === 'tour' && !control.hasAttribute('data-preserve-banner-tour')) control.remove();
     });
     const controls = Array.from(hero.querySelectorAll<HTMLElement>('a,button'));
     controls.forEach(control => {

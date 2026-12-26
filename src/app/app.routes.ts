@@ -104,7 +104,7 @@ const suppliedPageRoutes: Routes = [
       robots: 'noindex',
     },
   })),
-  ...['Croatia', 'Slovenia', 'Iraq'].map(country => ({
+  ...['Croatia', 'Slovenia', 'Iraq', 'Laos', 'Iceland', 'Peru', 'Chile', 'Tajikistan', 'Zambia'].map(country => ({
     path: `${country.toLowerCase()}-go-to-market-strategy`,
     title: `${country} Go-to-Market Strategy | XcellHost (Internal)`,
     data: {

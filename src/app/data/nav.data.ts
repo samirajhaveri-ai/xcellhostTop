@@ -5756,6 +5756,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "desc": "Market analysis, entry options and revenue modelling for Burkina Faso."
               },
               {
+                "title": "Chile Go-to-Market Strategy",
+                "href": "/chile-go-to-market-strategy",
+                "pill": null,
+                "desc": "Market analysis, entry options and revenue modelling for Chile."
+              },
+              {
                 "title": "Croatia Go-to-Market Strategy",
                 "href": "/croatia-go-to-market-strategy",
                 "pill": null,
@@ -5778,6 +5784,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "href": "/georgia-go-to-market-strategy",
                 "pill": null,
                 "desc": "Market analysis, entry options and revenue modelling for Georgia."
+              },
+              {
+                "title": "Iceland Go-to-Market Strategy",
+                "href": "/iceland-go-to-market-strategy",
+                "pill": null,
+                "desc": "Market analysis, entry options and revenue modelling for Iceland."
               },
               {
                 "title": "Iraq Go-to-Market Strategy",
@@ -5820,6 +5832,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "href": "/kyrgyzstan-go-to-market-strategy",
                 "pill": null,
                 "desc": "Market analysis, entry options and revenue modelling for Kyrgyzstan."
+              },
+              {
+                "title": "Laos Go-to-Market Strategy",
+                "href": "/laos-go-to-market-strategy",
+                "pill": null,
+                "desc": "Market analysis, entry options and revenue modelling for Laos."
               },
               {
                 "title": "Madagascar Go-to-Market Strategy",
@@ -5876,6 +5894,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "desc": "Cloud, security, AI and training strategy for Norway, with sector insights and revenue modelling."
               },
               {
+                "title": "Peru Go-to-Market Strategy",
+                "href": "/peru-go-to-market-strategy",
+                "pill": null,
+                "desc": "Market analysis, entry options and revenue modelling for Peru."
+              },
+              {
                 "title": "Serbia Go-to-Market Strategy",
                 "href": "/serbia-go-to-market-strategy",
                 "pill": null,
@@ -5898,6 +5922,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "href": "/sri-lanka-go-to-market-strategy",
                 "pill": null,
                 "desc": "Market analysis, entry options and revenue modelling for Sri Lanka."
+              },
+              {
+                "title": "Tajikistan Go-to-Market Strategy",
+                "href": "/tajikistan-go-to-market-strategy",
+                "pill": null,
+                "desc": "Market analysis, entry options and revenue modelling for Tajikistan."
               },
               {
                 "title": "Tunisia Go-to-Market Strategy",
@@ -6045,6 +6075,12 @@ export const MEGA_MENU: MenuTop[] = [
               },
               {
                 "title": "Sierra Leone Go-to-Market Strategy", "href": "/sierra-leone-go-to-market-strategy", "pill": null, "desc": "Cloud, security, AI and training strategy for Sierra Leone, with sector insights and revenue modelling."
+              },
+              {
+                "title": "Zambia Go-to-Market Strategy",
+                "href": "/zambia-go-to-market-strategy",
+                "pill": null,
+                "desc": "Market analysis, entry options and revenue modelling for Zambia."
               },
               {
                 "title": "Zimbabwe Go-to-Market Strategy", "href": "/zimbabwe-go-to-market-strategy", "pill": null, "desc": "Cloud, security, AI and training strategy for Zimbabwe, with sector insights and revenue modelling."

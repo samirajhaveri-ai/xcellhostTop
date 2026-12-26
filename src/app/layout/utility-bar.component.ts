@@ -6,6 +6,7 @@ import { LanguagePickerComponent } from './language-picker.component';
 import { RouterLink } from '@angular/router';
 import { ToolsMenuComponent } from './tools-menu.component';
 import { CurrencySwitchComponent } from './currency-switch.component';
+import { ChristmasSoundService } from '../core/christmas-sound.service';
 
 /**
  * The navy strip above the header: portal shortcuts on the left, phone number
@@ -22,6 +23,7 @@ export class UtilityBarComponent implements AfterViewInit {
   readonly linksExpanded = signal(false);
   readonly site = SITE;
   readonly theme = inject(ThemeService);
+  readonly christmasSound = inject(ChristmasSoundService);
   readonly language = inject(LanguageService);
   readonly whatsappHref = `https://wa.me/${SITE.whatsapp}`;
 

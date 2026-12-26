@@ -27,6 +27,23 @@
         </svg>
         <span class="ub2-status-dot" aria-hidden="true"></span>
       </a>
+      @if (christmasSound.available()) {
+      <button class="ub2-tool ub2-christmas-sound" type="button"
+        [attr.aria-label]="christmasSound.enabled() ? 'Mute Christmas sleigh bells' : 'Enable Christmas sleigh bells'"
+        [attr.title]="christmasSound.failed() ? 'Sound could not start. Click to retry.' : christmasSound.enabled() ? 'Christmas sound on — click to mute' : 'Enable Christmas sound for Santa'"
+        [attr.aria-pressed]="christmasSound.enabled()"
+        [attr.aria-busy]="christmasSound.loading()"
+        (click)="christmasSound.toggle()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m11 5-6 4H2v6h3l6 4z" />
+          @if (christmasSound.enabled()) {
+          <path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14" />
+          } @else {
+          <path d="m16 9 5 6m0-6-5 6" />
+          }
+        </svg>
+      </button>
+      }
       <button class="ub2-tool ub2-theme" type="button"
         [attr.aria-label]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
         [attr.title]="theme.isDark() ? 'Light mode' : 'Dark mode'" [attr.aria-pressed]="theme.isDark()"
