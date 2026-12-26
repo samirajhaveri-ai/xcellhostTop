@@ -29,7 +29,7 @@
       </a>
       @if (christmasSound.available()) {
       <button class="ub2-tool ub2-christmas-sound" type="button"
-        [attr.aria-label]="christmasSound.enabled() ? 'Mute Christmas sleigh bells' : 'Enable Christmas sleigh bells'"
+        [attr.aria-label]="christmasSound.enabled() ? 'Mute Christmas tune' : 'Enable Christmas tune for Santa'"
         [attr.title]="christmasSound.failed() ? 'Sound could not start. Click to retry.' : christmasSound.enabled() ? 'Christmas sound on — click to mute' : 'Enable Christmas sound for Santa'"
         [attr.aria-pressed]="christmasSound.enabled()"
         [attr.aria-busy]="christmasSound.loading()"

@@ -90,7 +90,7 @@ export class ChristmasEffectsComponent {
     const timing = animation.effect.getTiming();
     const duration = Number(timing.duration);
     const elapsed = Number(animation.currentTime) - Number(timing.delay);
-    // The first half of the 24-second CSS cycle is the visible sleigh pass.
+    // The first half of each CSS cycle is the visible sleigh pass.
     const phase = duration > 0 && elapsed >= 0 ? (elapsed % duration) / 1000 : -1;
     const visible = phase >= 0 && phase < duration / 2000 && Number(this.document.defaultView?.getComputedStyle(santa).opacity) > 0.01;
     this.sound.sync(visible ? phase : null);

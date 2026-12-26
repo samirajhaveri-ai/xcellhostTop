@@ -39,12 +39,12 @@
   height: 120px;
   opacity: 0;
   will-change: transform;
-  animation: christmas-sleigh 24s linear 2s infinite;
+  animation: christmas-sleigh 42s linear 2s infinite;
 }
 
 .christmas-santa img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
-/* Same gentle right-to-left flight and resting interval as the reference. */
+/* Give the 20-second tune a second of clearance before Santa disappears. */
 @keyframes christmas-sleigh {
   0% { opacity: 0; transform: translate3d(0, 0, 0); }
   5% { opacity: 1; }

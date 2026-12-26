@@ -41,7 +41,7 @@ export class ChristmasSoundService {
     const request = ++this.request;
     const audio = this.audio ??= this.document.createElement('audio');
     if (!audio.getAttribute('src')) {
-      audio.src = '/assets/audio/santa-sleigh-bells.wav';
+      audio.src = '/assets/audio/santa-jingle.wav';
       audio.preload = 'none';
       audio.volume = 0.55;
     }
