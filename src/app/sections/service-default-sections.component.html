@@ -1,6 +1,7 @@
 <div class="ppage as-page default-sections" [class.default-sections-closing-only]="closingOnly()" [attr.data-customer-testimonials]="closingOnly() ? null : 'off'" data-preserve-copy>
   @if (!closingOnly()) {
   <div class="wrap">
+    @if (!startAtReviews()) {
     <section id="defaultSecurity" aria-labelledby="defaultSecurityTitle">
       <h2 class="pp-sec" id="defaultSecurityTitle">Security &amp; compliance — {{ name() }}</h2>
       <p class="pp-ov">{{ contentSlug() === 'smart-manufacturing' ? 'Protect plant operations through scoped access, controlled IT/OT connections, monitored infrastructure and human approval for production changes.' : training() ? 'Build practical AI skills with responsible use, data privacy and human review throughout your training.' : platform() ? 'Plan identity, network security and data protection alongside your Google Cloud workloads.' : 'Plan security, access and operational responsibilities alongside your connectivity design.' }}</p>
@@ -19,6 +20,7 @@
         }
       </div>
     </section>
+    }
     <section id="defaultReviews" aria-labelledby="defaultReviewsTitle">
       <h2 class="pp-sec" id="defaultReviewsTitle">What customers say</h2>
       @if (attributedReviews()) { <p class="review-attribution">Feedback from XcellHost endpoint-security customers.</p> }
@@ -42,12 +44,16 @@
         @if (consultationDescription(); as description) {
           <p>{{ description }}</p>
         } @else {
-          <p>{{ closingOnly() ? 'FREE Consultation · FREE Demo · FREE Trial · 24×7 support in English & Hindi' : training() ? 'Discuss course formats, upcoming batches and a cohort for your team.' : 'FREE Consultation · Discuss your design and deployment with XcellHost.' }}</p>
+          <p>{{ closingOnly() || startAtReviews() ? 'FREE Consultation · FREE Demo · FREE Trial · 24×7 support in English & Hindi' : training() ? 'Discuss course formats, upcoming batches and a cohort for your team.' : 'FREE Consultation · Discuss your design and deployment with XcellHost.' }}</p>
         }
       </div>
       <div class="default-actions">
         <button class="btn btn-primary" type="button" (click)="request()">Request a callback</button>
-        <button class="btn btn-ghost" type="button" (click)="request(true)">{{ consultationDescription() ? 'Request a quote' : '⚡ Buy Now' }}</button>
+        @if (dedicatedServersClosing()) {
+          <a class="btn btn-ghost" routerLink="/bare-metal-servers/checkout">&#9889; Buy Now</a>
+        } @else {
+          <button class="btn btn-ghost" type="button" (click)="request(true)">{{ consultationDescription() ? 'Request a quote' : '⚡ Buy Now' }}</button>
+        }
         <button class="btn btn-ghost" type="button" (click)="document('infosheet')">↓ Infosheet</button>
         <button class="btn btn-ghost" type="button" (click)="document('presentation')">▣ Presentation</button>
         <a class="btn btn-ghost" [href]="whatsapp()" target="_blank" rel="noopener noreferrer">Talk on WhatsApp</a>
@@ -55,7 +61,7 @@
       </div>
       <a class="pp-cta-buddha-link" routerLink="/company/support-overview" aria-label="Visit XcellHost customer support"><img class="pp-cta-buddha" src="/assets/images/laughing-buddha-white-text-transparent.png" alt="XcellHost customer support" width="104" height="104" loading="lazy" /></a>
     </section>
-    @if (closingOnly()) {
+    @if (closingOnly() || startAtReviews()) {
       <div class="pp-proof"><span>🏅 ISO 27001</span><span>🏅 ISO 20000-1</span><span>🤝 Microsoft Gold Partner</span><span>🕰 Since 1999</span><span>🔒 Secure Payments — UPI · Cards · NetBanking</span></div>
     } @else {
       <div class="pp-proof"><span>ISO 27001</span><span>ISO 20000-1</span><span>Since 1999</span><span>INR billing · GST invoices</span></div>

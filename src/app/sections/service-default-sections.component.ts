@@ -1,3 +1,4 @@
+import { DEDICATED_SERVERS_FAQS } from '../data/bare-metal-servers-faq.data';
 import { SMART_MANUFACTURING_FAQS } from '../data/smart-manufacturing-faqs.data';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -26,6 +27,8 @@ export class ServiceDefaultSectionsComponent {
   readonly contentSlug = input('');
   readonly training = input(false);
   readonly platform = input(false);
+  readonly startAtReviews = input(false);
+  readonly dedicatedServersClosing = computed(() => this.startAtReviews() && this.pageSlug() === 'bare-metal-servers');
   readonly closingOnly = input(false);
   readonly consultationDescription = input('');
   private readonly products = inject(ProductPageService);
@@ -66,12 +69,14 @@ export class ServiceDefaultSectionsComponent {
     ['Logging & retention', 'Agree log collection, retention and access requirements for your environment.'],
     ['Service responsibilities', 'Review provider dependencies, support coverage and compliance requirements before deployment.'],
   ]);
-  readonly faqs = computed(() => (this.contentSlug() === 'smart-manufacturing' ? SMART_MANUFACTURING_FAQS : this.platform() ? GCP_SERVICE_FAQS : this.contentSlug() === 'ai-training-chartered-accountants' ? ACCOUNTANT_TRAINING_FAQS : SERVICE_DEFAULT_FAQS[this.contentSlug() || this.pageSlug()]) ?? [
+  readonly faqs = computed(() => this.dedicatedServersClosing() ? DEDICATED_SERVERS_FAQS : (this.contentSlug() === 'smart-manufacturing' ? SMART_MANUFACTURING_FAQS : this.platform() ? GCP_SERVICE_FAQS : this.contentSlug() === 'ai-training-chartered-accountants' ? ACCOUNTANT_TRAINING_FAQS : SERVICE_DEFAULT_FAQS[this.contentSlug() || this.pageSlug()]) ?? [
     [`How do I get started with ${this.name()}?`, 'Request a consultation to discuss your requirements, available options and a quotation.'],
     ['How do I confirm pricing?', 'Review the options on this page and request a quotation from XcellHost. Confirm scope and applicable taxes before ordering.'],
   ]);
-  readonly reviews = computed(() => CUSTOMER_TESTIMONIALS[this.pageSlug()] || ENDPOINT_CUSTOMER_TESTIMONIALS);
-  readonly attributedReviews = computed(() => !CUSTOMER_TESTIMONIALS[this.pageSlug()]?.length);
+  readonly reviews = computed(() => this.dedicatedServersClosing()
+    ? this.products.build({ name: 'Bare Metal Servers', cat: 'Cloud' }).reviews.map(review => ({ ...review, rating: review.stars }))
+    : CUSTOMER_TESTIMONIALS[this.pageSlug()] || ENDPOINT_CUSTOMER_TESTIMONIALS);
+  readonly attributedReviews = computed(() => !this.dedicatedServersClosing() && !CUSTOMER_TESTIMONIALS[this.pageSlug()]?.length);
   readonly whatsapp = computed(() => 'https://wa.me/918657032540?text=' + encodeURIComponent('I would like to discuss ' + this.name()));
   readonly email = computed(() => 'mailto:sales@xcellhost.cloud?subject=' + encodeURIComponent(this.name() + ' enquiry'));
   readonly stars = [1, 2, 3, 4, 5];

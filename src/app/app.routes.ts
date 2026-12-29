@@ -530,6 +530,19 @@ export const routes: Routes = [
   { path: 'microsoft-365-governance', title: 'Microsoft 365 Governance India | XcellHost', loadComponent: () => import('./pages/microsoft-365-governance.page').then(m => m.Microsoft365GovernancePage) },
   { path: 'azure-ai-foundry-copilot-studio', title: 'Azure AI Foundry & Copilot Studio India | XcellHost', loadComponent: () => import('./pages/azure-ai-foundry-copilot-studio.page').then(m => m.AzureAiFoundryCopilotStudioPage) },
   { path: 'cloud-native-security-platform', title: 'Cloud Native Security Platform (CNAPP) India | XcellHost', loadComponent: () => import('./pages/cloud-native-security-platform.page').then(m => m.CloudNativeSecurityPlatformPage) },
+  {
+    path: 'unified-security-&-compliance-intelligence-platform',
+    title: 'Unified Security & Compliance Intelligence Platform | XcellHost',
+    data: {
+      suppliedPageSlug: 'unified-security-&-compliance-intelligence-platform',
+      pageTitle: 'Unified Security & Compliance Intelligence Platform | XcellHost',
+      searchTitle: 'Unified Security & Compliance Intelligence Platform',
+      searchDescription: 'Connect cloud security findings, risk management and audit evidence across ISO 27001, SOC 2, DPDPA and other frameworks.',
+      completeSuppliedContent: true,
+      startAtReviews: true,
+    },
+    loadComponent: () => import('./pages/supplied-content.page').then(m => m.SuppliedContentPage),
+  },
   { path: 'digital-twin', title: 'Digital Twin as a Service India | XcellHost', loadComponent: () => import('./pages/digital-twin.page').then(m => m.DigitalTwinPage) },
   { path: 'plantops', redirectTo: 'plantops360', pathMatch: 'full' },
   { path: 'plantops-360', redirectTo: 'plantops360', pathMatch: 'full' },
@@ -603,7 +616,7 @@ export const routes: Routes = [
   { path: 'finland-go-to-market-strategy', title: 'Finland Go-to-Market Strategy | XcellHost', loadComponent: () => import('./pages/finland-go-to-market.page').then(m => m.FinlandGoToMarketPage) },
   ...[
     'Algeria', 'Austria', 'Bhutan', 'Botswana', 'Burkina Faso', 'Estonia', 'Georgia',
-    'Jordan', 'Kyrgyzstan', 'Madagascar', 'Mali', 'Mauritania', 'Namibia', 'Nepal', 'Serbia', 'South Korea',
+    'Jordan', 'Kyrgyzstan', 'Latvia', 'Madagascar', 'Mali', 'Mauritania', 'Namibia', 'Nepal', 'Serbia', 'South Korea',
     'Sri Lanka', 'Ukraine',
     'Gujarat', 'Maharashtra', 'Uttar Pradesh',
   ].map(market => {

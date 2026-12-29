@@ -1,6 +1,19 @@
 // Original FAQs from the supplied AI Training and Cloud Connectivity pages.
 import { Faq } from './models';
 export const SERVICE_DEFAULT_FAQS: Record<string, Faq[]> = {
+  "unified-security-&-compliance-intelligence-platform": [
+    ['Is this still a GRC platform?','Yes. GRC, meaning controls, policies, risks, vendors and audits, is the foundation. Live security signals from cloud, data and vulnerability tools are added on top.'],
+    ['What is the Unified Security & Compliance Intelligence Platform?','A single platform that links compliance controls to live security findings and auditor-ready evidence, so your compliance status reflects what is actually happening in your systems.'],
+    ['How is it different from a traditional GRC tool?','Traditional GRC tools track documents and checklists. This platform also discovers assets, finds misconfigurations and vulnerabilities, and links each finding to the controls and risks it affects.'],
+    ['Do we have to replace our existing security tools?','No. It connects to the tools you already use through integrations and pulls their findings into one view.'],
+    ['Which frameworks are supported?','More than 40, including DPDPA, ISO 27001:2022, SOC 2, GDPR, HIPAA, PCI DSS, NIST CSF 2.0, NIST 800-171, CIS v8, IEC 62443, ISO 42001, RBI and SEBI CSCRF. Controls are mapped once and reused.'],
+    ['How long does it take to become audit-ready?','Usually 4 to 6 weeks, depending on your starting point. The certificate itself is issued by an independent auditor.'],
+    ['Can experts run the programme for us?','Yes. In the expert-managed model, consultants run the gap assessment, write policies, prepare audit documents, hold a weekly session and run an internal audit.'],
+    ['What do the AI agents do?','They collect evidence, profile risks, analyse vendor reports and prepare auditor request lists. A named expert reviews their output.'],
+    ['Where is our data kept?','Credentials stay in your own infrastructure and are not held in a central store. XcellHost can host supporting services in India.'],
+    ['Can MSPs and resellers offer it?','Yes. It supports multi-tenant, white-label delivery, and XcellHost acts as the delivery partner.'],
+    ['How do we start?','Book a 30-minute demo. We run a quick gap check on the framework you need and share a readiness plan and pricing.']
+  ],
   "ai-training-educators": [
     [
       "Will AI replace teachers?",

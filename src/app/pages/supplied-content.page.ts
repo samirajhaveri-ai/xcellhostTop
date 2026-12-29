@@ -51,7 +51,12 @@ interface ImportedPageWindow extends Window {
       scrolling="no"
       (load)="onLoad()"
     ></iframe>
-    @if (!completeSuppliedContent) {
+    @if (slug === 'latvia-go-to-market-strategy') {
+      <xh-service-default-sections name="Dedicated Servers" pageSlug="bare-metal-servers" [startAtReviews]="true" />
+    } @else if (startAtReviews) {
+      <xh-service-default-sections [name]="pageName" [pageSlug]="slug" [startAtReviews]="true"
+        consultationDescription="Book a demo and discuss your audit readiness with XcellHost." />
+    } @else if (!completeSuppliedContent) {
       <xh-insights-section [pageSlug]="slug" />
     } @else if (closingConsultation) {
       <div class="closing-insights">
@@ -87,6 +92,7 @@ export class SuppliedContentPage implements AfterViewInit, OnDestroy {
   private readonly cleanup: Array<() => void> = [];
 
   readonly slug = String(this.route.snapshot.data['suppliedPageSlug'] || '');
+  readonly startAtReviews = this.route.snapshot.data['startAtReviews'] === true;
   readonly completeSuppliedContent = this.route.snapshot.data['completeSuppliedContent'] === true;
   readonly closingConsultation: string = this.route.snapshot.data['closingConsultation'] ?? '';
   readonly pageName = String(this.route.snapshot.data['searchTitle'] || this.route.snapshot.data['pageTitle'] || 'XcellHost');

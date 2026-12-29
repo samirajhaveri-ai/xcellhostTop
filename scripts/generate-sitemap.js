@@ -29,6 +29,7 @@ const slugify = name => {
   const normalized = name.toLowerCase().trim();
   if (normalized === 'erpnext hosting') return 'erp-next-hosting';
   if (normalized === 'xcellsoc') return 'soc-as-a-services';
+  if (normalized === 'unified security & compliance intelligence platform') return 'unified-security-&-compliance-intelligence-platform';
   return normalized.replace(/&/g, 'and').replace(/[().,/]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 };
 const paths = new Set();

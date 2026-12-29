@@ -21,6 +21,7 @@ function loadTypeScriptModule(filename) {
 function slugify(name) {
   const normalized = name.toLowerCase().trim();
   if (normalized === 'xcellsoc') return 'soc-as-a-services';
+  if (normalized === 'unified security & compliance intelligence platform') return 'unified-security-&-compliance-intelligence-platform';
   return normalized
     .replace(/&/g, 'and')
     .replace(/[().,/]/g, '')

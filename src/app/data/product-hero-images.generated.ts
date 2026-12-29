@@ -71,7 +71,7 @@ export const PRODUCT_HERO_IMAGES: Readonly<Record<string, string>> = {
   "WAAP as-a-Service": "/assets/images/product-intros/reference-cf3920661ca8.png",
   "Managed Microsoft Sentinel": "/assets/images/product-intros/reference-c288aa66a0f4.png",
   "DevSecOps as a Service": "/assets/images/product-intros/reference-182fce598601.png",
-  "Unified Security Platform": "/assets/images/product-intros/reference-6360ef80a6c9.png",
+  "Unified Security & Compliance Intelligence Platform": "/assets/images/product-intros/reference-6360ef80a6c9.png",
   "Cyber Security Audit": "/assets/images/product-intros/reference-4eccce0b50d8.jpg",
   "ISO 27001 Consulting": "/assets/images/product-intros/reference-edb9f2f65682.png",
   "Compliance Consulting": "/assets/images/product-intros/reference-a7b08ccc19ae.jpg",

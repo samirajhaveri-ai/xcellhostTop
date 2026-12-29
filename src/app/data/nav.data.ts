@@ -3036,6 +3036,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "pill": null,
                 "desc": "Protect cloud workloads, containers, identities and code with one CNAPP"
               },
+              {
+                "title": "Unified Security & Compliance Intelligence Platform",
+                "href": "/unified-security-&-compliance-intelligence-platform",
+                "pill": null,
+                "desc": "Connect security findings to compliance controls and audit evidence."
+              },
             ]
           }
         ]
@@ -5850,6 +5856,12 @@ export const MEGA_MENU: MenuTop[] = [
                 "href": "/laos-go-to-market-strategy",
                 "pill": null,
                 "desc": "Market analysis, entry options and revenue modelling for Laos."
+              },
+              {
+                "title": "Latvia Go-to-Market Strategy",
+                "href": "/latvia-go-to-market-strategy",
+                "pill": null,
+                "desc": "Market analysis, entry options and revenue modelling for Latvia."
               },
               {
                 "title": "Madagascar Go-to-Market Strategy",
