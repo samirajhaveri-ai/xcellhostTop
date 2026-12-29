@@ -1349,42 +1349,6 @@ export const SERVICES_RICH: Record<string, ServiceRich> = {
       ]
     ]
   },
-  "unified security platform": {
-    "price": "Custom plans",
-    "ov": "Ten security products, ten consoles, ten renewal dates — and gaps between all of them. The Unified Security Platform consolidates protection, detection and response into one managed stack, replacing manual security work with a single accountable service.",
-    "f": [
-      [
-        "One platform",
-        "Endpoint, email, network and cloud protection unified"
-      ],
-      [
-        "One console",
-        "A single pane instead of tool sprawl"
-      ],
-      [
-        "Managed end-to-end",
-        "XcellHost operates the entire stack"
-      ],
-      [
-        "Consolidated cost",
-        "Replace multiple licences with one subscription"
-      ]
-    ],
-    "q": [
-      [
-        "Which tools does it replace?",
-        "Typically standalone AV, EDR, email security, and monitoring point-products — a consolidation assessment maps it exactly."
-      ],
-      [
-        "Is migration disruptive?",
-        "A phased rollout runs new protection in parallel before old tools are retired."
-      ],
-      [
-        "Who responds to incidents?",
-        "Our SOC — detection to containment, under one SLA."
-      ]
-    ]
-  },
   "ctem": {
     "price": "Subscription plans",
     "ov": "Annual pen-tests give you a photo; attackers work with a video. Continuous Threat Exposure Management keeps discovering, validating and prioritising your exposures all year — so the vulnerabilities that matter get fixed before they are found by someone else.",

@@ -843,10 +843,10 @@ export const DIRECTORY: DirectoryEntry[] = [
     "group": "Security Operations"
   },
   {
-    "name": "Unified Security Platform",
-    "desc": "One platform that replaces manual security work",
+    "name": "Unified Security & Compliance Intelligence Platform",
+    "desc": "Connect security findings to compliance controls and audit evidence.",
     "cat": "Security",
-    "group": "Security Operations"
+    "group": "Cloud Security"
   },
   {
     "name": "DPDPA Platform & Consulting",

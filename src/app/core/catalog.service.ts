@@ -12,6 +12,7 @@ export function slugify(name: string): string {
   if (name.toLowerCase().trim() === "erpnext hosting") return "erp-next-hosting";
   // XcellSOC uses the SOC as a services product URL.
   if (name.toLowerCase().trim() === 'xcellsoc') return 'soc-as-a-services';
+  if (name.toLowerCase().trim() === 'unified security & compliance intelligence platform') return 'unified-security-&-compliance-intelligence-platform';
   return name
     .toLowerCase()
     .replace(/&/g, 'and')
