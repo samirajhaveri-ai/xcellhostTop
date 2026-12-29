@@ -165,15 +165,16 @@
                   [routerLink]="advertisement.href"
                   [attr.aria-label]="advertisement.cta + ': ' + advertisement.title"
                 >
+                  @let banner = isCaseStudy ? caseStudyImages[advertisement.href] : undefined;
                   @if (!advertisement.imageOnly) {
-                    <span class="article-blog-ad-label">{{ advertisement.label }}</span>
+                    <span class="article-blog-ad-label" [class.banner-label]="!!banner">{{ advertisement.label }}</span>
                   }
                   <span class="article-blog-ad-art">
                     <img
-                      [src]="advertisement.image"
+                      [src]="banner ?? advertisement.image"
                       [alt]="advertisement.imageAlt"
-                      width="600"
-                      height="500"
+                      [width]="banner ? 1672 : 600"
+                      [height]="banner ? 941 : 500"
                       loading="lazy"
                       (error)="useBlogAdvertisementFallback($event)"
                     />

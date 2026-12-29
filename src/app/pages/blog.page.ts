@@ -220,6 +220,13 @@ export class BlogPage implements OnDestroy {
       `Hi XcellHost, I have just read "${this.post()?.title ?? 'your insights'}" and would like to talk.`
     )
   );
+  readonly caseStudyImages: Partial<Record<string, string>> = {
+    '/cloud-backup': '/assets/images/managed-cloud-backup-premium.png',
+    '/vapt-services': '/assets/images/vapt-services-premium.png',
+    '/managed-detection-response': '/assets/images/managed-detection-and-response-premium.png',
+    '/cloud-security-assessment': '/assets/images/cloud-security-assessment-premium.png',
+  };
+
   readonly blogAdvertisements = computed(() => {
     const post = this.post();
     return post && !this.isBlog ? getBlogAdvertisements(post) : [];

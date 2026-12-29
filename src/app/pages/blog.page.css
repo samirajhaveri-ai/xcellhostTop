@@ -448,6 +448,11 @@
 
 .xh-blog-article .article-blog-ad-copy i { font-style: normal; font-size: 16px; }
 
+.xh-blog-article .article-blog-ad-label.banner-label {
+  left: auto;
+  right: 9px;
+}
+
 .xh-blog-article .article-blog-ad-label {
   position: absolute;
   z-index: 2;
