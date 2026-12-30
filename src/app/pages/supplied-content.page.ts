@@ -9,7 +9,7 @@ import {
   inject,
 } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 
 import { CartService } from '../core/cart.service';
 import { BannerActionsService } from '../core/banner-actions.service';
@@ -42,7 +42,7 @@ interface ImportedPageWindow extends Window {
 @Component({
   selector: 'xh-supplied-content-page',
   standalone: true,
-  imports: [RouterLink, InsightsSectionComponent, ServiceDefaultSectionsComponent],
+  imports: [InsightsSectionComponent, ServiceDefaultSectionsComponent],
   template: `
     <iframe
       #frame
