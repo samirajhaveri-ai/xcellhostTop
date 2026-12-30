@@ -179,14 +179,25 @@ nav.mm{display:flex;gap:2px;margin-left:10px}
 @media(max-width:860px){.ov{grid-template-columns:1fr}}
 
 /* flow */
-.steps4{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.s4{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
-.s4:hover{transform:translateY(-4px);box-shadow:var(--shadow-h)}
-.s4 .n{font-family:var(--disp);font-size:34px;font-weight:800;color:var(--blue-soft);-webkit-text-stroke:1.5px var(--blue);line-height:1}
-.s4 h3{font-size:16px;margin:10px 0 4px}
-.s4 p{font-size:13px;color:var(--slate)}
-@media(max-width:1000px){.steps4{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.steps4{grid-template-columns:1fr}}
+#how .workflow{display:grid;gap:22px;list-style:none}
+#how .workflow>li{display:grid;grid-template-columns:1fr 46%;align-items:center;gap:4%}
+#how .workflow>li,#how .guide article{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,36px);box-shadow:var(--shadow)}
+#how h3{display:flex;align-items:center;gap:12px;font-size:clamp(19px,2vw,24px)}
+#how h3 span{background:var(--blue-soft);color:var(--blue);font:600 16px var(--mono);padding:9px;border-radius:10px}
+#how li p,#how ul{font-size:16px;color:var(--slate);line-height:1.6}
+#how li p{margin:14px 0}
+#how ul{list-style:disc;padding-left:20px}
+#how ul li+li{margin-top:9px}
+#how li::marker{color:var(--blue)}
+#how strong{color:var(--ink)}
+#how li a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in}
+#how li a:hover,#how li a:focus-visible{outline:2px solid var(--blue)}
+#how img{display:block;width:100%;height:auto}
+#how .guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+#how .guide article{display:block;padding:24px}
+#how .guide h3{font-size:19px;margin-bottom:10px}
+#how .guide p{font-size:16px;color:var(--slate)}
+@media(max-width:800px){#how .guide,#how .workflow>li{grid-template-columns:1fr;gap:20px}}
 
 /* demo */
 .demo{display:grid;grid-template-columns:320px 1fr;gap:22px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
@@ -582,13 +593,101 @@ footer .disc{font-size:12px;color:#8ea4c8;margin-top:12px;max-width:860px}
 
 <!-- HOW IT WORKS -->
 <section class="sec ice" id="how"><div class="wrap">
-  <div class="sh rv"><div class="eyebrow">How it works</div><h2>From FIR to action in <span class="acc">five governed steps</span></h2><p>Every investigation follows the same auditable path. Nothing is acted on until an officer has reviewed it.</p></div>
-  <div class="steps4">
-    <div class="s4 rv"><div class="n">01</div><h3>FIR / Complaint</h3><p>Case opened and linked to the FIR number and IT Act sections.</p></div>
-    <div class="s4 rv"><div class="n">02</div><h3>Collect</h3><p>Posts, media, profiles and records captured and hashed at source.</p></div>
-    <div class="s4 rv"><div class="n">03</div><h3>Analyse &amp; link</h3><p>Deepfake detectors, OSINT modules and link analysis run in parallel.</p></div>
-    <div class="s4 rv"><div class="n">04</div><h3>IO review</h3><p>The Investigating Officer verifies every lead before it moves.</p></div>
-    <div class="s4 rv"><div class="n">05</div><h3>Evidence &amp; action</h3><p>Hashed bundle, forensic report, takedown or arrest action.</p></div>
+  <div class="sh rv">
+    <div class="eyebrow">How it works</div>
+    <h2>From a watch list to <span class="acc">a case</span></h2>
+    <p>FaceOff checks social media and news for local reports, groups duplicate posts and puts the most serious alerts first. An officer decides what needs action.</p>
+  </div>
+  <ol class="workflow">
+    <li>
+      <div>
+        <h3><span>01</span>Set up a watch list</h3>
+        <p>Create one list per topic. For example, a district team tracking road closures could start with ?roadblock? and ?traffic diversion?.</p>
+        <ul>
+          <li><strong>Add keywords.</strong> Include local spellings and the words people use in each language.</li>
+          <li><strong>Choose sources.</strong> Select X, Instagram, Facebook, YouTube or news sites and limit results to your area.</li>
+          <li><strong>Set the priority.</strong> Mark a list as Urgent so FaceOff searches it first. Exclude words that keep bringing in unrelated posts.</li>
+        </ul>
+      </div>
+      <a href="/assets/faceoff/watch-lists.jpg" target="_blank" rel="noopener" aria-label="Open full-size screenshot of watch list with platform, priority, location and keyword settings in a new tab">
+        <img src="/assets/faceoff/watch-lists.jpg" width="2040" height="1360" loading="lazy" alt="Watch list with platform, priority, location and keyword settings">
+      </a>
+    </li>
+    <li>
+      <div>
+        <h3><span>02</span>Find priority posts</h3>
+        <p>The Overview dashboard ranks matching posts by severity and groups copies of the same message so you can review it once.</p>
+        <ul>
+          <li><strong>Narrow the results.</strong> Choose a time range, keyword or district. The counts update with your filters.</li>
+          <li><strong>Explore a topic.</strong> Select a count to read the posts behind it and see which platforms they came from.</li>
+          <li><strong>Trace a shared message.</strong> Open a post group to see who posted it first, who shared it and when.</li>
+        </ul>
+      </div>
+      <a href="/assets/faceoff/overview.jpg" target="_blank" rel="noopener" aria-label="Open full-size screenshot of overview dashboard with district filters, topic counts and ranked posts in a new tab">
+        <img src="/assets/faceoff/overview.jpg" width="1972" height="1360" loading="lazy" alt="Overview dashboard with district filters, topic counts and ranked posts">
+      </a>
+    </li>
+    <li>
+      <div>
+        <h3><span>03</span>Review each alert</h3>
+        <p>Open To check to see alerts awaiting review. FaceOff scores each post from 0 to 100 and highlights the words that raised its risk score.</p>
+        <ul>
+          <li><strong>Check the priority.</strong> A group?s importance score combines risk and how widely the message spread. Alerts start at 60 and become urgent at 80. Each team receives up to 20 alerts a day.</li>
+          <li><strong>Read the context.</strong> Compare the flagged words with the original post and its comments.</li>
+          <li><strong>Make a decision.</strong> Mark the alert as Threat or Safe. Your decision overrides the rating. A high score alone does not establish wrongdoing.</li>
+          <li><strong>Follow up.</strong> Email an officer or open the post group to save proof and start a case.</li>
+        </ul>
+      </div>
+      <a href="/assets/faceoff/alerts.jpg" target="_blank" rel="noopener" aria-label="Open full-size screenshot of alert with a severity score, matching words and review options in a new tab">
+        <img src="/assets/faceoff/alerts.jpg" width="1598" height="1054" loading="lazy" alt="Alert with a severity score, matching words and review options">
+      </a>
+    </li>
+    <li>
+      <div>
+        <h3><span>04</span>Examine a profile or post</h3>
+        <p>Use Get profile or post to examine an account or a single post on Instagram, Facebook or X.</p>
+        <ul>
+          <li><strong>Choose what to collect.</strong> Enter a username or paste a link. For a profile, choose a date range and whether to include tagged posts.</li>
+          <li><strong>Review the results.</strong> Read comments and check interactions. FaceOff can only show what the platform makes visible to the account.</li>
+          <li><strong>Watch for updates.</strong> Choose how often to check a profile. FaceOff saves new posts even when they fall outside your watch lists.</li>
+        </ul>
+      </div>
+      <a href="/assets/faceoff/profile-search.jpg" target="_blank" rel="noopener" aria-label="Open full-size screenshot of profile and post search with date range and tagged post options in a new tab">
+        <img src="/assets/faceoff/profile-search.jpg" width="1598" height="1088" loading="lazy" alt="Profile and post search with date range and tagged post options">
+      </a>
+    </li>
+    <li>
+      <div>
+        <h3><span>05</span>Save proof and open a case</h3>
+        <p>Review the profile results before acting. Comments, tags and follows show interactions, but they cannot establish a personal relationship or guilt.</p>
+        <ul>
+          <li><strong>Save proof first.</strong> FaceOff stores a screenshot, the post text, its timestamp and an integrity code. It checks every six hours for edits or deletion.</li>
+          <li><strong>Assign the case.</strong> Open a case from the post group, choose an officer, set a deadline and add notes for the next shift.</li>
+          <li><strong>Share findings.</strong> Download a PDF report or export records to Excel. Schedule daily or weekly reports by email.</li>
+        </ul>
+      </div>
+      <a href="/assets/faceoff/profile-results.jpg" target="_blank" rel="noopener" aria-label="Open full-size profile results in a new tab">
+        <img src="/assets/faceoff/profile-results.jpg" width="1598" height="1261" loading="lazy" alt="Profile results with post and comment counts, interactions and the Download button">
+      </a>
+    </li>
+  </ol>
+  <div class="guide">
+    <article>
+      <h3>How soon do posts appear?</h3>
+      <p>Allow <strong>10 minutes to an hour</strong> for urgent topics. Other topics can take several hours. FaceOff checks quiet topics less often and resumes the usual schedule when a new post appears.</p>
+    </article>
+    <article>
+      <h3>What can FaceOff see?</h3>
+      <p>FaceOff collects public posts and content visible to the signed-in account. It cannot read private chats or guarantee that every post will appear. Use <strong>Trends</strong> to spot new keywords and update your watch lists.</p>
+    </article>
+    <article>
+      <h3>Who responds to complaints?</h3>
+      <p>Officers can assign, answer or close complaints. One person drafts a reply and another approves it. An officer then publishes it from the official account. <strong>FaceOff never posts automatically.</strong></p>
+    </article>
+    <article>
+      <h3>How long are records kept?</h3>
+      <p>Set routine post retention to <strong>7, 14 or 30 days</strong>. Users receive a download notice at least 12 hours before deletion. Saved proof, reports and posts linked to cases, replies or handled complaints remain available.</p>
+    </article>
   </div>
 </div></section>
 
