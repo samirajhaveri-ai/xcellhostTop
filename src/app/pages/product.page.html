@@ -7,7 +7,6 @@
     </div>
   } @else if (serviceSlug === 'brand-monitoring-and-takedown' || serviceSlug === 'attack-surface-monitoring' || serviceSlug === 'ai-soc') {
     <xh-imported-interactive-content [source]="serviceSlug" />
-    <xh-insights-section [pageSlug]="serviceSlug" />
     <xh-service-default-sections [name]="v.name" [pageSlug]="serviceSlug" [closingOnly]="true" />
   } @else if (slug() === 'cloud-object-storage') {
     <div class="ppage as-page" id="ppage">
@@ -313,7 +312,7 @@
       <xh-cloud-repatriation-source view="hero" />
     }
     @if (slug() === 'microsoft-security-posture-management') {
-      <xh-cloud-security-posture-source
+      <xh-cloud-security-posture-source data-page-insights data-page-start
         (infosheetRequested)="requestDoc('infosheet', $event)"
         (tourRequested)="openProductScreenshotTour()"
       />
@@ -6903,6 +6902,7 @@
         @if (isTally()) {
           <div class="pp-sec" id="tallyInsights">Insights</div>
         }
+        @if (!heroOnly() && slug() !== 'acronis-xdr') {
         <div id="ppBlog" [style.margin-top.px]="slug() === 'performance-cloud' || slug() === 'ai-chat-bot' || slug() === 'gpu-clusters' || slug() === 'managed-devops' || slug() === 'microsoft-365-training' || slug() === 'microsoft-copilot-training' || slug() === 'acronis-mdr' ? 56 : null" [class.scrutiny-dlp-insights]="slug() === 'scrutiny-dlp'" [class.vortex-seg-insights]="slug() === 'vortex-seg'"><xh-insights-section [pageSlug]="slug()" [videos]="videosInInsights() ? productInsightVideos() : null" /></div>
 
         @if (slug() !== 'microsoft-entra-id') {
@@ -6972,6 +6972,7 @@
             ><span>🤝 Microsoft Gold Partner</span><span>🕰 Since 1999</span
             ><span>🔒 Secure Payments — UPI · Cards · NetBanking</span>
           </div>
+        }
         }
         </div>
       </div>

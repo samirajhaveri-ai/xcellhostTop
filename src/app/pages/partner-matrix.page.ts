@@ -1,3 +1,4 @@
+import { InsightsSectionComponent } from '../sections/insights-section.component';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
@@ -31,7 +32,7 @@ function contactImage(name: string): string {
 @Component({
   selector: 'xh-partner-matrix-page',
   standalone: true,
-  imports: [RouterLink],
+  imports: [InsightsSectionComponent, RouterLink],
   templateUrl: './partner-matrix.page.html',
   styleUrl: './partner-matrix.page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -275,7 +275,7 @@ import { SMB_SOCIAL_PREVIEWS } from '../data/smb-social-previews.data';
 import { PAGE_SEO } from '../data/page-seo.data';
 import { TSPLUS_REMOTE_ACCESS_EXPERIENCES } from '../data/tsplus-demo.data';
 import { EmailSignatureContentComponent } from '../sections/email-signature-content.component';
-import { ChangeDetectionStrategy, Component, HostListener, computed, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, computed, effect, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { DomSanitizer, SafeHtml, SafeResourceUrl } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -2277,6 +2277,7 @@ interface ProductTourSlide {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class ProductPageComponent {
+  readonly heroOnly = input(false);
   private readonly topics = inject(CallbackTopicService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);

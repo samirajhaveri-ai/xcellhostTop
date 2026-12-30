@@ -1,3 +1,4 @@
+import { InsightsSectionComponent } from '../sections/insights-section.component';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -9,7 +10,7 @@ import { filterMarketplaceListings, MARKETPLACE_CATEGORIES, MarketplaceCategoryI
 @Component({
   selector: 'xh-explore-marketplace-page',
   standalone: true,
-  imports: [RouterLink],
+  imports: [InsightsSectionComponent, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './explore-marketplace.page.html',
   styleUrl: './explore-marketplace.page.css',

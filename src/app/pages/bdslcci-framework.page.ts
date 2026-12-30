@@ -20,7 +20,7 @@ import { ServiceDefaultSectionsComponent } from '../sections/service-default-sec
     <xh-service-default-sections
       name="BDSLCCI"
       [pageSlug]="slug"
-      [closingOnly]="true"
+      [closingOnly]="true" [includeInsights]="false"
     />
   `,
   styles: [`iframe { display: block; width: 100%; min-height: 600px; border: 0; }`],

@@ -6,7 +6,7 @@ import { ImportedInteractiveContentComponent } from '../sections/imported-intera
   selector: 'xh-digicert-catalogue-page',
   standalone: true,
   imports: [ImportedInteractiveContentComponent],
-  template: '<xh-imported-interactive-content source="digicert-catalogue" />',
+  template: '<xh-imported-interactive-content data-page-start source="digicert-catalogue" />',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DigicertCataloguePage {

@@ -6,6 +6,14 @@
 }
 
 <router-outlet />
+@for (closing of pageClosing(); track closing.path) {
+  @if (closing.start) {
+    <xh-service-default-sections [name]="closing.name" [pageSlug]="closing.slug" [closingOnly]="true"
+      [includeInsights]="closing.insights" />
+  } @else {
+    <xh-insights-section [pageSlug]="closing.slug" [useLatestIfEmpty]="true" />
+  }
+}
 <xh-christmas-effects />
 
 @if (routeSeoSummary(); as summary) {

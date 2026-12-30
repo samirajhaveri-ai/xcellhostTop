@@ -10,7 +10,7 @@ import { InsightsSectionComponent } from '../sections/insights-section.component
   imports: [ImportedInteractiveContentComponent, InsightsSectionComponent, ServiceDefaultSectionsComponent],
   template: `<xh-imported-interactive-content source="cybird-services" />
     <xh-insights-section pageSlug="vendor-partners/cybird" />
-    <xh-service-default-sections name="Cybird Services" pageSlug="vendor-partners/cybird" [closingOnly]="true" />`,
+    <xh-service-default-sections name="Cybird Services" pageSlug="vendor-partners/cybird" [closingOnly]="true" [includeInsights]="false" />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CybirdServicesPage {

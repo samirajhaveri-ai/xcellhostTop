@@ -1,3 +1,4 @@
+import { InsightsSectionComponent } from '../sections/insights-section.component';
 import { Component, ElementRef, OnDestroy, ViewChild, inject } from '@angular/core';
 import { SeoService } from '../core/seo.service';
 import { DocRequestService, DocKind } from '../core/doc-request.service';
@@ -7,11 +8,13 @@ import { CallbackTopicService } from '../overlays/callback-topic.service';
 @Component({
   selector: 'xh-microsoft-365-business-standard-no-teams-page',
   standalone: true,
+  imports: [InsightsSectionComponent],
   template: `
     <main aria-label="Microsoft 365 Business Standard without Teams">
       <iframe #frame src="/microsoft-365-business-standard-no-teams-content.html"
         title="Microsoft 365 Business Standard without Teams details"
         (load)="onLoad()"></iframe>
+      <xh-insights-section />
       <div class="detail-cta-wrap">
         <div class="pp-cta" id="lead">
           <div>

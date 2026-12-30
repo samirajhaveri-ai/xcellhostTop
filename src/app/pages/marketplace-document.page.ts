@@ -1,3 +1,4 @@
+import { InsightsSectionComponent } from '../sections/insights-section.component';
 import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, HostListener, NgZone, OnDestroy, ViewChild, inject } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -18,7 +19,7 @@ interface MarketplaceDocumentData {
 @Component({
   selector: 'xh-marketplace-document-page',
   standalone: true,
-  imports: [RouterLink],
+  imports: [InsightsSectionComponent, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h1 class="visually-hidden">{{ page.heading }}</h1>
@@ -26,6 +27,7 @@ interface MarketplaceDocumentData {
     <iframe #frame [src]="documentUrl" [title]="page.heading" (load)="onLoad($event)"
       [style.height.px]="usesSiteShell ? frameHeight : null" [attr.scrolling]="usesSiteShell ? 'no' : null"></iframe>
     @if (page.canonicalPath !== '/cloud-marketplace') {
+      <xh-insights-section />
       <section class="marketplace-support wrap" aria-labelledby="marketplaceSupportTitle">
         <div class="pp-cta">
           <div>

@@ -11,7 +11,7 @@ import { GpuLeadHeroComponent } from '../sections/gpu-lead-hero.component';
     <iframe src="/nvidia-h200-content.html" title="NVIDIA H200 Cloud GPU introduction" scrolling="no" (load)="onLoad($event, 'hero')"></iframe>
     <iframe src="/nvidia-h200-content.html" title="NVIDIA H200 Cloud GPU overview" scrolling="no" (load)="onLoad($event, 'overview')"></iframe>
     <xh-gpu-lead-hero slug="nvidia-h200" productName="NVIDIA H200" />
-    <iframe src="/nvidia-h200-content.html" title="NVIDIA H200 Cloud GPU details" scrolling="no" (load)="onLoad($event, 'details')"></iframe>
+    <iframe data-page-insights data-page-start src="/nvidia-h200-content.html" title="NVIDIA H200 Cloud GPU details" scrolling="no" (load)="onLoad($event, 'details')"></iframe>
   `,
   styles: [`
     :host { display: block; width: 100%; overflow: hidden; }

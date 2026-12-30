@@ -1,5 +1,6 @@
+import { CatalogService } from './core/catalog.service';
 import { DOCUMENT } from '@angular/common';
-import { afterNextRender, ApplicationRef, ChangeDetectionStrategy, Component, DestroyRef, inject, PendingTasks, signal } from '@angular/core';
+import { afterNextRender, ApplicationRef, ChangeDetectionStrategy, Component, DestroyRef, inject, makeStateKey, PendingTasks, signal, TransferState } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRouteSnapshot, NavigationEnd, NavigationStart, Router, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
@@ -37,6 +38,21 @@ import {
   PromoBarComponent,
   UtilityBarComponent,
 } from './layout';
+
+import { InsightsSectionComponent } from './sections/insights-section.component';
+import { ServiceDefaultSectionsComponent } from './sections/service-default-sections.component';
+
+interface PageClosing {
+  path: string;
+  slug: string;
+  name: string;
+  insights: boolean;
+  start: boolean;
+}
+
+const PAGE_CLOSING = makeStateKey<PageClosing[]>('page-closing');
+const INSIGHTS_SELECTOR = 'xh-insights-section, [data-page-insights]';
+const CLOSING_SELECTOR = '[data-page-start], .pp-cta, .mdm-buddha, .azure-final-cta, #aiContact, #glossaryCtaTitle, #cloud-cta-title';
 
 const SITEMAP_TITLES = sitemapPages as Record<string, string>;
 const normalizedSitemapTitle = (title: string): string =>
@@ -98,6 +114,8 @@ interface RouteSeoSummary {
   standalone: true,
   imports: [
     RouterOutlet,
+    InsightsSectionComponent,
+    ServiceDefaultSectionsComponent,
     UtilityBarComponent,
     PromoBarComponent,
     HeaderComponent,
@@ -131,8 +149,12 @@ export class App {
   private readonly overlay = inject(OverlayService);
   private readonly docs = inject(DocRequestService);
   private readonly topics = inject(CallbackTopicService);
+  private readonly catalog = inject(CatalogService);
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
+  private readonly transfer = inject(TransferState);
+  readonly pageClosing = signal(this.transfer.get(PAGE_CLOSING, []));
+  private closingObserver?: MutationObserver;
   readonly routeSeoSummary = signal<RouteSeoSummary | null>(this.serverRouteSeoSummary());
   private readonly destroyRef = inject(DestroyRef);
   private readonly pendingTasks = inject(PendingTasks);
@@ -159,6 +181,7 @@ export class App {
     inject(SiteCopyService);
     inject(CurrencyDisplayService);
     this.installRouteSeoFallback();
+    this.destroyRef.onDestroy(() => this.closingObserver?.disconnect());
     const application = inject(ApplicationRef);
     afterNextRender(async () => {
       // The shell can render before a lazy route finishes hydration. DOM
@@ -205,9 +228,45 @@ export class App {
         this.seo.set(pageTitle, uniqueDescription, canonicalPath, curatedSeo?.image);
         this.updateRouteSeoSummary(pageTitle, uniqueDescription);
         this.updateStructuredData(canonicalPath, pageTitle, uniqueDescription);
+        if (event.urlAfterRedirects === this.router.url) this.installPageClosing(canonicalPath);
       });
     });
     this.destroyRef.onDestroy(() => subscription.unsubscribe());
+  }
+
+  // Inspect only the routed component so the shell never counts its own defaults.
+  private installPageClosing(path: string): void {
+    this.closingObserver?.disconnect();
+    const page = this.document.querySelector('router-outlet + *');
+    if (!page) return;
+    const slug = path.replace(/^\/+|\/+$/g, '');
+    const product = this.catalog.entryBySlug(slug);
+    const sync = () => {
+      const insights = !page.querySelector(INSIGHTS_SELECTOR);
+      const start = !page.querySelector(CLOSING_SELECTOR);
+      const current = this.pageClosing()[0];
+      if (current?.path === path && current.insights === insights && current.start === start) return;
+      const next = insights || start ? [{ path, slug: product ? slug : '', name: product?.name || 'XcellHost', insights, start }] : [];
+      if (!current && !next.length) return;
+      this.pageClosing.set(next);
+      this.transfer.set(PAGE_CLOSING, next);
+    };
+    sync();
+    // Some pages replace a loading state with their own sections after navigation.
+    if (typeof MutationObserver !== 'undefined') {
+      const selector = INSIGHTS_SELECTOR + ', ' + CLOSING_SELECTOR;
+      this.closingObserver = new MutationObserver(records => {
+        for (const record of records) {
+          for (const node of [...Array.from(record.addedNodes), ...Array.from(record.removedNodes)]) {
+            if (node instanceof Element && (node.matches(selector) || node.querySelector(selector))) {
+              sync();
+              return;
+            }
+          }
+        }
+      });
+      this.closingObserver.observe(page, { childList: true, subtree: true });
+    }
   }
 
   private sitemapTitle(pathname: string): string {

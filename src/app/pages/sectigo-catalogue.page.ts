@@ -5,6 +5,6 @@ import { ImportedInteractiveContentComponent } from '../sections/imported-intera
   selector: 'xh-sectigo-catalogue-page',
   standalone: true,
   imports: [ImportedInteractiveContentComponent],
-  template: '<xh-imported-interactive-content source="sectigo-catalogue" />',
+  template: '<xh-imported-interactive-content data-page-start source="sectigo-catalogue" />',
 })
 export class SectigoCataloguePage {}

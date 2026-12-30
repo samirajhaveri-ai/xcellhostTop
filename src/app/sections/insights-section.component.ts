@@ -234,6 +234,7 @@ export class InsightsSectionComponent {
   private readonly datasheetRequests = inject(DatasheetRequestService);
   private readonly allStudies = toSignal(this.caseStudiesApi.studies$, { initialValue: CASE_STUDIES });
   readonly pageSlug = input('');
+  readonly useLatestIfEmpty = input(false);
   readonly featuredDatasheets = input<readonly ProductDatasheet[]>([]);
   readonly datasheet = computed(() => datasheetForSlug(this.pageSlug()));
   readonly showVideos = input(true);
@@ -285,13 +286,14 @@ export class InsightsSectionComponent {
   readonly posts = computed(() => {
     const slugs = [this.pageSlug(), ...this.pageAliases()]
       .map(value => value.trim().toLowerCase().replace(/^\/+|\/+$/g, '')).filter(Boolean);
-    return this.allPosts().filter(post => {
+    const matches = this.allPosts().filter(post => {
       if (!slugs.length) return true;
       const assigned = (post.relatedPages ?? '').split(',')
         .map(value => value.trim().toLowerCase().replace(/^\/+|\/+$/g, '')).filter(Boolean);
       const productSlug = slugify(post.product?.trim() || post.category);
       return assigned.length ? assigned.some(slug => slugs.includes(slug)) : slugs.includes(productSlug);
     }).slice(0, 5);
+    return !matches.length && this.useLatestIfEmpty() ? this.allPosts().slice(0, 5) : matches;
   });
   readonly activeView = signal<'blogs' | 'cases' | 'videos' | 'datasheets'>('blogs');
   readonly viewCopy = {

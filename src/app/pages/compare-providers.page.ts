@@ -1,3 +1,4 @@
+import { InsightsSectionComponent } from '../sections/insights-section.component';
 ﻿import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SeoService } from '../core/seo.service';
@@ -21,7 +22,7 @@ const cell = (text: string, status: Status = 'good'): ComparisonCell => ({ text,
 @Component({
   selector: 'xh-compare-providers-page',
   standalone: true,
-  imports: [RouterLink],
+  imports: [InsightsSectionComponent, RouterLink],
   templateUrl: './compare-providers.page.html',
   styleUrl: './compare-providers.page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

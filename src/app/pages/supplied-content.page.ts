@@ -46,6 +46,7 @@ interface ImportedPageWindow extends Window {
   template: `
     <iframe
       #frame
+      [attr.data-page-start]="slug === 'faceoff-social-investigator' ? '' : null"
       [src]="contentUrl"
       [title]="contentTitle"
       scrolling="no"
@@ -58,16 +59,13 @@ interface ImportedPageWindow extends Window {
         consultationDescription="Book a demo and discuss your audit readiness with XcellHost." />
     } @else if (!completeSuppliedContent) {
       <xh-insights-section [pageSlug]="slug" />
-    } @else if (closingConsultation) {
-      <div class="closing-insights">
-        <a class="btn btn-ghost" routerLink="/insights">Browse Insights <span aria-hidden="true">&rarr;</span></a>
-      </div>
     }
     @if (!completeSuppliedContent || closingConsultation) {
       <xh-service-default-sections
         [name]="pageName"
         [pageSlug]="slug"
         [closingOnly]="true"
+        [includeInsights]="completeSuppliedContent"
         [consultationDescription]="closingConsultation"
       />
     }
@@ -75,7 +73,6 @@ interface ImportedPageWindow extends Window {
   styles: [`
     :host { display: block; width: 100%; min-width: 0; overflow: hidden; }
     iframe { display: block; width: 100%; min-height: 720px; border: 0; }
-    .closing-insights { margin: 24px 0 42px; text-align: center; }
   `],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -124,6 +121,11 @@ export class SuppliedContentPage implements AfterViewInit, OnDestroy {
     const outerWindow = this.document.defaultView;
     if (!frame || !frameDocument || !frameWindow || !main || !outerWindow) return;
 
+    // QNu's standalone document also contains the contact panel rendered below the frame.
+    if (this.slug === 'qnulabs') {
+      const panel = frameDocument.getElementById('cta');
+      if (panel) panel.style.display = 'none';
+    }
     useScrollingSectionNavigation(frameDocument);
     const importedHero = frameDocument.querySelector<HTMLElement>('.hero,section[class*="hero"],header[class*="hero"]');
     if (importedHero) {

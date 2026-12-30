@@ -28,6 +28,10 @@ export class NvidiaL4SourceComponent implements OnDestroy {
     const document = frame?.contentDocument;
     if (!frame || !document) return;
 
+    // The product page renders its own closing panel after Insights.
+    const panel = document.querySelector<HTMLElement>('.cta-band#lead');
+    if (panel) panel.style.display = 'none';
+
     if (this.view !== 'hero') {
       document.querySelectorAll<HTMLElement>('.nav, .pp-hero, .pp-trust').forEach((element) => {
         element.style.display = 'none';

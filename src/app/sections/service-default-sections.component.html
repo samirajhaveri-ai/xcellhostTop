@@ -35,7 +35,9 @@
       <div class="pp-faq"><xh-product-faq [faqs]="faqs()" idPrefix="serviceDefaultFaqAnswer" /></div>
     </section>
   </div>
-  <div id="defaultInsights"><xh-insights-section [pageSlug]="pageSlug()" /></div>
+  }
+  @if (includeInsights()) {
+  <div id="defaultInsights"><xh-insights-section [pageSlug]="pageSlug()" [useLatestIfEmpty]="closingOnly()" /></div>
   }
   <div class="wrap">
     <section class="pp-cta" id="defaultStart" aria-labelledby="defaultStartTitle">

@@ -29,6 +29,7 @@ export class ServiceDefaultSectionsComponent {
   readonly platform = input(false);
   readonly startAtReviews = input(false);
   readonly dedicatedServersClosing = computed(() => this.startAtReviews() && this.pageSlug() === 'bare-metal-servers');
+  readonly includeInsights = input(true);
   readonly closingOnly = input(false);
   readonly consultationDescription = input('');
   private readonly products = inject(ProductPageService);
