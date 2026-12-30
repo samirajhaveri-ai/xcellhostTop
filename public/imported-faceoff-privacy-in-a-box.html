@@ -995,6 +995,22 @@ html[data-theme="dark"] .pv-ovl i{color:#fff}
 .pv-ovl span{font-size:13px;color:var(--muted);display:flex;flex-direction:column}
 .pv-ovl b{font:700 14px var(--f-disp);color:var(--ink)}
 .pv-sib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+/* Identity Intelligence walkthrough */
+#identity-guide{background:var(--surface-2)}
+.pv-identity-list{display:grid;gap:20px;list-style:none;padding:0;margin:24px 0 0}
+.pv-identity-list>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(22px,3vw,46px);padding:clamp(18px,2.5vw,32px);background:var(--pv-card);border:1px solid var(--line);border-radius:18px}
+.pv-identity-list h3{display:flex;align-items:center;gap:12px;font-size:clamp(19px,2vw,23px);line-height:1.3;margin:0 0 14px}
+.pv-identity-list h3 span{display:grid;place-items:center;flex:0 0 40px;height:40px;border-radius:11px;background:#0B132B;color:white;font-size:16px}
+.pv-identity-list p,.pv-identity-list ul{font-size:16px;line-height:1.65;margin:0;color:var(--ink)}
+.pv-identity-list ul{padding-left:20px;margin-top:12px}
+.pv-identity-list ul li+li{margin-top:8px}
+.pv-identity-list li::marker{color:var(--pv-bl)}
+.pv-identity-list a{display:block;justify-self:center;width:100%;max-width:580px;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in}
+.pv-identity-list a:is(:focus-visible,:hover){outline:2px solid var(--pv-bl)}
+.pv-identity-list a[href$="identity-assessment.png"]{max-width:190px}
+.pv-identity-list a[href$="identity-suggestions.png"]{max-width:420px}
+.pv-identity-list img{display:block;width:100%;height:auto}
+@media(max-width:820px){.pv-identity-list>li{grid-template-columns:minmax(0,1fr)}}
 .pv-sb{display:flex;align-items:center;gap:14px;background:#0B132B;color:#fff;border-radius:18px;padding:18px 20px;text-decoration:none;transition:transform .3s var(--ease-o),background .3s;min-width:0}
 .pv-sb:hover{transform:translateY(-3px);background:#0066FF}
 html[data-theme="dark"] .pv-sb{background:#050916;border:1px solid var(--line)}
@@ -1495,6 +1511,87 @@ html[data-theme="dark"] .pv-fc b svg{color:#FF8A00}
       <a href="/faceoff-security-in-a-box" target="_top" class="pv-sb"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M3 12h18"/></svg></i><span><small>Sister appliance</small><b>FaceOff Security in a Box</b><em>Deepfake, cloned voice and synthetic fraud defence, on your premises</em></span><s>→</s></a>
       <a href="#" data-open="xhCallback" data-topic="Compare FaceOff Privacy and Security appliances" class="pv-sb"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l5 3-5 3-5-3 5-3zM17 3l5 3-5 3-5-3 5-3zM12 12l5 3-5 3-5-3 5-3z"/><path d="M2 6v5l5 3M22 6v5l-5 3M7 15v4l5 3 5-3v-4"/></svg></i><span><small>Overview</small><b>Privacy &amp; Security in a Box</b><em>Both boxes side by side, with a box-fit tool and combined pricing</em></span><s>→</s></a>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="identity-guide" aria-labelledby="identity-title">
+  <div class="wrap">
+    <div class="sh">
+      <span class="eyebrow">How it works</span>
+      <h2 id="identity-title">FaceOff Identity Intelligence. <span class="acc">From a search to a reviewed report.</span></h2>
+      <p>How do you tell whether a public profile belongs to the person in a case? FaceOff shows where each detail came from. You check the evidence and explain your decision.</p>
+    </div>
+    <ol class="pv-identity-list">
+      <li>
+        <div>
+          <h3><span>01</span>Start with a known detail</h3>
+          <p>For an authorised investigation, enter a phone number, email address, name or known username. A second detail helps distinguish people who share a name.</p>
+          <ul>
+            <li><strong>Check the input.</strong> Select the country for a phone number. Use a username only when you know the person uses it.</li>
+            <li><strong>Follow progress.</strong> Keep the case open while results arrive. FaceOff can follow linked numbers and emails up to three steps.</li>
+            <li><strong>Read the warnings.</strong> A failed or incomplete source check can leave gaps in the results.</li>
+          </ul>
+        </div>
+        <a href="/assets/faceoff/identity-search.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot in a new tab ? New investigation form with search fields and a match quality indicator">
+          <img src="/assets/faceoff/identity-search.png" alt="New investigation form with search fields and a match quality indicator" width="2192" height="1030" loading="lazy">
+        </a>
+      </li>
+      <li>
+        <div>
+          <h3><span>02</span>Trace each finding to its source</h3>
+          <p>The case tree starts with your search at the bottom. Select a branch to see how a record connects to the original detail.</p>
+          <ul>
+            <li><strong>Tree and Graph.</strong> Thicker branches show agreement across sources. Switch to Graph to explore shared phone numbers, email addresses and people.</li>
+            <li><strong>Map.</strong> Check whether an address is exact or only identifies a town or PIN code area.</li>
+            <li><strong>Records.</strong> Review all findings in a table or export them as a CSV file for Excel.</li>
+          </ul>
+        </div>
+        <a href="/assets/faceoff/identity-tree.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot in a new tab ? Case tree branching from the original search to linked records">
+          <img src="/assets/faceoff/identity-tree.png" alt="Case tree branching from the original search to linked records" width="3000" height="1648" loading="lazy">
+        </a>
+      </li>
+      <li>
+        <div>
+          <h3><span>03</span>Review suggested usernames</h3>
+          <p>A dotted circle in the tree marks a suggestion that FaceOff has yet to search. Open it to see where the suggestion came from.</p>
+          <ul>
+            <li><strong>Read the reasoning.</strong> An unusual username is more distinctive than a common name. An email prefix may still be shared by several people.</li>
+            <li><strong>Decide what to check.</strong> Select Search this username to look for public profiles. Any accounts found through a guess remain unconfirmed.</li>
+          </ul>
+        </div>
+        <a href="/assets/faceoff/identity-suggestions.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot in a new tab ? Suggested username with its confidence rating and supporting reasons">
+          <img src="/assets/faceoff/identity-suggestions.png" alt="Suggested username with its confidence rating and supporting reasons" width="704" height="584" loading="lazy">
+        </a>
+      </li>
+      <li>
+        <div>
+          <h3><span>04</span>Grade the account match</h3>
+          <p>Compare the public profile with the case. Look for conflicting details as well as matches. The investigator chooses the grade and records the reason.</p>
+          <ul>
+            <li><strong>Possible.</strong> Every account starts here. A matching name or username alone is insufficient.</li>
+            <li><strong>Probable.</strong> At least two independent details agree and nothing conflicts.</li>
+            <li><strong>Confirmed.</strong> A phone number or email matches, or the platform confirms the account.</li>
+            <li><strong>Ruled out.</strong> Evidence shows that the account belongs to someone else.</li>
+          </ul>
+        </div>
+        <a href="/assets/faceoff/identity-assessment.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot in a new tab ? Account assessment with profile comparisons, four grades and a required reason">
+          <img src="/assets/faceoff/identity-assessment.png" alt="Account assessment with profile comparisons, four grades and a required reason" width="688" height="1624" loading="lazy">
+        </a>
+      </li>
+      <li>
+        <div>
+          <h3><span>05</span>Save relevant pages and export the case</h3>
+          <p>Web search runs only when you select Search. Review what each page has in common with the case before saving it.</p>
+          <ul>
+            <li><strong>Add to case.</strong> Open the original page and explain why it matters. FaceOff keeps only the pages you add.</li>
+            <li><strong>Export the PDF.</strong> Once the search finishes, download the report with sources, connected records, account grades and reasons. It also lists sources that failed.</li>
+          </ul>
+        </div>
+        <a href="/assets/faceoff/identity-web.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot in a new tab ? Web results showing matching details and the Add to case action">
+          <img src="/assets/faceoff/identity-web.png" alt="Web results showing matching details and the Add to case action" width="1800" height="878" loading="lazy">
+        </a>
+      </li>
+    </ol>
   </div>
 </section>
 
